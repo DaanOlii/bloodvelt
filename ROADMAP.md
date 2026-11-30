@@ -1,0 +1,221 @@
+
+# ROADMAP — BLOODVELT
+
+## Metodologia de desenvolvimento
+
+- Trabalhar em uma etapa por vez.
+- Priorizar funcionalidades antes do acabamento definitivo.
+- Testar cada funcionalidade antes de avançar.
+- Realizar commits intermediários de segurança.
+- Registrar novas ideias no IDEAS.md.
+- Atualizar o GDD.md quando uma regra for aprovada ou alterada.
+- Atualizar o CHANGELOG.md ao encerrar uma etapa relevante.
+- Criar versões e tags somente após mudanças relevantes e validadas.
+
+## Etapa 01 — Fundação
+
+- [x] Definição conceitual do jogo.
+- [x] Definição da identidade visual.
+- [x] Escolha das tecnologias.
+- [x] Preparação do ambiente.
+- [x] Instalação das ferramentas.
+- [x] Criação do banco de dados local.
+- [x] Inicialização do Git.
+- [x] Criação do repositório privado.
+- [x] Configuração do .gitignore.
+- [ ] Finalização da documentação inicial.
+- [ ] Primeiro commit e push.
+
+## Etapa 02 — Estrutura inicial
+
+- [ ] Organização dos diretórios.
+- [ ] Configuração do React.
+- [ ] Configuração do TypeScript.
+- [ ] Configuração do Vite.
+- [ ] Instalação do Phaser.
+- [ ] Criação da interface principal.
+- [ ] Adaptação inicial para dispositivos móveis.
+- [ ] Teste de funcionamento no navegador.
+
+## Etapa 03 — Motor gráfico e exploração
+
+- [ ] Primeiro mapa de testes.
+- [ ] Integração entre Tiled e Phaser.
+- [ ] Primeiro personagem controlável.
+- [ ] Movimentação por teclado.
+- [ ] Movimentação por toque.
+- [ ] Sistema de colisões.
+- [ ] Câmera e minimapa.
+- [ ] Transição entre mapas.
+- [ ] Primeiros NPCs.
+- [ ] Balões de diálogo.
+
+## Etapa 04 — Servidor e multiplayer
+
+- [ ] Configuração do backend.
+- [ ] Configuração do Fastify.
+- [ ] Avaliação e teste do Colyseus.
+- [ ] Comunicação por WebSocket.
+- [ ] Integração com PostgreSQL e Prisma.
+- [ ] Configuração segura das credenciais.
+- [ ] Cadastro e autenticação.
+- [ ] Criação e persistência de personagens.
+- [ ] Sincronização entre jogadores.
+- [ ] Reconexão e recuperação de sessão.
+- [ ] Área de interesse (AOI).
+- [ ] Limite visual de jogadores nas cidades.
+- [ ] Testes progressivos de carga.
+
+## Etapa 05 — Fundamentos do personagem
+
+- [ ] Atributos primários.
+- [ ] Atributos secundários.
+- [ ] Atributos especiais.
+- [ ] Recursos vitais.
+- [ ] Experiência e níveis.
+- [ ] Inventário.
+- [ ] Bolsa de consumíveis.
+- [ ] Equipamentos.
+- [ ] Raridades.
+- [ ] Painel de desenvolvimento.
+
+## Etapa 06 — Motor de combate
+
+- [ ] Motor de combate autoritativo.
+- [ ] Cálculos de dano e defesa.
+- [ ] Estratégias automáticas.
+- [ ] Prioridades e condições de habilidades.
+- [ ] Efeitos positivos e negativos.
+- [ ] Limites de acumulação de efeitos.
+- [ ] Combate PvE.
+- [ ] Combate PvP.
+- [ ] Registro de combate.
+- [ ] Derrotas e recompensas.
+- [ ] Testes de balanceamento.
+
+## Etapa 07 — Raças e classes
+
+- [ ] Humanos.
+- [ ] Vampiros.
+- [ ] Lobisomens.
+- [ ] Infernais.
+- [ ] Transformações raciais.
+- [ ] Guerreiro.
+- [ ] Guardião.
+- [ ] Assassino.
+- [ ] Atirador.
+- [ ] Mago.
+- [ ] Templário.
+- [ ] Especializações.
+- [ ] Árvores raciais.
+- [ ] Árvores de classe.
+- [ ] Árvore universal.
+- [ ] Afinidades elementais.
+
+## Etapa 08 — Progressão visual
+
+- [ ] Sprites raciais.
+- [ ] Animações básicas.
+- [ ] Representação visual das armaduras.
+- [ ] Representação visual das armas.
+- [ ] Capas, escudos e elmos.
+- [ ] Auras discretas por raridade.
+- [ ] Configurações gráficas.
+- [ ] Identidade artística das regiões.
+
+## Etapa 09 — Profissões e economia
+
+- [ ] Coleta de recursos.
+- [ ] Profissões de produção.
+- [ ] Qualificações profissionais.
+- [ ] Especialização profissional.
+- [ ] Receitas e fabricação.
+- [ ] Equipamentos profissionais.
+- [ ] Refinamento.
+- [ ] Durabilidade e reparação.
+- [ ] Mercado entre jogadores.
+- [ ] Central de Encomendas.
+- [ ] Reputação comercial.
+- [ ] Controle econômico.
+
+## Etapa 10 — Mundo e sociedade
+
+- [ ] Regiões do universo Velt.
+- [ ] Capital Veltúria.
+- [ ] Cidades e estabelecimentos.
+- [ ] Viagens regionais.
+- [ ] Montarias.
+- [ ] Eventos ambientais.
+- [ ] Sistema de Ordem.
+- [ ] Sistema de Submundo.
+- [ ] Criminalidade.
+- [ ] Mercado negro.
+- [ ] Procurados e autoridades.
+- [ ] Prisões.
+- [ ] Residências.
+
+## Etapa 11 — Masmorras e raides
+
+- [ ] Masmorras individuais.
+- [ ] Masmorras em dupla.
+- [ ] Masmorras em trio.
+- [ ] Raides de clã com cinco participantes.
+- [ ] Formação estratégica.
+- [ ] Dificuldades.
+- [ ] Chaves e limites semanais.
+- [ ] Calendário de raides.
+- [ ] Ressurreições.
+- [ ] Distribuição de recompensas.
+- [ ] Equipamentos raciais exclusivos.
+
+## Etapa 12 — Clãs e guerras
+
+- [ ] Criação e administração de clãs.
+- [ ] Sedes permanentes.
+- [ ] Clãs soberanos.
+- [ ] Alianças e reputação política.
+- [ ] Territórios e quadrantes.
+- [ ] QG territorial.
+- [ ] Guerras territoriais 6x6.
+- [ ] Formação com tanks obrigatórios.
+- [ ] Calendário oficial de guerras.
+- [ ] Construções territoriais.
+- [ ] Ataques e integridade das estruturas.
+- [ ] Estados intacto, danificado e destruído.
+- [ ] Reparação e reconstrução.
+
+## Etapa 13 — Narrativa e conquistas
+
+- [ ] Sistema de missões.
+- [ ] Missões ramificadas.
+- [ ] Requisitos e consequências.
+- [ ] Sistema de Concentração.
+- [ ] Diário individual.
+- [ ] Crônicas dos clãs.
+- [ ] Crônicas de Velt.
+- [ ] Conquistas.
+- [ ] Títulos.
+- [ ] Rankings.
+
+## Etapa 14 — Preparação para lançamento
+
+- [ ] Segurança e prevenção de trapaças.
+- [ ] Testes de carga e estabilidade.
+- [ ] Balanceamento geral.
+- [ ] Otimização gráfica.
+- [ ] Compatibilidade com celulares.
+- [ ] Painel administrativo e GM.
+- [ ] Monetização.
+- [ ] Backups e recuperação de dados.
+- [ ] Ambiente de produção.
+- [ ] Testes Alpha.
+- [ ] Testes Beta.
+- [ ] Lançamento oficial.
+
+## Regra de prioridade
+
+Não iniciar sistemas de etapas futuras sem necessidade
+técnica comprovada ou conclusão dos requisitos atuais.
+
+Este roteiro poderá ser ajustado conforme os testes,
+sem abandonar os objetivos principais do projeto.

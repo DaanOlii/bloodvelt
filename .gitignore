@@ -1,0 +1,40 @@
+# Dependências
+node_modules/
+
+# Arquivos compilados
+dist/
+build/
+.vite/
+coverage/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
+.cache/
+
+# Backups do banco de dados
+*.dump
+*.backup
+
+# Configurações locais do Tiled
+*.tiled-session
+
+# Configurações pessoais do editor
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini

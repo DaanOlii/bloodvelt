@@ -1,0 +1,242 @@
+# Bloodvelt — Game Design Document
+
+**Versão documental:** 0.2 (consolidação inicial do desenvolvimento)  
+**Data:** 30/11/2026  
+**Estado:** planejamento conceitual consolidado; ambiente local preparado; implementação ainda não iniciada.
+
+Este documento consolida as decisões de design disponíveis na minuta anterior e nas decisões posteriores até 30/11/2026. Não representa código implementado, versão jogável ou especificação matemática definitiva. Em caso de divergência, prevalece a última decisão aprovada. Exemplos numéricos não explicitamente aprovados são parâmetros provisórios. As lacunas estão no final.
+
+## 1. Visão do produto
+
+Bloodvelt é um RPG multiplayer persistente para navegador, de fantasia sombria, inspirado no formato de progressão de BiteFight e, em seu sistema de decisões narrativas, no princípio de escolhas e consequências de Cyberpunk 2077. Universo Velt, capital principal Veltúria, personagens, conteúdo e identidade próprios. Nome anterior: BloodClash. Compatibilidade planejada com navegadores de PC e celular. Referências externas são apenas inspirações, nunca modelos a copiar. Competitividade e profundidade acima da extravagância visual.
+
+Pilares: evolução individual; combate estratégico automatizado; exploração regional; economia e profissões interdependentes; liberdade racial e social; cooperação e competição entre clãs; narrativa individual, institucional e mundial. A monetização deve privilegiar conveniência e progressão sem vender superioridade competitiva ou acesso ilimitado a conteúdos restritos.
+
+## 2. Mundo, mapas e deslocamento
+
+- Interface híbrida de menus e mapas interativos: mundo → região → cidade/quadrante → local ou estabelecimento. Exploração local jogável em 2D, com movimentação do personagem, NPCs, criaturas, colisões e transições; viagens regionais com cronômetro continuam previstas. Referências de apresentação: Pokémon Crater, Margonem e acabamento ambiental de Age of Empires 2D. A perspectiva e os tamanhos de tiles e sprites serão definidos no protótipo.
+- Estrutura inicial: quatro regiões raciais e duas neutras. Cada região pode ser ampliada; regiões neutras divididas em quadrantes conquistáveis independentemente. Quantidade e geometria ainda abertas.
+- Viagens a pé ou montadas, rota animada e cronômetro. O servidor registra horários; viagens podem continuar offline. Estamina do personagem e da montaria são independentes, com recuperação, consumíveis e limites próprios.
+- Eventos aleatórios dependem de região, ambiente e raridade; alguns opcionais, outros inevitáveis. Mapas podem exibir camadas políticas, de segurança e de atividades legais/clandestinas.
+- Dia/noite, fases lunares e eventos ambientais influenciam raças e oportunidades sem exigir disponibilidade em horários específicos do mundo real.
+
+### Interface e direção artística
+
+- Interface desktop com painel esquerdo de personagem e navegação, mapa central, painel direito de equipamentos, inventário e bolsa de consumíveis. Conteúdo central adicional abaixo do mapa com rolagem.
+- Barras horizontais de Vida e Mana (sem esferas), indicadores compactos de Vigor, Estamina, Concentração e recurso racial quando aplicáveis; habilidades configuráveis para combate automático.
+- Minimapa, painel de alvo com nome, nível, vida e hostilidade, registro de combate compacto e expansível, balões de diálogo sobre NPCs.
+- Painel unificado de desenvolvimento com atributos, habilidades, talentos e profissões, preservando suas regras independentes.
+- Fantasia medieval sombria, cores sóbrias, acabamento em bronze envelhecido e efeitos controlados. Identidade regional própria. Equipamentos reconhecíveis no sprite por aproximação visual, sem exigir reprodução exata da ilustração do item. Implementar primeiro personagem e equipamento básico visível, depois peças e variações, por último auras discretas por raridade e efeitos. Sem excesso de partículas ou ornamentos. Configurações gráficas não devem proporcionar vantagem competitiva.
+- Mobile: interface responsiva, painéis retráteis, controles por toque, mesma conta e servidor. PWA como possibilidade futura.
+- Cidades: limite inicial de 15 outros jogadores visíveis por cliente, além do próprio personagem. Área de interesse (AOI) com prioridade para interação direta, grupo, confrontos, clã, amigos e proximidade; em zonas de risco não ocultar adversário capaz de atacar. Limite visual não equivale à capacidade total do servidor; validar em testes.
+
+## 3. Personagem, raças e atributos
+
+Todos começam humanos. Missões de progressão substituem tutorial separado. A partir do nível 15, requisitos e missões regionais permitem tornar-se vampiro, lobisomem, infernal ou consolidar a humanidade. Contaminação e transformação podem ocorrer progressivamente; o processo e suas consequências dependem das escolhas. A raça não define moralidade.
+
+| Raça | Identidade | Ramos raciais | Recurso/manifestação |
+|---|---|---|---|
+| Humano | Adaptabilidade, Vontade Inabalável | Disciplina, Resiliência, Conhecimento | Determinação; Transcendência Humana |
+| Vampiro | Sangue Imortal | Hemomancia, Vitalidade, Predação | Essência Sanguínea; Despertar Ancestral |
+| Lobisomem | Instinto Primordial | Ferocidade, Resistência, Instinto | Fúria; Forma Bestial |
+| Infernal | Pacto Abissal | Devastação, Corrupção, Domínio | Essência Profana; Ascensão Infernal |
+
+Vampiros possuem vantagens noturnas e vulnerabilidade sagrada; lobisomens têm influência lunar e vulnerabilidade à prata, mantendo compatibilidade mágica; infernais relacionam-se com corrupção, essência profana e locais consagrados. Humanos desenvolvem disciplina e resistência. Estados raciais automáticos configuráveis e aprimoráveis. Eventos raros: eclipse, Lua de Sangue, Convergência Abissal (nomes conceituais).
+
+Mudança racial normalmente indisponível, exceto Relíquia da Origem: preserva nível, ouro, inventário, propriedades e profissões, substitui características raciais. Requisitos finais de mudança a definir.
+
+### Atributos
+
+Oito primários, iniciando com 5 cada (40 no total): Força, Constituição, Destreza, Agilidade, Inteligência, Sabedoria, Percepção e Sorte. Um ponto livre por nível. Eventuais pontos extras de missões especiais devem ser raros e limitados.
+
+Secundários: ataque físico/mágico, chance/dano crítico, penetração física/mágica, defesa física/mágica, bloqueio, esquiva, resistência crítica, tenacidade, precisão, iniciativa, velocidade de ataque.
+
+Especiais: roubo de vida, regeneração, redução de cura, reflexão, resistências/amplificações elementais, eficiência de cura, redução de recarga, resistência a sangramento e veneno. Tipos de dano previstos: físico, fogo, gelo, elétrico, sagrado, sombra, sangue, veneno e profano.
+
+Limites rígidos para estatísticas sensíveis e retornos decrescentes seletivos. Excesso bruto pode ser armazenado, mas não aplicado. Interface informa limite; administração configura parâmetros. Vida e ataque evoluem conforme curvas de progressão, sem teto absoluto conceitual. Relíquia da Redefinição redistribui pontos manuais; alternativas e recargas finais a definir.
+
+## 4. Classes e árvores de talentos
+
+Árvores independentes: racial no nível 15, classe no 20 e universal no 30; moedas e redefinições próprias. Pontos tornam-se mais difíceis de obter. Escolher ramo principal bloqueia os outros até concluir a rota principal; depois há dois pontos adicionais para ramos restantes. Bifurcações excludentes e talentos finais. A árvore universal já foi discutida conceitualmente; cardinalidade e nomenclatura finais devem ser reconciliadas antes da implementação.
+
+Todas as raças podem utilizar todas as classes. Todas as classes devem ter viabilidade solo, habilidades básicas de recuperação e três especializações. Armas podem ser incompatíveis, compatíveis ou especializadas; pontos secundários não concedem acesso automático a outras afinidades.
+
+| Classe | Especializações | Mecânica de classe |
+|---|---|---|
+| Guerreiro | Berserker, Duelista, Mestre de Armas | Ímpeto Marcial |
+| Guardião | Fortaleza, Vingador, Sentinela | Ímpeto Defensivo |
+| Assassino | Executor, Sombras, Venenos | Pontos de Oportunidade |
+| Atirador | Precisão, Caçada, Armadilhas | Foco |
+| Mago | Elementalismo, Domínio Arcano, Controle | Ressonância Arcana |
+| Templário | Julgamento, Restauração, Consagração | Convicção |
+
+Supremas por ramo, respectivamente: Ira Suprema / Duelo Perfeito / Arsenal Supremo; Bastião Eterno / Vingança Suprema / Domínio Absoluto; Sentença Final / Sombra Mortal / Peste Silenciosa; Tiro Perfeito / Caçador Supremo / Campo Mortal; Cataclismo Elemental / Supremacia Arcana / Prisão Arcana; Juízo Final / Graça Eterna / Santuário.
+
+Afinidades: Guerreiro usa arsenal físico variado; Guardião privilegia escudos, armas de impacto e hastes; Assassino armas leves, lâminas e venenos; Atirador arcos e bestas; Mago catalisadores arcanos; Templário armas e catalisadores sagrados. Especialização determina os bônus específicos. Templários de qualquer raça podem usar energia sagrada sem sofrer dano próprio por isso.
+
+Afinidade elemental é passiva, condicional e própria da especialização principal, não um sistema universal de manipulação elemental por equipamento. Ativação automática, duração por tempo/ataques, recarga após término, sem acumular ou renovar. Magos mantêm manipulação ativa exclusiva; Elementalismo escolhe fogo, gelo ou eletricidade. Templários usam sagrado de formas distintas. Efeitos exatos e parâmetros por ramo devem ser registrados na ficha técnica.
+
+Redefinição de classe por NPC com ouro ou pagamento, compartilhando limite de uma vez por sete dias; preserva progressão geral, devolve pontos pertinentes e desequipa itens incompatíveis. Redefinição de especialização separada ainda requer especificação final.
+
+## 5. Combate e recursos
+
+Combate automático no servidor com estratégia configurada: prioridades, condições de uso, habilidades, consumíveis, posicionamento. Pode ocorrer offline conforme regras do mundo. Distâncias abstratas curta/média/longa; deslocamento com custos e recargas evita perseguição ou fuga infinita. Resistência crescente a controle sucessivo é diretriz de balanceamento. Um motor compartilhado para todas as modalidades, com parâmetros específicos quando necessários. Bônus idênticos de ataque/defesa não acumulam integralmente: prevalece o mais forte; escudos têm teto de absorção, reduções de defesa têm teto coletivo, curas de múltiplas fontes respeitam limites, efeitos raciais idênticos não acumulam no mesmo alvo. Parâmetros e categorias exatas serão testados.
+
+Recursos independentes: Vida, Mana, Vigor (habilidades físicas), Estamina (viagem/coleta), recurso racial e Concentração (narrativa). Mecânicas de classe são independentes da raça. Recuperação natural de vida e recursos de combate em áreas seguras; sem regeneração offline natural em área hostil. Consumíveis e habilidades respeitam suas próprias condições.
+
+Preparação: quatro espaços (arma, armadura, elixir, alimento), um efeito por categoria, duração por tempo ou combates. Alquimia, encantamento, ferraria e culinária fornecem preparações dentro de limites.
+
+PvP: residências, sedes e cidades principais protegidas conforme regras legais. Duelo, arena, guerra oficial, autodefesa e captura autorizada não constituem crime. Derrota não elimina experiência nem personagem; pode causar desgaste e perda limitada de recursos carregados. Equipamento vestido não é saque ordinário. Derrota PvP causa mais desgaste que PvE. Armadura esgotada impede iniciar atividades perigosas, sem impedir reparação ou viagem e sem imunidade à lei.
+
+## 6. Ordem, Submundo e criminalidade
+
+Ocupação é independente de raça, classe e profissão. Cidadãos neutros, Ordem (guardas, soldados, patrulhas, caçadores autorizados) e Submundo (criminosos, contrabandistas) têm rotas e oportunidades distintas.
+
+Crime gera histórico e estado de procurado; temporizadores e gravidade crescem com reincidência e não são apagados ao desconectar. Referências conceituais: intervalo de ataque PK de 5 min e estado criminal inicial de 30 min; ajustes finais pendentes. Guardas, inspeções e patrulhas podem interceptar procurados ou portadores de itens ilegais. Notoriedade extrema pode acarretar perdas agravadas. Cartazes registram último avistamento, recompensa e condição legal.
+
+Mercado normal para cidadãos e autoridades; integrantes do Submundo podem ser reconhecidos e sofrer fiscalização. Mercado Negro para cidadãos e criminosos, vedado a autoridades. Mercador clandestino individual acessível também a autoridades, com riscos. Procedência legal, roubada ou proibida registrada pelo servidor. Autoridades que delinquem sofrem as mesmas sanções mais perda de reputação.
+
+Prisão: multa, desgaste, sentença e confisco de bens ilegais. Fuga tem chance, não garantia, relacionada à gravidade da sentença e nível do personagem; falhar pode agravar pena. Serviços sociais podem reduzir sentença dentro de limites; não devem gerar exploração econômica. Transições Ordem ↔ Submundo exigem missões e reputação, tornam-se mais difíceis conforme histórico e retiram privilégios anteriores, preservando histórico.
+
+## 7. Equipamentos, durabilidade e fabricação
+
+14 espaços de combate: elmo, ombreiras, peitoral, manoplas, cinto, calças, botas, amuleto, brinco, dois anéis, manto, arma principal e mão secundária. Arma de duas mãos ocupa ambas. Equipamentos profissionais, montarias e cosméticos separados.
+
+Raridades: Comum, Incomum, Raro, Épico, Lendário, Mítico, Ancestral. Classificação racial, evento e origem são etiquetas independentes. Atributos fundamentais, adicionais, especiais, efeitos exclusivos e bônus de conjunto; qualidade variável dentro da raridade. Origem por NPC, criaturas, chefes, expedições, eventos, missões, fabricação e mercados.
+
+Conjuntos raciais com efeitos de 2/4/6 peças ativos na raça correspondente. Equipamentos e componentes raciais exclusivos não são vendidos no Shop. Nomes conceituais: Vontade, Sangue Ancestral, Lua Primordial, Ruína Profana.
+
+Refinamento proposto até +15 para atributos básicos, risco crescente, possível regressão em níveis elevados e sem destruição do equipamento de combate. Aprimoramento adicional, gemas e reforço de durabilidade são processos separados. Ferraria, Alfaiataria e Joalheria atuam nos itens correspondentes. Carpintaria é civil/estrutural, não refina armas. Equipamentos de combate podem ser reparados indefinidamente; reparo não elimina progressão. Custos dependem de condição, raridade e refinamento.
+
+Vinculação livre, ao equipar ou ao obter. Identificador único, autoria, procedência, melhorias, desgaste e histórico preservados na transferência. Relíquia da Desvinculação proposta para itens vinculados ao equipar, muito cara, consumível individual e limite de 30 dias por conta; não se aplica a itens vinculados ao obter, ilegais, roubados ou chaves.
+
+## 8. Profissões e economia
+
+Duas profissões principais, uma delas foco. Todas as secundárias podem evoluir integralmente, certificar-se e aprender receitas. Ambas as principais recebem pequena eficiência inata; somente o foco recebe benefícios dos equipamentos profissionais e do conjunto. Troca de foco a cada sete dias, de principal a cada 30 dias, preservando progressão.
+
+Qualificações: Aprendiz (Comum/Incomum), Especialista (Raro/Épico), Mestre (Lendário/Mítico/Ancestral). Exigem nível, missões e reconhecimento institucional. Qualificação inferior não permite coleta ou fabricação de raridade superior.
+
+Equipamento profissional: quatro proteções e uma ferramenta, um benefício individual por peça, sem refinamento, gemas, runas ou encantamento. Velocidade vem do conjunto completo funcional. Raridade predominante por contagem; empate entre grupos de duas peças favorece a maior raridade; cinco raridades distintas favorecem a menor. Peça ausente, incorreta ou quebrada desativa conjunto. Ferramentas têm vida finita e até cinco reparos, com perda de capacidade máxima por reparação; equipamento profissional não é equipamento de combate. Valores de desgaste e reparos de proteção pendentes.
+
+Fabricação exige receita, qualificação, materiais, ferramenta, estação, tempo e estamina. Receita aprendida permanentemente; domínio individual de receita evolui com repetição. Fabricação padrão garantida, qualidade variável conforme domínio, nível, materiais, estação e equipamentos aplicáveis. Autoria permanente.
+
+Fabricação racial exige Mestre, receitas, componentes exclusivos de eventos/expedições e treinamento racial de 100%. Raça própria começa com conhecimento natural 100%; outras exigem missões e evolução. Ao trocar raça, conhecimento natural anterior cai a 20% e nova raça não certificada começa a 80%; três missões para cada raça afetada desbloqueiam evolução, não concedem pontos automaticamente. Certificações permanentes previamente conquistadas são preservadas.
+
+Coleta: recursos comuns/incomuns individuais e amplamente distribuídos; raros ou superiores mais localizados e compartilhados; depósitos finitos, reaparecimento variável, descobertas e riscos contextuais. Componentes exclusivos de raides não são substituíveis por coleta comum. Coleta offline até 60 min/dia compartilhados, 30 min/sessão, sem acumular ou extensão paga; consome recursos normais e interrompe por falta de condições, ameaças ou esgotamento.
+
+Guilda de Artesãos: acesso de profissionais ao quadro de encomendas exige reputação e qualificação; qualquer cliente elegível pode encomendar. Reputação institucional distinta da comercial; avaliações apenas de transações reais, clientes qualificados, medidas contra fraude e repetição artificial. Contrato com materiais e ouro em custódia do servidor, negociação, produção e entrega atômicas; expiração devolve recursos via correio protegido. NPCs ofertam encomendas com orçamento e limites; materiais próprios podem elevar pagamento. Mercado de preço fixo, leilão e comércio direto; taxas como sumidouro de ouro. NPCs compram materiais com orçamento e preço dinâmico. Administração monitora economia.
+
+## 9. Masmorras, raides e acesso regional
+
+Masmorras individuais, duplas ou trios (máximo três); raides de clã com cinco participantes. Raides convencionais de até cinco permanecem como conceito anterior, a confirmar na implementação quanto à distinção de modalidade. Masmorras disponíveis 24 horas; raides em múltiplas janelas programadas, sem iniciar novas raides durante guerras oficiais. Raides em andamento podem terminar; horários e antecedência de bloqueio configuráveis. Limites de chaves e entradas continuam independentes do calendário. Cinco dificuldades: Normal, Difícil, Heroica, Pesadelo e Abissal. Desbloqueio individual sequencial pela conclusão da dificuldade anterior e nível mínimo. Caminhos alternativos, criaturas, elites, minichefes, armadilhas, tesouros, santuários de recuperação limitada e segredos condicionados a atributos. Derrota consome entrada e pode perder espólio não consolidado; checkpoints preservam o já consolidado.
+
+Cada região deverá ter uma raide regional e aproximadamente cinco masmorras distribuídas no território. Acesso à raide exige concluir as masmorras regionais na dificuldade correspondente, vencer a dificuldade anterior da própria raide e satisfazer nível e condições individuais. A quantidade cinco é referência de planejamento, não mapa final.
+
+Limites independentes: obtenção semanal de chaves, estoque simultâneo e entradas por conteúdo. Duas entradas semanais por masmorra, compartilhadas entre dificuldades, como parâmetro inicial aprovado; mesmas duas por raide como parâmetro de referência. Convites não contornam limites. Chaves específicas do conteúdo, convencionais (Normal/Difícil), lendárias (Heroica), míticas (Pesadelo/Abissal); nomes e categorias de chave aprovados conceitualmente, números de obtenção/estoque convencionais pendentes de balanceamento. Chaves não comerciáveis, não desvinculáveis nem vendidas no Shop. Entrada consumida ao iniciar expedição, não durante qualificação; falha/abandono não devolvem; falha comprovada do servidor pode restaurar acesso. Estoque pode atravessar semanas dentro do limite.
+
+### Território soberano NPC
+
+Clã solicita missão ao soberano competente, comprova confiança/reputação, derrota chefe de qualificação com pelo menos cinco membros elegíveis e entrega troféu. Soberano concede decreto institucional e primeira Chave Soberana. Chaves seguintes por missões variadas, chefes/eventos elegíveis conforme regras de origem. Máximo de duas chaves obtidas e armazenadas por semana/raide; primeira chave conta. Uma chave coletiva por entrada; participantes também cumprem limites pessoais. Autorização pode ser suspensa por conflito político; chaves preservadas, porém inutilizáveis até regularização. A chave pertence exclusivamente ao clã e à raide correspondente; fundador, líder ou vice custodiam, com transferências internas auditadas. Não é patrimônio pessoal, saque, moeda ou item de comércio. Política de autorização configurável (centralizada, delegada, consensual) é proposta; dissolução elimina chaves.
+
+### Território neutro
+
+Conteúdos jamais podem ser bloqueados permanentemente por clãs jogadores. Quadrante sem domínio ou sem defesa funcional: guardião natural com dificuldade de qualificação equivalente; derrotá-lo concede chave, sem autorização soberana. Quadrante defendido: derrota dos guardas/patrulhas concede entrada forçada única, sem chave nem autorização, para equipe registrada. Todos os requisitos de nível, dificuldade, masmorras e limites continuam valendo. Detalhar distribuição da chave quando uma equipe derrota guardião natural.
+
+Defesa por jogadores na entrada de raide: cinco contra cinco, todos os dez online, presentes e confirmando individualmente em até cinco minutos. Equipe incompleta cancela evento; pode iniciar outro ou invasores escolherem desafio NPC sem atrasos sucessivos. A expedição de clã possui cinco integrantes; o confronto de acesso 5×5 é distinto da guerra territorial 6×6 e sua regra será revisada na implementação se necessário. PvP de acesso substitui guardas, não conquista quadrante nem destrói fortificações. Hall territorial registra tentativas, participantes, resultado e local. Teto de força das defesas impede bloqueio econômico. Desafios de acesso não gastam entradas antes do começo efetivo da raide.
+
+### Combate coletivo e espólios
+
+Composição livre em masmorras e raides, sem obrigação de tanque/curador; a exigência de tanks é específica das guerras territoriais. Líder define formação; cada jogador configura suas ações e consumíveis. Chefes em fases. Contribuição considera ações úteis, atividade, mecânicas, suporte e sobrevivência, não só dano. Estratégia continua offline conforme condições da expedição. Espólio normal individual; sorteio especial adicional entre classes com pelo menos três participantes elegíveis, ponderado pela quantidade da classe, depois escolha aleatória do integrante elegível. A regra de sorteio especial por classe foi concebida para grupos maiores e será recalibrada para cinco participantes; não aplicar automaticamente os antigos exemplos de grupos de dez. Espólio normal individual permanece. Critério mínimo B de contribuição como proposta de referência aceita genericamente; escala numérica e probabilidade de ocorrência pendentes. Recompensas de raides de clã superiores em conteúdo equivalente, sem monopolizar o melhor poder do jogo. Piedade individual por conteúdo/dificuldade/categoria de recompensa; parâmetros em aberto.
+
+Morte na raide permanece até encerramento, exceto ressurreição por consumível próprio ou aliado. Máximo individual de uma ressurreição; reserva coletiva anterior de duas para cinco jogadores, sujeita a revisão durante a implementação após redução dos grupos; regra antiga de oito a dez descontinuada. Sem renovação entre chefes ou aumento pelo Shop. Raridade do consumível modifica recuperação, não quantidade de usos. Líder autoriza uso com consentimento do proprietário; regras de automação e derrota total pendentes. Menor tempo ativo afeta contribuição e recompensas. Rankings por eficiência, velocidade, sobrevivência e progressão, sem poder automático.
+
+## 10. Clãs, política, guerras e infraestrutura
+
+Quatro regiões raciais com três clãs soberanos NPC cada (12), principal e capitais protegidos; subclãs e clãs jogadores podem obter reconhecimento, missões e alianças. Guerras oficiais administradas pelo servidor/GM. Regiões neutras não subordinadas a soberanos. Domínio de quadrantes independentes; manutenção cresce com expansão. Regras completas de alianças e elegibilidade ainda precisam de especificação.
+
+| Modalidade | Tamanho | Calendário |
+|---|---|---|
+| Disputa de influência soberana | 6×6 | Duas janelas por semana |
+| Guerra de quadrante neutro | 6×6 | Uma janela por semana |
+| Defesa de entrada de raide | 5×5 | Independente do calendário |
+
+Dias e horários administráveis, ainda não escolhidos. Guerras territoriais padronizadas em 6×6. Cada equipe exige pelo menos dois tanks com especialização defensiva válida na primeira linha; quatro vagas restantes livres. Segunda linha para alcance médio, terceira para DPS à distância e suporte conforme alcance/função; DPS corpo a corpo não é automaticamente retaguarda. Líder configura formação e cada integrante sua própria estratégia. Critérios exatos de elegibilidade e posição das vagas livres serão definidos na implementação. Durante janelas oficiais de guerra, não iniciar novas raides; masmorras continuam disponíveis. Conquista territorial somente em evento oficial; PvP de acesso não transfere domínio. Clãs com domínio neutro não disputam áreas soberanas menores; devolução de áreas antigas, elegibilidade após perda (30 dias propostos) e prevenção de clãs satélites a detalhar. Clãs pequenos são autônomos em administração, economia e recrutamento; influência não ameaça soberania NPC. Construções de áreas soberanas simples, dificuldade fácil/moderada; quadrantes neutros difíceis e fortificações avançadas, com capacidade limitada por relevância. Disputas regulamentadas não constituem crime automaticamente.
+
+Sede permanente do clã, acessível pela interface, independente do mapa e protegida das guerras: Hall, tesouraria, depósito e instalações institucionais. Níveis e patrimônio principal não são perdidos em derrotas territoriais. QG territorial é posto avançado exclusivo de território neutro, máximo de um ativo por clã, pequenos benefícios locais de manutenção, construção, recuperação e afins, não bônus militares expressivos. Clã vencedor pode incorporar QG se não possuir outro, preservar desativado ou destruir. Fortificações têm integridade, podem ser danificadas/destruídas em guerras oficiais e incorporadas sobreviventes; não podem ser destruídas em confrontos pela entrada de raides. Construções e guardas exigem custo, tempo, materiais e manutenção. Sem reparos durante guerra oficial. Construções podem ser alvos das prioridades configuradas de combate, consumindo ações normais; dano, integridade e destruição são registrados sem animação de desmoronamento em tempo real. Benefícios locais pequenos e proporcionais à integridade: 100% intacta, 1–99% danificada, 0% destruída e benefício desativado. Três representações gráficas por estrutura, atualizadas no mapa após a batalha. Muralha/barricada: proteção; torre: vigilância e alertas; quartel: guardas/patrulhas; portão: acesso e proteção; QG: administração e benefícios locais. Valores, custos e alvos elegíveis finais pendentes. Reparar com materiais e recursos do clã, reconstruir estruturas destruídas; vencedor recebe as estruturas nas condições finais. Carpintaria fornece componentes civis. Sede permanente permanece protegida. Mecânicas de conquista, cerco, declaração, proteção pós-guerra e administração interna serão detalhadas futuramente.
+
+## 11. Residências individuais
+
+Uma propriedade por região, urbana OU selvagem. No mapa inicial de seis regiões, até seis propriedades. Escolha entre locais elegíveis; não precisa corresponder à raça. Urbana segura; selvagem exposta somente a PvE, com risco ambiental conforme criaturas. Construção, melhorias, instalações e defesas próprias: cercas, grades, barricadas, muros, portões e demais estruturas limitadas. Ataques de NPCs danificam/destruem construções; nível conquistado e bens armazenados preservados, funcionamento suspenso até restaurar. Limitar ataques offline e suspender quando inoperante. Frequências e resistência são provisórias.
+
+Melhorias e benefícios aplicam-se exclusivamente à residência correspondente. Jogador precisa viajar até ela para iniciar construção, melhoria ou reparo, com materiais, ouro e tempo próprios. Domínio do quadrante pelo próprio clã concede bônus locais pequenos de produção/recuperação/manutenção; perda do domínio remove apenas bônus. Novo dominante não pode expulsar, tributar arbitrariamente, capturar nem destruir residência. Jogadores não atacam residências.
+
+Não existe transferência residencial preservando evolução. Para mudar dentro da região, retirar bens, abandonar/demolir e construir nova residência no nível inicial; instalações, níveis e investimentos anteriores não migram. Sem transferência paga pelo Shop. Recuperação de materiais de demolição, se existente, exige definição posterior e não implica preservar melhorias.
+
+## 12. Missões e narrativa
+
+Categorias: progressão, secundárias, diárias, semanais, raciais, classe, profissionais, regionais/soberanas, clã, ocultas/especiais. Ordem e Submundo são origens/contextos adicionais. Missões de progressão ensinam funcionalidades naturalmente. Narrativa ramificada transversal, prioritária em secretas, raciais, soberanas, clã, regionais e secundárias; rotina mais objetiva. Não criar categoria separada só para decisões.
+
+Três escopos: individual altera jornada do personagem; institucional altera relações e histórico do clã; mundial apenas por eventos GM previamente roteirizados, testados e com consequências planejadas no mapa, economia e política, podendo introduzir expansões. Consequências de missões não contornam regras de guerra. Diário de Jornada, Crônica do Clã e Crônicas de Velt preservam os respectivos históricos. Confiança com NPC é distinta de reputação institucional.
+
+### Concentração e interpretação
+
+Recurso independente, voluntário, para análise de decisões narrativas. Percepção observa detalhes, Sabedoria interpreta motivações, Inteligência relaciona informações. Atributos não são gastos; definem profundidade possível. Intensidades graduais custam Concentração, compartilhada entre os três atributos. Aprofundar paga apenas diferença; nenhuma análise necessária para decidir. Sabedoria e Inteligência influenciam capacidade máxima como proposta aprovada genericamente. Recuperação natural em segurança, descanso, residência/hospedaria e consumíveis; não durante decisão ativa. Sem restaurar por sair e voltar ao diálogo.
+
+Consequências futuras e probabilidades não são exibidas. Pistas vêm do que o personagem pode observar, nunca uma previsão garantida. Mesmo em profundidade máxima há chance de falha e interpretação equivocada; resultados possíveis: excepcional, sucesso, parcial, falha, falha crítica. Interface não revela categoria do resultado. Repetir análise não sorteia novamente; aprofundar ou usar outro atributo pode complementar ou contradizer sem garantia. Sem Shop que revele desfechos. Atributos, conhecimentos raciais/profissionais e reputação também podem desbloquear opções de diálogo. Clãs podem usar conhecimento institucional para pistas políticas, sem certeza futura.
+
+### Acesso, execução e distribuição
+
+Requisitos configuráveis por missão: nível, raça, classe, especialização, profissão/qualificação, reputação, confiança, atributos, pré-requisitos, conquistas, local, condições ambientais, história e instituição. Visibilidade: disponível, bloqueada conhecida, oculta, inacessível (última pode ficar apenas no servidor). Cadeias podem ramificar, aguardar acontecimentos ou requisitos e não reiniciar decisões passadas.
+
+Quadros públicos nas praças das cidades principais: caça, serviços gerais (não profissionais), procurados e regionais. Quadro na sede permanente dos clãs: missões institucionais e atividades públicas. Mercado Negro oferece as mesmas atividades convencionais elegíveis por acesso clandestino; sem duplicação de recompensa, limites e progresso sincronizados entre quadros. Cidadãos e Submundo podem acessar Mercado Negro, autoridades não; procurado pode se arriscar em praça, sujeito à fiscalização. Entrega por intermediário clandestino quando aplicável. Contratos profissionais exclusivos da Guilda de Artesãos; mestres, palácios, Ordem e contratantes clandestinos mantêm suas missões próprias. Missões secretas não publicadas. Melhorias do quadro de clã podem ampliar conveniência, não limites.
+
+Diário de missões gerencia objetivos conhecidos, estado, prazo e rastreamento sem necessariamente revelar localização exata. Estados: disponível, aceita, em andamento, objetivos cumpridos, concluída, fracassada, abandonada, expirada, suspensa. Limites simultâneos por categoria; valores propostos: progressão 3, secundárias 10, diárias 4, semanais 5, raciais 3, classe 3, profissionais 5, regionais/soberanas 5, secretas 3, coletivas 5 por clã. Missões com prazo seguem tempo real mesmo offline. A mesma atividade pode progredir várias missões ativas; itens entregues são consumidos e não duplicados. Missões de clã pertencem à instituição e são geridas por liderança autorizada; recompensa individual depende de contribuição.
+
+### Recompensas, renovação e fracasso
+
+Recompensas fixas, selecionáveis, variáveis e narrativas ocultas. Ouro, XP, equipamento, materiais, reputação, conhecimento, chaves, títulos e oportunidades conforme natureza. Dificuldade conceitual: simples, moderada, difícil, extrema, excepcional. Renovação periódica (diária/semanal) e dinâmica por acontecimentos locais, sem alterar arbitrariamente narrativa mundial. Contratos individuais, compartilhados, exclusivos disputados e coletivos regionais. Caçadas a NPCs criminosos podem envolver investigação, rastreamento e captura disputada. PvP contra procurados depende de autorização legal.
+
+Limites recorrentes e orçamento regional reservado na aceitação para garantir pagamento; redução em tarefas repetíveis muito abaixo do nível é proposta aceita genericamente. Sem renovação comprável. Missões concluídas no prazo preservam recompensa pendente, salvo se entrega também for objetivo com prazo; excesso de inventário vai ao correio protegido.
+
+Fracasso significa ZERO recompensa da missão, sem recuperar valor integral em nova tentativa. Apenas duas alternativas: nova tentativa com recompensa reduzida, quando permitido, ou encerramento irreversível sem repetição. Histórico de fracasso impede restaurar recompensa abandonando/reaceitando. Recursos normais obtidos pelas atividades são independentes do pagamento da missão. Redução e número de tentativas pendentes.
+
+## 13. Conquistas e títulos
+
+Conquistas reconhecem feitos e trajetória, não são fonte direta de atributos. Categorias de progressão, PvE/PvP, exploração, profissões, economia, raça, expedições, Ordem/Submundo, patrimônio, clã, históricas e secretas. Modalidades progressivas, específicas, secretas, históricas e pioneiras; servidor registra automaticamente. Conquistas institucionais ficam com clã, participantes recebem reconhecimento próprio sem retroatividade para novos membros. Histórico permanece após perda da condição atual; fraude não conta.
+
+Sete raridades comuns ao sistema de equipamentos. Pontos de conquista não comercializáveis nem conversíveis em poder; rankings individuais/coletivos. Recompensas podem incluir equipamentos, armas, acessórios, cosméticos, títulos, troféus, ouro, materiais e missões; sem atributos diretos, inclusive Mítica e Ancestral. Esta decisão substitui proposta anterior de bônus por conquista.
+
+Títulos de combate, raciais, profissionais, regionais, soberanos, notoriedade, expedições, narrativos, históricos e pioneiros. Podem ser permanentes, condicionais, temporários ou exclusivos. Coleção ilimitada, não comercializável/transferível; um exibido individualmente e um institucional por clã. Separação aprovada: título visual livremente selecionável/ocultável e título ativo para bônus, independente do visual. Somente Míticos e Ancestrais podem ter pequenos atributos/benefícios coerentes com feito, não obrigatórios; apenas um bônus de título ativo por vez. Não trocar título ativo durante combate, expedição, atividade profissional ou decisão narrativa em andamento. Privilégios institucionais dependem de cargo/reputação/certificação, não do título visual. Indicadores de crime não podem ser ocultados com título. Títulos históricos não vendidos posteriormente; antiguidade não deve garantir vantagem competitiva. Valores finais em aberto.
+
+## 14. Diretrizes técnicas e arquitetura prevista
+
+- Servidor autoritativo para tempo, combate, deslocamento, recompensas, sorteios, inventário, dinheiro, permissões, chaves, limites e guerras.
+- Histórico persistente e auditável para decisões narrativas, clãs, transações, procedência, trocas de custódia, conquistas e ações administrativas.
+- Operações econômicas e de consumo de acesso atômicas; prevenção de duplicação e processamento repetido.
+- Configuração de parâmetros de balanceamento separada das regras estruturais; ferramenta administrativa com permissões e registros.
+- Pistas, resultados internos de análise e ramificações futuras mantidos no servidor, sem envio prévio ao cliente.
+- Frontend: React, TypeScript, HTML/CSS, Vite e Phaser; Tiled para autoria de mapas. Backend: Node.js, Fastify, PostgreSQL, Prisma e WebSocket; Colyseus em avaliação antes de decidir a implementação multiplayer definitiva.
+- Instâncias de mapa/combate independentes logicamente, sincronização seletiva, reconexão e testes progressivos de carga. Não depender de horários de eventos como solução de desempenho.
+- Ambiente local verificado: VS Code, Node.js 24.22.3, npm 11.19.1 (usar npm.cmd no PowerShell), Git 2.56.1, PostgreSQL 17, pgAdmin 4 e Tiled 1.12.2. Banco local bloodvelt_dev criado, porta 5432. Git local e origin configurados; primeiro push pendente. Credenciais fora do Git; usuário de aplicação com privilégios limitados a configurar. Bibliotecas do projeto ainda não instaladas.
+- Nenhum protótipo de conversa é código de produção. Esquema de dados, contratos e parâmetros detalhados serão definidos incrementalmente.
+
+## 15. Pendências para especificação, não reabertura de conceitos aprovados
+
+1. Verificar registro detalhado das árvores universais e especializações: quantidade de ramos, talentos, armas por especialização e afinidades passivas, especialmente a do Mago.
+2. Curvas de XP/nível, fórmulas de combate, caps, recargas, recuperação, efeitos de ambiente, penalidades e custos. Parâmetros ilustrativos não são compromissos finais.
+3. Catálogo de profissões, receitas, itens, materiais, estações, slots de equipamento profissional, desgaste e certificações; regras exatas de conhecimento natural versus certificação racial permanente.
+4. Mapa final, nomes, história do universo, identidade visual, distribuição de criaturas, cidades, quadrantes e estabelecimentos.
+5. Limites globais de expedições por categoria versus por conteúdo; estoque/obtenção por chave convencional; chaves de guardião natural em equipe, acesso do clã dominante e de aliados; critérios de qualificação por dificuldade e regras dos consumíveis de ressurreição.
+6. Administração dos clãs, cargos, alianças, tamanho/elegibilidade, mecanismos contra clãs satélites, conquista inicial, cerco, horários, proteção e manutenção.
+7. Catálogo e parâmetros das residências, localizações disponíveis, construção, reparos, limites de ataques e eventual recuperação de materiais na demolição.
+8. Detalhes de prazos, recompensas, contratos disputados, orçamento regional, probabilidades de Concentração e limites de missões; valores de títulos ativos.
+9. Catálogo de conteúdo de lançamento, escopo mínimo jogável, decisão sobre Colyseus, infraestrutura, modelo de dados, testes, segurança, custos operacionais e monetização específica.
+10. Revisão contra as discussões originais, especialmente tabelas numéricas e detalhes finos das etapas anteriores que esta minuta resume. Não considerar esta versão uma transcrição exaustiva das conversas.
+
+## 16. Roteiro de desenvolvimento
+
+O ROADMAP.md é a referência para a ordem de implementação. README.md apresenta o projeto, CHANGELOG.md registra alterações e IDEAS.md guarda ideias sem interromper a etapa corrente. Commits intermediários de segurança; revisão e testes antes de marcar versões relevantes.
+
+Primeiro marco: estrutura React/TypeScript/Vite, interface principal e Phaser; primeiro mapa com personagem, movimentação, colisões e câmera; teste multiplayer cedo com dois clientes; combate autoritativo básico; testes progressivos de capacidade. Expandir sistemas e acabamento conforme a ordem do ROADMAP. Não confundir o protótipo inicial com o escopo completo de lançamento.
+
+**Fim da consolidação documental v0.2.**
