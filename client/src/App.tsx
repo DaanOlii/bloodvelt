@@ -88,9 +88,7 @@ function App() {
 
 <GameCanvas />
 
-            <div className="minimap">
-              <span>Minimapa</span>
-            </div>
+
           </section>
 
           <section className="action-panel">

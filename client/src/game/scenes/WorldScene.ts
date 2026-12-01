@@ -106,6 +106,62 @@ export class WorldScene extends Phaser.Scene {
       0.12,
       0.12
     )
+    
+
+// Minimapa
+const minimap = this.cameras.add(
+  0,
+  12,
+  160,
+  120
+)
+
+minimap.setName('minimap')
+minimap.setZoom(0.1)
+minimap.setScroll(0, 0)
+minimap.centerOn(worldWidth / 2, worldHeight / 2)
+minimap.setBackgroundColor('#171c16')
+
+// Marcador da posição do personagem
+const playerMarker = this.add.circle(
+  this.player.x,
+  this.player.y,
+  30,
+  0xe9cf89
+)
+
+playerMarker.setStrokeStyle(8, 0x171c16)
+playerMarker.setDepth(100)
+
+// O marcador aparece somente no minimapa
+this.cameras.main.ignore(playerMarker)
+
+// Atualização do minimapa
+const updateMinimap = () => {
+  minimap.setPosition(
+    Math.max(0, this.scale.width - 172),
+    12
+  )
+}
+
+const updateMarker = () => {
+  playerMarker.setPosition(
+    this.player.x,
+    this.player.y
+  )
+}
+
+updateMinimap()
+
+this.scale.on('resize', updateMinimap)
+this.events.on('update', updateMarker)
+
+this.events.once('shutdown', () => {
+  this.scale.off('resize', updateMinimap)
+  this.events.off('update', updateMarker)
+})
+
+
   }
 
   update() {
