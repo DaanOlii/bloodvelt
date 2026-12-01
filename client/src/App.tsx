@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import GameCanvas from './game/GameCanvas'
 import './App.css'
 
 const menuItems = [
@@ -85,10 +86,7 @@ function App() {
               <small>Zona segura</small>
             </div>
 
-            <div className="map-placeholder">
-              <h2>O mundo de Velt</h2>
-              <p>Área reservada ao motor gráfico 2D</p>
-            </div>
+<GameCanvas />
 
             <div className="minimap">
               <span>Minimapa</span>
