@@ -1,5 +1,10 @@
 import Phaser from 'phaser'
 import humanWalk from '../../assets/entities/player/animations/human_walk_east.png'
+import humanRun from '../../assets/entities/player/animations/human_run_east.png'
+import humanIdle from '../../assets/entities/player/animations/human_idle_east.png'
+import humanCrouchWalk from '../../assets/entities/player/animations/human_crouch_walk_east.png'
+import humanCrouchIdle from '../../assets/entities/player/animations/human_crouch_idle_east.png'
+import humanJump from '../../assets/entities/player/animations/human_jump_east.png'
 import playerBase from '../../assets/entities/player/player_base.png'
 import playerMounted from '../../assets/entities/player/player_mounted.png'
 import horseMount from '../../assets/entities/mounts/horse_mount.png'
@@ -18,6 +23,14 @@ export class WorldScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Image
   private walkDistance = 0
   private walkIdleMs = 0
+  private jumpMs = -1
+  private previousSpeed = 0
+  private previousDX = 0
+  private previousDY = 0
+  private vault?: { x: number; y: number; dx: number; dy: number }
+  private jumpKey?: Phaser.Input.Keyboard.Key
+  private playerShadow!: Phaser.GameObjects.Ellipse
+  private animationMode = ''
   private facingLeft = false
   private isMounted = false
   private isCrouched = false
@@ -33,7 +46,7 @@ export class WorldScene extends Phaser.Scene {
 
   private map!: Phaser.Tilemaps.Tilemap
   private sectors: WorldSector[] = []
-  private objectColliders = new Map<string, { x: number; y: number; rx: number; ry: number }[]>()
+  private objectColliders = new Map<string, { x: number; y: number; rx: number; ry: number; jumpable: boolean }[]>()
 
   private fadingPlants: Phaser.GameObjects.Image[] = []
 
@@ -56,6 +69,11 @@ export class WorldScene extends Phaser.Scene {
 
   preload() {
     this.load.image('human-walk', humanWalk)
+    this.load.image('human-run', humanRun)
+    this.load.image('human-idle', humanIdle)
+    this.load.image('human-crouch-walk', humanCrouchWalk)
+    this.load.image('human-crouch-idle', humanCrouchIdle)
+    this.load.image('human-jump', humanJump)
     this.load.image('player-base-source', playerBase)
     this.load.image('player-mounted-source', playerMounted)
     this.load.image('horse-mount-source', horseMount)
@@ -103,7 +121,13 @@ export class WorldScene extends Phaser.Scene {
     this.walkDistance = 0
     this.walkIdleMs = 100
     this.facingLeft = false
-    this.prepareWalkFrames()
+    this.jumpMs = -1
+    this.previousSpeed = 0
+    this.previousDX = 0
+    this.previousDY = 0
+    this.vault = undefined
+    this.animationMode = ''
+    this.prepareHumanFrames()
     this.mountKey = undefined
     this.prepareActorTexture('player-base-source', 'player-base')
     this.prepareActorTexture('player-mounted-source', 'player-mounted')
@@ -223,6 +247,8 @@ export class WorldScene extends Phaser.Scene {
     // Personagem
     const spawn = this.tileCenter(24, 19)
 
+    this.playerShadow = this.add.ellipse(spawn.x, spawn.y, 22, 9, 0x15160e, 0.32)
+    this.playerShadow.setDepth(3.4)
     this.player = this.add.image(spawn.x, spawn.y, 'player-base')
     this.applyPlayerAppearance()
     this.player.setDepth(this.actorDepth(this.player.y))
@@ -256,6 +282,7 @@ export class WorldScene extends Phaser.Scene {
         Record<string, Phaser.Input.Keyboard.Key>
       this.mountKey = this.input.keyboard.addKey('M')
       this.crouchKey = this.input.keyboard.addKey('C')
+      this.jumpKey = this.input.keyboard.addKey('SPACE')
     }
 
     // Câmera principal
@@ -327,6 +354,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.minimap.ignore([
       this.player,
+      this.playerShadow,
       this.destinationMarker
     ])
 
@@ -653,42 +681,121 @@ export class WorldScene extends Phaser.Scene {
     if (!this.player) return
     const x = this.player.x
     const y = this.player.y
-    this.updateMovement(delta)
+    const elapsed = Math.max(0, Math.min(delta, 50))
+    if (this.jumpKey && Phaser.Input.Keyboard.JustDown(this.jumpKey) &&
+        this.jumpMs < 0 && !this.isMounted && !this.isCrouched &&
+        !this.exhausted && this.stamina >= 5) {
+      const running = this.movementMode === 'run' && this.previousSpeed >= 100 && this.stamina >= 7
+      const cost = running ? 7 : 5
+      this.stamina -= cost
+      if (this.stamina <= 0) this.exhausted = true
+      this.jumpMs = 0
+      this.vault = this.planVault(running)
+      this.clearDestination()
+    }
+    if (this.jumpMs >= 0) {
+      if (this.vault) {
+        const t = this.vaultFraction(Math.min(1, (this.jumpMs + elapsed) / 650))
+        this.player.setPosition(this.vault.x + this.vault.dx * t, this.vault.y + this.vault.dy * t)
+      }
+    } else {
+      this.updateMovement(delta)
+    }
     const dx = this.player.x - x
     const dy = this.player.y - y
     const distance = Math.hypot(dx, dy)
+    if (this.jumpMs < 0) {
+      this.previousSpeed = elapsed > 0 ? distance * 1000 / elapsed : 0
+      this.previousDX = dx
+      this.previousDY = dy
+    }
     if (Math.abs(dx) > 0.01) this.facingLeft = dx < 0
     this.updateStamina(distance, delta)
+    this.playerShadow.setPosition(this.player.x, this.player.y)
+    this.playerShadow.setScale(this.isMounted ? 1.7 : 1)
+    this.playerShadow.setAlpha(1)
     if (this.isMounted) {
       this.walkDistance = 0
-      this.walkIdleMs = 0
+      this.walkIdleMs = 100
+      this.animationMode = ''
       this.player.setFlipX(this.facingLeft)
       return
     }
-    // Preserva a fase entre toques curtos; só avança com deslocamento real.
-    if (distance > 0.01) {
-      this.walkIdleMs = 0
-      this.walkDistance = (this.walkDistance + distance) % 64
-    } else {
-      this.walkIdleMs = Math.min(100, this.walkIdleMs + Math.max(0, delta))
+    if (this.jumpMs >= 0) {
+      const progress = Math.min(1, (this.jumpMs + elapsed) / 650)
+      const lift = 24 * 4 * progress * (1 - progress)
+      const frame = Math.min(7, Math.floor(progress * 8))
+      this.showHumanFrame('jump', frame, lift)
+      this.playerShadow.setScale(1 - lift / 80)
+      this.playerShadow.setAlpha(1 - lift / 60)
+      this.jumpMs += elapsed
+      if (progress >= 1) { this.jumpMs = -1; this.vault = undefined }
+      return
     }
-    // Mostra uma pose de movimento já no primeiro pequeno deslocamento.
-    // Após uma pausa breve, repousa sem apagar a fase acumulada.
-    const frame = this.walkIdleMs >= 100
-      ? 0
-      : Math.ceil(this.walkDistance / 8) % 8
-    this.player.setTexture('human-walk', `walk-${frame}`)
-    // Todos os quadros têm a mesma escala e âncora no chão.
-    // Postura provisória até a criação de um spritesheet agachado.
-    const scale = 64 / (378 * 256 / 443)
-    this.player.setScale(scale, scale * (this.isCrouched ? 0.72 : 1))
-    this.player.setOrigin(0.5, 401 / 443)
+    const mode = this.isCrouched ? 'crouch-walk' : this.movementMode === 'run' ? 'run' : 'walk'
+    const cycle = mode === 'run' ? 86 : mode === 'crouch-walk' ? 44 : 64
+    if (distance > 0.01) {
+      if (this.animationMode !== mode) {
+        this.walkDistance = 0
+        this.animationMode = mode
+      }
+      this.walkIdleMs = 0
+      this.walkDistance = (this.walkDistance + distance) % cycle
+    } else {
+      this.walkIdleMs = Math.min(100, this.walkIdleMs + elapsed)
+    }
+    if (this.walkIdleMs >= 100 || (distance <= 0.01 && this.animationMode !== mode)) {
+      this.showHumanFrame(this.isCrouched ? 'crouch-idle' : 'idle', 0)
+    } else {
+      this.showHumanFrame(mode, Math.floor(this.walkDistance / (cycle / 8)) % 8)
+    }
+  }
+
+  // Travessia validada antes de iniciar: somente troncos, nunca água ou árvores.
+  private vaultFraction(t: number): number {
+    return Phaser.Math.Clamp((t - 0.14) / 0.72, 0, 1)
+  }
+
+  private planVault(running: boolean): { x: number; y: number; dx: number; dy: number } | undefined {
+    const x = this.player.x, y = this.player.y
+    let dx = Number(!!(this.cursors?.right.isDown || this.movementKeys?.D.isDown)) - Number(!!(this.cursors?.left.isDown || this.movementKeys?.A.isDown))
+    let dy = Number(!!(this.cursors?.down.isDown || this.movementKeys?.S.isDown)) - Number(!!(this.cursors?.up.isDown || this.movementKeys?.W.isDown))
+    if (!dx && !dy && this.destination) { dx = this.destination.x - x; dy = this.destination.y - y }
+    if (!dx && !dy && this.previousSpeed > 1) { dx = this.previousDX; dy = this.previousDY }
+    const length = Math.hypot(dx, dy)
+    if (!length) return
+    dx /= length; dy /= length
+    const baseReach = running ? 78 : 52
+    // Preserva a travessia assistida de troncos da etapa anterior.
+    for (let reach = baseReach; reach <= (running ? 158 : 132); reach += 2) {
+      if (!this.canMoveTo(x + dx * reach, y + dy * reach, false)) continue
+      let crossed = false, valid = true
+      for (let i = 0; i <= 132; i++) {
+        const t = i / 132
+        const fraction = this.vaultFraction(t)
+        const px = x + dx * reach * fraction, py = y + dy * reach * fraction
+        const lift = 96 * t * (1 - t)
+        if (!this.canMoveTo(px, py, false)) {
+          if (lift < 10 || !this.canMoveTo(px, py, false, true)) { valid = false; break }
+          crossed = true
+        }
+      }
+      if (valid && (crossed || reach === baseReach)) return { x, y, dx: dx * reach, dy: dy * reach }
+    }
+  }
+
+  private showHumanFrame(mode: string, frame: number, lift = 0) {
+    this.player.setTexture(`human-${mode}`, `frame-${frame}`)
+    // Escala constante por folha; mantém a altura natural do agachamento.
+    const scale = 64 / (mode === 'walk' ? 220 : 200)
+    this.player.setScale(scale)
+    this.player.setOrigin(0.5, (240 + lift / scale) / 256)
     this.player.setFlipX(this.facingLeft)
   }
 
   private updateStamina(distance: number, delta: number) {
     const seconds = Math.max(0, Math.min(delta, 50)) / 1000
-    if (!this.isMounted) {
+    if (!this.isMounted && this.jumpMs < 0) {
       if (distance > 0.01) {
         const cost = this.movementMode === 'run' ? 4 : this.movementMode === 'crouch' ? 2 : 0
         this.stamina = Math.max(0, this.stamina - cost * seconds)
@@ -715,16 +822,19 @@ export class WorldScene extends Phaser.Scene {
     this.staminaText.setText(`${posture} | Est. ${Math.floor(this.stamina)}/100`)
   }
 
-  private prepareWalkFrames() {
-    const texture = this.textures.get('human-walk')
-    const source = texture.getSourceImage()
-    if (source.width !== 1024 || source.height !== 512) {
-      throw new Error('Spritesheet humano precisa ter 1024 x 512 pixels.')
-    }
-    texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
-    for (let i = 0; i < 8; i++) {
-      const name = `walk-${i}`
-      if (!texture.has(name)) texture.add(name, 0, (i % 4) * 256, Math.floor(i / 4) * 256, 256, 256)
+  private prepareHumanFrames() {
+    for (const mode of ['walk', 'run', 'idle', 'crouch-walk', 'crouch-idle', 'jump']) {
+      const texture = this.textures.get(`human-${mode}`)
+      const source = texture.getSourceImage()
+      const count = mode.endsWith('idle') ? 4 : 8
+      if (source.width !== 1024 || source.height !== count / 4 * 256) {
+        throw new Error(`Spritesheet inválido: human-${mode}`)
+      }
+      texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+      for (let i = 0; i < count; i++) {
+        const name = `frame-${i}`
+        if (!texture.has(name)) texture.add(name, 0, (i % 4) * 256, Math.floor(i / 4) * 256, 256, 256)
+      }
     }
   }
 
@@ -732,11 +842,11 @@ export class WorldScene extends Phaser.Scene {
     if (!this.player) return
 
     this.movementMode = 'idle'
-    if (this.crouchKey && Phaser.Input.Keyboard.JustDown(this.crouchKey) && !this.isMounted) {
+    if (this.crouchKey && Phaser.Input.Keyboard.JustDown(this.crouchKey) && !this.isMounted && this.jumpMs < 0) {
       this.isCrouched = !this.isCrouched
       this.clearDestination()
     }
-    if (this.mountKey && Phaser.Input.Keyboard.JustDown(this.mountKey)) {
+    if (this.mountKey && Phaser.Input.Keyboard.JustDown(this.mountKey) && this.jumpMs < 0) {
       const nextMounted = !this.isMounted
       // Não permite montar em um espaço estreito demais.
       if (this.canMoveTo(this.player.x, this.player.y, nextMounted)) {
@@ -773,7 +883,7 @@ export class WorldScene extends Phaser.Scene {
     ) vertical += 1
 
     const wantsRun = this.movementKeys?.SHIFT.isDown ?? false
-    const isRunning = wantsRun && !this.isCrouched && (this.isMounted || !this.exhausted)
+    const isRunning = wantsRun && this.jumpMs < 0 && !this.isCrouched && (this.isMounted || !this.exhausted)
     if (this.isCrouched && this.exhausted) {
       this.clearDestination()
       return
@@ -1236,7 +1346,7 @@ export class WorldScene extends Phaser.Scene {
         // Colisão apenas na base física, não na copa.
         if (asset.rx > 0) {
           const footY = y
-          const collider = { x, y: footY, rx: asset.rx * variation, ry: asset.ry * variation }
+          const collider = { x, y: footY, rx: asset.rx * variation, ry: asset.ry * variation, jumpable: asset.key === 'fallen-log' }
           const key = `${Math.floor(x / 128)},${Math.floor(footY / 128)}`
           const bucket = this.objectColliders.get(key) ?? []
           bucket.push(collider)
@@ -1354,7 +1464,7 @@ export class WorldScene extends Phaser.Scene {
     return 4 + (y + 100000) / 1000000
   }
 
-  private hitsObject(x: number, y: number): boolean {
+  private hitsObject(x: number, y: number, allowLog = false): boolean {
     const bx = Math.floor(x / 128)
     const by = Math.floor(y / 128)
     for (let iy = by - 1; iy <= by + 1; iy++) {
@@ -1362,6 +1472,7 @@ export class WorldScene extends Phaser.Scene {
         const bucket = this.objectColliders.get(`${ix},${iy}`)
         if (!bucket) continue
         for (const object of bucket) {
+          if (allowLog && object.jumpable) continue
           if (((x - object.x) / object.rx) ** 2 +
               ((y - object.y) / object.ry) ** 2 < 1) return true
         }
@@ -1414,7 +1525,8 @@ export class WorldScene extends Phaser.Scene {
   private canMoveTo(
     x: number,
     y: number,
-    mounted = this.isMounted
+    mounted = this.isMounted,
+    allowLog = false
   ): boolean {
     const rx = mounted ? 15 : 6
     const ry = mounted ? 10 : 6
@@ -1425,7 +1537,7 @@ export class WorldScene extends Phaser.Scene {
     }
 
     return points.every(([dx, dy]) =>
-      this.isWalkable(x + dx, y + dy) && !this.hitsObject(x + dx, y + dy)
+      this.isWalkable(x + dx, y + dy) && !this.hitsObject(x + dx, y + dy, allowLog)
     )
   }
 
