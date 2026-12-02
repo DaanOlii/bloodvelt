@@ -19,6 +19,8 @@ export class WorldScene extends Phaser.Scene {
   private sectors: WorldSector[] = []
   private objectColliders = new Map<string, { x: number; y: number; rx: number; ry: number }[]>()
 
+  private fadingPlants: Phaser.GameObjects.Image[] = []
+
   private minimap!: Phaser.Cameras.Scene2D.Camera
   private hudCamera!: Phaser.Cameras.Scene2D.Camera
 
@@ -58,6 +60,8 @@ export class WorldScene extends Phaser.Scene {
       '/game/maps/forest-transition-01.json'
     )
 
+    this.load.image('terrain-hd', '/game/tilesets/bloodvelt-terrain-hd.png')
+
     this.load.image(
       'terrain',
       '/game/tilesets/bloodvelt-terrain-iso.png'
@@ -71,8 +75,10 @@ export class WorldScene extends Phaser.Scene {
 
     // Filtro de textura
     this.textures.get('terrain').setFilter(
-      Phaser.Textures.FilterMode.NEAREST
+      Phaser.Textures.FilterMode.LINEAR
     )
+
+    this.prepareHDTerrain()
 
     this.map = this.make.tilemap({
       key: 'velturia'
@@ -317,6 +323,12 @@ export class WorldScene extends Phaser.Scene {
 
     this.hudCamera.setName('hud')
 
+    // O mapa lógico continua no minimapa; a câmera principal usa arte HD.
+    for (const sector of this.sectors) {
+      main.ignore(sector.layers)
+      this.renderHDSector(sector)
+    }
+
     const worldObjects = [
       environment,
       terrainBackground,
@@ -524,6 +536,7 @@ export class WorldScene extends Phaser.Scene {
     // Atualização do minimapa
     const updateMarker = () => {
       this.player.setDepth(this.actorDepth(this.player.y))
+      this.updatePlantOpacity(this.game.loop.delta)
       playerMarker.setPosition(
         this.player.x,
         this.player.y
@@ -695,6 +708,45 @@ const speed = isRunning ? 380 : 240
     }
   }
 
+  // A resolução do atlas não modifica as coordenadas do mapa Tiled.
+  private prepareHDTerrain() {
+    const texture = this.textures.get('terrain-hd')
+    const source = texture.getSourceImage()
+    if (source.width !== 2048 || source.height !== 1024) {
+      throw new Error('Atlas HD precisa ter 2048 x 1024 pixels.')
+    }
+    texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+    for (let i = 0; i < 16; i++) {
+      const frame = `tile-${i + 1}`
+      if (!texture.has(frame)) {
+        texture.add(frame, 0, (i % 4) * 512, Math.floor(i / 4) * 256, 512, 256)
+      }
+    }
+  }
+
+  private renderHDSector(sector: WorldSector) {
+    const names = ['Ground', 'Road', 'Water', 'Details']
+    for (let depth = 0; depth < names.length; depth++) {
+      const layer = sector.map.getLayer(names[depth])
+      if (!layer) continue
+      for (let y = 0; y < sector.map.height; y++) {
+        for (let x = 0; x < sector.map.width; x++) {
+          const tile = layer.data[y]?.[x]
+          if (!tile || tile.index < 1 || tile.index > 16) continue
+          const center = this.tileCenter(sector.gridX + x, sector.gridY + y)
+          const sprite = this.add.image(center.x, center.y, 'terrain-hd', `tile-${tile.index}`)
+          sprite.setDisplaySize(sector.map.tileWidth, sector.map.tileHeight)
+          sprite.setDepth(depth)
+          sprite.setAlpha(tile.alpha)
+          sprite.setFlip(tile.flipX, tile.flipY)
+          sprite.setRotation(tile.rotation)
+          this.hudCamera.ignore(sprite)
+          this.minimap.ignore(sprite)
+        }
+      }
+    }
+  }
+
   private createSector(
     map: Phaser.Tilemaps.Tilemap,
     gridX: number,
@@ -742,6 +794,10 @@ const speed = isRunning ? 380 : 240
   // Vegetação e continuidade ambiental
   private createEnvironment() {
     this.objectColliders.clear()
+    this.fadingPlants = []
+    for (const key of ['oak-adult', 'oak-young', 'pine']) {
+      this.prepareTreeLayers(key)
+    }
     const random = new Phaser.Math.RandomDataGenerator([
       'bloodvelt-environment-v2'
     ])
@@ -751,7 +807,7 @@ const speed = isRunning ? 380 : 240
       { key: 'oak-young', height: 135, radius: 38, rx: 11, ry: 6 },
       { key: 'pine', height: 230, radius: 48, rx: 15, ry: 8 },
       { key: 'bush', height: 48, radius: 20, rx: 0, ry: 0 },
-      { key: 'rock', height: 65, radius: 30, rx: 27, ry: 14 },
+      { key: 'rock', height: 65, radius: 30, rx: 33, ry: 16 },
       { key: 'ground-plants', height: 30, radius: 12, rx: 0, ry: 0 }
     ]
 
@@ -797,36 +853,9 @@ const speed = isRunning ? 380 : 240
 
       const position = this.tileCenter(tileX, tileY)
 
-      const frame = `environment-road-${index}`
-
-      const texture = this.textures.get('terrain')
-
-      if (!texture.has(frame)) {
-        const tileWidth = this.map.tileWidth
-        const tileHeight = this.map.tileHeight
-
-        const columns = Math.floor(
-          texture.getSourceImage().width / tileWidth
-        )
-
-        const localIndex = index - 1
-
-        texture.add(
-          frame,
-          0,
-          (localIndex % columns) * tileWidth,
-          Math.floor(localIndex / columns) * tileHeight,
-          tileWidth,
-          tileHeight
-        )
-      }
-
       const roadSprite = this.add.image(
-        position.x,
-        position.y,
-        'terrain',
-        frame
-      )
+        position.x, position.y, 'terrain-hd', `tile-${index}`
+      ).setDisplaySize(this.map.tileWidth, this.map.tileHeight)
 
       roadSprite.setDepth(-1.5)
 
@@ -910,23 +939,25 @@ const speed = isRunning ? 380 : 240
 
         if (overlapping) continue
 
-        const sprite = this.add.image(
-          x,
-          y,
-          asset.key
-        )
-
-        sprite.setOrigin(0.5, 1)
-
-        sprite.setScale(
-          asset.height / sprite.height * variation
-        )
-
-        sprite.setFlipX(random.frac() > 0.5)
-
-        sprite.setTint(0xe0e5d7)
-
-        sprite.setDepth(this.actorDepth(y))
+        const flip = random.frac() > 0.5
+        const isTree = ['oak-adult', 'oak-young', 'pine'].includes(asset.key)
+        const parts = isTree
+          ? ['base', 'trunk', 'leaves'].map(part => `${asset.key}-${part}`)
+          : [asset.key]
+        for (const part of parts) {
+          const sprite = this.add.image(x, y, part)
+          sprite.setOrigin(0.5, 1)
+          sprite.setScale(asset.height / sprite.height * variation)
+          sprite.setFlipX(flip)
+          sprite.setTint(0xe0e5d7)
+          const groundDecoration = part.endsWith('-base') || part === 'ground-plants'
+          sprite.setDepth(groundDecoration ? 3.1 : this.actorDepth(y) + (part.endsWith('-leaves') ? 0.0000001 : 0))
+          if (part.endsWith('-leaves') || part === 'bush') {
+            this.fadingPlants.push(sprite)
+          }
+          this.hudCamera.ignore(sprite)
+          this.minimap.ignore(sprite)
+        }
 
         // Colisão apenas na base física, não na copa.
         if (sector && asset.rx > 0) {
@@ -944,9 +975,62 @@ const speed = isRunning ? 380 : 240
           radius
         })
 
-        this.hudCamera.ignore(sprite)
-        this.minimap.ignore(sprite)
       }
+    }
+  }
+
+  // Máscaras dos sprites atuais: cada pixel pertence a apenas uma camada.
+  // A separação é aproximada porque a arte original não possui camadas.
+  private prepareTreeLayers(key: string) {
+    if (this.textures.exists(`${key}-leaves`)) return
+    const source = this.textures.get(key).getSourceImage() as HTMLImageElement
+    const w = source.width
+    const h = source.height
+    const canvas = document.createElement('canvas')
+    canvas.width = w
+    canvas.height = h
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('Não foi possível separar a árvore.')
+    ctx.drawImage(source, 0, 0)
+    const original = ctx.getImageData(0, 0, w, h)
+    const parts = ['base', 'trunk', 'leaves']
+    const masks = parts.map(() => ctx.createImageData(w, h))
+    const baseStart = key === 'oak-young' ? 0.82 : 0.84
+    const trunkStart = key === 'oak-young' ? 0.48 : key === 'pine' ? 0.70 : 0.56
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4
+        const [r, g, b, a] = original.data.subarray(i, i + 4)
+        if (!a) continue
+        const nx = x / w
+        const ny = y / h
+        const wood = r > g * 1.10 && r > b * 1.15
+        const central = Math.abs(nx - 0.5) < (ny > 0.82 ? 0.22 : 0.12)
+        const trunk = ny >= trunkStart && central && wood
+        const part = trunk ? 1 : ny >= baseStart ? 0 : 2
+        masks[part].data.set(original.data.subarray(i, i + 4), i)
+      }
+    }
+    for (let i = 0; i < parts.length; i++) {
+      const texture = this.textures.createCanvas(`${key}-${parts[i]}`, w, h)
+      if (!texture) throw new Error('Erro ao criar camada da árvore.')
+      texture.getContext().putImageData(masks[i], 0, 0)
+      texture.refresh()
+    }
+  }
+
+  private updatePlantOpacity(delta: number) {
+    const playerBounds = this.player.getBounds()
+    const blend = 1 - Math.exp(-Math.min(delta, 50) / 100)
+    for (const sprite of this.fadingPlants) {
+      // Apenas a vegetação situada à frente do personagem pode ocultá-lo.
+      const overlaps = sprite.y > this.player.y &&
+        Math.abs(sprite.x - this.player.x) < sprite.displayWidth / 2 + 12 &&
+        sprite.y - this.player.y < sprite.displayHeight + 34 &&
+        Phaser.Geom.Intersects.RectangleToRectangle(sprite.getBounds(), playerBounds)
+      const target = overlaps ? 0.70 : 1
+      const next = sprite.alpha + (target - sprite.alpha) * blend
+      sprite.setAlpha(Math.abs(next - target) < 0.003 ? target : next)
     }
   }
 
