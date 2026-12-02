@@ -28,6 +28,17 @@ export class WorldScene extends Phaser.Scene {
   }
 
   preload() {
+        // Recursos gráficos ambientais
+    const environmentPath =
+      '/game/sprites/environment/'
+
+    this.load.image('oak-adult', environmentPath + 'oak-adult.png')
+    this.load.image('oak-young', environmentPath + 'oak-young.png')
+    this.load.image('pine', environmentPath + 'pine.png')
+    this.load.image('bush', environmentPath + 'bush.png')
+    this.load.image('rock', environmentPath + 'rock.png')
+    this.load.image('ground-plants', environmentPath + 'ground-plants.png')
+
     this.load.tilemapTiledJSON(
       'velturia',
       '/game/maps/velturia-iso.json'
@@ -149,7 +160,7 @@ export class WorldScene extends Phaser.Scene {
       environmentKey
     )
 
-    environment.setTint(0x89967d)
+    environment.setTint(0xe0e5d7)
     environment.setDepth(-3)
 
     // Camadas do mapa
@@ -584,6 +595,8 @@ export class WorldScene extends Phaser.Scene {
     layoutMinimap()
     updateMarker()
 
+    this.createEnvironment()
+
     this.input.on(
       'pointerdown',
       handlePointer
@@ -729,6 +742,220 @@ const speed = isRunning ? 380 : 240
   }
 
   // Centro do tile isométrico
+
+    // Vegetação e elementos naturais
+    // Vegetação e continuidade ambiental
+  private createEnvironment() {
+    const random = new Phaser.Math.RandomDataGenerator([
+      'bloodvelt-environment-v2'
+    ])
+
+    const assets = [
+      { key: 'oak-adult', height: 210, radius: 58 },
+      { key: 'oak-young', height: 135, radius: 38 },
+      { key: 'pine', height: 230, radius: 48 },
+      { key: 'bush', height: 48, radius: 20 },
+      { key: 'rock', height: 65, radius: 30 },
+      { key: 'ground-plants', height: 30, radius: 12 }
+    ]
+
+    const roadLayer = this.map.getLayer('Road')
+
+    const margin = 24
+
+    const occupied: {
+      x: number
+      y: number
+      radius: number
+    }[] = []
+
+    const roadCells = new Map<string, number>()
+
+    const extendedRoads: {
+      x: number
+      y: number
+    }[] = []
+
+    // Identifica as saídas das estradas
+    const extendRoad = (
+      tileX: number,
+      tileY: number,
+      dx: number,
+      dy: number
+    ) => {
+      const tile = roadLayer?.data[tileY]?.[tileX]
+
+      if (!tile || tile.index < 0) return
+
+      for (let step = 1; step <= margin; step++) {
+        const x = tileX + dx * step
+        const y = tileY + dy * step
+
+        roadCells.set(`${x},${y}`, tile.index)
+      }
+    }
+
+    for (let x = 0; x < this.map.width; x++) {
+      extendRoad(x, 0, 0, -1)
+
+      extendRoad(
+        x,
+        this.map.height - 1,
+        0,
+        1
+      )
+    }
+
+    for (let y = 0; y < this.map.height; y++) {
+      extendRoad(0, y, -1, 0)
+
+      extendRoad(
+        this.map.width - 1,
+        y,
+        1,
+        0
+      )
+    }
+
+    // Cria as extensões visuais das estradas
+    for (const [cell, index] of roadCells) {
+      const [tileX, tileY] =
+        cell.split(',').map(Number)
+
+      const position = this.tileCenter(tileX, tileY)
+
+      const frame = `environment-road-${index}`
+
+      const texture = this.textures.get('terrain')
+
+      if (!texture.has(frame)) {
+        const tileWidth = this.map.tileWidth
+        const tileHeight = this.map.tileHeight
+
+        const columns = Math.floor(
+          texture.getSourceImage().width / tileWidth
+        )
+
+        const localIndex = index - 1
+
+        texture.add(
+          frame,
+          0,
+          (localIndex % columns) * tileWidth,
+          Math.floor(localIndex / columns) * tileHeight,
+          tileWidth,
+          tileHeight
+        )
+      }
+
+      const roadSprite = this.add.image(
+        position.x,
+        position.y,
+        'terrain',
+        frame
+      )
+
+      roadSprite.setDepth(-1.5)
+
+      this.hudCamera.ignore(roadSprite)
+
+      extendedRoads.push({
+        x: position.x,
+        y: position.y
+      })
+    }
+
+    // Distribuição dos elementos naturais
+    for (
+      let tileY = -margin;
+      tileY < this.map.height + margin;
+      tileY++
+    ) {
+      for (
+        let tileX = -margin;
+        tileX < this.map.width + margin;
+        tileX++
+      ) {
+        const insideMap =
+          tileX >= 0 &&
+          tileY >= 0 &&
+          tileX < this.map.width &&
+          tileY < this.map.height
+
+        if (insideMap) continue
+
+        if (roadCells.has(`${tileX},${tileY}`)) {
+          continue
+        }
+
+        if (random.frac() > 0.48) continue
+
+        const position = this.tileCenter(tileX, tileY)
+
+        const asset = random.pick(assets)
+
+        const x =
+          position.x + random.between(-18, 18)
+
+        const y =
+          position.y + random.between(-8, 8)
+
+        const variation =
+          random.realInRange(0.85, 1.15)
+
+        const radius = asset.radius * variation
+
+        // Mantém as árvores afastadas das estradas
+        const nearRoad = extendedRoads.some(road =>
+          Math.hypot(
+            (x - road.x) / 2,
+            y - road.y
+          ) < radius + 30
+        )
+
+        if (nearRoad) continue
+
+        // Evita sobreposição excessiva dos objetos
+        const overlapping = occupied.some(object =>
+          Math.hypot(
+            (x - object.x) / 2,
+            y - object.y
+          ) < radius + object.radius
+        )
+
+        if (overlapping) continue
+
+        const sprite = this.add.image(
+          x,
+          y,
+          asset.key
+        )
+
+        sprite.setOrigin(0.5, 1)
+
+        sprite.setScale(
+          asset.height / sprite.height * variation
+        )
+
+        sprite.setFlipX(random.frac() > 0.5)
+
+        sprite.setTint(0xe0e5d7)
+
+        sprite.setDepth(
+          4 + (y + 100000) / 1000000
+        )
+
+        occupied.push({
+          x,
+          y,
+          radius
+        })
+
+        this.hudCamera.ignore(sprite)
+        this.minimap.ignore(sprite)
+      }
+    }
+  }
 
   private tileCenter(
     tileX: number,
