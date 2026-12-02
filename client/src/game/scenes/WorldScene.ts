@@ -34,9 +34,12 @@ export class WorldScene extends Phaser.Scene {
   private facingLeft = false
   private isMounted = false
   private isCrouched = false
+  private isSeated = false
+  private sitKey?: Phaser.Input.Keyboard.Key
+  private contextMenu?: HTMLDivElement
   private stamina = 100
   private exhausted = false
-  private movementMode: 'idle' | 'walk' | 'run' | 'crouch' | 'mount' = 'idle'
+  private movementMode: 'idle' | 'walk' | 'run' | 'crouch' | 'crouch-run' | 'mount' = 'idle'
   private crouchKey?: Phaser.Input.Keyboard.Key
   private staminaHud!: Phaser.GameObjects.Graphics
   private staminaText!: Phaser.GameObjects.Text
@@ -114,6 +117,7 @@ export class WorldScene extends Phaser.Scene {
     this.minimapZoom = 25
     this.isMounted = false
     this.isCrouched = false
+    this.isSeated = false
     this.stamina = 100
     this.exhausted = false
     this.movementMode = 'idle'
@@ -283,6 +287,7 @@ export class WorldScene extends Phaser.Scene {
       this.mountKey = this.input.keyboard.addKey('M')
       this.crouchKey = this.input.keyboard.addKey('C')
       this.jumpKey = this.input.keyboard.addKey('SPACE')
+      this.sitKey = this.input.keyboard.addKey('X')
     }
 
     // Câmera principal
@@ -528,6 +533,11 @@ export class WorldScene extends Phaser.Scene {
     const handlePointer = (
       pointer: Phaser.Input.Pointer
     ) => {
+      if (pointer.button === 2) {
+        if (!overMinimap(pointer)) this.openContextMenu(pointer, main.getWorldPoint(pointer.x, pointer.y))
+        return
+      }
+      this.closeContextMenu()
       if (pointer.button !== 0) return
 
       if (overMinimap(pointer)) {
@@ -557,6 +567,7 @@ export class WorldScene extends Phaser.Scene {
         return
       }
 
+      this.standFromSeat()
       this.destination =
         new Phaser.Math.Vector2(
           point.x,
@@ -654,7 +665,11 @@ export class WorldScene extends Phaser.Scene {
     )
 
     // Limpeza dos eventos
+    const escapeMenu = (event: KeyboardEvent) => { if (event.key === 'Escape') this.closeContextMenu() }
+    window.addEventListener('keydown', escapeMenu)
     this.events.once('shutdown', () => {
+      this.closeContextMenu()
+      window.removeEventListener('keydown', escapeMenu)
       this.input.off(
         'pointerdown',
         handlePointer
@@ -683,7 +698,7 @@ export class WorldScene extends Phaser.Scene {
     const y = this.player.y
     const elapsed = Math.max(0, Math.min(delta, 50))
     if (this.jumpKey && Phaser.Input.Keyboard.JustDown(this.jumpKey) &&
-        this.jumpMs < 0 && !this.isMounted && !this.isCrouched &&
+        this.jumpMs < 0 && !this.isMounted && !this.isCrouched && !this.isSeated &&
         !this.exhausted && this.stamina >= 5) {
       const running = this.movementMode === 'run' && this.previousSpeed >= 100 && this.stamina >= 7
       const cost = running ? 7 : 5
@@ -730,6 +745,10 @@ export class WorldScene extends Phaser.Scene {
       this.playerShadow.setAlpha(1 - lift / 60)
       this.jumpMs += elapsed
       if (progress >= 1) { this.jumpMs = -1; this.vault = undefined }
+      return
+    }
+    if (this.isSeated) {
+      this.showHumanFrame('crouch-idle', 0)
       return
     }
     const mode = this.isCrouched ? 'crouch-walk' : this.movementMode === 'run' ? 'run' : 'walk'
@@ -786,8 +805,17 @@ export class WorldScene extends Phaser.Scene {
 
   private showHumanFrame(mode: string, frame: number, lift = 0) {
     this.player.setTexture(`human-${mode}`, `frame-${frame}`)
-    // Escala constante por folha; mantém a altura natural do agachamento.
-    const scale = 64 / (mode === 'walk' ? 220 : 200)
+    // Calibração pela largura aproximada da cabeça, não pela altura da pose.
+    // Mantém a referência em pé (40 px de arte * 0.36 = 14.4 px no mundo).
+    // A flexão dos joelhos deve reduzir a altura, não o tamanho corporal.
+    const headReference = 14.4
+    const jumpHeadWidths = [40, 42, 38.5, 37, 39, 41, 41.5, 37]
+    const scale = mode === 'crouch-walk' ? headReference / 38.25
+      : mode === 'crouch-idle' ? headReference / 44
+      : mode === 'walk' ? 72 / 220
+      : mode === 'jump' ? headReference / (jumpHeadWidths[frame] ?? 40)
+      : mode === 'idle' ? 72 / 200
+      : 64 / 200
     this.player.setScale(scale)
     this.player.setOrigin(0.5, (240 + lift / scale) / 256)
     this.player.setFlipX(this.facingLeft)
@@ -797,11 +825,11 @@ export class WorldScene extends Phaser.Scene {
     const seconds = Math.max(0, Math.min(delta, 50)) / 1000
     if (!this.isMounted && this.jumpMs < 0) {
       if (distance > 0.01) {
-        const cost = this.movementMode === 'run' ? 4 : this.movementMode === 'crouch' ? 2 : 0
-        this.stamina = Math.max(0, this.stamina - cost * seconds)
+        const cost = this.movementMode === 'run' ? 4 : this.movementMode === 'crouch-run' ? 6 : this.movementMode === 'crouch' ? 2 : -1
+        this.stamina = Phaser.Math.Clamp(this.stamina - cost * seconds, 0, 100)
         if (this.stamina <= 0) this.exhausted = true
       } else {
-        this.stamina = Math.min(100, this.stamina + 3 * seconds)
+        this.stamina = Math.min(100, this.stamina + (this.isSeated ? 6 : 3) * seconds)
       }
       // Evita alternar corrida/repouso a cada quadro quando chega a zero.
       if (this.exhausted && this.stamina >= 10) this.exhausted = false
@@ -818,7 +846,7 @@ export class WorldScene extends Phaser.Scene {
     this.staminaHud.fillRect(x, y, width * this.stamina / 100, 8)
     this.staminaHud.lineStyle(1, 0x9a8766, 1)
     this.staminaHud.strokeRect(x, y, width, 8)
-    const posture = this.isMounted ? 'Montado' : this.isCrouched ? 'Agachado' : 'Em pé'
+    const posture = this.isMounted ? 'Montado' : this.isSeated ? 'Sentado' : this.isCrouched ? 'Agachado' : 'Em pé'
     this.staminaText.setText(`${posture} | Est. ${Math.floor(this.stamina)}/100`)
   }
 
@@ -838,11 +866,82 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  private toggleSit() {
+    if (this.isSeated) { this.standFromSeat(); return }
+    if (this.isMounted || this.jumpMs >= 0 || this.previousSpeed > 1) return
+    this.clearDestination()
+    this.isCrouched = false
+    this.isSeated = true
+    this.animationMode = ''
+    this.walkDistance = 0
+    this.walkIdleMs = 100
+  }
+
+  private standFromSeat() {
+    if (!this.isSeated) return
+    this.isSeated = false
+    this.isCrouched = false
+    this.animationMode = ''
+    this.walkDistance = 0
+    this.walkIdleMs = 100
+  }
+
+  private closeContextMenu() {
+    this.contextMenu?.remove()
+    this.contextMenu = undefined
+  }
+
+  private openContextMenu(pointer: Phaser.Input.Pointer, point: Phaser.Math.Vector2) {
+    this.closeContextMenu()
+    const menu = document.createElement('div')
+    this.contextMenu = menu
+    Object.assign(menu.style, { position: 'fixed', zIndex: '9999', background: '#202019', color: '#e1d0a7', border: '1px solid #8e7950', padding: '6px', minWidth: '150px', font: '13px Arial', boxShadow: '0 4px 12px #0008' })
+    menu.addEventListener('contextmenu', e => e.preventDefault())
+    menu.addEventListener('pointerdown', e => e.stopPropagation())
+    const title = document.createElement('div')
+    const own = this.player.getBounds().contains(point.x, point.y)
+    title.textContent = own ? 'Aventureiro' : 'Terreno'
+    title.style.padding = '6px'
+    menu.appendChild(title)
+    const add = (label: string, action: () => void, enabled = true) => {
+      const button = document.createElement('button')
+      button.textContent = label
+      button.disabled = !enabled
+      Object.assign(button.style, { display: 'block', width: '100%', textAlign: 'left', color: 'inherit', background: '#303026', border: '0', margin: '3px 0', padding: '7px', cursor: enabled ? 'pointer' : 'default', opacity: enabled ? '1' : '.45' })
+      button.onclick = () => { this.closeContextMenu(); action() }
+      menu.appendChild(button)
+    }
+    if (own) {
+      add(this.isSeated ? 'Levantar' : 'Sentar', () => this.toggleSit(), !this.isMounted && this.jumpMs < 0 && (this.isSeated || this.previousSpeed <= 1))
+      add(this.isCrouched ? 'Levantar' : 'Agachar', () => { this.isSeated = false; this.isCrouched = !this.isCrouched; this.clearDestination() }, !this.isMounted && this.jumpMs < 0)
+      add(this.isMounted ? 'Desmontar' : 'Montar', () => {
+        if (this.jumpMs >= 0 || !this.canMoveTo(this.player.x, this.player.y, !this.isMounted)) return
+        this.isMounted = !this.isMounted; this.isSeated = false; this.isCrouched = false
+        this.clearDestination(); this.applyPlayerAppearance()
+      }, this.jumpMs < 0)
+    } else {
+      add('Mover até aqui', () => {
+        if (!this.canMoveTo(point.x, point.y)) return
+        this.standFromSeat()
+        this.destination = new Phaser.Math.Vector2(point.x, point.y)
+        this.destinationMarker.setPosition(point.x, point.y).setVisible(true)
+      }, this.canMoveTo(point.x, point.y))
+    }
+    document.body.appendChild(menu)
+    const bounds = this.game.canvas.getBoundingClientRect()
+    const px = bounds.left + pointer.x * bounds.width / this.scale.width
+    const py = bounds.top + pointer.y * bounds.height / this.scale.height
+    menu.style.left = `${Math.max(0, Math.min(px, window.innerWidth - menu.offsetWidth))}px`
+    menu.style.top = `${Math.max(0, Math.min(py, window.innerHeight - menu.offsetHeight))}px`
+  }
+
   private updateMovement(delta: number) {
     if (!this.player) return
 
     this.movementMode = 'idle'
+    if (this.sitKey && Phaser.Input.Keyboard.JustDown(this.sitKey)) this.toggleSit()
     if (this.crouchKey && Phaser.Input.Keyboard.JustDown(this.crouchKey) && !this.isMounted && this.jumpMs < 0) {
+      this.isSeated = false
       this.isCrouched = !this.isCrouched
       this.clearDestination()
     }
@@ -850,6 +949,7 @@ export class WorldScene extends Phaser.Scene {
       const nextMounted = !this.isMounted
       // Não permite montar em um espaço estreito demais.
       if (this.canMoveTo(this.player.x, this.player.y, nextMounted)) {
+        this.isSeated = false
         this.isMounted = nextMounted
         this.isCrouched = false
         this.walkDistance = 0
@@ -882,16 +982,20 @@ export class WorldScene extends Phaser.Scene {
       this.movementKeys?.S.isDown
     ) vertical += 1
 
+    if (this.isSeated) {
+      if (horizontal || vertical || this.destination) this.standFromSeat()
+      else return
+    }
     const wantsRun = this.movementKeys?.SHIFT.isDown ?? false
-    const isRunning = wantsRun && this.jumpMs < 0 && !this.isCrouched && (this.isMounted || !this.exhausted)
+    const isRunning = wantsRun && this.jumpMs < 0 && (this.isMounted || !this.exhausted)
     if (this.isCrouched && this.exhausted) {
       this.clearDestination()
       return
     }
-    this.movementMode = this.isMounted ? 'mount' : this.isCrouched ? 'crouch' : isRunning ? 'run' : 'walk'
+    this.movementMode = this.isMounted ? 'mount' : this.isCrouched ? (isRunning ? 'crouch-run' : 'crouch') : isRunning ? 'run' : 'walk'
     const speed = this.isMounted
       ? (isRunning ? 220 : 160)
-      : this.isCrouched ? 40 : (isRunning ? 120 : 80)
+      : this.isCrouched ? (isRunning ? 65 : 40) : (isRunning ? 120 : 80)
 
     const step =
       speed * Math.min(delta, 50) / 1000
