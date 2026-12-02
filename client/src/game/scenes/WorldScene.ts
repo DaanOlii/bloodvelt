@@ -1,14 +1,23 @@
 import Phaser from 'phaser'
 
+type WorldSector = {
+  map: Phaser.Tilemaps.Tilemap
+  gridX: number
+  gridY: number
+  ground: Phaser.Tilemaps.TilemapLayer
+  water: Phaser.Tilemaps.TilemapLayer
+  collision?: Phaser.Tilemaps.TilemapLayer
+  layers: Phaser.GameObjects.GameObject[]
+}
+
 export class WorldScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Rectangle
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys
   private movementKeys?: Record<string, Phaser.Input.Keyboard.Key>
 
   private map!: Phaser.Tilemaps.Tilemap
-  private ground!: Phaser.Tilemaps.TilemapLayer
-  private water!: Phaser.Tilemaps.TilemapLayer
-  private collision?: Phaser.Tilemaps.TilemapLayer
+  private sectors: WorldSector[] = []
+  private objectColliders = new Map<string, { x: number; y: number; rx: number; ry: number }[]>()
 
   private minimap!: Phaser.Cameras.Scene2D.Camera
   private hudCamera!: Phaser.Cameras.Scene2D.Camera
@@ -44,6 +53,11 @@ export class WorldScene extends Phaser.Scene {
       '/game/maps/velturia-iso.json'
     )
 
+    this.load.tilemapTiledJSON(
+      'forest-transition-01',
+      '/game/maps/forest-transition-01.json'
+    )
+
     this.load.image(
       'terrain',
       '/game/tilesets/bloodvelt-terrain-iso.png'
@@ -64,28 +78,25 @@ export class WorldScene extends Phaser.Scene {
       key: 'velturia'
     })
 
-    const tileset = this.map.addTilesetImage(
-      'bloodvelt-terrain-iso',
-      'terrain'
-    )
-
-    if (!tileset) {
-      throw new Error('Tileset não encontrado.')
-    }
-
     const halfWidth = this.map.tileWidth / 2
     const halfHeight = this.map.tileHeight / 2
 
-    this.originX =
-      (this.map.height - 1) * halfWidth
-
+    this.originX = (this.map.height - 1) * halfWidth
     this.originY = 0
+    this.sectors = []
 
-    const worldWidth =
-      (this.map.width + this.map.height) * halfWidth
-
-    const worldHeight =
-      (this.map.width + this.map.height) * halfHeight
+    // Coordenadas globais em tiles. Os dois setores são carregados
+    // juntos neste primeiro teste; o streaming virá depois.
+    const forest = this.make.tilemap({ key: 'forest-transition-01' })
+    if (forest.tileWidth !== this.map.tileWidth ||
+        forest.tileHeight !== this.map.tileHeight ||
+        forest.width !== this.map.width ||
+        forest.height !== this.map.height) {
+      throw new Error('Dimensões incompatíveis entre os setores.')
+    }
+    const totalWidth = this.map.width + forest.width
+    const worldWidth = (totalWidth + this.map.height) * halfWidth
+    const worldHeight = (totalWidth + this.map.height) * halfHeight
 
     // Fundo contínuo para reduzir emendas escuras
     const terrainBackground = this.add.graphics()
@@ -99,12 +110,12 @@ export class WorldScene extends Phaser.Scene {
       ),
       new Phaser.Math.Vector2(
         this.originX + halfWidth +
-          this.map.width * halfWidth,
-        this.map.width * halfHeight
+          totalWidth * halfWidth,
+        totalWidth * halfHeight
       ),
       new Phaser.Math.Vector2(
         this.originX + halfWidth +
-          (this.map.width - this.map.height) * halfWidth,
+          (totalWidth - this.map.height) * halfWidth,
         worldHeight
       ),
       new Phaser.Math.Vector2(
@@ -163,63 +174,9 @@ export class WorldScene extends Phaser.Scene {
     environment.setTint(0xe0e5d7)
     environment.setDepth(-3)
 
-    // Camadas do mapa
-    const ground = this.map.createLayer(
-      'Ground',
-      tileset,
-      this.originX,
-      this.originY
-    )
-
-    const road = this.map.createLayer(
-      'Road',
-      tileset,
-      this.originX,
-      this.originY
-    )
-
-    const water = this.map.createLayer(
-      'Water',
-      tileset,
-      this.originX,
-      this.originY
-    )
-
-    const details = this.map.createLayer(
-      'Details',
-      tileset,
-      this.originX,
-      this.originY
-    )
-
-    const collision = this.map.createLayer(
-      'Collision',
-      tileset,
-      this.originX,
-      this.originY
-    )
-
-    if (
-      !(ground instanceof Phaser.Tilemaps.TilemapLayer) ||
-      !(water instanceof Phaser.Tilemaps.TilemapLayer)
-    ) {
-      throw new Error('Camadas obrigatórias não encontradas.')
-    }
-
-    this.ground = ground
-    this.water = water
-
-    this.collision =
-      collision instanceof Phaser.Tilemaps.TilemapLayer
-        ? collision
-        : undefined
-
-    ground.setDepth(0)
-    road?.setDepth(1)
-    water.setDepth(2)
-    details?.setDepth(3)
-
-    collision?.setVisible(false)
+    // Camadas dos setores, na mesma cena e sistema de coordenadas.
+    this.sectors.push(this.createSector(this.map, 0, 0))
+    this.sectors.push(this.createSector(forest, this.map.width, 0))
 
     // Personagem
     const spawn = this.tileCenter(24, 19)
@@ -234,7 +191,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.player.setOrigin(0.5, 1)
     this.player.setStrokeStyle(2, 0xe1d0a7)
-    this.player.setDepth(10)
+    this.player.setDepth(this.actorDepth(this.player.y))
 
     // Marcador de destino
     this.destinationMarker = this.add.circle(
@@ -252,7 +209,7 @@ export class WorldScene extends Phaser.Scene {
     )
 
     this.destinationMarker.setScale(1, 0.5)
-    this.destinationMarker.setDepth(9)
+    this.destinationMarker.setDepth(3.5)
     this.destinationMarker.setVisible(false)
 
     // Teclado
@@ -306,8 +263,8 @@ export class WorldScene extends Phaser.Scene {
 
     // Aproximação mínima
     this.minimapBaseZoom = Math.min(
-      130 / worldWidth,
-      95 / worldHeight
+      130 / ((this.map.width + this.map.height) * halfWidth),
+      95 / ((this.map.width + this.map.height) * halfHeight)
     ) * 3
 
     this.minimap.setZoom(
@@ -364,11 +321,7 @@ export class WorldScene extends Phaser.Scene {
       environment,
       terrainBackground,
       miniBackground,
-      ground,
-      road,
-      water,
-      details,
-      collision,
+      ...this.sectors.flatMap(sector => sector.layers),
       this.player,
       playerMarker,
       this.destinationMarker
@@ -570,6 +523,7 @@ export class WorldScene extends Phaser.Scene {
 
     // Atualização do minimapa
     const updateMarker = () => {
+      this.player.setDepth(this.actorDepth(this.player.y))
       playerMarker.setPosition(
         this.player.x,
         this.player.y
@@ -741,80 +695,99 @@ const speed = isRunning ? 380 : 240
     }
   }
 
-  // Centro do tile isométrico
+  private createSector(
+    map: Phaser.Tilemaps.Tilemap,
+    gridX: number,
+    gridY: number
+  ): WorldSector {
+    const tileset = map.addTilesetImage('bloodvelt-terrain-iso', 'terrain')
+    if (!tileset) throw new Error('Tileset não encontrado no setor.')
 
-    // Vegetação e elementos naturais
-    // Vegetação e continuidade ambiental
+    const x = this.originX + (gridX - gridY) * map.tileWidth / 2
+    const y = this.originY + (gridX + gridY) * map.tileHeight / 2
+    const ground = map.createLayer('Ground', tileset, x, y)
+    const road = map.createLayer('Road', tileset, x, y)
+    const water = map.createLayer('Water', tileset, x, y)
+    const details = map.createLayer('Details', tileset, x, y)
+    const collision = map.createLayer('Collision', tileset, x, y)
+
+    if (!(ground instanceof Phaser.Tilemaps.TilemapLayer) ||
+        !(water instanceof Phaser.Tilemaps.TilemapLayer)) {
+      throw new Error('Camadas obrigatórias não encontradas no setor.')
+    }
+    ground.setDepth(0)
+    road?.setDepth(1)
+    water.setDepth(2)
+    details?.setDepth(3)
+    collision?.setVisible(false)
+    const layers: Phaser.GameObjects.GameObject[] = [ground, water]
+    if (road) layers.push(road)
+    if (details) layers.push(details)
+    if (collision) layers.push(collision)
+    return {
+      map, gridX, gridY, ground, water, layers,
+      collision: collision instanceof Phaser.Tilemaps.TilemapLayer
+        ? collision : undefined
+    }
+  }
+
+  private sectorAt(x: number, y: number): WorldSector | undefined {
+    return this.sectors.find(sector =>
+      x >= sector.gridX && y >= sector.gridY &&
+      x < sector.gridX + sector.map.width &&
+      y < sector.gridY + sector.map.height
+    )
+  }
+
+  // Vegetação e continuidade ambiental
   private createEnvironment() {
+    this.objectColliders.clear()
     const random = new Phaser.Math.RandomDataGenerator([
       'bloodvelt-environment-v2'
     ])
 
     const assets = [
-      { key: 'oak-adult', height: 210, radius: 58 },
-      { key: 'oak-young', height: 135, radius: 38 },
-      { key: 'pine', height: 230, radius: 48 },
-      { key: 'bush', height: 48, radius: 20 },
-      { key: 'rock', height: 65, radius: 30 },
-      { key: 'ground-plants', height: 30, radius: 12 }
+      { key: 'oak-adult', height: 210, radius: 58, rx: 17, ry: 9 },
+      { key: 'oak-young', height: 135, radius: 38, rx: 11, ry: 6 },
+      { key: 'pine', height: 230, radius: 48, rx: 15, ry: 8 },
+      { key: 'bush', height: 48, radius: 20, rx: 0, ry: 0 },
+      { key: 'rock', height: 65, radius: 30, rx: 27, ry: 14 },
+      { key: 'ground-plants', height: 30, radius: 12, rx: 0, ry: 0 }
     ]
 
-    const roadLayer = this.map.getLayer('Road')
-
     const margin = 24
-
-    const occupied: {
-      x: number
-      y: number
-      radius: number
-    }[] = []
-
+    const occupied: { x: number; y: number; radius: number }[] = []
     const roadCells = new Map<string, number>()
+    const extendedRoads: { x: number; y: number }[] = []
 
-    const extendedRoads: {
-      x: number
-      y: number
-    }[] = []
-
-    // Identifica as saídas das estradas
-    const extendRoad = (
-      tileX: number,
-      tileY: number,
-      dx: number,
-      dy: number
-    ) => {
-      const tile = roadLayer?.data[tileY]?.[tileX]
-
-      if (!tile || tile.index < 0) return
-
-      for (let step = 1; step <= margin; step++) {
-        const x = tileX + dx * step
-        const y = tileY + dy * step
-
-        roadCells.set(`${x},${y}`, tile.index)
+    // Registra estradas reais para manter a vegetação afastada.
+    for (const sector of this.sectors) {
+      const roadLayer = sector.map.getLayer('Road')
+      const extendRoad = (tileX: number, tileY: number, dx: number, dy: number) => {
+        const tile = roadLayer?.data[tileY]?.[tileX]
+        if (!tile || tile.index < 0) return
+        for (let step = 1; step <= margin; step++) {
+          const x = sector.gridX + tileX + dx * step
+          const y = sector.gridY + tileY + dy * step
+          // Nunca sobrepor uma estrada decorativa a um setor real.
+          if (this.sectorAt(x, y)) break
+          roadCells.set(`${x},${y}`, tile.index)
+        }
       }
-    }
-
-    for (let x = 0; x < this.map.width; x++) {
-      extendRoad(x, 0, 0, -1)
-
-      extendRoad(
-        x,
-        this.map.height - 1,
-        0,
-        1
-      )
-    }
-
-    for (let y = 0; y < this.map.height; y++) {
-      extendRoad(0, y, -1, 0)
-
-      extendRoad(
-        this.map.width - 1,
-        y,
-        1,
-        0
-      )
+      for (let y = 0; y < sector.map.height; y++) {
+        for (let x = 0; x < sector.map.width; x++) {
+          const tile = roadLayer?.data[y]?.[x]
+          if (tile && tile.index >= 0) {
+            extendedRoads.push(this.tileCenter(sector.gridX + x, sector.gridY + y))
+          }
+        }
+        extendRoad(0, y, -1, 0)
+        extendRoad(sector.map.width - 1, y, 1, 0)
+      }
+      for (let x = 0; x < sector.map.width; x++) {
+        extendRoad(x, 0, 0, -1)
+        extendRoad(x, sector.map.height - 1, 0, 1)
+      }
     }
 
     // Cria as extensões visuais das estradas
@@ -873,7 +846,7 @@ const speed = isRunning ? 380 : 240
     ) {
       for (
         let tileX = -margin;
-        tileX < this.map.width + margin;
+        tileX < Math.max(...this.sectors.map(s => s.gridX + s.map.width)) + margin;
         tileX++
       ) {
         const insideMap =
@@ -883,6 +856,18 @@ const speed = isRunning ? 380 : 240
           tileY < this.map.height
 
         if (insideMap) continue
+
+        const sector = this.sectorAt(tileX, tileY)
+        if (sector) {
+          const x = tileX - sector.gridX
+          const y = tileY - sector.gridY
+          const ground = sector.ground.getTileAt(x, y)
+          const water = sector.water.getTileAt(x, y)
+          const blocked = sector.collision?.getTileAt(x, y)
+          if (!ground || ground.index < 0 ||
+              (water && water.index >= 0) ||
+              (blocked && blocked.index >= 0)) continue
+        }
 
         if (roadCells.has(`${tileX},${tileY}`)) {
           continue
@@ -941,9 +926,17 @@ const speed = isRunning ? 380 : 240
 
         sprite.setTint(0xe0e5d7)
 
-        sprite.setDepth(
-          4 + (y + 100000) / 1000000
-        )
+        sprite.setDepth(this.actorDepth(y))
+
+        // Colisão apenas na base física, não na copa.
+        if (sector && asset.rx > 0) {
+          const footY = y - asset.ry * variation * 0.5
+          const collider = { x, y: footY, rx: asset.rx * variation, ry: asset.ry * variation }
+          const key = `${Math.floor(x / 128)},${Math.floor(footY / 128)}`
+          const bucket = this.objectColliders.get(key) ?? []
+          bucket.push(collider)
+          this.objectColliders.set(key, bucket)
+        }
 
         occupied.push({
           x,
@@ -998,6 +991,27 @@ const speed = isRunning ? 380 : 240
     }
   }
 
+  // Mesma ordenação de profundidade para personagens e cenário.
+  private actorDepth(y: number): number {
+    return 4 + (y + 100000) / 1000000
+  }
+
+  private hitsObject(x: number, y: number): boolean {
+    const bx = Math.floor(x / 128)
+    const by = Math.floor(y / 128)
+    for (let iy = by - 1; iy <= by + 1; iy++) {
+      for (let ix = bx - 1; ix <= bx + 1; ix++) {
+        const bucket = this.objectColliders.get(`${ix},${iy}`)
+        if (!bucket) continue
+        for (const object of bucket) {
+          if (((x - object.x) / object.rx) ** 2 +
+              ((y - object.y) / object.ry) ** 2 < 1) return true
+        }
+      }
+    }
+    return false
+  }
+
   // Verificação de terreno e obstáculos
   private isWalkable(
     x: number,
@@ -1005,23 +1019,14 @@ const speed = isRunning ? 380 : 240
   ): boolean {
     const tile = this.worldToGrid(x, y)
 
-    if (
-      tile.x < 0 ||
-      tile.y < 0 ||
-      tile.x >= this.map.width ||
-      tile.y >= this.map.height
-    ) {
-      return false
-    }
+    const sector = this.sectorAt(tile.x, tile.y)
+    if (!sector) return false
 
-    const groundTile =
-      this.ground.getTileAt(tile.x, tile.y)
-
-    const waterTile =
-      this.water.getTileAt(tile.x, tile.y)
-
-    const blockedTile =
-      this.collision?.getTileAt(tile.x, tile.y)
+    const localX = tile.x - sector.gridX
+    const localY = tile.y - sector.gridY
+    const groundTile = sector.ground.getTileAt(localX, localY)
+    const waterTile = sector.water.getTileAt(localX, localY)
+    const blockedTile = sector.collision?.getTileAt(localX, localY)
 
     if (
       !groundTile ||
@@ -1067,7 +1072,7 @@ const speed = isRunning ? 380 : 240
     ]
 
     return points.every(([dx, dy]) =>
-      this.isWalkable(x + dx, y + dy)
+      this.isWalkable(x + dx, y + dy) && !this.hitsObject(x + dx, y + dy)
     )
   }
 
