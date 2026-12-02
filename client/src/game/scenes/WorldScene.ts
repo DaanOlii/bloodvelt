@@ -1,4 +1,8 @@
 import Phaser from 'phaser'
+import humanWalk from '../../assets/entities/player/animations/human_walk_east.png'
+import playerBase from '../../assets/entities/player/player_base.png'
+import playerMounted from '../../assets/entities/player/player_mounted.png'
+import horseMount from '../../assets/entities/mounts/horse_mount.png'
 
 type WorldSector = {
   map: Phaser.Tilemaps.Tilemap
@@ -11,7 +15,19 @@ type WorldSector = {
 }
 
 export class WorldScene extends Phaser.Scene {
-  private player!: Phaser.GameObjects.Rectangle
+  private player!: Phaser.GameObjects.Image
+  private walkDistance = 0
+  private walkIdleMs = 0
+  private facingLeft = false
+  private isMounted = false
+  private isCrouched = false
+  private stamina = 100
+  private exhausted = false
+  private movementMode: 'idle' | 'walk' | 'run' | 'crouch' | 'mount' = 'idle'
+  private crouchKey?: Phaser.Input.Keyboard.Key
+  private staminaHud!: Phaser.GameObjects.Graphics
+  private staminaText!: Phaser.GameObjects.Text
+  private mountKey?: Phaser.Input.Keyboard.Key
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys
   private movementKeys?: Record<string, Phaser.Input.Keyboard.Key>
 
@@ -39,6 +55,10 @@ export class WorldScene extends Phaser.Scene {
   }
 
   preload() {
+    this.load.image('human-walk', humanWalk)
+    this.load.image('player-base-source', playerBase)
+    this.load.image('player-mounted-source', playerMounted)
+    this.load.image('horse-mount-source', horseMount)
         // Recursos gráficos ambientais
     const environmentPath =
       '/game/sprites/environment/'
@@ -48,6 +68,8 @@ export class WorldScene extends Phaser.Scene {
     this.load.image('pine', environmentPath + 'pine.png')
     this.load.image('bush', environmentPath + 'bush.png')
     this.load.image('rock', environmentPath + 'rock.png')
+    this.load.image('rock-large', environmentPath + 'rock-large.png')
+    this.load.image('fallen-log', environmentPath + 'fallen-log.png')
     this.load.image('ground-plants', environmentPath + 'ground-plants.png')
 
     this.load.tilemapTiledJSON(
@@ -72,6 +94,20 @@ export class WorldScene extends Phaser.Scene {
     this.input.mouse?.disableContextMenu()
     this.destination = undefined
     this.minimapZoom = 25
+    this.isMounted = false
+    this.isCrouched = false
+    this.stamina = 100
+    this.exhausted = false
+    this.movementMode = 'idle'
+    this.crouchKey = undefined
+    this.walkDistance = 0
+    this.walkIdleMs = 100
+    this.facingLeft = false
+    this.prepareWalkFrames()
+    this.mountKey = undefined
+    this.prepareActorTexture('player-base-source', 'player-base')
+    this.prepareActorTexture('player-mounted-source', 'player-mounted')
+    this.prepareActorTexture('horse-mount-source', 'horse-mount')
 
     // Filtro de textura
     this.textures.get('terrain').setFilter(
@@ -187,16 +223,8 @@ export class WorldScene extends Phaser.Scene {
     // Personagem
     const spawn = this.tileCenter(24, 19)
 
-    this.player = this.add.rectangle(
-      spawn.x,
-      spawn.y,
-      24,
-      34,
-      0xb49a6c
-    )
-
-    this.player.setOrigin(0.5, 1)
-    this.player.setStrokeStyle(2, 0xe1d0a7)
+    this.player = this.add.image(spawn.x, spawn.y, 'player-base')
+    this.applyPlayerAppearance()
     this.player.setDepth(this.actorDepth(this.player.y))
 
     // Marcador de destino
@@ -226,6 +254,8 @@ export class WorldScene extends Phaser.Scene {
       this.movementKeys =
         this.input.keyboard.addKeys('W,A,S,D,SHIFT') as
         Record<string, Phaser.Input.Keyboard.Key>
+      this.mountKey = this.input.keyboard.addKey('M')
+      this.crouchKey = this.input.keyboard.addKey('C')
     }
 
     // Câmera principal
@@ -323,11 +353,22 @@ export class WorldScene extends Phaser.Scene {
 
     this.hudCamera.setName('hud')
 
+    // Indicador local provisório; a interface React será ligada depois.
+    this.staminaHud = this.add.graphics().setDepth(1002)
+    this.staminaText = this.add.text(12, 125, '', {
+      fontFamily: 'Arial', fontSize: '11px', color: '#e1d0a7'
+    }).setDepth(1003)
+    main.ignore([this.staminaHud, this.staminaText])
+    this.minimap.ignore([this.staminaHud, this.staminaText])
+    this.drawStamina()
+
     // O mapa lógico continua no minimapa; a câmera principal usa arte HD.
     for (const sector of this.sectors) {
       main.ignore(sector.layers)
       this.renderHDSector(sector)
     }
+
+    this.renderTerrainBorders()
 
     const worldObjects = [
       environment,
@@ -527,8 +568,8 @@ export class WorldScene extends Phaser.Scene {
       main.setZoom(
         Phaser.Math.Clamp(
           main.zoom * factor,
-          0.45,
-          1.5
+          0.75,
+          1.15
         )
       )
     }
@@ -610,6 +651,103 @@ export class WorldScene extends Phaser.Scene {
 
   update(_time: number, delta: number) {
     if (!this.player) return
+    const x = this.player.x
+    const y = this.player.y
+    this.updateMovement(delta)
+    const dx = this.player.x - x
+    const dy = this.player.y - y
+    const distance = Math.hypot(dx, dy)
+    if (Math.abs(dx) > 0.01) this.facingLeft = dx < 0
+    this.updateStamina(distance, delta)
+    if (this.isMounted) {
+      this.walkDistance = 0
+      this.walkIdleMs = 0
+      this.player.setFlipX(this.facingLeft)
+      return
+    }
+    // Preserva a fase entre toques curtos; só avança com deslocamento real.
+    if (distance > 0.01) {
+      this.walkIdleMs = 0
+      this.walkDistance = (this.walkDistance + distance) % 64
+    } else {
+      this.walkIdleMs = Math.min(100, this.walkIdleMs + Math.max(0, delta))
+    }
+    // Mostra uma pose de movimento já no primeiro pequeno deslocamento.
+    // Após uma pausa breve, repousa sem apagar a fase acumulada.
+    const frame = this.walkIdleMs >= 100
+      ? 0
+      : Math.ceil(this.walkDistance / 8) % 8
+    this.player.setTexture('human-walk', `walk-${frame}`)
+    // Todos os quadros têm a mesma escala e âncora no chão.
+    // Postura provisória até a criação de um spritesheet agachado.
+    const scale = 64 / (378 * 256 / 443)
+    this.player.setScale(scale, scale * (this.isCrouched ? 0.72 : 1))
+    this.player.setOrigin(0.5, 401 / 443)
+    this.player.setFlipX(this.facingLeft)
+  }
+
+  private updateStamina(distance: number, delta: number) {
+    const seconds = Math.max(0, Math.min(delta, 50)) / 1000
+    if (!this.isMounted) {
+      if (distance > 0.01) {
+        const cost = this.movementMode === 'run' ? 4 : this.movementMode === 'crouch' ? 2 : 0
+        this.stamina = Math.max(0, this.stamina - cost * seconds)
+        if (this.stamina <= 0) this.exhausted = true
+      } else {
+        this.stamina = Math.min(100, this.stamina + 3 * seconds)
+      }
+      // Evita alternar corrida/repouso a cada quadro quando chega a zero.
+      if (this.exhausted && this.stamina >= 10) this.exhausted = false
+    }
+    this.drawStamina()
+  }
+
+  private drawStamina() {
+    const x = 12, y = 141, width = 140
+    this.staminaHud.clear()
+    this.staminaHud.fillStyle(0x24241e, 0.95)
+    this.staminaHud.fillRect(x, y, width, 8)
+    this.staminaHud.fillStyle(this.exhausted ? 0xb36a45 : 0xb5a34e, 1)
+    this.staminaHud.fillRect(x, y, width * this.stamina / 100, 8)
+    this.staminaHud.lineStyle(1, 0x9a8766, 1)
+    this.staminaHud.strokeRect(x, y, width, 8)
+    const posture = this.isMounted ? 'Montado' : this.isCrouched ? 'Agachado' : 'Em pé'
+    this.staminaText.setText(`${posture} | Est. ${Math.floor(this.stamina)}/100`)
+  }
+
+  private prepareWalkFrames() {
+    const texture = this.textures.get('human-walk')
+    const source = texture.getSourceImage()
+    if (source.width !== 1024 || source.height !== 512) {
+      throw new Error('Spritesheet humano precisa ter 1024 x 512 pixels.')
+    }
+    texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+    for (let i = 0; i < 8; i++) {
+      const name = `walk-${i}`
+      if (!texture.has(name)) texture.add(name, 0, (i % 4) * 256, Math.floor(i / 4) * 256, 256, 256)
+    }
+  }
+
+  private updateMovement(delta: number) {
+    if (!this.player) return
+
+    this.movementMode = 'idle'
+    if (this.crouchKey && Phaser.Input.Keyboard.JustDown(this.crouchKey) && !this.isMounted) {
+      this.isCrouched = !this.isCrouched
+      this.clearDestination()
+    }
+    if (this.mountKey && Phaser.Input.Keyboard.JustDown(this.mountKey)) {
+      const nextMounted = !this.isMounted
+      // Não permite montar em um espaço estreito demais.
+      if (this.canMoveTo(this.player.x, this.player.y, nextMounted)) {
+        this.isMounted = nextMounted
+        this.isCrouched = false
+        this.walkDistance = 0
+        this.walkIdleMs = 100
+        this.applyPlayerAppearance()
+        this.clearDestination()
+      }
+    }
 
     let horizontal = 0
     let vertical = 0
@@ -634,10 +772,16 @@ export class WorldScene extends Phaser.Scene {
       this.movementKeys?.S.isDown
     ) vertical += 1
 
-    const isRunning =
-  this.movementKeys?.SHIFT.isDown ?? false
-
-const speed = isRunning ? 380 : 240
+    const wantsRun = this.movementKeys?.SHIFT.isDown ?? false
+    const isRunning = wantsRun && !this.isCrouched && (this.isMounted || !this.exhausted)
+    if (this.isCrouched && this.exhausted) {
+      this.clearDestination()
+      return
+    }
+    this.movementMode = this.isMounted ? 'mount' : this.isCrouched ? 'crouch' : isRunning ? 'run' : 'walk'
+    const speed = this.isMounted
+      ? (isRunning ? 220 : 160)
+      : this.isCrouched ? 40 : (isRunning ? 120 : 80)
 
     const step =
       speed * Math.min(delta, 50) / 1000
@@ -708,6 +852,48 @@ const speed = isRunning ? 380 : 240
     }
   }
 
+  // Retira as margens transparentes dos sprites sem editar os PNGs.
+  private prepareActorTexture(sourceKey: string, key: string) {
+    if (this.textures.exists(key)) return
+    if (!this.textures.exists(sourceKey)) {
+      throw new Error(`Sprite não encontrado: ${sourceKey}`)
+    }
+    const source = this.textures.get(sourceKey).getSourceImage() as HTMLImageElement
+    const canvas = document.createElement('canvas')
+    canvas.width = source.width
+    canvas.height = source.height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('Não foi possível preparar o sprite.')
+    ctx.drawImage(source, 0, 0)
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+    let left = canvas.width, top = canvas.height, right = -1, bottom = -1
+    for (let y = 0; y < canvas.height; y++) {
+      for (let x = 0; x < canvas.width; x++) {
+        if (pixels[(y * canvas.width + x) * 4 + 3] < 32) continue
+        left = Math.min(left, x)
+        top = Math.min(top, y)
+        right = Math.max(right, x)
+        bottom = Math.max(bottom, y)
+      }
+    }
+    if (right < left || bottom < top) throw new Error(`Sprite vazio: ${sourceKey}`)
+    const width = right - left + 1
+    const height = bottom - top + 1
+    const texture = this.textures.createCanvas(key, width, height)
+    if (!texture) throw new Error(`Não foi possível criar ${key}`)
+    texture.getContext().drawImage(canvas, left, top, width, height, 0, 0, width, height)
+    texture.refresh()
+    texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+  }
+
+  private applyPlayerAppearance() {
+    this.player.setTexture(this.isMounted ? 'player-mounted' : 'player-base')
+    const height = this.isMounted ? 94 : 64
+    this.player.setScale(height / this.player.height)
+    this.player.setOrigin(0.5, 1)
+    this.player.setDepth(this.actorDepth(this.player.y))
+  }
+
   // A resolução do atlas não modifica as coordenadas do mapa Tiled.
   private prepareHDTerrain() {
     const texture = this.textures.get('terrain-hd')
@@ -742,6 +928,92 @@ const speed = isRunning ? 380 : 240
           sprite.setRotation(tile.rotation)
           this.hudCamera.ignore(sprite)
           this.minimap.ignore(sprite)
+        }
+      }
+    }
+  }
+
+  // Margens visuais sobre o terreno existente; não alteram o mapa lógico.
+  private renderTerrainBorders() {
+    const source = this.textures.get('terrain-hd').getSourceImage() as HTMLImageElement
+    const w = 512, h = 256
+    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+    const tileAt = (name: string, gx: number, gy: number) => {
+      const sector = this.sectorAt(gx, gy)
+      if (!sector) return -1
+      return sector.map.getLayer(name)?.data[gy - sector.gridY]?.[gx - sector.gridX]?.index ?? -1
+    }
+    // Sobreposições dos dois lados da margem, com largura e opacidade variáveis.
+    const edgeTexture = (kind: string, mask: number, variant: number) => {
+      const key = `terrain-border-v3-${kind}-${mask}-${variant}`
+      if (this.textures.exists(key)) return key
+      const texture = this.textures.createCanvas(key, w, h)
+      if (!texture) throw new Error('Não foi possível criar margem.')
+      const ctx = texture.getContext()
+      const grass = kind === 'road-inside'
+      ctx.drawImage(source, variant * w, grass ? 0 : h, w, h, 0, 0, w, h)
+      const pixels = ctx.getImageData(0, 0, w, h)
+      for (let py = 0; py < h; py++) {
+        for (let px = 0; px < w; px++) {
+          const u = (px + 0.5 - w / 2) / w + (py + 0.5) / h
+          const v = -(px + 0.5 - w / 2) / w + (py + 0.5) / h
+          const i = (py * w + px) * 4
+          if (u < 0 || u > 1 || v < 0 || v > 1) {
+            pixels.data[i + 3] = 0
+            continue
+          }
+          const distances = [u, 1 - u, v, 1 - v]
+          let opacity = 0
+          for (let side = 0; side < 4; side++) {
+            if (!(mask & (1 << side))) continue
+            const t = side < 2 ? v : u
+            const wave = Math.sin(t * Math.PI * 2) * 0.065 + Math.sin(t * Math.PI * 6) * 0.034 + Math.sin(t * Math.PI * 14) * 0.013
+            const base = kind === 'water-inside' ? 0.12 : kind === 'water-outside' ? 0.23 : kind === 'road-inside' ? 0.16 : 0.10
+            const grain = Math.sin(u * 187 + v * 91) * Math.sin(v * 153 - u * 57) * 0.014
+            const width = Math.max(0.035, base + wave + grain)
+            const fade = kind === 'water-inside' ? 0.055 : 0.12
+            const a = Math.max(0, Math.min(1, (width - distances[side]) / fade))
+            opacity = Math.max(opacity, a * a * (3 - 2 * a))
+          }
+          if (kind.startsWith('water')) {
+            pixels.data[i] = Math.round(pixels.data[i] * 0.78)
+            pixels.data[i + 1] = Math.round(pixels.data[i + 1] * 0.80)
+            pixels.data[i + 2] = Math.round(pixels.data[i + 2] * 0.74)
+          }
+          pixels.data[i + 3] = Math.round(pixels.data[i + 3] * opacity * (kind === 'road-outside' ? 0.65 : 1))
+        }
+      }
+      ctx.putImageData(pixels, 0, 0)
+      texture.refresh()
+      texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+      return key
+    }
+    for (const sector of this.sectors) {
+      for (let y = 0; y < sector.map.height; y++) {
+        for (let x = 0; x < sector.map.width; x++) {
+          const gx = sector.gridX + x, gy = sector.gridY + y
+          if (tileAt('Ground', gx, gy) < 1) continue
+          const water = tileAt('Water', gx, gy) > 0
+          const road = !water && tileAt('Road', gx, gy) > 0
+          let waterMask = 0, roadMask = 0
+          directions.forEach(([dx, dy], i) => {
+            const nx = gx + dx, ny = gy + dy
+            if (tileAt('Ground', nx, ny) < 1) return
+            const nw = tileAt('Water', nx, ny) > 0
+            const nr = !nw && tileAt('Road', nx, ny) > 0
+            if (water !== nw) waterMask |= 1 << i
+            if (!water && !nw && road !== nr) roadMask |= 1 << i
+          })
+          const center = this.tileCenter(gx, gy)
+          const variant = ((gx * 17 + gy * 31) % 4 + 4) % 4
+          for (const [kind, mask] of [[road ? 'road-inside' : 'road-outside', roadMask], [water ? 'water-inside' : 'water-outside', waterMask]] as const) {
+            if (!mask) continue
+            const sprite = this.add.image(center.x, center.y, edgeTexture(kind, mask, variant))
+            sprite.setDisplaySize(this.map.tileWidth, this.map.tileHeight)
+            sprite.setDepth(kind.startsWith('water') ? 2.2 : 1.2)
+            this.hudCamera.ignore(sprite)
+            this.minimap.ignore(sprite)
+          }
         }
       }
     }
@@ -803,12 +1075,14 @@ const speed = isRunning ? 380 : 240
     ])
 
     const assets = [
-      { key: 'oak-adult', height: 210, radius: 58, rx: 17, ry: 9 },
-      { key: 'oak-young', height: 135, radius: 38, rx: 11, ry: 6 },
-      { key: 'pine', height: 230, radius: 48, rx: 15, ry: 8 },
-      { key: 'bush', height: 48, radius: 20, rx: 0, ry: 0 },
-      { key: 'rock', height: 65, radius: 30, rx: 33, ry: 16 },
-      { key: 'ground-plants', height: 30, radius: 12, rx: 0, ry: 0 }
+      { key: 'oak-adult', height: 210, radius: 58, rx: 24, ry: 14, foot: 0.88 },
+      { key: 'oak-young', height: 135, radius: 38, rx: 14, ry: 9, foot: 0.82 },
+      { key: 'pine', height: 230, radius: 48, rx: 18, ry: 12, foot: 0.91 },
+      { key: 'bush', height: 60, radius: 24, rx: 0, ry: 0, foot: 0.77 },
+      { key: 'rock', height: 95, radius: 38, rx: 32, ry: 19, foot: 0.72 },
+      { key: 'rock-large', height: 160, radius: 65, rx: 54, ry: 31, foot: 0.77 },
+      { key: 'fallen-log', height: 85, radius: 55, rx: 43, ry: 16, foot: 0.64 },
+      { key: 'ground-plants', height: 40, radius: 14, rx: 0, ry: 0, foot: 0.73 }
     ]
 
     const margin = 24
@@ -946,7 +1220,7 @@ const speed = isRunning ? 380 : 240
           : [asset.key]
         for (const part of parts) {
           const sprite = this.add.image(x, y, part)
-          sprite.setOrigin(0.5, 1)
+          sprite.setOrigin(0.5, asset.foot)
           sprite.setScale(asset.height / sprite.height * variation)
           sprite.setFlipX(flip)
           sprite.setTint(0xe0e5d7)
@@ -960,8 +1234,8 @@ const speed = isRunning ? 380 : 240
         }
 
         // Colisão apenas na base física, não na copa.
-        if (sector && asset.rx > 0) {
-          const footY = y - asset.ry * variation * 0.5
+        if (asset.rx > 0) {
+          const footY = y
           const collider = { x, y: footY, rx: asset.rx * variation, ry: asset.ry * variation }
           const key = `${Math.floor(x / 128)},${Math.floor(footY / 128)}`
           const bucket = this.objectColliders.get(key) ?? []
@@ -995,8 +1269,8 @@ const speed = isRunning ? 380 : 240
     const original = ctx.getImageData(0, 0, w, h)
     const parts = ['base', 'trunk', 'leaves']
     const masks = parts.map(() => ctx.createImageData(w, h))
-    const baseStart = key === 'oak-young' ? 0.82 : 0.84
-    const trunkStart = key === 'oak-young' ? 0.48 : key === 'pine' ? 0.70 : 0.56
+    const baseStart = key === 'oak-young' ? 0.74 : key === 'pine' ? 0.83 : 0.77
+    const trunkStart = key === 'oak-young' ? 0.46 : key === 'pine' ? 0.60 : 0.40
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4
@@ -1004,8 +1278,8 @@ const speed = isRunning ? 380 : 240
         if (!a) continue
         const nx = x / w
         const ny = y / h
-        const wood = r > g * 1.10 && r > b * 1.15
-        const central = Math.abs(nx - 0.5) < (ny > 0.82 ? 0.22 : 0.12)
+        const wood = r > g * 1.055 && r > b * 1.13
+        const central = Math.abs(nx - 0.5) < (ny >= baseStart ? 0.38 : 0.27)
         const trunk = ny >= trunkStart && central && wood
         const part = trunk ? 1 : ny >= baseStart ? 0 : 2
         masks[part].data.set(original.data.subarray(i, i + 4), i)
@@ -1025,8 +1299,8 @@ const speed = isRunning ? 380 : 240
     for (const sprite of this.fadingPlants) {
       // Apenas a vegetação situada à frente do personagem pode ocultá-lo.
       const overlaps = sprite.y > this.player.y &&
-        Math.abs(sprite.x - this.player.x) < sprite.displayWidth / 2 + 12 &&
-        sprite.y - this.player.y < sprite.displayHeight + 34 &&
+        Math.abs(sprite.x - this.player.x) < sprite.displayWidth / 2 + this.player.displayWidth / 2 &&
+        sprite.y - this.player.y < sprite.displayHeight + this.player.displayHeight &&
         Phaser.Geom.Intersects.RectangleToRectangle(sprite.getBounds(), playerBounds)
       const target = overlaps ? 0.70 : 1
       const next = sprite.alpha + (target - sprite.alpha) * blend
@@ -1139,21 +1413,16 @@ const speed = isRunning ? 380 : 240
   // Área de colisão nos pés
   private canMoveTo(
     x: number,
-    y: number
+    y: number,
+    mounted = this.isMounted
   ): boolean {
-    const radius = 5
-
-    const points = [
-      [0, 0],
-      [-radius, 0],
-      [radius, 0],
-      [0, -radius],
-      [0, radius],
-      [-3, -3],
-      [3, -3],
-      [-3, 3],
-      [3, 3]
-    ]
+    const rx = mounted ? 15 : 6
+    const ry = mounted ? 10 : 6
+    const points = [[0, 0]]
+    for (let i = 0; i < 12; i++) {
+      const angle = i * Math.PI / 6
+      points.push([Math.cos(angle) * rx, Math.sin(angle) * ry])
+    }
 
     return points.every(([dx, dy]) =>
       this.isWalkable(x + dx, y + dy) && !this.hitsObject(x + dx, y + dy)
