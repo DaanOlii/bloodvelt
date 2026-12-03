@@ -1,0 +1,148 @@
+{
+  "schema": 3,
+  "controls": 22,
+  "materials": {
+    "capa": {
+      "weight": 1,
+      "flexibility": 0.65,
+      "drag": 0.65,
+      "damping": 0.55,
+      "limit": 75
+    },
+    "cabelo": {
+      "weight": 0.45,
+      "flexibility": 0.9,
+      "drag": 0.55,
+      "damping": 0.45,
+      "limit": 65
+    },
+    "faixa": {
+      "weight": 0.55,
+      "flexibility": 0.85,
+      "drag": 0.85,
+      "damping": 0.35,
+      "limit": 85
+    }
+  },
+  "modes": {
+    "idle": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "walk": [
+      0,
+      83,
+      1,
+      7,
+      29
+    ],
+    "run": [
+      0,
+      128,
+      0.68,
+      24,
+      48
+    ],
+    "crouch": [
+      1,
+      0,
+      1,
+      35,
+      0
+    ],
+    "sneak": [
+      1,
+      48,
+      1.25,
+      35,
+      17
+    ],
+    "sneakRun": [
+      0.8,
+      83,
+      0.8,
+      48,
+      28
+    ],
+    "sit": [
+      1.65,
+      0,
+      1,
+      10,
+      0
+    ],
+    "sleep": [
+      1.65,
+      0,
+      1,
+      30,
+      0
+    ]
+  },
+  "idle": {
+    "first": 15,
+    "stretch": 120,
+    "sleep": 300,
+    "minGap": 4,
+    "maxGap": 10
+  },
+  "wind": 25,
+  "windAngle": 180,
+  "auto": true,
+  "notes": "Prévia procedural com acabamento de tecido, couro e rosto; não é arte final.",
+  "context": {
+    "inventory": {
+      "book": true,
+      "sword": true,
+      "dagger": true,
+      "map": true,
+      "canteen": true,
+      "food": true,
+      "bag": true,
+      "bedroll": true,
+      "armor": true,
+      "bow": false,
+      "instrument": false
+    },
+    "environment": {
+      "safe": true,
+      "combat": false,
+      "pursuit": false,
+      "bench": true,
+      "bed": false,
+      "fire": false,
+      "ground": true
+    },
+    "enabled": true,
+    "benchSeconds": 25
+  },
+  "profile": "Bloodvelt-aventureiro-45B",
+  "appearance": {
+    "appearance": "sprite",
+    "skin": "media",
+    "hairColor": "#45332b",
+    "build": "average",
+    "face": "oval",
+    "style": "short",
+    "beard": "none",
+    "model": "male",
+    "outfit": "cloth",
+    "detail": "3",
+    "muscle": "80",
+    "fat": "15",
+    "anatomy": "90"
+  },
+  "lighting": {
+    "lightPeriod": "day",
+    "lightAngle": "315",
+    "lightElevation": "65",
+    "lightPower": "85",
+    "shadowOpacity": "48",
+    "shadowBlur": "2",
+    "shadowEnabled": true,
+    "lightGuide": true
+  }
+}

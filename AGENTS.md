@@ -1,0 +1,136 @@
+# AGENTS.md — Bloodvelt
+
+> Documento vigente. As permissões e restrições da tarefa em curso continuam prevalecendo.
+
+## 1. Identidade e finalidade
+
+Bloodvelt é um RPG de fantasia sombria para navegador, ambientado no universo de Velt, com Veltúria como capital principal. A visão do produto inclui multiplayer. O estado verificado do jogo é um protótipo local de exploração isométrica, com movimentação, colisões, câmera, minimapa, posturas, montaria e estamina.
+
+O desenvolvimento deve preservar a identidade do projeto, o comportamento aprovado e o trabalho acumulado. A documentação está em recuperação, e a exportação integral da conversa original ainda está pendente. A documentação disponível é parcial e continua sujeita a revisão conforme novas fontes sejam recuperadas. Use as evidências locais e as orientações explícitas do proprietário para delimitar cada tarefa.
+
+## 2. Jogo principal e Creator Studio
+
+- **Jogo principal — `client/`.** Aplicação em React, TypeScript, HTML e CSS, com Vite e npm. O Phaser executa a cena jogável dentro da interface React. Os mapas são produzidos no Tiled, com arquivos `.tmx` de autoria e exportações JSON carregadas pelo jogo. O cliente tem configuração de análise estática com ESLint. Consulte `client/package.json` e `client/package-lock.json` para verificar dependências e versões.
+- **Creator Studio 46 — `experimentos/Bloodvelt-etapa43-laboratorio/`.** Laboratório independente de personagens, escrito em HTML, CSS e JavaScript, com Canvas 2D. A entrada é `Teste-biomecanica.html`. O Studio testa biomecânica, poses, movimentos secundários, aparência, iluminação e configurações.
+- Trate alterações no jogo e no Studio conforme o escopo autorizado. Qualquer integração, importação de configuração ou compartilhamento de recursos deve ter finalidade e dependências explícitas. A presença de um recurso no Studio não autoriza sua incorporação ao jogo.
+- Fastify, PostgreSQL, Prisma, WebSocket e Colyseus fazem parte do planejamento técnico histórico, com Colyseus em avaliação. Verifique a árvore atual antes de atribuir a qualquer dessas tecnologias uma integração em funcionamento.
+
+## 3. Decisões e estado das funcionalidades
+
+Respeite as decisões explicitamente aprovadas pelo proprietário. Preserve seu escopo e sua intenção. Quando houver evidência de uma orientação aprovada posterior, use-a e indique a fonte. Se a aprovação, a vigência ou a interpretação de uma regra for incerta e afetar a tarefa, registre a dúvida e consulte o proprietário antes de implementar a parte dependente.
+
+Use os seguintes estados ao descrever funcionalidades:
+
+| Estado | Critério |
+|---|---|
+| **Implementada** | Há código ligado ao fluxo correspondente. Informe o que a funcionalidade realmente faz e se foi validada em execução. Um botão, painel vazio ou recurso gráfico por si só não comprova um sistema funcional. |
+| **Planejada** | A funcionalidade consta de um plano ou decisão aprovada para execução futura. Sua implementação requer autorização no escopo da etapa em curso. |
+| **Experimental** | Existe um protótipo, teste ou demonstração. Informe onde ele roda e se há integração efetiva com o jogo. |
+| **Descartada** | Há decisão explícita do proprietário que sustenta esse estado. Registre a referência quando disponível. |
+
+Mantenha ideias em discussão identificadas como **em avaliação**. É proibido implementá-las sem aprovação. A ausência de uma decisão documentada não autoriza presumir regras, promover uma hipótese a requisito, declarar um recurso descartado ou substituir uma decisão aprovada por preferência técnica ou artística. Propostas das auditorias, inclusive modularização, integração React–Phaser e compartilhamento com o Studio, permanecem propostas até aprovação explícita.
+
+**Modo de discussão.** Discussões conceituais, sugestões e aprovação de ideias não constituem autorização automática para implementação. Confirme se a execução está autorizada para a etapa em curso antes de alterar código, recursos, configuração ou documentação.
+
+**Autonomia analítica.** Identifique incoerências, riscos, limitações e alternativas. Quando houver fundamento técnico para discordar de uma proposta, exponha a evidência, o impacto e as alternativas pertinentes de forma construtiva. Diferencie constatações, inferências e pontos que ainda exigem validação. A análise fundamenta a decisão do proprietário.
+
+## 4. Documentação permanente e registro de divergências
+
+Antes de implementar, consulte a documentação oficial pertinente à tarefa e confira os pontos de entrada e fluxos atuais. Comece por `README.md`, `ROADMAP.md`, `CHANGELOG.md`, `IDEAS.md` e pelas instruções locais do subsistema. Consulte `GDD.md`, `DECISIONS.md`, `CONTINUITY.md` e `ART_DIRECTION.md` quando estiverem disponíveis e forem pertinentes. O GDD histórico v0.2 pode ser lido com `git show 4695916:GDD.md`. Trate-o como evidência histórica de design e confirme a vigência das regras relevantes.
+
+### Função de cada documento
+
+| Documento | Finalidade |
+|---|---|
+| `AGENTS.md` | Estabelecer as regras de trabalho, autorização, validação, continuidade e comunicação do projeto. |
+| `GDD.md` | Documentar o design do jogo, seus sistemas e suas mecânicas, com o estado das regras e das especificações em aberto. |
+| `DECISIONS.md` | Registrar decisões relevantes aprovadas, seu escopo e a fonte da aprovação. Preservar o registro de decisões substituídas e indicar quais decisões passaram a vigorar. |
+| `CONTINUITY.md` | Registrar o estado atual do projeto, o resultado de cada etapa validada, as pendências e a próxima etapa. Indicar quando o próximo trabalho ainda depende de aprovação. |
+| `ART_DIRECTION.md` | Estabelecer os padrões artísticos aprovados, com referências e orientações de aplicação no jogo e no Studio quando pertinentes. |
+| `ROADMAP.md` | Registrar o planejamento, a sequência das etapas e seu andamento conforme as prioridades aprovadas e as entregas validadas. |
+| `CHANGELOG.md` | Registrar o histórico das alterações relevantes entregues e seus marcos. |
+| `IDEAS.md` | Preservar propostas futuras e seu estado de avaliação sem interromper a etapa em curso. |
+| `README.md` | Apresentar o projeto e seu estado atual, com os pontos de entrada e as instruções técnicas necessárias para trabalhar nele. |
+
+### Frequência de atualização
+
+- Registre decisões relevantes em `DECISIONS.md` após a aprovação. Quando houver substituição, preserve o registro anterior e identifique a decisão vigente.
+- Atualize `CONTINUITY.md` após cada etapa validada, com a entrega, a validação realizada, as pendências e a próxima etapa.
+- No encerramento de cada sessão de desenvolvimento, verifique se os demais documentos precisam de revisão. Confira especialmente `README.md`, `ROADMAP.md` e `CHANGELOG.md` conforme o trabalho realizado.
+- Faça atualizações somente dentro do escopo autorizado. A finalidade prevista para um documento ausente não autoriza sua criação ou recuperação.
+
+### Divergências e recuperação histórica
+
+Quando código e documentação divergirem:
+
+1. Registre o caminho ou commit de cada fonte, o comportamento observado e a regra documentada.
+2. Indique o efeito da divergência na tarefa e o que foi verificado em código ou em execução.
+3. Preserve o comportamento atual enquanto a divergência estiver sem resolução, salvo se a alteração já estiver explicitamente autorizada.
+4. Atualize a documentação apenas quando isso estiver no escopo aprovado. Mantenha a divergência visível até que haja uma resolução confirmada.
+
+Quando faltar documentação, recupere o que for possível pelo histórico local em modo de leitura. Indique o que continua desconhecido. Uma lacuna histórica deve permanecer explícita.
+
+Durante a recuperação documental, trate informações incompletas como provisórias. Registre a fonte, o contexto conhecido e o que falta confirmar. A confirmação com o proprietário é necessária antes de registrar uma informação incompleta como decisão definitiva.
+
+## 5. Desenvolvimento incremental e controle de escopo
+
+- Trabalhe na etapa e no escopo autorizados. Faça mudanças pequenas o suficiente para revisão e validação. Mantenha refatorações e alterações de apresentação fora da tarefa quando não forem necessárias à entrega solicitada.
+- Não antecipe funcionalidades de etapas futuras, misture etapas ou introduza refatorações desnecessárias. Se uma dependência exigir trabalho além da etapa autorizada, descreva o vínculo e seu impacto e obtenha aprovação para ampliar o escopo.
+- Antes de alterar um fluxo, identifique seus pontos de entrada, dependências e comportamentos que precisam ser preservados. Considere os dados e recursos já existentes. Mudanças de comportamento exigem respaldo no pedido ou em decisão aprovada.
+- Valide pela entrada normal do recurso. Execute, quando aplicáveis e autorizados, lint, build, testes disponíveis e verificação manual no navegador. Cubra o comportamento alterado e os fluxos vizinhos que possam sofrer regressão. Em modo de leitura, respeite a restrição sobre comandos que gerem artefatos ou caches.
+- Antes de concluir a etapa, confira a entrega contra o escopo e registre as verificações pendentes. A existência do código, o sucesso do build e a validação manual são evidências distintas.
+
+## 6. Identidade artística, recursos gráficos, mapas e configurações
+
+Preserve os padrões visuais aprovados pelo proprietário. Antes de alterar arte ou apresentação, consulte `ART_DIRECTION.md` quando disponível e verifique as referências aprovadas aplicáveis. Mudanças na identidade artística exigem autorização específica. Caso o padrão ainda esteja em recuperação, registre a incerteza e confirme a direção com o proprietário antes de alterá-lo.
+
+É proibido excluir recursos gráficos sem análise de dependências e autorização explícita do proprietário. Para uma proposta de remoção, renomeação ou substituição, verifique:
+
+- Importações TypeScript, chaves de textura Phaser, caminhos montados em tempo de execução, referências nos mapas Tiled e seus JSONs, manifests e arquivos de configuração.
+- Imagens incorporadas em HTML ou JavaScript, vínculos entre folhas e quadros, âncoras, direções, versões de referência artística e usos em demonstradores.
+- Identidade de conteúdo quando possível. Use hashes para igualdade binária e, quando pertinente, comparação de pixels para imagens recodificadas. Documente a diferença entre cópia, variante e recurso derivado.
+- Uso atual, finalidade histórica e possível dependência futura documentada. Recurso sem referência direta permanece sujeito a avaliação. A classificação de inventário não autoriza descarte.
+
+Preserve os arquivos de autoria e suas exportações correspondentes conforme o fluxo do projeto. Quando uma mudança aprovada afetar a estrutura de um mapa, folha de sprites ou perfil, valide também os consumidores desse recurso.
+
+## 7. Git, commits e versionamento
+
+- Antes de editar, confira a branch, o estado da árvore de trabalho e as alterações já presentes. Preserve as mudanças do proprietário, inclusive arquivos não rastreados. Em auditoria local, descreva `origin/main` como a referência disponível no clone, com a data da verificação quando pertinente.
+- Crie commits apenas quando houver autorização para a tarefa. Confira o diff e o conteúdo do índice. Inclua somente os arquivos da entrega autorizada e use uma mensagem que descreva a alteração.
+- Preveja commits intermediários de segurança antes de alterações estruturais ou após marcos relevantes. Realize-os somente mediante autorização e respeitando as regras de revisão do índice.
+- Push, publicação, criação de tags e alterações de versão exigem autorização explícita. Antes de executar uma ação aprovada, confirme a referência, o destino e a validação exigida para a entrega.
+- Reserve incrementos de versão para marcos relevantes e validados. Pequenas alterações isoladas não justificam incremento de versão.
+- Operações destrutivas, reescrita de histórico, push forçado e descarte de alterações exigem autorização específica. Proteja credenciais, arquivos de ambiente e configurações locais contra inclusão no repositório.
+- Se o pedido for de leitura, mantenha as consultas locais e preserve o índice, a árvore de trabalho e as referências do Git.
+
+## 8. Continuidade entre conversas
+
+Quando a conversa se aproximar do limite, produza um resumo de continuidade com:
+
+1. Objetivo em curso, etapa, escopo autorizado e restrições vigentes.
+2. Decisões aprovadas e suas fontes, dúvidas abertas e propostas em avaliação.
+3. Branch, commit de referência e alterações pendentes observadas no momento da passagem.
+4. Arquivos modificados, trabalho concluído, testes realizados e resultados.
+5. Limitações, pendências, bloqueios e próximo passo autorizado.
+
+Quando houver autorização para escrever, registre o resumo em `CONTINUITY.md` ou no local definido pelo proprietário. Em modo de leitura, entregue-o na conversa. Na retomada, confira o estado real do repositório e as restrições vigentes antes de prosseguir. O resumo preserva contexto, e a autorização continua vinculada às instruções do proprietário.
+
+## 9. Relato após cada implementação
+
+Ao concluir uma implementação, apresente:
+
+- **Entrega** — comportamento implementado e resultado observável.
+- **Arquivos alterados** — caminhos e finalidade de cada mudança relevante.
+- **Validação** — comandos, testes e verificações manuais executados, com seus resultados.
+- **Limitações** — verificações não realizadas, cobertura parcial e suposições adotadas.
+- **Pendências** — divergências, decisões em aberto e trabalho que depende de aprovação ou validação adicional.
+- **Git** — commits, tags ou pushes efetivamente realizados, quando autorizados, e alterações ainda pendentes.
+
+Descreva o estado efetivamente entregue. Itens planejados, experimentais ou ainda não validados devem permanecer identificados como tal.
+
+## 10. Comunicação e colaboração com ferramentas de desenvolvimento
+
+- Use português brasileiro. Apresente explicações claras e tecnicamente precisas. Quando um termo técnico for necessário, explique o que ele significa para a tarefa.
+- Ao fornecer instruções ao proprietário, organize-as passo a passo. Indique onde agir, qual comando ou ação usar, qual resultado esperar e como verificá-lo. Escreva de forma compreensível para quem não tem formação profissional em programação.
+- Use a documentação oficial do Bloodvelt como fonte compartilhada de conhecimento entre ChatGPT, Codex e outras ferramentas de desenvolvimento. Ao transferir contexto, indique caminhos, commits e referências verificáveis.
+- Não presuma acesso ao histórico de conversas externas. Quando o proprietário trouxer registros de outra ferramenta, preserve a distinção entre proposta, decisão aprovada e autorização de execução. Se faltar contexto decisivo para a tarefa, registre a lacuna e consulte o proprietário.

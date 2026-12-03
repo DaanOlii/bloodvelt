@@ -1,0 +1,3 @@
+ETAPA 46 — PRÉVIA ARTÍSTICA
+Extraia todos os arquivos na pasta habitual e abra Teste-biomecanica.html.
+Visual: Prévia artística (sprites) / base articulada / manequim. Para sprites selecione masculino, roupa simples, articulações desligadas. WASD, Shift, Espaço preservados. Repouso em 8 direções, caminhada/corrida cardinal; diagonais usam caminhada anterior (acelerada na corrida). Outras ações e feminino/base anatômica retornam ao procedural. O sprite não reage a biotipo, cabelo, tecido ou luz corporal; sombra continua aproximada pelo rig. Nenhuma integração ao jogo principal.
