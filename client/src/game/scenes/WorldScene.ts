@@ -1,3 +1,23 @@
+import seatsittransitionnortheast from '../../assets/entities/player/animations/human_sit_transition_northeast.png'
+import seatsitnortheast from '../../assets/entities/player/animations/human_sit_northeast.png'
+import seatsittransitionsoutheast from '../../assets/entities/player/animations/human_sit_transition_southeast.png'
+import seatsitsoutheast from '../../assets/entities/player/animations/human_sit_southeast.png'
+import seatsittransitionsouth from '../../assets/entities/player/animations/human_sit_transition_south.png'
+import seatsitsouth from '../../assets/entities/player/animations/human_sit_south.png'
+import seatsittransitionnorth from '../../assets/entities/player/animations/human_sit_transition_north.png'
+import seatsitnorth from '../../assets/entities/player/animations/human_sit_north.png'
+import humancrouchidlenortheast from '../../assets/entities/player/animations/human_crouch_idle_northeast.png'
+import humancrouchwalknortheast from '../../assets/entities/player/animations/human_crouch_walk_northeast.png'
+import humancrouchrunnortheast from '../../assets/entities/player/animations/human_crouch_run_northeast.png'
+import humancrouchidlesoutheast from '../../assets/entities/player/animations/human_crouch_idle_southeast.png'
+import humancrouchwalksoutheast from '../../assets/entities/player/animations/human_crouch_walk_southeast.png'
+import humancrouchrunsoutheast from '../../assets/entities/player/animations/human_crouch_run_southeast.png'
+import humancrouchidlenorth from '../../assets/entities/player/animations/human_crouch_idle_north.png'
+import humancrouchwalknorth from '../../assets/entities/player/animations/human_crouch_walk_north.png'
+import humancrouchrunnorth from '../../assets/entities/player/animations/human_crouch_run_north.png'
+import humancrouchidlesouth from '../../assets/entities/player/animations/human_crouch_idle_south.png'
+import humancrouchwalksouth from '../../assets/entities/player/animations/human_crouch_walk_south.png'
+import humancrouchrunsouth from '../../assets/entities/player/animations/human_crouch_run_south.png'
 import runsoutheast from '../../assets/entities/player/animations/human_run_southeast.png'
 import runsouth from '../../assets/entities/player/animations/human_run_south.png'
 import runnortheast from '../../assets/entities/player/animations/human_run_northeast.png'
@@ -19,6 +39,10 @@ import humanCrouchIdle from '../../assets/entities/player/animations/human_crouc
 import humanCrouchRun from '../../assets/entities/player/animations/human_crouch_run_east.png'
 import humanSitTransition from '../../assets/entities/player/animations/human_sit_transition_east.png'
 import humanSit from '../../assets/entities/player/animations/human_sit_east.png'
+import jumpNorth from '../../assets/entities/player/animations/human_jump_north.png'
+import jumpSouth from '../../assets/entities/player/animations/human_jump_south.png'
+import jumpNortheast from '../../assets/entities/player/animations/human_jump_northeast.png'
+import jumpSoutheast from '../../assets/entities/player/animations/human_jump_southeast.png'
 import humanJump from '../../assets/entities/player/animations/human_jump_east.png'
 import playerBase from '../../assets/entities/player/player_base.png'
 import playerMounted from '../../assets/entities/player/player_mounted.png'
@@ -49,6 +73,10 @@ export class WorldScene extends Phaser.Scene {
   private facingLeft = false
   private facingDirection: 'east' | 'north' | 'northeast' | 'south' | 'southeast' = 'east'
   private directionFlip = false
+  private pendingCardinal = 0
+  private pendingCardinalMs = 0
+  private seatDirection: typeof this.facingDirection = 'east'
+  private seatFlip = false
   private isMounted = false
   private isCrouched = false
   private isSeated = false
@@ -90,6 +118,18 @@ export class WorldScene extends Phaser.Scene {
   }
 
   preload() {
+    this.load.image('human-crouch-idle-northeast', humancrouchidlenortheast)
+    this.load.image('human-crouch-walk-northeast', humancrouchwalknortheast)
+    this.load.image('human-crouch-run-northeast', humancrouchrunnortheast)
+    this.load.image('human-crouch-idle-southeast', humancrouchidlesoutheast)
+    this.load.image('human-crouch-walk-southeast', humancrouchwalksoutheast)
+    this.load.image('human-crouch-run-southeast', humancrouchrunsoutheast)
+    this.load.image('human-crouch-idle-north', humancrouchidlenorth)
+    this.load.image('human-crouch-walk-north', humancrouchwalknorth)
+    this.load.image('human-crouch-run-north', humancrouchrunnorth)
+    this.load.image('human-crouch-idle-south', humancrouchidlesouth)
+    this.load.image('human-crouch-walk-south', humancrouchwalksouth)
+    this.load.image('human-crouch-run-south', humancrouchrunsouth)
     this.load.image('human-run-southeast', runsoutheast)
     this.load.image('human-run-south', runsouth)
     this.load.image('human-run-northeast', runnortheast)
@@ -108,9 +148,21 @@ export class WorldScene extends Phaser.Scene {
     this.load.image('human-crouch-walk', humanCrouchWalk)
     this.load.image('human-crouch-idle', humanCrouchIdle)
     this.load.image('human-crouch-run', humanCrouchRun)
+    this.load.image('human-sit-northeast', seatsitnortheast)
+    this.load.image('human-sit-transition-northeast', seatsittransitionnortheast)
+    this.load.image('human-sit-southeast', seatsitsoutheast)
+    this.load.image('human-sit-transition-southeast', seatsittransitionsoutheast)
+    this.load.image('human-sit-north', seatsitnorth)
+    this.load.image('human-sit-transition-north', seatsittransitionnorth)
+    this.load.image('human-sit-south', seatsitsouth)
+    this.load.image('human-sit-transition-south', seatsittransitionsouth)
     this.load.image('human-sit', humanSit)
     this.load.image('human-sit-transition', humanSitTransition)
     this.load.image('human-jump', humanJump)
+    this.load.image('human-jump-north', jumpNorth)
+    this.load.image('human-jump-south', jumpSouth)
+    this.load.image('human-jump-northeast', jumpNortheast)
+    this.load.image('human-jump-southeast', jumpSoutheast)
     this.load.image('player-base-source', playerBase)
     this.load.image('player-mounted-source', playerMounted)
     this.load.image('horse-mount-source', horseMount)
@@ -163,6 +215,10 @@ export class WorldScene extends Phaser.Scene {
     this.facingLeft = false
     this.facingDirection = 'east'
     this.directionFlip = false
+    this.pendingCardinal = 0
+    this.pendingCardinalMs = 0
+    this.seatDirection = 'east'
+    this.seatFlip = false
     this.jumpMs = -1
     this.previousSpeed = 0
     this.previousDX = 0
@@ -747,6 +803,9 @@ export class WorldScene extends Phaser.Scene {
       if (this.stamina <= 0) this.exhausted = true
       this.jumpMs = 0
       this.vault = this.planVault(running)
+      const jumpInput = this.readDirectionInput()
+      if (this.vault) this.setFacingFromVector(this.vault.dx, this.vault.dy)
+      else if (jumpInput.x || jumpInput.y) this.setFacingFromVector(jumpInput.x, jumpInput.y)
       this.clearDestination()
     }
     if (this.seatTransition) {
@@ -770,6 +829,9 @@ export class WorldScene extends Phaser.Scene {
       } else if (this.seatPhase === 0 && this.seatTransition === 'up') {
         this.isSeated = false
         this.seatTransition = undefined
+        this.facingDirection = this.seatDirection
+        this.directionFlip = this.seatFlip
+        this.facingLeft = this.seatFlip
         this.showHumanFrame('idle', 0)
       }
       return
@@ -791,13 +853,17 @@ export class WorldScene extends Phaser.Scene {
       this.previousDX = dx
       this.previousDY = dy
     }
-    if (Math.abs(dx) > 0.01) this.facingLeft = dx < 0
-    if (distance > 0.01) {
-      // Direções relativas à tela, usando o deslocamento após colisões.
-      const octant = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8
-      const directions = ['east', 'southeast', 'south', 'southeast', 'east', 'northeast', 'north', 'northeast'] as const
-      this.facingDirection = directions[octant]
-      this.directionFlip = octant === 3 || octant === 4 || octant === 5
+    // Durante comandos manuais, a orientação vem do teclado, não de um
+    // eventual desvio causado pela colisão. O mouse mantém o vetor real.
+    const inputDirection = this.readDirectionInput()
+    if (!this.isSeated && !this.seatTransition && this.jumpMs < 0) {
+      if (inputDirection.x || inputDirection.y) {
+        this.updateKeyboardFacing(inputDirection.x, inputDirection.y, elapsed)
+      } else {
+        this.pendingCardinal = 0
+        this.pendingCardinalMs = 0
+        if (distance > 0.01) this.setFacingFromVector(dx, dy)
+      }
     }
     this.updateStamina(distance, delta)
     this.playerShadow.setPosition(this.player.x, this.player.y)
@@ -879,25 +945,26 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private showHumanFrame(mode: string, frame: number, lift = 0) {
-    const directional = (mode === 'idle' || mode === 'walk' || mode === 'run') && this.facingDirection !== 'east'
-    const textureKey = directional ? `human-${mode}-${this.facingDirection}` : `human-${mode}`
+    const selectedMode = this.directionalMode(mode)
+    const textureKey = `human-${selectedMode}`
     this.player.setTexture(textureKey, `frame-${frame}`)
     // Calibração pela largura aproximada da cabeça, não pela altura da pose.
     // Mantém a referência em pé (40 px de arte * 0.36 = 14.4 px no mundo).
     // A flexão dos joelhos deve reduzir a altura, não o tamanho corporal.
     const headReference = 14.4
     const jumpHeadWidths = [40, 42, 38.5, 37, 39, 41, 41.5, 37]
-    const scale = mode === 'crouch-run' || mode === 'sit' || mode === 'sit-transition' ? headReference / 40
+    const scale = selectedMode.startsWith('crouch-') && selectedMode !== mode ? 0.36
+      : mode === 'crouch-run' || mode === 'sit' || mode === 'sit-transition' ? headReference / 40
       : mode === 'crouch-walk' ? headReference / 38.25
       : mode === 'crouch-idle' ? headReference / 44
       : mode === 'walk' ? 72 / 220
-      : mode === 'jump' ? headReference / (jumpHeadWidths[frame] ?? 40)
+      : mode === 'jump' ? (selectedMode !== mode ? 0.36 : headReference / (jumpHeadWidths[frame] ?? 40))
       : mode === 'idle' ? 72 / 200
       : mode === 'run' && (this.facingDirection === 'north' || this.facingDirection === 'south') ? 72 / 210
       : 64 / 200
     this.player.setScale(scale)
     this.player.setOrigin(0.5, (240 + lift / scale) / 256)
-    this.player.setFlipX(mode === 'idle' || mode === 'walk' || mode === 'run' ? this.directionFlip : this.facingLeft)
+    this.player.setFlipX(mode === 'sit' || mode === 'sit-transition' ? this.seatFlip : selectedMode !== mode || mode === 'jump' || mode === 'idle' || mode === 'walk' || mode === 'run' ? this.directionFlip : this.facingLeft)
   }
 
   private updateStamina(distance: number, delta: number) {
@@ -930,12 +997,18 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private directionalMode(mode: string): string {
+    if (mode === 'jump' && this.facingDirection !== 'east') return `jump-${this.facingDirection}`
+    if (mode === 'sit' || mode === 'sit-transition') return this.seatDirection === 'east' ? mode : `${mode}-${this.seatDirection}`
+    if (mode.startsWith('crouch-') && this.facingDirection !== 'east') return `${mode}-${this.facingDirection}`
     return (mode === 'idle' || mode === 'walk' || mode === 'run') && this.facingDirection !== 'east'
       ? `${mode}-${this.facingDirection}` : mode
   }
 
   private humanFrameCount(mode: string): number {
-    if (mode === 'sit') return 1
+    if (/^crouch-idle-(north|south|northeast|southeast)$/.test(mode)) return 1
+    if (/^crouch-(walk|run)-(northeast|southeast)$/.test(mode)) return 3
+    if (/^crouch-(walk|run)-(north|south)$/.test(mode)) return 4
+    if (mode === 'sit' || mode === 'sit-north' || mode === 'sit-south' || mode === 'sit-southeast' || mode === 'sit-northeast') return 1
     if (mode === 'walk-south' || mode === 'walk-southeast') return 6
     if (mode.startsWith('run-')) return 8
     if (mode === 'walk-north' || mode === 'walk-northeast') return 4
@@ -943,7 +1016,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private prepareHumanFrames() {
-    for (const mode of ['walk', 'run', 'idle', 'crouch-walk', 'crouch-idle', 'crouch-run', 'sit', 'sit-transition', 'jump', 'idle-north', 'idle-northeast', 'idle-south', 'idle-southeast', 'walk-north', 'walk-northeast', 'walk-south', 'walk-southeast', 'run-north', 'run-northeast', 'run-south', 'run-southeast']) {
+    for (const mode of ['walk', 'run', 'idle', 'crouch-walk', 'crouch-idle', 'crouch-run', 'sit', 'sit-transition', 'sit-transition-northeast', 'sit-northeast', 'sit-transition-southeast', 'sit-southeast', 'sit-transition-south', 'sit-south', 'sit-transition-north', 'sit-north', 'jump', 'jump-north', 'jump-south', 'jump-northeast', 'jump-southeast', 'idle-north', 'idle-northeast', 'idle-south', 'idle-southeast', 'walk-north', 'walk-northeast', 'walk-south', 'walk-southeast', 'run-north', 'run-northeast', 'run-south', 'run-southeast', 'crouch-idle-north', 'crouch-walk-north', 'crouch-run-north', 'crouch-idle-south', 'crouch-walk-south', 'crouch-run-south', 'crouch-idle-northeast', 'crouch-walk-northeast', 'crouch-run-northeast', 'crouch-idle-southeast', 'crouch-walk-southeast', 'crouch-run-southeast']) {
       const texture = this.textures.get(`human-${mode}`)
       const source = texture.getSourceImage()
       const count = this.humanFrameCount(mode)
@@ -958,6 +1031,44 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  private readDirectionInput(): { x: number; y: number } {
+    return {
+      x: Number(!!(this.cursors?.right.isDown || this.movementKeys?.D.isDown)) - Number(!!(this.cursors?.left.isDown || this.movementKeys?.A.isDown)),
+      y: Number(!!(this.cursors?.down.isDown || this.movementKeys?.S.isDown)) - Number(!!(this.cursors?.up.isDown || this.movementKeys?.W.isDown))
+    }
+  }
+
+  // Ao soltar uma diagonal, as duas teclas raramente chegam ao mesmo
+  // quadro. Filtra somente a passagem de diagonal para um dos seus eixos.
+  private updateKeyboardFacing(dx: number, dy: number, elapsed: number) {
+    const diagonal = this.facingDirection === 'northeast' || this.facingDirection === 'southeast'
+    const oldX = this.directionFlip ? -1 : 1
+    const oldY = this.facingDirection === 'northeast' ? -1 : 1
+    const cardinal = (dx === 0 || dy === 0) && (dx !== 0 || dy !== 0)
+    const sameAxis = (dx === oldX && dy === 0) || (dx === 0 && dy === oldY)
+    if (diagonal && cardinal && sameAxis) {
+      const key = dx !== 0 ? dx : dy * 2
+      if (this.pendingCardinal !== key) {
+        this.pendingCardinal = key
+        this.pendingCardinalMs = 0
+      }
+      this.pendingCardinalMs += elapsed
+      if (this.pendingCardinalMs < 110) return
+    }
+    this.pendingCardinal = 0
+    this.pendingCardinalMs = 0
+    this.setFacingFromVector(dx, dy)
+  }
+
+  private setFacingFromVector(dx: number, dy: number) {
+    if (Math.hypot(dx, dy) <= 0.01) return
+    if (Math.abs(dx) > 0.01) this.facingLeft = dx < 0
+    const octant = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8
+    const directions = ['east', 'southeast', 'south', 'southeast', 'east', 'northeast', 'north', 'northeast'] as const
+    this.facingDirection = directions[octant]
+    this.directionFlip = octant === 3 || octant === 4 || octant === 5
+  }
+
   private hasDirectionInput(): boolean {
     return !!(this.cursors?.left.isDown || this.cursors?.right.isDown || this.cursors?.up.isDown || this.cursors?.down.isDown || this.movementKeys?.W.isDown || this.movementKeys?.A.isDown || this.movementKeys?.S.isDown || this.movementKeys?.D.isDown)
   }
@@ -966,6 +1077,10 @@ export class WorldScene extends Phaser.Scene {
     if (this.seatTransition) { if (this.seatTransition === 'down') this.standFromSeat(); return }
     if (this.isSeated) { this.standFromSeat(); return }
     if (this.isMounted || this.jumpMs >= 0 || this.previousSpeed > 1) return
+    this.pendingCardinal = 0
+    this.pendingCardinalMs = 0
+    this.seatDirection = this.facingDirection
+    this.seatFlip = this.directionFlip
     this.clearDestination()
     this.isCrouched = false
     this.seatPhase = 0
