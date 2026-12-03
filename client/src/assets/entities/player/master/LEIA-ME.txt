@@ -1,0 +1,12 @@
+BLOODVELT - ETAPA 42A
+Modelo visual mestre de referencia
+
+Guardar em client/src/assets/entities/player/master/ (criar pasta master).
+Nao substituir os sprites de animations nem WorldScene.ts.
+O jogo permanece na etapa 41.
+
+A referencia principal e human_master_east.png, extraida do primeiro quadro do repouso aprovado. As outras vistas sao extraidas dos sprites de repouso existentes ou espelhadas. Nao foram redesenhadas; pequenas diferencas entre vistas ainda existem.
+
+Celulas 256 x 256, base de referencia (128,240), fundo RGBA.
+Preservar cabelo, rosto, camisa bege, colete e tiras marrons, calcas escuras, botas, bracadeiras e mochila.
+Na etapa 42B, criar e testar articulacoes, camadas e oclusao por direcao antes de integrar ao jogo.

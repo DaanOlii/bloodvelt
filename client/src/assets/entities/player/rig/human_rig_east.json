@@ -1,0 +1,114 @@
+{
+  "status": "experimental_cutout",
+  "source": "human_master_east.png",
+  "parts": {
+    "head": {
+      "file": "head.png",
+      "pivot": [
+        26,
+        44
+      ],
+      "source_bounds": [
+        108,
+        40,
+        160,
+        92
+      ]
+    },
+    "body": {
+      "file": "body.png",
+      "pivot": [
+        31,
+        67
+      ],
+      "source_bounds": [
+        101,
+        76,
+        159,
+        151
+      ]
+    },
+    "hip": {
+      "file": "hip.png",
+      "pivot": [
+        24,
+        13
+      ],
+      "source_bounds": [
+        108,
+        132,
+        158,
+        173
+      ]
+    },
+    "upper_arm": {
+      "file": "upper_arm.png",
+      "pivot": [
+        21,
+        12
+      ],
+      "source_bounds": [
+        92,
+        86,
+        129,
+        137
+      ]
+    },
+    "forearm": {
+      "file": "forearm.png",
+      "pivot": [
+        10,
+        7
+      ],
+      "source_bounds": [
+        98,
+        124,
+        127,
+        171
+      ]
+    },
+    "thigh": {
+      "file": "thigh.png",
+      "pivot": [
+        24,
+        8
+      ],
+      "source_bounds": [
+        105,
+        155,
+        144,
+        203
+      ]
+    },
+    "shin": {
+      "file": "shin.png",
+      "pivot": [
+        15,
+        4
+      ],
+      "source_bounds": [
+        104,
+        192,
+        134,
+        228
+      ]
+    },
+    "boot": {
+      "file": "boot.png",
+      "pivot": [
+        25,
+        7
+      ],
+      "source_bounds": [
+        94,
+        215,
+        149,
+        240
+      ]
+    }
+  },
+  "ground": [
+    128,
+    240
+  ]
+}

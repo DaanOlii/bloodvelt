@@ -1,3 +1,17 @@
+import v2runsouth from '../../assets/entities/player/base_v2/human_v2_run_south.png'
+import v2runnorth from '../../assets/entities/player/base_v2/human_v2_run_north.png'
+import v2walksouth from '../../assets/entities/player/base_v2/human_v2_walk_south.png'
+import v2walknorth from '../../assets/entities/player/base_v2/human_v2_walk_north.png'
+import v2east from '../../assets/entities/player/base_v2/human_master_east.png'
+import v2west from '../../assets/entities/player/base_v2/human_master_west.png'
+import v2north from '../../assets/entities/player/base_v2/human_master_north.png'
+import v2south from '../../assets/entities/player/base_v2/human_master_south.png'
+import v2northeast from '../../assets/entities/player/base_v2/human_master_northeast.png'
+import v2northwest from '../../assets/entities/player/base_v2/human_master_northwest.png'
+import v2southeast from '../../assets/entities/player/base_v2/human_master_southeast.png'
+import v2southwest from '../../assets/entities/player/base_v2/human_master_southwest.png'
+import v2walk from '../../assets/entities/player/base_v2/human_v2_walk_east.png'
+import v2run from '../../assets/entities/player/base_v2/human_v2_run_east.png'
 import seatsittransitionnortheast from '../../assets/entities/player/animations/human_sit_transition_northeast.png'
 import seatsitnortheast from '../../assets/entities/player/animations/human_sit_northeast.png'
 import seatsittransitionsoutheast from '../../assets/entities/player/animations/human_sit_transition_southeast.png'
@@ -60,6 +74,9 @@ type WorldSector = {
 
 export class WorldScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Image
+  private readonly humanV2Scale = 0.48
+  private previewV2 = true
+  private previewV2Key?: Phaser.Input.Keyboard.Key
   private walkDistance = 0
   private walkIdleMs = 0
   private jumpMs = -1
@@ -79,6 +96,8 @@ export class WorldScene extends Phaser.Scene {
   private seatFlip = false
   private isMounted = false
   private isCrouched = false
+  private crouchPhase = 0
+  private crouchTransition: 'down' | 'up' | undefined
   private isSeated = false
   private seatPhase = 0
   private seatTransition: 'down' | 'up' | undefined
@@ -118,6 +137,21 @@ export class WorldScene extends Phaser.Scene {
   }
 
   preload() {
+    this.load.image('v2-idle-east', v2east)
+    this.load.image('v2-idle-west', v2west)
+    this.load.image('v2-idle-north', v2north)
+    this.load.image('v2-idle-south', v2south)
+    this.load.image('v2-idle-northeast', v2northeast)
+    this.load.image('v2-idle-northwest', v2northwest)
+    this.load.image('v2-idle-southeast', v2southeast)
+    this.load.image('v2-idle-southwest', v2southwest)
+    this.load.image('v2-walk', v2walk)
+    this.load.image('v2-walk-south', v2walksouth)
+    this.load.image('v2-walk-north', v2walknorth)
+    this.load.image('v2-run', v2run)
+    this.load.image('v2-run-south', v2runsouth)
+    this.load.image('v2-run-north', v2runnorth)
+
     this.load.image('human-crouch-idle-northeast', humancrouchidlenortheast)
     this.load.image('human-crouch-walk-northeast', humancrouchwalknortheast)
     this.load.image('human-crouch-run-northeast', humancrouchrunnortheast)
@@ -203,6 +237,8 @@ export class WorldScene extends Phaser.Scene {
     this.minimapZoom = 25
     this.isMounted = false
     this.isCrouched = false
+    this.crouchPhase = 0
+    this.crouchTransition = undefined
     this.isSeated = false
     this.seatPhase = 0
     this.seatTransition = undefined
@@ -226,6 +262,17 @@ export class WorldScene extends Phaser.Scene {
     this.vault = undefined
     this.animationMode = ''
     this.prepareHumanFrames()
+    for (const mode of ['walk', 'run', 'walk-north', 'walk-south', 'run-north', 'run-south']) {
+      const texture = this.textures.get(`v2-${mode}`)
+      texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+      for (let i = 0; i < 8; i++) {
+        const name = `frame-${i}`
+        if (!texture.has(name)) texture.add(name, 0, (i % 4) * 256, Math.floor(i / 4) * 256, 256, 256)
+      }
+    }
+    for (const direction of ['east', 'west', 'north', 'south', 'northeast', 'northwest', 'southeast', 'southwest']) {
+      this.textures.get(`v2-idle-${direction}`).setFilter(Phaser.Textures.FilterMode.LINEAR)
+    }
     this.mountKey = undefined
     this.prepareActorTexture('player-base-source', 'player-base')
     this.prepareActorTexture('player-mounted-source', 'player-mounted')
@@ -382,6 +429,7 @@ export class WorldScene extends Phaser.Scene {
       this.crouchKey = this.input.keyboard.addKey('C')
       this.jumpKey = this.input.keyboard.addKey('SPACE')
       this.sitKey = this.input.keyboard.addKey('X')
+      this.previewV2Key = this.input.keyboard.addKey('F8')
     }
 
     // Câmera principal
@@ -788,10 +836,28 @@ export class WorldScene extends Phaser.Scene {
 
   update(_time: number, delta: number) {
     if (!this.player) return
+    if (this.previewV2Key && Phaser.Input.Keyboard.JustDown(this.previewV2Key)) this.previewV2 = !this.previewV2
     const x = this.player.x
     const y = this.player.y
     const elapsed = Math.max(0, Math.min(delta, 50))
     const spacePressed = this.jumpKey && Phaser.Input.Keyboard.JustDown(this.jumpKey)
+    if (this.crouchTransition) {
+      // Não acumula comandos de postura durante a transição.
+      if (this.crouchKey) Phaser.Input.Keyboard.JustDown(this.crouchKey)
+      if (this.sitKey) Phaser.Input.Keyboard.JustDown(this.sitKey)
+      if (this.mountKey) Phaser.Input.Keyboard.JustDown(this.mountKey)
+      this.crouchPhase = Phaser.Math.Clamp(this.crouchPhase + (this.crouchTransition === 'down' ? elapsed / 400 : -elapsed / 350), 0, 1)
+      this.showCrouchTransition()
+      if (this.crouchPhase === 1 && this.crouchTransition === 'down') {
+        this.isCrouched = true
+        this.crouchTransition = undefined
+      } else if (this.crouchPhase === 0 && this.crouchTransition === 'up') {
+        this.isCrouched = false
+        this.crouchTransition = undefined
+      }
+      this.updateStamina(0, elapsed)
+      return
+    }
     if (spacePressed && (this.isSeated || this.seatTransition)) {
       this.standFromSeat()
     } else if (spacePressed &&
@@ -844,7 +910,7 @@ export class WorldScene extends Phaser.Scene {
     } else {
       this.updateMovement(delta)
     }
-    if (this.seatTransition) { this.drawStamina(); return }
+    if (this.seatTransition || this.crouchTransition) { this.drawStamina(); return }
     const dx = this.player.x - x
     const dy = this.player.y - y
     const distance = Math.hypot(dx, dy)
@@ -906,7 +972,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.walkIdleMs >= 100 || (distance <= 0.01 && this.animationMode !== mode)) {
       this.showHumanFrame(this.isCrouched ? 'crouch-idle' : 'idle', 0)
     } else {
-      const count = this.humanFrameCount(this.directionalMode(mode))
+      const count = this.previewV2 && (mode === 'walk' || mode === 'run') && ['east', 'north', 'south'].includes(this.facingDirection) ? 8 : this.humanFrameCount(this.directionalMode(mode))
       this.showHumanFrame(mode, Math.floor(this.walkDistance / (cycle / count)) % count)
     }
   }
@@ -945,6 +1011,22 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private showHumanFrame(mode: string, frame: number, lift = 0) {
+    // Prévia gráfica: estados ainda não convertidos continuam com a arte v1.
+    if (this.previewV2 && mode === 'idle') {
+      const direction = this.directionFlip
+        ? this.facingDirection === 'east' ? 'west' : this.facingDirection === 'northeast' ? 'northwest' : this.facingDirection === 'southeast' ? 'southwest' : this.facingDirection
+        : this.facingDirection
+      this.player.setTexture(`v2-idle-${direction}`)
+      // Escala corporal única do modelo V2; preserva o apoio dos pés.
+      this.player.setScale(this.humanV2Scale).setOrigin(0.5, 240 / 256).setFlipX(false)
+      return
+    }
+    if (this.previewV2 && ['east', 'north', 'south'].includes(this.facingDirection) && (mode === 'walk' || mode === 'run')) {
+      const suffix = this.facingDirection === 'east' ? '' : `-${this.facingDirection}`
+      this.player.setTexture(`v2-${mode}${suffix}`, `frame-${frame % 8}`)
+      this.player.setScale(this.humanV2Scale).setOrigin(0.5, 240 / 256).setFlipX(this.directionFlip)
+      return
+    }
     const selectedMode = this.directionalMode(mode)
     const textureKey = `human-${selectedMode}`
     this.player.setTexture(textureKey, `frame-${frame}`)
@@ -992,7 +1074,7 @@ export class WorldScene extends Phaser.Scene {
     this.staminaHud.fillRect(x, y, width * this.stamina / 100, 8)
     this.staminaHud.lineStyle(1, 0x9a8766, 1)
     this.staminaHud.strokeRect(x, y, width, 8)
-    const posture = this.seatTransition ? (this.seatTransition === 'down' ? 'Sentando' : 'Levantando') : this.isMounted ? 'Montado' : this.isSeated ? 'Sentado' : this.isCrouched ? 'Agachado' : 'Em pé'
+    const posture = this.crouchTransition ? (this.crouchTransition === 'down' ? 'Agachando' : 'Levantando') : this.seatTransition ? (this.seatTransition === 'down' ? 'Sentando' : 'Levantando') : this.isMounted ? 'Montado' : this.isSeated ? 'Sentado' : this.isCrouched ? 'Agachado' : 'Em pé'
     this.staminaText.setText(`${posture} | Est. ${Math.floor(this.stamina)}/100`)
   }
 
@@ -1073,7 +1155,40 @@ export class WorldScene extends Phaser.Scene {
     return !!(this.cursors?.left.isDown || this.cursors?.right.isDown || this.cursors?.up.isDown || this.cursors?.down.isDown || this.movementKeys?.W.isDown || this.movementKeys?.A.isDown || this.movementKeys?.S.isDown || this.movementKeys?.D.isDown)
   }
 
+  private toggleCrouch() {
+    if (this.isMounted || this.jumpMs >= 0 || this.crouchTransition) return
+    if (this.isSeated || this.seatTransition) { this.standFromSeat(); return }
+    this.clearDestination()
+    this.pendingCardinal = 0
+    this.pendingCardinalMs = 0
+    this.previousSpeed = 0
+    this.previousDX = 0
+    this.previousDY = 0
+    this.movementMode = 'idle'
+    this.walkDistance = 0
+    this.walkIdleMs = 100
+    this.animationMode = ''
+    this.crouchPhase = this.isCrouched ? 1 : 0
+    this.crouchTransition = this.isCrouched ? 'up' : 'down'
+    this.showCrouchTransition()
+  }
+
+  private showCrouchTransition() {
+    const frame = Math.round(this.crouchPhase * 3)
+    if (frame === 0) { this.showHumanFrame('idle', 0); return }
+    if (frame === 3) { this.showHumanFrame('crouch-idle', 0); return }
+    // Reutiliza somente as duas poses iniciais de flexão da transição de sentar.
+    const suffix = this.facingDirection === 'east' ? '' : `-${this.facingDirection}`
+    const endScale = this.facingDirection === 'east' ? 14.4 / 44 : 0.36
+    const scale = 0.36 + (endScale - 0.36) * (frame / 3)
+    this.player.setTexture(`human-sit-transition${suffix}`, `frame-${frame}`)
+    this.player.setScale(scale)
+    this.player.setOrigin(0.5, 240 / 256)
+    this.player.setFlipX(this.directionFlip)
+  }
+
   private toggleSit() {
+    if (this.crouchTransition) return
     if (this.seatTransition) { if (this.seatTransition === 'down') this.standFromSeat(); return }
     if (this.isSeated) { this.standFromSeat(); return }
     if (this.isMounted || this.jumpMs >= 0 || this.previousSpeed > 1) return
@@ -1128,10 +1243,10 @@ export class WorldScene extends Phaser.Scene {
     }
     if (own) {
       add(this.isSeated ? 'Levantar' : 'Sentar', () => this.toggleSit(), !this.isMounted && this.jumpMs < 0 && (this.isSeated || this.previousSpeed <= 1))
-      add(this.isCrouched ? 'Levantar' : 'Agachar', () => { if (this.isSeated || this.seatTransition) { this.standFromSeat(); return }; this.isSeated = false; this.isCrouched = !this.isCrouched; this.clearDestination() }, !this.isMounted && this.jumpMs < 0)
+      add(this.isCrouched ? 'Levantar' : 'Agachar', () => this.toggleCrouch(), !this.isMounted && this.jumpMs < 0 && !this.crouchTransition)
       add(this.isMounted ? 'Desmontar' : 'Montar', () => {
         if (this.isSeated || this.seatTransition) { this.standFromSeat(); return }
-        if (this.jumpMs >= 0 || !this.canMoveTo(this.player.x, this.player.y, !this.isMounted)) return
+        if (this.crouchTransition || this.jumpMs >= 0 || !this.canMoveTo(this.player.x, this.player.y, !this.isMounted)) return
         this.isMounted = !this.isMounted; this.isSeated = false; this.isCrouched = false
         this.clearDestination(); this.applyPlayerAppearance()
       }, this.jumpMs < 0)
@@ -1158,10 +1273,8 @@ export class WorldScene extends Phaser.Scene {
     if (this.sitKey && Phaser.Input.Keyboard.JustDown(this.sitKey)) this.toggleSit()
     if (this.seatTransition) return
     if (this.crouchKey && Phaser.Input.Keyboard.JustDown(this.crouchKey) && !this.isMounted && this.jumpMs < 0) {
-      if (this.isSeated) { this.standFromSeat(); return }
-      this.isSeated = false
-      this.isCrouched = !this.isCrouched
-      this.clearDestination()
+      this.toggleCrouch()
+      return
     }
     if (this.mountKey && Phaser.Input.Keyboard.JustDown(this.mountKey) && this.jumpMs < 0) {
       if (this.isSeated) { this.standFromSeat(); return }

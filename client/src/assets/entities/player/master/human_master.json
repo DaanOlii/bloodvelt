@@ -1,0 +1,95 @@
+{
+  "model": "human_master_v1",
+  "status": "reference_only",
+  "frame_width": 256,
+  "frame_height": 256,
+  "ground_anchor_px": [
+    128,
+    240
+  ],
+  "coordinate_system": "image pixels, origin top-left",
+  "canonical_direction": "east",
+  "directions": {
+    "east": {
+      "file": "human_master_east.png",
+      "alpha_bounds": [
+        92,
+        40,
+        164,
+        240
+      ],
+      "mirrored_from": null
+    },
+    "north": {
+      "file": "human_master_north.png",
+      "alpha_bounds": [
+        88,
+        40,
+        170,
+        240
+      ],
+      "mirrored_from": null
+    },
+    "northeast": {
+      "file": "human_master_northeast.png",
+      "alpha_bounds": [
+        96,
+        41,
+        160,
+        240
+      ],
+      "mirrored_from": null
+    },
+    "south": {
+      "file": "human_master_south.png",
+      "alpha_bounds": [
+        88,
+        41,
+        169,
+        240
+      ],
+      "mirrored_from": null
+    },
+    "southeast": {
+      "file": "human_master_southeast.png",
+      "alpha_bounds": [
+        93,
+        43,
+        161,
+        240
+      ],
+      "mirrored_from": null
+    },
+    "west": {
+      "file": "human_master_west.png",
+      "alpha_bounds": [
+        92,
+        40,
+        164,
+        240
+      ],
+      "mirrored_from": "east"
+    },
+    "northwest": {
+      "file": "human_master_northwest.png",
+      "alpha_bounds": [
+        96,
+        41,
+        160,
+        240
+      ],
+      "mirrored_from": "northeast"
+    },
+    "southwest": {
+      "file": "human_master_southwest.png",
+      "alpha_bounds": [
+        95,
+        43,
+        163,
+        240
+      ],
+      "mirrored_from": "southeast"
+    }
+  },
+  "rig_status": "not_created"
+}

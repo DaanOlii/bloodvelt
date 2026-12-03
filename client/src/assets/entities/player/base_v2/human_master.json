@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "groundAnchor": [
+    128,
+    240
+  ],
+  "directions": {
+    "south": "human_master_south.png",
+    "southeast": "human_master_southeast.png",
+    "east": "human_master_east.png",
+    "northeast": "human_master_northeast.png",
+    "north": "human_master_north.png",
+    "northwest": "human_master_northwest.png",
+    "west": "human_master_west.png",
+    "southwest": "human_master_southwest.png"
+  },
+  "status": "experimental_static_reference"
+}

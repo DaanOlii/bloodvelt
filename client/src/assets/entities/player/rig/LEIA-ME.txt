@@ -1,0 +1,1 @@
+Abra Teste-rig.html no Chrome. Não substitua WorldScene.ts. Os PNGs e JSON são recortes experimentais do modelo mestre lateral; não são camadas de roupa finais. Compare caminhada, corrida e repouso. Nenhum arquivo da etapa 41 é alterado.
