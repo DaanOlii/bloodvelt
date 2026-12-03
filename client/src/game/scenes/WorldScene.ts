@@ -1,4 +1,16 @@
+import runsoutheast from '../../assets/entities/player/animations/human_run_southeast.png'
+import runsouth from '../../assets/entities/player/animations/human_run_south.png'
+import runnortheast from '../../assets/entities/player/animations/human_run_northeast.png'
+import runnorth from '../../assets/entities/player/animations/human_run_north.png'
 import Phaser from 'phaser'
+import idlenorth from '../../assets/entities/player/animations/human_idle_north.png'
+import idlenortheast from '../../assets/entities/player/animations/human_idle_northeast.png'
+import idlesouth from '../../assets/entities/player/animations/human_idle_south.png'
+import idlesoutheast from '../../assets/entities/player/animations/human_idle_southeast.png'
+import walknorth from '../../assets/entities/player/animations/human_walk_north.png'
+import walknortheast from '../../assets/entities/player/animations/human_walk_northeast.png'
+import walksouth from '../../assets/entities/player/animations/human_walk_south.png'
+import walksoutheast from '../../assets/entities/player/animations/human_walk_southeast.png'
 import humanWalk from '../../assets/entities/player/animations/human_walk_east.png'
 import humanRun from '../../assets/entities/player/animations/human_run_east.png'
 import humanIdle from '../../assets/entities/player/animations/human_idle_east.png'
@@ -35,6 +47,8 @@ export class WorldScene extends Phaser.Scene {
   private playerShadow!: Phaser.GameObjects.Ellipse
   private animationMode = ''
   private facingLeft = false
+  private facingDirection: 'east' | 'north' | 'northeast' | 'south' | 'southeast' = 'east'
+  private directionFlip = false
   private isMounted = false
   private isCrouched = false
   private isSeated = false
@@ -76,6 +90,18 @@ export class WorldScene extends Phaser.Scene {
   }
 
   preload() {
+    this.load.image('human-run-southeast', runsoutheast)
+    this.load.image('human-run-south', runsouth)
+    this.load.image('human-run-northeast', runnortheast)
+    this.load.image('human-run-north', runnorth)
+    this.load.image('human-idle-north', idlenorth)
+    this.load.image('human-idle-northeast', idlenortheast)
+    this.load.image('human-idle-south', idlesouth)
+    this.load.image('human-idle-southeast', idlesoutheast)
+    this.load.image('human-walk-north', walknorth)
+    this.load.image('human-walk-northeast', walknortheast)
+    this.load.image('human-walk-south', walksouth)
+    this.load.image('human-walk-southeast', walksoutheast)
     this.load.image('human-walk', humanWalk)
     this.load.image('human-run', humanRun)
     this.load.image('human-idle', humanIdle)
@@ -135,6 +161,8 @@ export class WorldScene extends Phaser.Scene {
     this.walkDistance = 0
     this.walkIdleMs = 100
     this.facingLeft = false
+    this.facingDirection = 'east'
+    this.directionFlip = false
     this.jumpMs = -1
     this.previousSpeed = 0
     this.previousDX = 0
@@ -764,6 +792,13 @@ export class WorldScene extends Phaser.Scene {
       this.previousDY = dy
     }
     if (Math.abs(dx) > 0.01) this.facingLeft = dx < 0
+    if (distance > 0.01) {
+      // Direções relativas à tela, usando o deslocamento após colisões.
+      const octant = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8
+      const directions = ['east', 'southeast', 'south', 'southeast', 'east', 'northeast', 'north', 'northeast'] as const
+      this.facingDirection = directions[octant]
+      this.directionFlip = octant === 3 || octant === 4 || octant === 5
+    }
     this.updateStamina(distance, delta)
     this.playerShadow.setPosition(this.player.x, this.player.y)
     this.playerShadow.setScale(this.isMounted ? 1.7 : 1)
@@ -791,7 +826,7 @@ export class WorldScene extends Phaser.Scene {
       return
     }
     const mode = this.isCrouched ? (this.movementMode === 'crouch-run' ? 'crouch-run' : 'crouch-walk') : this.movementMode === 'run' ? 'run' : 'walk'
-    const cycle = mode === 'run' ? 86 : mode === 'crouch-run' ? 58 : mode === 'crouch-walk' ? 44 : 64
+    const cycle = mode === 'run' ? 86 : mode === 'crouch-run' ? 58 : mode === 'crouch-walk' ? 44 : 68
     if (distance > 0.01) {
       if (this.animationMode !== mode) {
         this.walkDistance = 0
@@ -805,7 +840,8 @@ export class WorldScene extends Phaser.Scene {
     if (this.walkIdleMs >= 100 || (distance <= 0.01 && this.animationMode !== mode)) {
       this.showHumanFrame(this.isCrouched ? 'crouch-idle' : 'idle', 0)
     } else {
-      this.showHumanFrame(mode, Math.floor(this.walkDistance / (cycle / 8)) % 8)
+      const count = this.humanFrameCount(this.directionalMode(mode))
+      this.showHumanFrame(mode, Math.floor(this.walkDistance / (cycle / count)) % count)
     }
   }
 
@@ -843,7 +879,9 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private showHumanFrame(mode: string, frame: number, lift = 0) {
-    this.player.setTexture(`human-${mode}`, `frame-${frame}`)
+    const directional = (mode === 'idle' || mode === 'walk' || mode === 'run') && this.facingDirection !== 'east'
+    const textureKey = directional ? `human-${mode}-${this.facingDirection}` : `human-${mode}`
+    this.player.setTexture(textureKey, `frame-${frame}`)
     // Calibração pela largura aproximada da cabeça, não pela altura da pose.
     // Mantém a referência em pé (40 px de arte * 0.36 = 14.4 px no mundo).
     // A flexão dos joelhos deve reduzir a altura, não o tamanho corporal.
@@ -855,10 +893,11 @@ export class WorldScene extends Phaser.Scene {
       : mode === 'walk' ? 72 / 220
       : mode === 'jump' ? headReference / (jumpHeadWidths[frame] ?? 40)
       : mode === 'idle' ? 72 / 200
+      : mode === 'run' && (this.facingDirection === 'north' || this.facingDirection === 'south') ? 72 / 210
       : 64 / 200
     this.player.setScale(scale)
     this.player.setOrigin(0.5, (240 + lift / scale) / 256)
-    this.player.setFlipX(this.facingLeft)
+    this.player.setFlipX(mode === 'idle' || mode === 'walk' || mode === 'run' ? this.directionFlip : this.facingLeft)
   }
 
   private updateStamina(distance: number, delta: number) {
@@ -890,11 +929,24 @@ export class WorldScene extends Phaser.Scene {
     this.staminaText.setText(`${posture} | Est. ${Math.floor(this.stamina)}/100`)
   }
 
+  private directionalMode(mode: string): string {
+    return (mode === 'idle' || mode === 'walk' || mode === 'run') && this.facingDirection !== 'east'
+      ? `${mode}-${this.facingDirection}` : mode
+  }
+
+  private humanFrameCount(mode: string): number {
+    if (mode === 'sit') return 1
+    if (mode === 'walk-south' || mode === 'walk-southeast') return 6
+    if (mode.startsWith('run-')) return 8
+    if (mode === 'walk-north' || mode === 'walk-northeast') return 4
+    return mode.endsWith('idle') || mode.startsWith('idle-') ? 4 : 8
+  }
+
   private prepareHumanFrames() {
-    for (const mode of ['walk', 'run', 'idle', 'crouch-walk', 'crouch-idle', 'crouch-run', 'sit', 'sit-transition', 'jump']) {
+    for (const mode of ['walk', 'run', 'idle', 'crouch-walk', 'crouch-idle', 'crouch-run', 'sit', 'sit-transition', 'jump', 'idle-north', 'idle-northeast', 'idle-south', 'idle-southeast', 'walk-north', 'walk-northeast', 'walk-south', 'walk-southeast', 'run-north', 'run-northeast', 'run-south', 'run-southeast']) {
       const texture = this.textures.get(`human-${mode}`)
       const source = texture.getSourceImage()
-      const count = mode === 'sit' ? 1 : mode.endsWith('idle') ? 4 : 8
+      const count = this.humanFrameCount(mode)
       if (source.width !== Math.min(count, 4) * 256 || source.height !== Math.ceil(count / 4) * 256) {
         throw new Error(`Spritesheet inválido: human-${mode}`)
       }
@@ -1047,7 +1099,7 @@ export class WorldScene extends Phaser.Scene {
     this.movementMode = this.isMounted ? 'mount' : this.isCrouched ? (isRunning ? 'crouch-run' : 'crouch') : isRunning ? 'run' : 'walk'
     const speed = this.isMounted
       ? (isRunning ? 220 : 160)
-      : this.isCrouched ? (isRunning ? 65 : 40) : (isRunning ? 120 : 80)
+      : this.isCrouched ? (isRunning ? 65 : 40) : (isRunning ? 120 : 72)
 
     const step =
       speed * Math.min(delta, 50) / 1000
