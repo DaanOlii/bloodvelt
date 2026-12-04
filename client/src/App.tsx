@@ -1,4 +1,4 @@
-
+import CreatorStudio from './components/CreatorStudio'
 import { useState } from 'react'
 import GameCanvas from './game/GameCanvas'
 import './App.css'
@@ -20,6 +20,7 @@ const menuItems = [
 
 function App() {
   const [activeMenu, setActiveMenu] = useState('Personagem')
+  const [creatorOpen, setCreatorOpen] = useState(false)
 
   return (
     <div className="game-shell">
@@ -34,6 +35,14 @@ function App() {
         <div className="server-status">
           <span className="status-dot" />
           Desenvolvimento local
+          {import.meta.env.DEV && (
+  <button
+    className="creator-toggle"
+    onClick={() => setCreatorOpen(!creatorOpen)}
+  >
+    Creator Studio
+  </button>
+)}
         </div>
       </header>
 
@@ -158,6 +167,12 @@ function App() {
           </section>
         </aside>
       </div>
+
+{import.meta.env.DEV && creatorOpen && (
+  <CreatorStudio
+    onClose={() => setCreatorOpen(false)}
+  />
+)}
 
       <footer className="game-footer">
         Bloodvelt — Protótipo de desenvolvimento

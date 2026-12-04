@@ -24,30 +24,30 @@
 - [x] Criação do repositório privado.
 - [x] Configuração do .gitignore.
 - [ ] Finalização da documentação inicial.
-- [ ] Primeiro commit e push.
+- [x] Primeiro commit e push.
 
 ## Etapa 02 — Estrutura inicial
 
-- [ ] Organização dos diretórios.
-- [ ] Configuração do React.
-- [ ] Configuração do TypeScript.
-- [ ] Configuração do Vite.
-- [ ] Instalação do Phaser.
-- [ ] Criação da interface principal.
+- [x] Organização dos diretórios.
+- [x] Configuração do React.
+- [x] Configuração do TypeScript.
+- [x] Configuração do Vite.
+- [x] Instalação do Phaser.
+- [x] Criação da interface principal.
 - [ ] Adaptação inicial para dispositivos móveis.
-- [ ] Teste de funcionamento no navegador.
+- [x] Teste de funcionamento no navegador.
 
 ## Etapa 03 — Motor gráfico e exploração
 
-- [ ] Primeiro mapa de testes.
-- [ ] Integração entre Tiled e Phaser.
-- [ ] Primeiro personagem controlável.
-- [ ] Movimentação por teclado.
+- [x] Primeiro mapa de testes.
+- [x] Integração entre Tiled e Phaser.
+- [x] Primeiro personagem controlável.
+- [x] Movimentação por teclado.
 - [ ] Movimentação por toque.
-- [ ] Sistema de colisões.
-- [ ] Câmera e minimapa.
+- [x] Sistema de colisões.
+- [x] Câmera e minimapa.
 - [ ] Transição entre mapas.
-- [ ] Primeiros NPCs.
+- [x] Primeiros NPCs.
 - [ ] Balões de diálogo.
 
 ## Etapa 04 — Servidor e multiplayer
@@ -219,3 +219,18 @@ técnica comprovada ou conclusão dos requisitos atuais.
 
 Este roteiro poderá ser ajustado conforme os testes,
 sem abandonar os objetivos principais do projeto.
+
+## Atualização de execução — 04/12/2026
+
+As etapas 48 e 49 são marcos incrementais do protótipo, dentro das macroetapas acima, não novas macroetapas de lançamento.
+
+- [x] 48 — Substituição dos 45 sprites e calibração visual aprovada.
+- [x] 49.1–49.3 — Creator Studio integrado, duas abas e criação/remoção de NPCs.
+- [x] 49.4 — Seleção, arraste, rotação, remoção e sincronização da lista (validação relatada pelo proprietário).
+- [ ] 49.5 — Persistência dos NPCs (próxima proposta, sujeita a autorização).
+- [ ] 49.6 — Modelos adicionais de personagens.
+- [ ] Criador de personagens integrado, reservado para etapa futura.
+- [ ] Integrar estamina Phaser ao HUD React.
+- [ ] Otimização de chunks e avaliação de desempenho.
+
+Na macroetapa 03, os primeiros NPCs existem como objetos estáticos de teste; diálogos e interação de gameplay ainda não existem.

@@ -1,0 +1,201 @@
+.creator-toggle {
+  padding: 8px 14px;
+  background: #302b22;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--gold);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.creator-toggle:hover {
+  background: #40372a;
+  border-color: var(--gold);
+}
+
+.creator-studio {
+  position: fixed;
+  top: 76px;
+  right: 12px;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 90px);
+  display: flex;
+  flex-direction: column;
+  background: #1b1c19;
+  border: 1px solid #756344;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px #0009;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.creator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: linear-gradient(#302b22, #20211b);
+  border-bottom: 1px solid var(--border);
+}
+
+.creator-header h2 {
+  margin: 0 0 5px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.creator-header small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.creator-close {
+  background: transparent;
+  border: none;
+  color: var(--gold);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.creator-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #151613;
+}
+
+.creator-tabs button {
+  padding: 13px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.creator-tabs button.active {
+  background: #302b22;
+  border-bottom-color: var(--gold);
+  color: var(--gold);
+}
+
+.creator-content {
+  padding: 16px;
+  min-height: 340px;
+  overflow-y: auto;
+}
+
+.creator-content p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.creator-npc label {
+  display: block;
+  margin: 12px 0 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.creator-npc select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  background: #141511;
+  border: 1px solid var(--border);
+  color: var(--gold);
+}
+
+.creator-action,
+.creator-remove {
+  width: 100%;
+  padding: 11px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #393326;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.creator-remove {
+  background: #362421;
+  color: #c58c85;
+}
+
+.creator-studio button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.creator-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 22px 0;
+}
+
+.creator-empty {
+  padding: 25px 10px;
+  border: 1px dashed var(--border);
+  background: #151613;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.creator-footer {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.creator-npc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.creator-npc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #151613;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.creator-npc-item:hover,
+.creator-npc-item.active {
+  background: #302b22;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.creator-npc-item small {
+  font-size: 10px;
+}
+
+.creator-message {
+  margin: 12px 0 0;
+  color: var(--gold);
+}
+
+.creator-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  background: #151613;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}

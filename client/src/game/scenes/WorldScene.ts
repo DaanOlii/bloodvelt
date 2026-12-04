@@ -74,8 +74,17 @@ type WorldSector = {
 
 export class WorldScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Image
+  private npcs = new Map<number, Phaser.GameObjects.Image>()
+  private nextNpcId = 1
+  private npcEditorEnabled = false
+private selectedNpcId: number | null = null
+private draggingNpc = false
+private npcDragOffset = new Phaser.Math.Vector2()
+private npcDirections = new Map<number, number>()
+private npcSelection?: Phaser.GameObjects.Ellipse
+private npcWheelTime = -Infinity
   private readonly humanV2Scale = 0.48
-  private previewV2 = true
+  private previewV2 = false
   private previewV2Key?: Phaser.Input.Keyboard.Key
   private walkDistance = 0
   private walkIdleMs = 0
@@ -704,6 +713,28 @@ export class WorldScene extends Phaser.Scene {
         pointer.y
       )
 
+      if (this.npcEditorEnabled) {
+  const npcId = this.findNpcAt(point.x, point.y)
+
+  if (npcId !== null) {
+    this.selectNpc(npcId)
+
+    const npc = this.npcs.get(npcId)!
+
+    this.npcDragOffset.set(
+      npc.x - point.x,
+      npc.y - point.y
+    )
+
+    this.draggingNpc = true
+    this.clearDestination()
+
+    return
+  }
+
+  this.selectNpc(null)
+}
+
       if (!this.canMoveTo(point.x, point.y)) {
         this.clearDestination()
         return
@@ -724,9 +755,54 @@ export class WorldScene extends Phaser.Scene {
       this.destinationMarker.setVisible(true)
     }
 
+    const handleNpcDrag = (
+  pointer: Phaser.Input.Pointer
+) => {
+  if (!pointer.isDown) {
+    this.draggingNpc = false
+    return
+  }
+
+  if (
+    !this.npcEditorEnabled ||
+    !this.draggingNpc ||
+    this.selectedNpcId === null ||
+    overMinimap(pointer)
+  ) return
+
+  const npc = this.npcs.get(this.selectedNpcId)
+
+  if (!npc) return
+
+  const point = main.getWorldPoint(pointer.x, pointer.y)
+
+  const x = point.x + this.npcDragOffset.x
+  const y = point.y + this.npcDragOffset.y
+
+  if (!this.canMoveTo(x, y, false)) return
+
+  npc.setPosition(x, y)
+  npc.setDepth(this.actorDepth(y))
+
+  this.npcSelection?.setPosition(x, y)
+  this.npcSelection?.setDepth(
+    this.actorDepth(y) - 0.0000001
+  )
+}
+
+const stopNpcDrag = () => {
+  this.draggingNpc = false
+}
+
+this.input.on('pointermove', handleNpcDrag)
+this.input.on('pointerup', stopNpcDrag)
+this.input.on('pointerupoutside', stopNpcDrag)
+
+
     // Zoom independente por scroll
     const handleWheel = (
       pointer: Phaser.Input.Pointer,
+        
       _objects: Phaser.GameObjects.GameObject[],
       _deltaX: number,
       deltaY: number
@@ -742,6 +818,21 @@ export class WorldScene extends Phaser.Scene {
 
         return
       }
+
+if (
+  this.npcEditorEnabled &&
+  this.selectedNpcId !== null
+) {
+  const now = performance.now()
+
+  if (now - this.npcWheelTime >= 100) {
+    this.rotateSelectedNpc(deltaY < 0 ? 1 : -1)
+    this.npcWheelTime = now
+  }
+
+  return
+}
+
 
       const factor =
         deltaY < 0 ? 1.1 : 1 / 1.1
@@ -807,9 +898,44 @@ export class WorldScene extends Phaser.Scene {
     )
 
     // Limpeza dos eventos
-    const escapeMenu = (event: KeyboardEvent) => { if (event.key === 'Escape') this.closeContextMenu() }
+    const escapeMenu = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    this.closeContextMenu()
+
+    if (this.npcEditorEnabled) {
+      this.selectNpc(null)
+    }
+  }
+
+  if (
+    event.target instanceof HTMLInputElement ||
+    event.target instanceof HTMLTextAreaElement ||
+    event.target instanceof HTMLSelectElement
+  ) return
+
+  if (
+    event.key === 'Delete' &&
+    this.npcEditorEnabled &&
+    this.selectedNpcId !== null
+  ) {
+    event.preventDefault()
+    this.removeNpc(this.selectedNpcId)
+  }
+}
+
     window.addEventListener('keydown', escapeMenu)
     this.events.once('shutdown', () => {
+      this.input.off('pointermove', handleNpcDrag)
+this.input.off('pointerup', stopNpcDrag)
+this.input.off('pointerupoutside', stopNpcDrag)
+
+this.npcs.clear()
+this.npcDirections.clear()
+this.nextNpcId = 1
+this.npcSelection = undefined
+this.selectedNpcId = null
+this.draggingNpc = false
+this.npcEditorEnabled = false
       this.closeContextMenu()
       window.removeEventListener('keydown', escapeMenu)
       this.input.off(
@@ -1033,18 +1159,24 @@ export class WorldScene extends Phaser.Scene {
     // Calibração pela largura aproximada da cabeça, não pela altura da pose.
     // Mantém a referência em pé (40 px de arte * 0.36 = 14.4 px no mundo).
     // A flexão dos joelhos deve reduzir a altura, não o tamanho corporal.
-    const headReference = 14.4
-    const jumpHeadWidths = [40, 42, 38.5, 37, 39, 41, 41.5, 37]
-    const scale = selectedMode.startsWith('crouch-') && selectedMode !== mode ? 0.36
-      : mode === 'crouch-run' || mode === 'sit' || mode === 'sit-transition' ? headReference / 40
-      : mode === 'crouch-walk' ? headReference / 38.25
-      : mode === 'crouch-idle' ? headReference / 44
-      : mode === 'walk' ? 72 / 220
-      : mode === 'jump' ? (selectedMode !== mode ? 0.36 : headReference / (jumpHeadWidths[frame] ?? 40))
-      : mode === 'idle' ? 72 / 200
-      : mode === 'run' && (this.facingDirection === 'north' || this.facingDirection === 'south') ? 72 / 210
-      : 64 / 200
-    this.player.setScale(scale)
+    const scale = mode === 'idle' ? 0.40
+  : mode === 'run' ? 0.40
+  : mode === 'walk' ? 0.39
+  : mode === 'crouch-idle' ? 0.40
+  : mode === 'crouch-walk' ? 0.40
+  : mode === 'crouch-run' ? 0.40
+  : mode === 'jump' ? 0.40
+  : mode === 'sit' ? 0.40
+  : mode === 'sit-transition' ? 0.40
+  : 72 / 220
+  const idleDiagonal = mode === 'idle' && this.facingDirection === 'northeast'
+
+this.player.setScale(
+  idleDiagonal ? scale * 1.40 : scale,
+  idleDiagonal ? scale * 1.25
+    : mode === 'idle' ? scale * 1.11
+    : scale
+)
     this.player.setOrigin(0.5, (240 + lift / scale) / 256)
     this.player.setFlipX(mode === 'sit' || mode === 'sit-transition' ? this.seatFlip : selectedMode !== mode || mode === 'jump' || mode === 'idle' || mode === 'walk' || mode === 'run' ? this.directionFlip : this.facingLeft)
   }
@@ -1431,6 +1563,166 @@ export class WorldScene extends Phaser.Scene {
     texture.refresh()
     texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
   }
+
+public setNpcEditorEnabled(enabled: boolean) {
+  this.npcEditorEnabled = enabled
+
+  if (!enabled) {
+    this.selectNpc(null)
+  }
+
+  this.publishNpcState()
+}
+
+public publishNpcState() {
+  window.dispatchEvent(
+    new CustomEvent('bloodvelt:npc-state', {
+      detail: {
+        ids: Array.from(this.npcs.keys()),
+        selectedId: this.selectedNpcId,
+      },
+    })
+  )
+}
+
+public selectNpc(id: number | null) {
+  this.draggingNpc = false
+
+  const npc = id === null ? undefined : this.npcs.get(id)
+
+  this.selectedNpcId = npc ? id : null
+
+  if (this.npcSelection) {
+    this.npcSelection.destroy()
+    this.npcSelection = undefined
+  }
+
+  if (npc && this.npcEditorEnabled) {
+    this.npcSelection = this.add.ellipse(
+      npc.x,
+      npc.y,
+      36,
+      16,
+      0xc2a779,
+      0.15
+    )
+
+    this.npcSelection.setStrokeStyle(2, 0xe1c58b)
+    this.npcSelection.setDepth(this.actorDepth(npc.y) - 0.0000001)
+
+    this.minimap.ignore(this.npcSelection)
+    this.hudCamera.ignore(this.npcSelection)
+  }
+
+  this.publishNpcState()
+}
+
+private findNpcAt(x: number, y: number): number | null {
+  const candidates = Array.from(this.npcs.entries())
+    .sort((a, b) => b[1].depth - a[1].depth)
+
+  for (const [id, npc] of candidates) {
+    if (npc.getBounds().contains(x, y)) {
+      return id
+    }
+  }
+
+  return null
+}
+
+private rotateSelectedNpc(step: number) {
+  if (this.selectedNpcId === null) return
+
+  const npc = this.npcs.get(this.selectedNpcId)
+
+  if (!npc) return
+
+  const direction = (
+    (this.npcDirections.get(this.selectedNpcId) ?? 0)
+    + step + 8
+  ) % 8
+
+  const directions = [
+    'east',
+    'southeast',
+    'south',
+    'southeast',
+    'east',
+    'northeast',
+    'north',
+    'northeast',
+  ]
+
+  const facing = directions[direction]
+
+  const texture = facing === 'east'
+    ? 'human-idle'
+    : `human-idle-${facing}`
+
+  npc.setTexture(texture, 'frame-0')
+  npc.setFlipX([3, 4, 5].includes(direction))
+
+  const diagonal = facing === 'northeast'
+
+  npc.setScale(
+    diagonal ? 0.520 : 0.400,
+    diagonal ? 0.488 : 0.444
+  )
+
+  npc.setOrigin(0.5, 240 / 256)
+
+  this.npcDirections.set(this.selectedNpcId, direction)
+}
+
+
+  public addNpc(x: number, y: number): number | null {
+  if (!this.player || !this.canMoveTo(x, y, false)) {
+    return null
+  }
+
+  const id = this.nextNpcId++
+
+  const npc = this.add.image(
+    x,
+    y,
+    'human-idle',
+    'frame-0'
+  )
+
+  npc.setScale(0.40, 0.444)
+  npc.setOrigin(0.5, 240 / 256)
+  npc.setDepth(this.actorDepth(y))
+
+  this.minimap.ignore(npc)
+  this.hudCamera.ignore(npc)
+
+  this.npcs.set(id, npc)
+  this.npcDirections.set(id, 0)
+
+  this.selectNpc(id)
+
+  return id
+}
+
+public removeNpc(id: number): boolean {
+  const npc = this.npcs.get(id)
+
+  if (!npc) return false
+
+  npc.destroy()
+
+  this.npcs.delete(id)
+  this.npcDirections.delete(id)
+
+  if (this.selectedNpcId === id) {
+    this.selectNpc(null)
+  } else {
+    this.publishNpcState()
+  }
+
+  return true
+}
+
 
   private applyPlayerAppearance() {
     this.player.setTexture(this.isMounted ? 'player-mounted' : 'player-base')

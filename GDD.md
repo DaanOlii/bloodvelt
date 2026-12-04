@@ -240,3 +240,11 @@ O ROADMAP.md é a referência para a ordem de implementação. README.md apresen
 Primeiro marco: estrutura React/TypeScript/Vite, interface principal e Phaser; primeiro mapa com personagem, movimentação, colisões e câmera; teste multiplayer cedo com dois clientes; combate autoritativo básico; testes progressivos de capacidade. Expandir sistemas e acabamento conforme a ordem do ROADMAP. Não confundir o protótipo inicial com o escopo completo de lançamento.
 
 **Fim da consolidação documental v0.2.**
+
+## Adendo de design aprovado — 04/12/2026 (etapas 48–49)
+
+O texto v0.2 acima é a base histórica de 30/11/2026, preservada; este adendo atualiza somente a direção artística e o padrão de porte aprovados nesta sessão, sem alterar regras de jogo anteriores.
+
+O novo aventureiro humano sem mochila, de cabelo escuro, roupa verde-azulada e botas marrons, é a referência visual vigente. Estilo 2D de fantasia medieval estilizada, jovem adulto, membros proporcionais e alongados; rejeitar chibi, realismo e semirrealismo. Os 45 PNGs de `client/src/assets/entities/player/animations/` foram substituídos e a calibração foi aprovada pelo proprietário em jogo. Cinco direções-base (E, NE, N, S, SE), com três espelhamentos, nove ações, células de 256 × 256 e ancoragem de pés em 240/256. Preservar os nomes, contagens de quadros e transparência. A mochila fica reservada como equipamento independente. Não há comprovação de produção nativa HD deste conjunto.
+
+O porte do novo aventureiro é a referência dos personagens humanos e NPCs comuns. Variações corporais intencionais e escalas próprias de criaturas e chefes são permitidas. A calibração técnica consta em ART_DIRECTION.md. O editor interno de NPCs é ferramenta de desenvolvimento, não funcionalidade de jogador. Ver CONTINUITY.md para estado implementado.

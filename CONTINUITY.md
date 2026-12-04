@@ -2,7 +2,19 @@
 
 > Registro inicial de 03/12/2026, sujeito a complementação após a recuperação histórica.
 
-## Estado atual
+## Estado atual — 04/12/2026
+
+O novo aventureiro humano sem mochila, de cabelo escuro, roupa verde-azulada e botas marrons, é a referência visual vigente. Estilo 2D de fantasia medieval estilizada, jovem adulto, membros proporcionais e alongados; rejeitar chibi, realismo e semirrealismo. Os 45 PNGs de `client/src/assets/entities/player/animations/` foram substituídos e a calibração foi aprovada pelo proprietário em jogo. Cinco direções-base (E, NE, N, S, SE), com três espelhamentos, nove ações, células de 256 × 256 e ancoragem de pés em 240/256. Preservar os nomes, contagens de quadros e transparência. A mochila fica reservada como equipamento independente. Não há comprovação de produção nativa HD deste conjunto. A prévia V2 foi desativada por padrão (`previewV2 = false`); F8 permanece como alternância experimental.
+
+Creator Studio integrado à interface React, disponível em desenvolvimento (`import.meta.env.DEV`), com painel flutuante e abas Personagens (vazia) e NPCs. O gerenciador cria cópias estáticas do aventureiro reutilizando as texturas Phaser, com IDs individuais, lista sincronizada, seleção por clique ou lista e círculo dourado nos pés. Arrastar reposiciona o NPC; scroll gira em oito direções enquanto selecionado; ESC desmarca e Delete ou botão remove. Sem seleção, o scroll mantém o zoom; o minimapa conserva seus controles. Fechar o painel desativa a edição e mantém os NPCs na cena. A posição inicial é automática, à direita do centro da câmera, com verificação de terreno. Arraste verifica o destino, não todo o trajeto. Não há IA, caminhada animada durante arraste, colisão entre NPCs, persistência após recarregar, nem outros modelos disponíveis.
+
+Validação de 04/12/2026: proprietário relatou funcionamento das animações e calibração final, abertura do painel, criação do NPC e funcionamento dos controles de edição. `npm.cmd --prefix client run build` concluiu em 834 ms, sem erros, com aviso de chunks maiores que 500 kB após minificação. Não houve execução independente nesta revisão nem novo lint ou teste de desempenho. Última referência Git observada: `9974b0d` (HEAD/main e origin/main local); commit/push desta sessão ainda pendentes.
+
+**Próxima etapa proposta: 49.5 — persistência local dos NPCs**, mediante autorização. Depois, modelos adicionais. A integração da estamina à barra React permanece pendente.
+
+## Histórico de continuidade anterior à etapa 48
+
+> Os estados anteriores abaixo são preservados como registro histórico; em divergências prevalece a seção atual.
 
 O jogo principal em `client/` é um protótipo local de exploração isométrica. A interface React monta uma cena Phaser, com Veltúria e um setor florestal contíguos. Há movimento por teclado e clique, câmera, minimapa, colisões, corrida, salto, posturas, montaria estática e estamina local. Esses fluxos foram identificados no código. A etapa atual de documentação não incluiu validação interativa. Vida, Mana, inventário, equipamentos, habilidades, chat e registro de combate têm representação na interface sem os sistemas correspondentes. A estamina funcional aparece no HUD Phaser, enquanto a barra React tem valor fixo. Multiplayer, persistência, combate e progressão permanecem no planejamento histórico. Fontes: [App.tsx](client/src/App.tsx), [GameCanvas.tsx](client/src/game/GameCanvas.tsx) e [WorldScene.ts](client/src/game/scenes/WorldScene.ts).
 
