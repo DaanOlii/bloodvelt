@@ -7,7 +7,7 @@ O novo aventureiro humano sem mochila, de cabelo escuro, roupa verde-azulada e b
 | Ação | Escala X | Escala Y |
 |---|---:|---:|
 | Repouso (exceto NE/NO) | 0,400 | 0,444 |
-| Repouso NE/NO | 0,520 | 0,488 |
+| Repouso NE/NO | 0,560 | 0,500 |
 | Caminhada | 0,390 | 0,390 |
 | Corrida | 0,400 | 0,400 |
 | Agachado (parado, caminhada, corrida) | 0,400 | 0,400 |
@@ -90,3 +90,11 @@ O Modelo Modular V3 usa o nível **Alta** por padrão. A comparação em 256 × 
 Antes da integração definitiva ao jogo, valide consumo de memória, carregamento e desempenho com múltiplos personagens simultâneos. A seleção atual no laboratório controla a resolução da renderização. As variantes otimizadas dos recursos e a seleção de qualidade no jogo fazem parte do trabalho futuro.
 
 A aprovação está registrada em [DECISIONS.md](DECISIONS.md).
+
+## Personalização futura — aprovação de 04/12/2026
+
+Os presets corporais 49.9A foram integrados novamente ao posicionamento e validados pelo proprietário: três alturas (baixo, médio, alto: 0,92/1/1,08) e três portes (magro, normal, robusto: 0,90/1/1,10), por multiplicadores de escala, salvos por NPC. `NpcAppearance.ts` permanece em uso. Não são novos desenhos anatômicos. A personalização semi-modular de corpo/cabelo, estilos e paletas de pele/cabelo, roupas e acessórios continua aprovada para o futuro, sem sliders livres. Nenhum PNG foi alterado nas etapas 49.5–50.7. O refinamento visual definitivo da HUD também permanece adiado.
+
+A calibração NE/NO foi corrigida documentalmente conforme o WorldScene.ts entregue na 50.1 revisada (0,40 × 1,40 e 0,40 × 1,25); a tabela anterior registrava 0,520/0,488. Preservar os PNGs vigentes, sincronizar camadas por quadro/direção e validar ancoragem e silhueta antes de integrar novas artes. A HUD atual é organização funcional, não referência de acabamento definitivo.
+
+As árvores, pedras e troncos da biblioteca reutilizam as artes existentes; árvores mantêm base, tronco e folhas separados. Objetos naturais usam espelhamento horizontal, não atlas direcional novo.

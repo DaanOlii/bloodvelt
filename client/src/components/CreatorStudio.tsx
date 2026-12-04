@@ -1,220 +1,216 @@
+import { normalizeAppearance, type NpcAppearance } from '../game/NpcAppearance'
 import { useEffect, useState } from 'react'
 import './CreatorStudio.css'
+import humanSheet from '../assets/entities/player/animations/human_idle_south.png'
 
-type CreatorStudioProps = {
-  onClose: () => void
-}
+const environmentPath = '/game/sprites/environment/'
+const entityModels = [
+  { id: 'human', name: 'Aventureiro humano', category: 'Personagens', image: humanSheet, sheet: true, placeable: true },
+  ...[
+    { id: 'oak-adult', name: 'Carvalho adulto', category: 'Vegetação' },
+    { id: 'oak-young', name: 'Carvalho jovem', category: 'Vegetação' },
+    { id: 'pine', name: 'Pinheiro', category: 'Vegetação' },
+    { id: 'bush', name: 'Arbusto', category: 'Vegetação' },
+    { id: 'ground-plants', name: 'Plantas rasteiras', category: 'Vegetação' },
+    { id: 'rock', name: 'Pedra pequena', category: 'Rochas' },
+    { id: 'rock-large', name: 'Pedra grande', category: 'Rochas' },
+    { id: 'fallen-log', name: 'Tronco caído', category: 'Objetos naturais' },
+  ].map(model => ({ ...model, image: `${environmentPath}${model.id}.png`, sheet: false, placeable: true })),
+]
+const categories = ['Personagens', 'Ambiente', 'Montarias', 'Objetos']
+const modelGroup = (category: string) => category === 'Personagens' ? 'Personagens' : 'Ambiente'
+const normalizeSearch = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
-type Npc = {
-  id: number
-  name: string
-}
+type CreatorStudioProps = { onClose: () => void }
+type Npc = { id: number; name: string }
 
-export default function CreatorStudio({
-  onClose,
-}: CreatorStudioProps) {
-  const [activeTab, setActiveTab] = useState<
-    'character' | 'npc'
-  >('npc')
-
+export default function CreatorStudio({ onClose }: CreatorStudioProps) {
+  const [activeTab, setActiveTab] = useState<'character' | 'npc' | 'dev'>('npc')
   const [npcs, setNpcs] = useState<Npc[]>([])
   const [selectedNpc, setSelectedNpc] = useState<number | null>(null)
   const [message, setMessage] = useState('')
+  const [placement, setPlacement] = useState<string | null>(null)
+  const [speed, setSpeed] = useState(1)
+  const [teleport, setTeleport] = useState(false)
+  const [zoom, setZoom] = useState(85)
+  const [coords, setCoords] = useState({ x: 0, y: 0 })
+  const [method, setMethod] = useState<'coords' | 'id'>('coords')
+  const [x, setX] = useState('')
+  const [y, setY] = useState('')
+  const [entityId, setEntityId] = useState('')
+  const [entityKind, setEntityKind] = useState('npc')
+  const [devMessage, setDevMessage] = useState('')
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState('Personagens')
+  const visibleModels = entityModels.filter(model => modelGroup(model.category) === category && normalizeSearch(`${model.name} ${model.category}`).includes(normalizeSearch(search)))
+  const [object, setObject] = useState<{ id: number; model: string; moving: boolean } | null>(null)
+  const [movingNpc, setMovingNpc] = useState<number | null>(null)
+  const [appearance, setAppearance] = useState<NpcAppearance>(() => normalizeAppearance(null))
 
   useEffect(() => {
+    const handleDev = (event: Event) => { const d = (event as CustomEvent<{ x: number; y: number; zoom: number }>).detail; setCoords({ x: d.x, y: d.y }); setZoom(d.zoom) }
+    const handleResult = (event: Event) => setDevMessage((event as CustomEvent<string>).detail)
+    window.addEventListener('bloodvelt:editor-nav-state', handleDev)
+    window.addEventListener('bloodvelt:editor-nav-result', handleResult)
     const handleState = (event: Event) => {
-      const { ids, selectedId } = (
-        event as CustomEvent<{
-          ids: number[]
-          selectedId: number | null
-        }>
-      ).detail
-
-      setNpcs(
-        ids.map(id => ({
-          id,
-          name: `Aventureiro ${id}`,
-        }))
-      )
-
+      const { ids, selectedId, appearance } = (event as CustomEvent<{
+        ids: number[]
+        selectedId: number | null
+        appearance?: NpcAppearance
+      }>).detail
+      setNpcs(ids.map(id => ({ id, name: `Aventureiro ${id}` })))
       setSelectedNpc(selectedId)
+      setAppearance(normalizeAppearance(appearance))
     }
-
     const handleAdded = (event: Event) => {
-      const { id } = (
-        event as CustomEvent<{ id: number | null }>
-      ).detail
-
-      setMessage(
-        id === null
-          ? 'Não foi possível adicionar NPC neste terreno.'
-          : 'NPC adicionado ao mapa.'
-      )
+      const { id } = (event as CustomEvent<{ id: number | null }>).detail
+      setMessage(id === null ? 'Não foi possível adicionar NPC neste terreno.' : 'NPC adicionado ao mapa.')
     }
-
-    const handleRemoved = () => {
-      setMessage('NPC removido do mapa.')
-    }
-
+    const handleRemoved = () => setMessage('NPC removido do mapa.')
+    const handlePlacement = (event: Event) => setPlacement((event as CustomEvent<string | null>).detail)
+    const handleMove = (event: Event) => setMovingNpc((event as CustomEvent<number | null>).detail)
+    const handleObject = (event: Event) => setObject((event as CustomEvent<{ id: number; model: string; moving: boolean } | null>).detail)
+    const handleTeleport = (event: Event) => setTeleport((event as CustomEvent<boolean>).detail)
+    window.addEventListener('bloodvelt:editor-teleport-state', handleTeleport)
+    window.addEventListener('bloodvelt:object-state', handleObject)
+    window.addEventListener('bloodvelt:npc-move-state', handleMove)
+    window.addEventListener('bloodvelt:placement-state', handlePlacement)
     window.addEventListener('bloodvelt:npc-state', handleState)
     window.addEventListener('bloodvelt:npc-added', handleAdded)
     window.addEventListener('bloodvelt:npc-removed', handleRemoved)
-
-    window.dispatchEvent(
-      new CustomEvent('bloodvelt:npc-editor', {
-        detail: true,
-      })
-    )
-
+    window.dispatchEvent(new CustomEvent('bloodvelt:npc-editor', { detail: true }))
     return () => {
+      window.removeEventListener('bloodvelt:editor-nav-state', handleDev)
+      window.removeEventListener('bloodvelt:editor-nav-result', handleResult)
+      window.removeEventListener('bloodvelt:editor-teleport-state', handleTeleport)
+      window.removeEventListener('bloodvelt:object-state', handleObject)
+      window.removeEventListener('bloodvelt:npc-move-state', handleMove)
+      window.removeEventListener('bloodvelt:placement-state', handlePlacement)
       window.removeEventListener('bloodvelt:npc-state', handleState)
       window.removeEventListener('bloodvelt:npc-added', handleAdded)
       window.removeEventListener('bloodvelt:npc-removed', handleRemoved)
-
-      window.dispatchEvent(
-        new CustomEvent('bloodvelt:npc-editor', {
-          detail: false,
-        })
-      )
+      window.dispatchEvent(new CustomEvent('bloodvelt:npc-editor', { detail: false }))
     }
   }, [])
 
-  const addNpc = () => {
-    window.dispatchEvent(
-      new CustomEvent('bloodvelt:add-npc')
-    )
-  }
+  const chooseModel = (id: string | null) => window.dispatchEvent(new CustomEvent('bloodvelt:placement-model', { detail: id }))
+  const selectNpc = (id: number) => window.dispatchEvent(new CustomEvent('bloodvelt:select-npc', { detail: id }))
+  const removeNpc = (id: number) => window.dispatchEvent(new CustomEvent('bloodvelt:remove-npc', { detail: id }))
 
-  const selectNpc = (id: number) => {
-    window.dispatchEvent(
-      new CustomEvent('bloodvelt:select-npc', {
-        detail: id,
-      })
-    )
-  }
-
-  const removeNpc = () => {
+  const changeAppearance = (next: NpcAppearance) => {
     if (selectedNpc === null) return
-
-    window.dispatchEvent(
-      new CustomEvent('bloodvelt:remove-npc', {
-        detail: selectedNpc,
-      })
-    )
+    window.dispatchEvent(new CustomEvent('bloodvelt:npc-appearance', { detail: { id: selectedNpc, appearance: next } }))
   }
 
   return (
     <aside className="creator-studio">
       <header className="creator-header">
-        <div>
-          <h2>Creator Studio</h2>
-          <small>Ferramentas de desenvolvimento</small>
-        </div>
-
-        <button
-          className="creator-close"
-          onClick={onClose}
-          aria-label="Fechar Creator Studio"
-        >
-          ×
-        </button>
+        <div><h2>Creator Studio</h2><small>Ferramentas de desenvolvimento</small></div>
+        <button type="button" className="creator-close" onClick={onClose} aria-label="Fechar Creator Studio">×</button>
       </header>
-
       <nav className="creator-tabs">
-        <button
-          className={activeTab === 'character' ? 'active' : ''}
-          onClick={() => setActiveTab('character')}
-        >
-          Personagens
-        </button>
-
-        <button
-          className={activeTab === 'npc' ? 'active' : ''}
-          onClick={() => setActiveTab('npc')}
-        >
-          NPCs
-        </button>
+        <button type="button" className={activeTab === 'character' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('character') }}>Personagens</button>
+        <button type="button" className={activeTab === 'npc' ? 'active' : ''} onClick={() => setActiveTab('npc')}>Entidades</button>
+        <button type="button" className={activeTab === 'dev' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('dev') }}>Dev</button>
       </nav>
-
       <div className="creator-content">
-        {activeTab === 'character' && (
-          <section className="creator-character" />
-        )}
-
+        {activeTab === 'dev' && <section className="creator-npc creator-appearance">
+          <h3>Ferramentas do desenvolvedor</h3>
+          <label>Velocidade de movimentação</label>
+          <div className="creator-presets">{[1, 3, 5].map(value => <button key={value} type="button" aria-pressed={speed === value} onClick={() => { setSpeed(value); window.dispatchEvent(new CustomEvent('bloodvelt:editor-speed', { detail: value })) }}>{value}×</button>)}</div>
+          <button className="creator-action" type="button" aria-pressed={teleport} onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:editor-teleport', { detail: !teleport }))}>{teleport ? 'Desativar teleporte' : 'Ativar teleporte'}</button>
+          {teleport && <div className="creator-placement" role="status"><strong>Teleporte ativo</strong><span>Botão direito no mapa · ESC para cancelar.</span></div>}
+          <div className="creator-divider" />
+          <label htmlFor="creator-zoom">Zoom da câmera: {zoom}%</label>
+          <input id="creator-zoom" type="range" min={25} max={300} step={5} value={zoom} onChange={e => window.dispatchEvent(new CustomEvent('bloodvelt:editor-zoom', { detail: Number(e.target.value) }))} />
+          <button type="button" className="creator-action" onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:editor-zoom', { detail: 85 }))}>Restaurar zoom</button>
+          <div className="creator-divider" />
+          <h3>Teleporte direto</h3>
+          <small>Posição atual: X {coords.x} · Y {coords.y}</small>
+          <div className="creator-method"><button type="button" aria-pressed={method === 'coords'} onClick={() => setMethod('coords')}>Coordenadas</button><button type="button" aria-pressed={method === 'id'} onClick={() => setMethod('id')}>ID</button></div>
+          <form onSubmit={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent('bloodvelt:editor-direct', { detail: method === 'coords' ? { kind: 'coords', x: Number(x), y: Number(y) } : { kind: entityKind, id: Number(entityId) } })) }}>
+            {method === 'coords' ? <div className="creator-coords"><label>X<input type="number" step="any" required value={x} onChange={e => setX(e.target.value)} /></label><label>Y<input type="number" step="any" required value={y} onChange={e => setY(e.target.value)} /></label></div> : <><label>Tipo<select value={entityKind} onChange={e => setEntityKind(e.target.value)}><option value="npc">NPC</option><option value="object">Objeto</option></select></label><label>ID<input type="number" min={1} step={1} required value={entityId} onChange={e => setEntityId(e.target.value)} /></label></>}
+            <button className="creator-action" type="submit">Teleportar</button>
+          </form>
+          {devMessage && <p role="status">{devMessage}</p>}
+        </section>}
+        {activeTab === 'character' && <section className="creator-empty">Criação de modelos — reservada para desenvolvimento futuro.</section>}
         {activeTab === 'npc' && (
           <section className="creator-npc">
-            <h3>Gerenciador de NPCs</h3>
-
-            <p>Gerencie os personagens presentes no mapa.</p>
-
-            <label>Modelo de personagem</label>
-
-            <select>
-              <option>Aventureiro humano</option>
-            </select>
-
-            <button
-              className="creator-action"
-              onClick={addNpc}
-            >
-              + Adicionar NPC
-            </button>
-
+            <h3>Gerenciador de entidades</h3>
+            <p>Explore os modelos disponíveis e gerencie as entidades do mapa.</p>
+            <h3>Biblioteca de entidades</h3>
+            <input className="creator-search" aria-label="Pesquisar entidades" placeholder="Pesquisar entidade..." value={search} onChange={event => setSearch(event.target.value)} />
+            <div className="creator-categories">{categories.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
+            {visibleModels.length === 0 && <div className="creator-empty">Nenhuma entidade encontrada.</div>}
+            <div className="creator-library">
+              {visibleModels.map(model => (
+                <button type="button" key={model.id} className={`creator-model ${placement === model.id ? 'active' : ''}`} aria-pressed={placement === model.id} disabled={!model.placeable} title={model.placeable ? model.name : "Posicionamento em desenvolvimento"} onClick={() => chooseModel(placement === model.id ? null : model.id)}>
+                  {model.sheet ? <span className="creator-model-sprite" style={{ backgroundImage: `url(${model.image})` }} aria-hidden="true" /> : <img className="creator-model-object" src={model.image} alt="" />}
+                  {!model.placeable && <small className="creator-model-pending">Em breve</small>}
+                  <strong>{model.name}</strong><small>{model.category}</small>
+                </button>
+              ))}
+            </div>
+            {placement && <div className="creator-placement" role="status">
+              <strong>Modo de posicionamento</strong>
+              <span>Clique no mapa para adicionar. Scroll para girar NPC ou espelhar objeto. ESC para cancelar.</span>
+              <button type="button" onClick={() => chooseModel(null)}>Cancelar</button>
+            </div>}
+            {movingNpc !== null && <div className="creator-placement" role="status">
+              <strong>Movendo Aventureiro {movingNpc}</strong>
+              <span>Clique no mapa para confirmar. Scroll para girar. ESC para cancelar.</span>
+              <button type="button" onClick={() => chooseModel(null)}>Cancelar</button>
+            </div>}
             <div className="creator-divider" />
-
-            <h3>NPCs no mapa ({npcs.length})</h3>
-
-            {npcs.length === 0 ? (
-              <div className="creator-empty">
-                Nenhum NPC adicionado.
-              </div>
-            ) : (
+            {object && <div className="creator-placement" role="status">
+              <strong>{object.moving ? 'Movendo' : 'Selecionado'} — {entityModels.find(model => model.id === object.model)?.name ?? object.model}</strong>
+              <span>{object.moving ? 'Clique para posicionar. Scroll para espelhar. ESC para cancelar.' : 'Clique no objeto para mover.'}</span>
+              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:remove-object', { detail: object.id }))}>Excluir objeto</button>
+              {object.moving && <button type="button" onClick={() => chooseModel(null)}>Cancelar</button>}
+            </div>}
+            <details open><summary>NPCs no mapa ({npcs.length})</summary>
+            {npcs.length === 0 ? <div className="creator-empty">Nenhum NPC adicionado.</div> : (
               <div className="creator-npc-list">
                 {npcs.map(npc => (
-                  <button
-                    key={npc.id}
-                    className={`creator-npc-item ${
-                      selectedNpc === npc.id ? 'active' : ''
-                    }`}
-                    onClick={() => selectNpc(npc.id)}
-                  >
-                    <span>{npc.name}</span>
-                    <small>ID: {npc.id}</small>
-                  </button>
+                  <div className="creator-npc-row" key={npc.id}>
+                    <button type="button" className={`creator-npc-item ${selectedNpc === npc.id ? 'active' : ''}`} onClick={() => { chooseModel(null); selectNpc(npc.id) }} aria-pressed={selectedNpc === npc.id}>
+                      <span>{npc.name}</span><small>ID: {npc.id}</small>
+                    </button>
+                    <button type="button" className="creator-npc-delete" title={`Excluir ${npc.name}`} aria-label={`Excluir ${npc.name}`} onClick={() => removeNpc(npc.id)}>
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6M14 10v6" />
+                      </svg>
+                    </button>
+                  </div>
                 ))}
               </div>
             )}
-
-            <button
-              className="creator-remove"
-              disabled={selectedNpc === null}
-              onClick={removeNpc}
-            >
-              Remover NPC selecionado
-            </button>
-
+            </details>
             <div className="creator-divider" />
-
-            <h3>Controles do editor</h3>
-
-            <div className="creator-controls">
-              <span>Clique — Selecionar</span>
-              <span>Arrastar — Movimentar</span>
-              <span>Scroll — Rotacionar</span>
-              <span>ESC — Desmarcar</span>
-              <span>Delete — Remover</span>
-            </div>
-
-            {message && (
-              <p className="creator-message">{message}</p>
+            {selectedNpc !== null && !placement && (
+              <details className="creator-appearance" open>
+                <summary>Aparência — Aventureiro {selectedNpc}</summary>
+                <label>Tipo corporal</label>
+                <div className="creator-presets">
+                  {([['slim', 'Magro'], ['normal', 'Normal'], ['robust', 'Robusto']] as const).map(([id, name]) => (
+                    <button type="button" key={id} aria-pressed={appearance.body === id} onClick={() => changeAppearance({ ...appearance, body: id })}>{name}</button>
+                  ))}
+                </div>
+                <label>Altura</label>
+                <div className="creator-presets">
+                  {([['short', 'Baixo'], ['medium', 'Médio'], ['tall', 'Alto']] as const).map(([id, name]) => (
+                    <button type="button" key={id} aria-pressed={appearance.height === id} onClick={() => changeAppearance({ ...appearance, height: id })}>{name}</button>
+                  ))}
+                </div>
+                <small>Presets de proporção — versão piloto.</small>
+              </details>
             )}
+            {message && <p className="creator-message" role="status">{message}</p>}
           </section>
         )}
       </div>
-
-      <footer className="creator-footer">
-        Bloodvelt · Modo desenvolvedor
-      </footer>
+      <footer className="creator-footer">Bloodvelt · Modo desenvolvedor</footer>
     </aside>
   )
 }

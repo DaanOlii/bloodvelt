@@ -1,3 +1,5 @@
+import { publishPlayerStatus, resetPlayerStatus } from '../playerStatus'
+import { bodyPresets, heightPresets, normalizeAppearance, type NpcAppearance } from '../NpcAppearance'
 import v2runsouth from '../../assets/entities/player/base_v2/human_v2_run_south.png'
 import v2runnorth from '../../assets/entities/player/base_v2/human_v2_run_north.png'
 import v2walksouth from '../../assets/entities/player/base_v2/human_v2_walk_south.png'
@@ -72,15 +74,41 @@ type WorldSector = {
   layers: Phaser.GameObjects.GameObject[]
 }
 
+const environmentAssets = [
+      { key: 'oak-adult', height: 210, radius: 58, rx: 24, ry: 14, foot: 0.88 },
+      { key: 'oak-young', height: 135, radius: 38, rx: 14, ry: 9, foot: 0.82 },
+      { key: 'pine', height: 230, radius: 48, rx: 18, ry: 12, foot: 0.91 },
+      { key: 'bush', height: 60, radius: 24, rx: 0, ry: 0, foot: 0.77 },
+      { key: 'rock', height: 95, radius: 38, rx: 32, ry: 19, foot: 0.72 },
+      { key: 'rock-large', height: 160, radius: 65, rx: 54, ry: 31, foot: 0.77 },
+      { key: 'fallen-log', height: 85, radius: 55, rx: 43, ry: 16, foot: 0.64 },
+      { key: 'ground-plants', height: 40, radius: 14, rx: 0, ry: 0, foot: 0.73 }
+    ]
+type EnvironmentAsset = typeof environmentAssets[number]
+type EnvironmentCollider = { x: number; y: number; rx: number; ry: number; jumpable: boolean }
+type EnvironmentObject = { id: number; asset: EnvironmentAsset; x: number; y: number; variation: number; flip: boolean; sprites: Phaser.GameObjects.Image[]; collider?: EnvironmentCollider }
+
 export class WorldScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Image
   private npcs = new Map<number, Phaser.GameObjects.Image>()
   private nextNpcId = 1
+  private readonly npcStorageKey = 'bloodvelt:world:velturia:npcs:v1'
+  private npcStorageDirty = false
+  private placementModel: string | null = null
+  private placementDirection = 0
+  private placementGhost?: Phaser.GameObjects.Image
+  private editorSpeed = 1
+  private editorNavAt = 0
+  private teleportEnabled = false
+  private teleportGhost?: Phaser.GameObjects.Image
+  private targetObjectId: number | null = null
+  private targetNpcId: number | null = null
+  private targetRing?: Phaser.GameObjects.Ellipse
   private npcEditorEnabled = false
 private selectedNpcId: number | null = null
-private draggingNpc = false
-private npcDragOffset = new Phaser.Math.Vector2()
+private movingNpc?: { id: number; direction: number; ghost: Phaser.GameObjects.Image }
 private npcDirections = new Map<number, number>()
+private npcAppearances = new Map<number, NpcAppearance>()
 private npcSelection?: Phaser.GameObjects.Ellipse
 private npcWheelTime = -Infinity
   private readonly humanV2Scale = 0.48
@@ -116,8 +144,6 @@ private npcWheelTime = -Infinity
   private exhausted = false
   private movementMode: 'idle' | 'walk' | 'run' | 'crouch' | 'crouch-run' | 'mount' = 'idle'
   private crouchKey?: Phaser.Input.Keyboard.Key
-  private staminaHud!: Phaser.GameObjects.Graphics
-  private staminaText!: Phaser.GameObjects.Text
   private mountKey?: Phaser.Input.Keyboard.Key
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys
   private movementKeys?: Record<string, Phaser.Input.Keyboard.Key>
@@ -126,12 +152,27 @@ private npcWheelTime = -Infinity
   private sectors: WorldSector[] = []
   private objectColliders = new Map<string, { x: number; y: number; rx: number; ry: number; jumpable: boolean }[]>()
 
+  private environmentObjects = new Map<number, EnvironmentObject>()
+  private nextEnvironmentId = 1
+  private readonly environmentStorageKey = 'bloodvelt:world:velturia:environment:v1'
+  private readonly playerStorageKey = 'bloodvelt:world:velturia:player:v1'
+  private playerSaveAt = 0
+  private lastPlayerSave = ''
+  private stablePlayer?: { x: number; y: number; direction: string; flip: boolean; stamina: number; exhausted: boolean; mounted: boolean }
+  private persistenceReady = false
+  private movingObject?: EnvironmentObject
+  private selectedObjectId: number | null = null
+  private objectSelection?: Phaser.GameObjects.Ellipse
+  private objectFlip = false
   private fadingPlants: Phaser.GameObjects.Image[] = []
 
   private minimap!: Phaser.Cameras.Scene2D.Camera
   private hudCamera!: Phaser.Cameras.Scene2D.Camera
 
   private destination?: Phaser.Math.Vector2
+  private destinationRun = false
+  private lastGroundClickAt?: number
+  private readonly runClickInterval = 300
   private destinationMarker!: Phaser.GameObjects.Arc
 
   private minimapBaseZoom = 1
@@ -241,8 +282,15 @@ private npcWheelTime = -Infinity
   }
 
   create() {
+    resetPlayerStatus()
     this.input.mouse?.disableContextMenu()
+    this.persistenceReady = false
+    this.stablePlayer = undefined
+    this.lastPlayerSave = ''
+    this.playerSaveAt = 0
     this.destination = undefined
+    this.destinationRun = false
+    this.lastGroundClickAt = undefined
     this.minimapZoom = 25
     this.isMounted = false
     this.isCrouched = false
@@ -537,14 +585,7 @@ private npcWheelTime = -Infinity
 
     this.hudCamera.setName('hud')
 
-    // Indicador local provisório; a interface React será ligada depois.
-    this.staminaHud = this.add.graphics().setDepth(1002)
-    this.staminaText = this.add.text(12, 125, '', {
-      fontFamily: 'Arial', fontSize: '11px', color: '#e1d0a7'
-    }).setDepth(1003)
-    main.ignore([this.staminaHud, this.staminaText])
-    this.minimap.ignore([this.staminaHud, this.staminaText])
-    this.drawStamina()
+    // HUD será publicado somente após a restauração do jogador.
 
     // O mapa lógico continua no minimapa; a câmera principal usa arte HD.
     for (const sector of this.sectors) {
@@ -684,7 +725,17 @@ private npcWheelTime = -Infinity
     const handlePointer = (
       pointer: Phaser.Input.Pointer
     ) => {
+      // Apenas cliques válidos no terreno participam da sequência de corrida.
+      const previousGroundClickAt = this.lastGroundClickAt
+      this.lastGroundClickAt = undefined
       if (pointer.button === 2) {
+        if (this.npcEditorEnabled && this.teleportEnabled) {
+          if (!overMinimap(pointer)) {
+            const point = main.getWorldPoint(pointer.x, pointer.y)
+            this.teleportPlayer(point.x, point.y)
+          }
+          return
+        }
         if (!overMinimap(pointer)) this.openContextMenu(pointer, main.getWorldPoint(pointer.x, pointer.y))
         return
       }
@@ -713,26 +764,74 @@ private npcWheelTime = -Infinity
         pointer.y
       )
 
+      if (this.placementModel && this.npcEditorEnabled) {
+        if (this.placementModel !== 'human') {
+          const asset = environmentAssets.find(item => item.key === this.placementModel)
+          if (asset && this.canPlaceObject(asset, point.x, point.y, 1)) {
+            this.spawnEnvironmentObject(asset, point.x, point.y, 1, this.objectFlip)
+            this.saveEnvironment()
+          }
+          this.updatePlacementGhost(pointer)
+          return
+        }
+        const id = this.addNpc(point.x, point.y, this.placementDirection)
+        if (id !== null) this.selectNpc(null)
+        this.updatePlacementGhost(pointer)
+        window.dispatchEvent(new CustomEvent('bloodvelt:npc-added', { detail: { id } }))
+        return
+      }
+      if (this.npcEditorEnabled && this.movingNpc) {
+        this.confirmNpcMove(point.x, point.y)
+        this.updateNpcMoveGhost(pointer)
+        return
+      }
+      if (this.npcEditorEnabled && this.movingObject) {
+        const object = this.movingObject
+        if (this.canPlaceObject(object.asset, point.x, point.y, object.variation, object.id)) {
+          this.detachEnvironmentCollider(object)
+          object.x = point.x
+          object.y = point.y
+          object.flip = this.objectFlip
+          this.positionEnvironmentObject(object)
+          this.attachEnvironmentCollider(object)
+          this.saveEnvironment()
+          this.cancelObjectMove()
+          this.selectEnvironmentObject(object.id)
+        }
+        this.updatePlacementGhost(pointer)
+        return
+      }
+      const npcId = this.findNpcAt(point.x, point.y)
+      if (npcId !== null) {
+        this.setTargetNpc(npcId)
+        this.clearDestination()
+        if (!this.npcEditorEnabled) return
+      }
+
       if (this.npcEditorEnabled) {
-  const npcId = this.findNpcAt(point.x, point.y)
 
   if (npcId !== null) {
+    this.selectEnvironmentObject(null)
     this.selectNpc(npcId)
 
-    const npc = this.npcs.get(npcId)!
-
-    this.npcDragOffset.set(
-      npc.x - point.x,
-      npc.y - point.y
-    )
-
-    this.draggingNpc = true
+    if (this.teleportEnabled) this.setEditorTeleport(false)
+    this.beginNpcMove(npcId)
+    this.updateNpcMoveGhost(pointer)
     this.clearDestination()
 
     return
   }
 
   this.selectNpc(null)
+  const object = this.findEnvironmentObject(point.x, point.y)
+  if (object) {
+    if (this.teleportEnabled) this.setEditorTeleport(false)
+    this.beginObjectMove(object)
+    this.updatePlacementGhost(pointer)
+    this.clearDestination()
+    return
+  }
+  this.selectEnvironmentObject(null)
 }
 
       if (!this.canMoveTo(point.x, point.y)) {
@@ -741,6 +840,11 @@ private npcWheelTime = -Infinity
       }
 
       this.standFromSeat()
+      const now = performance.now()
+      this.destinationRun = previousGroundClickAt !== undefined &&
+        now - previousGroundClickAt <= this.runClickInterval &&
+        (this.isMounted || !this.exhausted)
+      this.lastGroundClickAt = now
       this.destination =
         new Phaser.Math.Vector2(
           point.x,
@@ -755,49 +859,18 @@ private npcWheelTime = -Infinity
       this.destinationMarker.setVisible(true)
     }
 
-    const handleNpcDrag = (
-  pointer: Phaser.Input.Pointer
-) => {
-  if (!pointer.isDown) {
-    this.draggingNpc = false
-    return
-  }
-
-  if (
-    !this.npcEditorEnabled ||
-    !this.draggingNpc ||
-    this.selectedNpcId === null ||
-    overMinimap(pointer)
-  ) return
-
-  const npc = this.npcs.get(this.selectedNpcId)
-
-  if (!npc) return
-
-  const point = main.getWorldPoint(pointer.x, pointer.y)
-
-  const x = point.x + this.npcDragOffset.x
-  const y = point.y + this.npcDragOffset.y
-
-  if (!this.canMoveTo(x, y, false)) return
-
-  npc.setPosition(x, y)
-  npc.setDepth(this.actorDepth(y))
-
-  this.npcSelection?.setPosition(x, y)
-  this.npcSelection?.setDepth(
-    this.actorDepth(y) - 0.0000001
-  )
-}
-
-const stopNpcDrag = () => {
-  this.draggingNpc = false
-}
-
-this.input.on('pointermove', handleNpcDrag)
-this.input.on('pointerup', stopNpcDrag)
-this.input.on('pointerupoutside', stopNpcDrag)
-
+    const movePlacement = (pointer: Phaser.Input.Pointer) => {
+      this.updatePlacementGhost(pointer)
+      this.updateNpcMoveGhost(pointer)
+      this.updateTeleportGhost(pointer)
+    }
+    const hidePlacement = () => {
+      this.placementGhost?.setVisible(false)
+      this.movingNpc?.ghost.setVisible(false)
+      this.teleportGhost?.setVisible(false)
+    }
+    this.input.on('pointermove', movePlacement)
+    this.input.on('gameout', hidePlacement)
 
     // Zoom independente por scroll
     const handleWheel = (
@@ -819,6 +892,33 @@ this.input.on('pointerupoutside', stopNpcDrag)
         return
       }
 
+if (this.npcEditorEnabled && (this.movingObject || (this.placementModel && this.placementModel !== 'human'))) {
+  const now = performance.now()
+  if (now - this.npcWheelTime >= 100) {
+    this.objectFlip = !this.objectFlip
+    this.updatePlacementGhost(pointer)
+    this.npcWheelTime = now
+  }
+  return
+}
+if (this.npcEditorEnabled && this.placementModel) {
+  const now = performance.now()
+  if (now - this.npcWheelTime >= 100) {
+    this.placementDirection = (this.placementDirection + (deltaY < 0 ? 1 : -1) + 8) % 8
+    this.updatePlacementGhost(pointer)
+    this.npcWheelTime = now
+  }
+  return
+}
+if (this.npcEditorEnabled && this.movingNpc) {
+  const now = performance.now()
+  if (now - this.npcWheelTime >= 100) {
+    this.movingNpc.direction = (this.movingNpc.direction + (deltaY < 0 ? 1 : -1) + 8) % 8
+    this.updateNpcMoveGhost(pointer)
+    this.npcWheelTime = now
+  }
+  return
+}
 if (
   this.npcEditorEnabled &&
   this.selectedNpcId !== null
@@ -840,14 +940,26 @@ if (
       main.setZoom(
         Phaser.Math.Clamp(
           main.zoom * factor,
-          0.75,
-          1.15
+          this.npcEditorEnabled ? 0.25 : 0.75,
+          this.npcEditorEnabled ? 3 : 1.15
         )
       )
     }
 
     // Atualização do minimapa
     const updateMarker = () => {
+      if (this.persistenceReady) {
+        this.capturePlayer()
+        if (this.time.now >= this.playerSaveAt) {
+          this.playerSaveAt = this.time.now + 2000
+          this.savePlayer()
+        }
+      }
+      if (this.npcEditorEnabled && this.time.now >= this.editorNavAt) {
+        this.editorNavAt = this.time.now + 150
+        this.publishEditorNav()
+      }
+      this.updateTargetRing()
       this.player.setDepth(this.actorDepth(this.player.y))
       this.updatePlantOpacity(this.game.loop.delta)
       playerMarker.setPosition(
@@ -876,6 +988,53 @@ if (
     updateMarker()
 
     this.createEnvironment()
+    this.restoreNpcs()
+    this.restorePlayer(spawn.x, spawn.y)
+    this.persistenceReady = true
+    this.capturePlayer()
+    main.centerOn(this.player.x, this.player.y)
+    updateMarker()
+    this.drawStamina()
+    const choosePlacement = (event: Event) => {
+      const model = (event as CustomEvent<string | null>).detail
+      this.setPlacementModel(model)
+    }
+    const changeAppearance = (event: Event) => {
+      if (!this.npcEditorEnabled) return
+      const { id, appearance } = (event as CustomEvent<{ id: number; appearance: NpcAppearance }>).detail
+      if (id !== this.selectedNpcId || !this.npcs.has(id)) return
+      this.npcAppearances.set(id, normalizeAppearance(appearance))
+      this.applyNpcDirection(id, this.npcDirections.get(id) ?? 0)
+      this.npcStorageDirty = true
+      this.saveNpcs()
+      this.publishNpcState()
+    }
+    const changeSpeed = (event: Event) => {
+      const speed = (event as CustomEvent<number>).detail
+      if (this.npcEditorEnabled && [1, 3, 5].includes(speed)) this.editorSpeed = speed
+    }
+    const changeTeleport = (event: Event) => this.setEditorTeleport((event as CustomEvent<boolean>).detail === true)
+    const changeZoom = (event: Event) => {
+      const value = (event as CustomEvent<number>).detail
+      if (!this.npcEditorEnabled || !import.meta.env.DEV || !Number.isFinite(value)) return
+      this.cameras.main.setZoom(Phaser.Math.Clamp(value / 100, 0.25, 3))
+      this.publishEditorNav()
+    }
+    const directTeleport = (event: Event) => this.editorDirectTeleport((event as CustomEvent<{ kind: string; x?: number; y?: number; id?: number }>).detail)
+    window.addEventListener('bloodvelt:editor-zoom', changeZoom)
+    window.addEventListener('bloodvelt:editor-direct', directTeleport)
+    window.addEventListener('bloodvelt:editor-speed', changeSpeed)
+    window.addEventListener('bloodvelt:editor-teleport', changeTeleport)
+    const removeObject = (event: Event) => this.removeEnvironmentObject((event as CustomEvent<number>).detail)
+    window.addEventListener('bloodvelt:remove-object', removeObject)
+    window.addEventListener('bloodvelt:npc-appearance', changeAppearance)
+    window.addEventListener('bloodvelt:placement-model', choosePlacement)
+    const flushNpcStorage = () => { this.saveNpcs(); this.savePlayer() }
+    const onVisibility = () => { if (document.visibilityState === 'hidden') flushNpcStorage() }
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', flushNpcStorage)
+    const clearTarget = () => { this.setTargetNpc(null); if (this.selectedObjectId !== null) this.selectEnvironmentObject(null) }
+    window.addEventListener('bloodvelt:clear-target', clearTarget)
 
     this.input.on(
       'pointerdown',
@@ -900,10 +1059,16 @@ if (
     // Limpeza dos eventos
     const escapeMenu = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
+    if (this.movingObject) { this.cancelObjectMove(); return }
+    if (this.movingNpc) { this.cancelNpcMove(); return }
+    if (this.placementModel) { this.setPlacementModel(null); return }
+    if (this.teleportEnabled) { this.setEditorTeleport(false); return }
     this.closeContextMenu()
+    this.setTargetNpc(null)
 
     if (this.npcEditorEnabled) {
       this.selectNpc(null)
+      this.selectEnvironmentObject(null)
     }
   }
 
@@ -913,6 +1078,11 @@ if (
     event.target instanceof HTMLSelectElement
   ) return
 
+  if (event.key === 'Delete' && this.npcEditorEnabled && this.selectedObjectId !== null) {
+    event.preventDefault()
+    this.removeEnvironmentObject(this.selectedObjectId)
+    return
+  }
   if (
     event.key === 'Delete' &&
     this.npcEditorEnabled &&
@@ -925,16 +1095,40 @@ if (
 
     window.addEventListener('keydown', escapeMenu)
     this.events.once('shutdown', () => {
-      this.input.off('pointermove', handleNpcDrag)
-this.input.off('pointerup', stopNpcDrag)
-this.input.off('pointerupoutside', stopNpcDrag)
+      this.savePlayer()
+      this.persistenceReady = false
+      resetPlayerStatus()
+      this.setEditorTeleport(false)
+      this.editorSpeed = 1
+      window.removeEventListener('bloodvelt:editor-zoom', changeZoom)
+      window.removeEventListener('bloodvelt:editor-direct', directTeleport)
+      window.removeEventListener('bloodvelt:editor-speed', changeSpeed)
+      window.removeEventListener('bloodvelt:editor-teleport', changeTeleport)
+      document.removeEventListener('visibilitychange', onVisibility)
+      this.cancelObjectMove()
+      this.selectEnvironmentObject(null)
+      this.environmentObjects.clear()
+      this.cancelNpcMove()
+      this.saveNpcs()
+      this.setPlacementModel(null)
+      window.removeEventListener('bloodvelt:remove-object', removeObject)
+      window.removeEventListener('bloodvelt:npc-appearance', changeAppearance)
+      window.removeEventListener('bloodvelt:placement-model', choosePlacement)
+      this.input.off('pointermove', movePlacement)
+      this.input.off('gameout', hidePlacement)
+      window.removeEventListener('bloodvelt:clear-target', clearTarget)
+      this.targetNpcId = null
+      this.targetRing = undefined
+      this.publishTarget()
+      window.removeEventListener('pagehide', flushNpcStorage)
 
 this.npcs.clear()
 this.npcDirections.clear()
+this.npcAppearances.clear()
 this.nextNpcId = 1
+this.npcStorageDirty = false
 this.npcSelection = undefined
 this.selectedNpcId = null
-this.draggingNpc = false
 this.npcEditorEnabled = false
       this.closeContextMenu()
       window.removeEventListener('keydown', escapeMenu)
@@ -1187,7 +1381,10 @@ this.player.setScale(
       if (distance > 0.01) {
         const cost = this.movementMode === 'run' ? 4 : this.movementMode === 'crouch-run' ? 6 : this.movementMode === 'crouch' ? 2 : -1
         this.stamina = Phaser.Math.Clamp(this.stamina - cost * seconds, 0, 100)
-        if (this.stamina <= 0) this.exhausted = true
+        if (this.stamina <= 0) {
+          this.exhausted = true
+          this.destinationRun = false
+        }
       } else {
         this.stamina = Math.min(100, this.stamina + (this.isSeated ? 6 : 3) * seconds)
       }
@@ -1198,16 +1395,8 @@ this.player.setScale(
   }
 
   private drawStamina() {
-    const x = 12, y = 141, width = 140
-    this.staminaHud.clear()
-    this.staminaHud.fillStyle(0x24241e, 0.95)
-    this.staminaHud.fillRect(x, y, width, 8)
-    this.staminaHud.fillStyle(this.exhausted ? 0xb36a45 : 0xb5a34e, 1)
-    this.staminaHud.fillRect(x, y, width * this.stamina / 100, 8)
-    this.staminaHud.lineStyle(1, 0x9a8766, 1)
-    this.staminaHud.strokeRect(x, y, width, 8)
     const posture = this.crouchTransition ? (this.crouchTransition === 'down' ? 'Agachando' : 'Levantando') : this.seatTransition ? (this.seatTransition === 'down' ? 'Sentando' : 'Levantando') : this.isMounted ? 'Montado' : this.isSeated ? 'Sentado' : this.isCrouched ? 'Agachado' : 'Em pé'
-    this.staminaText.setText(`${posture} | Est. ${Math.floor(this.stamina)}/100`)
+    publishPlayerStatus({ stamina: Math.floor(this.stamina), maxStamina: 100, exhausted: this.exhausted, posture })
   }
 
   private directionalMode(mode: string): string {
@@ -1362,7 +1551,8 @@ this.player.setScale(
     menu.addEventListener('pointerdown', e => e.stopPropagation())
     const title = document.createElement('div')
     const own = this.player.getBounds().contains(point.x, point.y)
-    title.textContent = own ? 'Aventureiro' : 'Terreno'
+    const npcId = own ? null : this.findNpcAt(point.x, point.y)
+    title.textContent = npcId !== null ? `Aventureiro ${npcId}` : own ? 'Aventureiro' : 'Terreno'
     title.style.padding = '6px'
     menu.appendChild(title)
     const add = (label: string, action: () => void, enabled = true) => {
@@ -1373,7 +1563,9 @@ this.player.setScale(
       button.onclick = () => { this.closeContextMenu(); action() }
       menu.appendChild(button)
     }
-    if (own) {
+    if (npcId !== null) {
+      add('Selecionar alvo', () => this.setTargetNpc(npcId))
+    } else if (own) {
       add(this.isSeated ? 'Levantar' : 'Sentar', () => this.toggleSit(), !this.isMounted && this.jumpMs < 0 && (this.isSeated || this.previousSpeed <= 1))
       add(this.isCrouched ? 'Levantar' : 'Agachar', () => this.toggleCrouch(), !this.isMounted && this.jumpMs < 0 && !this.crouchTransition)
       add(this.isMounted ? 'Desmontar' : 'Montar', () => {
@@ -1386,6 +1578,7 @@ this.player.setScale(
       add('Mover até aqui', () => {
         if (!this.canMoveTo(point.x, point.y)) return
         this.standFromSeat()
+        this.clearDestination()
         this.destination = new Phaser.Math.Vector2(point.x, point.y)
         this.destinationMarker.setPosition(point.x, point.y).setVisible(true)
       }, this.canMoveTo(point.x, point.y))
@@ -1450,7 +1643,11 @@ this.player.setScale(
       if (horizontal || vertical || this.destination) this.standFromSeat()
       return
     }
-    const wantsRun = this.movementKeys?.SHIFT.isDown ?? false
+    // O teclado tem prioridade; o pedido de corrida por clique vale só para o destino atual.
+    if (horizontal || vertical) this.clearDestination()
+    if (!this.isMounted && this.exhausted) this.destinationRun = false
+    const wantsRun = (this.movementKeys?.SHIFT.isDown ?? false) ||
+      (!!this.destination && this.destinationRun)
     const isRunning = wantsRun && this.jumpMs < 0 && (this.isMounted || !this.exhausted)
     if (this.isCrouched && this.exhausted) {
       this.clearDestination()
@@ -1462,7 +1659,7 @@ this.player.setScale(
       : this.isCrouched ? (isRunning ? 65 : 40) : (isRunning ? 120 : 72)
 
     const step =
-      speed * Math.min(delta, 50) / 1000
+      speed * (this.npcEditorEnabled ? this.editorSpeed : 1) * Math.min(delta, 50) / 1000
 
     // Movimentação manual
     if (
@@ -1496,7 +1693,8 @@ this.player.setScale(
       const distance = Math.hypot(dx, dy)
 
       if (distance <= 1) {
-        this.clearDestination()
+        // Um destino muito próximo pode ser atingido antes do segundo clique.
+        this.clearDestination(true)
         return
       }
 
@@ -1518,13 +1716,9 @@ this.player.setScale(
         this.player.y - previousY
       )
 
-      if (
-        moved < 0.01 ||
-        Math.hypot(
-          this.destination.x - this.player.x,
-          this.destination.y - this.player.y
-        ) <= 1
-      ) {
+      if (Math.hypot(this.destination.x - this.player.x, this.destination.y - this.player.y) <= 1) {
+        this.clearDestination(true)
+      } else if (moved < 0.01) {
         this.clearDestination()
       }
     }
@@ -1564,10 +1758,192 @@ this.player.setScale(
     texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
   }
 
-public setNpcEditorEnabled(enabled: boolean) {
-  this.npcEditorEnabled = enabled
+// Alvo de jogo independente da seleção de edição de NPCs.
+private publishTarget() {
+  const id = this.targetNpcId
+  const object = this.targetObjectId === null ? undefined : this.environmentObjects.get(this.targetObjectId)
+  const objectNames: Record<string, [string, string]> = {
+    'oak-adult': ['Carvalho adulto', 'Vegetação'], 'oak-young': ['Carvalho jovem', 'Vegetação'],
+    pine: ['Pinheiro', 'Vegetação'], bush: ['Arbusto', 'Vegetação'], 'ground-plants': ['Plantas rasteiras', 'Vegetação'],
+    rock: ['Pedra pequena', 'Rochas'], 'rock-large': ['Pedra grande', 'Rochas'], 'fallen-log': ['Tronco caído', 'Objetos naturais'],
+  }
+  if (object && this.npcEditorEnabled) {
+    const [name, category] = objectNames[object.asset.key] ?? [object.asset.key, 'Objeto']
+    window.dispatchEvent(new CustomEvent('bloodvelt:target-changed', { detail: {
+      id: object.id, name, category, kind: 'Objeto', image: `/game/sprites/environment/${object.asset.key}.png`,
+      collision: !!object.collider, x: Math.round(object.x), y: Math.round(object.y),
+    } }))
+    return
+  }
+  window.dispatchEvent(new CustomEvent('bloodvelt:target-changed', {
+    detail: id === null ? null : {
+      id, name: `Aventureiro ${id}`, race: 'Humano', level: 1,
+      kind: 'NPC', disposition: 'Neutro',
+      health: 100, maxHealth: 100, mana: 100, maxMana: 100,
+    },
+  }))
+}
 
-  if (!enabled) {
+private setTargetNpc(id: number | null) {
+  this.targetObjectId = null
+  const npc = id === null ? undefined : this.npcs.get(id)
+  this.targetNpcId = npc ? id : null
+  this.targetRing?.destroy()
+  this.targetRing = undefined
+  if (npc) {
+    this.targetRing = this.add.ellipse(npc.x, npc.y, 32, 14, 0xc2a779, 0.10)
+      .setStrokeStyle(2, 0xc2a779, 1)
+    this.minimap.ignore(this.targetRing)
+    this.hudCamera.ignore(this.targetRing)
+    this.updateTargetRing()
+  }
+  this.publishTarget()
+}
+
+private updateTargetRing() {
+  if (this.targetNpcId === null || !this.targetRing) return
+  const npc = this.npcs.get(this.targetNpcId)
+  if (!npc) { this.setTargetNpc(null); return }
+  this.targetRing.setPosition(npc.x, npc.y)
+  this.targetRing.setDepth(this.actorDepth(npc.y) - 0.0000001)
+  // Evita sobreposição com o círculo dourado do editor.
+  this.targetRing.setVisible(!(this.npcEditorEnabled && this.selectedNpcId === this.targetNpcId))
+}
+
+private setEditorTeleport(enabled: boolean) {
+  this.teleportEnabled = enabled && this.npcEditorEnabled && import.meta.env.DEV
+  this.teleportGhost?.destroy()
+  this.teleportGhost = undefined
+  if (this.teleportEnabled) {
+    this.setPlacementModel(null)
+    this.clearDestination()
+    this.closeContextMenu()
+    this.teleportGhost = this.add.image(0, 0, this.player.texture.key, this.player.frame.name).setAlpha(0.65).setVisible(false)
+    this.minimap.ignore(this.teleportGhost)
+    this.hudCamera.ignore(this.teleportGhost)
+  }
+  window.dispatchEvent(new CustomEvent('bloodvelt:editor-teleport-state', { detail: this.teleportEnabled }))
+}
+
+private updateTeleportGhost(pointer: Phaser.Input.Pointer) {
+  const ghost = this.teleportGhost
+  if (!ghost || !this.teleportEnabled) return
+  if (pointer.x < 0 || pointer.y < 0 || pointer.x >= this.scale.width || pointer.y >= this.scale.height ||
+    (pointer.x >= 12 && pointer.x <= 152 && pointer.y >= 12 && pointer.y <= 117)) {
+    ghost.setVisible(false); return
+  }
+  const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y)
+  ghost.setTexture(this.player.texture.key, this.player.frame.name)
+    .setOrigin(this.player.originX, this.player.originY).setScale(this.player.scaleX, this.player.scaleY)
+    .setFlipX(this.player.flipX).setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
+    .setTint(this.canTeleportTo(point.x, point.y) ? 0x92ef9a : 0xff6666).setVisible(true)
+}
+
+private canTeleportTo(x: number, y: number) {
+  return this.jumpMs < 0 && !this.seatTransition && !this.crouchTransition && this.validPlayerPosition(x, y, this.isMounted)
+}
+
+private publishEditorNav() {
+  window.dispatchEvent(new CustomEvent('bloodvelt:editor-nav-state', { detail: { x: Math.round(this.player.x), y: Math.round(this.player.y), zoom: Math.round(this.cameras.main.zoom * 100) } }))
+}
+
+private editorDirectTeleport(data: { kind: string; x?: number; y?: number; id?: number }) {
+  if (!this.npcEditorEnabled || !import.meta.env.DEV || !data) return
+  const result = (message: string) => window.dispatchEvent(new CustomEvent('bloodvelt:editor-nav-result', { detail: message }))
+  let destination: { x: number; y: number } | undefined
+  if (data.kind === 'coords') {
+    if (typeof data.x !== 'number' || typeof data.y !== 'number' || !this.canTeleportTo(data.x, data.y)) { result('Coordenadas bloqueadas ou inválidas.'); return }
+    destination = { x: data.x, y: data.y }
+  } else if (data.kind === 'npc' || data.kind === 'object') {
+    if (typeof data.id !== 'number' || !Number.isSafeInteger(data.id) || data.id < 1) { result('ID inválido.'); return }
+    const entity = data.kind === 'npc' ? this.npcs.get(data.id) : this.environmentObjects.get(data.id)
+    if (!entity) { result('Entidade não encontrada.'); return }
+    for (let radius = 24; radius <= 300 && !destination; radius += 12) {
+      for (let i = 0; i < 24; i++) {
+        const angle = i * Math.PI / 12
+        const x = entity.x + Math.cos(angle) * radius, y = entity.y + Math.sin(angle) * radius
+        if (this.canTeleportTo(x, y)) { destination = { x, y }; break }
+      }
+    }
+  }
+  if (!destination) { result('Nenhum destino válido encontrado.'); return }
+  this.setEditorTeleport(false)
+  this.setPlacementModel(null)
+  this.teleportPlayer(destination.x, destination.y, true)
+  this.publishEditorNav()
+  result('Teleporte concluído.')
+}
+
+private teleportPlayer(x: number, y: number, direct = false) {
+  if (!this.npcEditorEnabled || !import.meta.env.DEV || (!direct && !this.teleportEnabled) || !this.canTeleportTo(x, y)) return
+  this.clearDestination()
+  this.closeContextMenu()
+  this.player.setPosition(x, y).setDepth(this.actorDepth(y))
+  this.playerShadow.setPosition(x, y)
+  this.previousSpeed = this.previousDX = this.previousDY = 0
+  this.cameras.main.centerOn(x, y)
+  this.savePlayer()
+}
+
+private setPlacementModel(model: string | null) {
+  if (model !== null && this.teleportEnabled) this.setEditorTeleport(false)
+  this.cancelObjectMove()
+  this.cancelNpcMove()
+  this.selectEnvironmentObject(null)
+  this.placementModel = this.npcEditorEnabled && (model === 'human' || environmentAssets.some(asset => asset.key === model)) ? model : null
+  this.placementGhost?.destroy()
+  this.placementGhost = undefined
+  if (this.placementModel) {
+    this.selectNpc(null)
+    this.clearDestination()
+    this.placementDirection = 0
+    this.objectFlip = false
+    const ghost = this.placementModel === 'human' ? this.add.image(0, 0, 'human-idle', 'frame-0') : this.add.image(0, 0, this.placementModel)
+    ghost
+      .setAlpha(0.55).setVisible(false)
+    this.minimap.ignore(ghost)
+    this.hudCamera.ignore(ghost)
+    this.placementGhost = ghost
+  }
+  window.dispatchEvent(new CustomEvent('bloodvelt:placement-state', {
+    detail: this.placementModel,
+  }))
+}
+
+private updatePlacementGhost(pointer: Phaser.Input.Pointer) {
+  const ghost = this.placementGhost
+  if (!ghost || (!this.placementModel && !this.movingObject)) return
+  // A região do minimapa não aceita posicionamento.
+  if (pointer.x < 0 || pointer.y < 0 || pointer.x >= this.scale.width ||
+      pointer.y >= this.scale.height ||
+      (pointer.x >= 12 && pointer.x <= 152 && pointer.y >= 12 && pointer.y <= 117)) {
+    ghost.setVisible(false)
+    return
+  }
+  const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y)
+  const asset = this.movingObject?.asset ?? environmentAssets.find(item => item.key === this.placementModel)
+  if (asset) {
+    const variation = this.movingObject?.variation ?? 1
+    ghost.setOrigin(0.5, asset.foot).setScale(asset.height / ghost.height * variation).setFlipX(this.objectFlip)
+      .setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
+      .setTint(this.canPlaceObject(asset, point.x, point.y, variation, this.movingObject?.id) ? 0x92ef9a : 0xff6666).setVisible(true)
+    return
+  }
+  this.applyNpcVisual(ghost, this.placementDirection)
+  ghost.setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
+    .setTint(this.canPlaceNpc(point.x, point.y) ? 0x92ef9a : 0xff6666)
+    .setVisible(true)
+}
+
+public setNpcEditorEnabled(enabled: boolean) {
+  this.npcEditorEnabled = enabled && import.meta.env.DEV
+  if (this.npcEditorEnabled) this.publishEditorNav()
+
+  if (!this.npcEditorEnabled) {
+    this.editorSpeed = 1
+    this.cameras.main.setZoom(Phaser.Math.Clamp(this.cameras.main.zoom, 0.75, 1.15))
+    this.setEditorTeleport(false)
+    this.setPlacementModel(null)
     this.selectNpc(null)
   }
 
@@ -1580,14 +1956,17 @@ public publishNpcState() {
       detail: {
         ids: Array.from(this.npcs.keys()),
         selectedId: this.selectedNpcId,
+        appearance: normalizeAppearance(this.selectedNpcId === null ? null : this.npcAppearances.get(this.selectedNpcId)),
       },
     })
   )
 }
 
 public selectNpc(id: number | null) {
-  this.draggingNpc = false
-
+  this.cancelNpcMove()
+  if (id !== null) { this.cancelObjectMove(); this.selectEnvironmentObject(null) }
+  this.saveNpcs()
+  
   const npc = id === null ? undefined : this.npcs.get(id)
 
   this.selectedNpcId = npc ? id : null
@@ -1617,6 +1996,60 @@ public selectNpc(id: number | null) {
   this.publishNpcState()
 }
 
+private beginNpcMove(id: number) {
+  const npc = this.npcs.get(id)
+  if (!npc || !this.npcEditorEnabled) return
+  this.cancelNpcMove()
+  const ghost = this.add.image(npc.x, npc.y, 'human-idle', 'frame-0').setAlpha(0.65)
+  this.minimap.ignore(ghost)
+  this.hudCamera.ignore(ghost)
+  this.movingNpc = { id, direction: this.npcDirections.get(id) ?? 0, ghost }
+  npc.setAlpha(0.25)
+  this.clearDestination()
+  window.dispatchEvent(new CustomEvent('bloodvelt:npc-move-state', { detail: id }))
+}
+
+private updateNpcMoveGhost(pointer: Phaser.Input.Pointer) {
+  const move = this.movingNpc
+  if (!move) return
+  const { ghost, id, direction } = move
+  if (pointer.x < 0 || pointer.y < 0 || pointer.x >= this.scale.width ||
+      pointer.y >= this.scale.height ||
+      (pointer.x >= 12 && pointer.x <= 152 && pointer.y >= 12 && pointer.y <= 117)) {
+    ghost.setVisible(false)
+    return
+  }
+  const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y)
+  this.applyNpcVisual(ghost, direction)
+  const appearance = normalizeAppearance(this.npcAppearances.get(id))
+  ghost.setScale(ghost.scaleX * bodyPresets[appearance.body], ghost.scaleY * heightPresets[appearance.height])
+  ghost.setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
+    .setTint(this.canPlaceNpc(point.x, point.y, id) ? 0x92ef9a : 0xff6666).setVisible(true)
+}
+
+private confirmNpcMove(x: number, y: number) {
+  const move = this.movingNpc
+  if (!move || !this.canPlaceNpc(x, y, move.id)) return
+  const npc = this.npcs.get(move.id)
+  if (!npc) { this.cancelNpcMove(); return }
+  npc.setPosition(x, y).setDepth(this.actorDepth(y))
+  this.applyNpcDirection(move.id, move.direction)
+  this.npcSelection?.setPosition(x, y).setDepth(this.actorDepth(y) - 0.0000001)
+  this.cancelNpcMove()
+  this.npcStorageDirty = true
+  this.saveNpcs()
+  this.publishNpcState()
+}
+
+private cancelNpcMove() {
+  const move = this.movingNpc
+  if (!move) return
+  this.movingNpc = undefined
+  this.npcs.get(move.id)?.setAlpha(1)
+  move.ghost.destroy()
+  window.dispatchEvent(new CustomEvent('bloodvelt:npc-move-state', { detail: null }))
+}
+
 private findNpcAt(x: number, y: number): number | null {
   const candidates = Array.from(this.npcs.entries())
     .sort((a, b) => b[1].depth - a[1].depth)
@@ -1632,94 +2065,132 @@ private findNpcAt(x: number, y: number): number | null {
 
 private rotateSelectedNpc(step: number) {
   if (this.selectedNpcId === null) return
+  const id = this.selectedNpcId
+  if (!this.npcs.has(id)) return
 
-  const npc = this.npcs.get(this.selectedNpcId)
+  const direction = ((this.npcDirections.get(id) ?? 0) + step + 8) % 8
+  this.applyNpcDirection(id, direction)
+  this.npcStorageDirty = true
+  this.saveNpcs()
+}
 
+private applyNpcDirection(id: number, direction: number) {
+  const npc = this.npcs.get(id)
   if (!npc) return
 
-  const direction = (
-    (this.npcDirections.get(this.selectedNpcId) ?? 0)
-    + step + 8
-  ) % 8
+  this.applyNpcVisual(npc, direction)
+  const appearance = normalizeAppearance(this.npcAppearances.get(id))
+  npc.setScale(npc.scaleX * bodyPresets[appearance.body], npc.scaleY * heightPresets[appearance.height])
+  this.npcDirections.set(id, direction)
+}
 
+private applyNpcVisual(npc: Phaser.GameObjects.Image, direction: number) {
   const directions = [
-    'east',
-    'southeast',
-    'south',
-    'southeast',
-    'east',
-    'northeast',
-    'north',
-    'northeast',
+    'east', 'southeast', 'south', 'southeast',
+    'east', 'northeast', 'north', 'northeast',
   ]
-
   const facing = directions[direction]
-
-  const texture = facing === 'east'
-    ? 'human-idle'
-    : `human-idle-${facing}`
+  const texture = facing === 'east' ? 'human-idle' : `human-idle-${facing}`
 
   npc.setTexture(texture, 'frame-0')
   npc.setFlipX([3, 4, 5].includes(direction))
-
   const diagonal = facing === 'northeast'
-
-  npc.setScale(
-    diagonal ? 0.520 : 0.400,
-    diagonal ? 0.488 : 0.444
-  )
-
+  // Mesma calibração do personagem principal (showHumanFrame).
+  npc.setScale(diagonal ? 0.40 * 1.40 : 0.40, diagonal ? 0.40 * 1.25 : 0.40 * 1.11)
   npc.setOrigin(0.5, 240 / 256)
-
-  this.npcDirections.set(this.selectedNpcId, direction)
 }
 
-
-  public addNpc(x: number, y: number): number | null {
-  if (!this.player || !this.canMoveTo(x, y, false)) {
-    return null
-  }
-
-  const id = this.nextNpcId++
-
-  const npc = this.add.image(
-    x,
-    y,
-    'human-idle',
-    'frame-0'
-  )
-
-  npc.setScale(0.40, 0.444)
-  npc.setOrigin(0.5, 240 / 256)
+private spawnNpc(id: number, x: number, y: number, direction: number, appearance?: NpcAppearance) {
+  this.npcAppearances.set(id, normalizeAppearance(appearance))
+  const npc = this.add.image(x, y, 'human-idle', 'frame-0')
   npc.setDepth(this.actorDepth(y))
-
   this.minimap.ignore(npc)
   this.hudCamera.ignore(npc)
-
   this.npcs.set(id, npc)
-  this.npcDirections.set(id, 0)
+  this.applyNpcDirection(id, direction)
+}
 
+private saveNpcs() {
+  if (!import.meta.env.DEV || !this.npcStorageDirty) return
+  try {
+    const npcs = Array.from(this.npcs, ([id, npc]) => ({
+      id,
+      model: 'human',
+      x: npc.x,
+      y: npc.y,
+      direction: this.npcDirections.get(id) ?? 0,
+      appearance: normalizeAppearance(this.npcAppearances.get(id)),
+    }))
+    localStorage.setItem(this.npcStorageKey, JSON.stringify({
+      version: 1,
+      nextId: this.nextNpcId,
+      npcs,
+    }))
+    this.npcStorageDirty = false
+  } catch (error) {
+    console.warn('Bloodvelt: não foi possível salvar os NPCs.', error)
+  }
+}
+
+private restoreNpcs() {
+  if (!import.meta.env.DEV) return
+  try {
+    const raw = localStorage.getItem(this.npcStorageKey)
+    if (raw === null) return
+    const data = JSON.parse(raw)
+    if (!data || data.version !== 1 || !Array.isArray(data.npcs)) {
+      console.warn('Bloodvelt: formato de NPCs salvos inválido.')
+      return
+    }
+    let nextId = Number.isSafeInteger(data.nextId) && data.nextId > 0 && data.nextId < Number.MAX_SAFE_INTEGER
+      ? data.nextId : 1
+    for (const entry of data.npcs) {
+      if (!entry || !Number.isSafeInteger(entry.id) || entry.id < 1 || entry.id >= Number.MAX_SAFE_INTEGER - 1 ||
+          entry.model !== 'human' || !Number.isFinite(entry.x) || !Number.isFinite(entry.y) ||
+          !Number.isInteger(entry.direction) || entry.direction < 0 || entry.direction > 7) {
+        console.warn('Bloodvelt: registro de NPC inválido ignorado.')
+        continue
+      }
+      nextId = Math.max(nextId, entry.id + 1)
+      if (this.npcs.has(entry.id) || !this.canMoveOnTerrain(entry.x, entry.y, false)) {
+        console.warn('Bloodvelt: NPC duplicado ou em terreno inválido ignorado.', entry.id)
+        continue
+      }
+      this.spawnNpc(entry.id, entry.x, entry.y, entry.direction, normalizeAppearance(entry.appearance))
+    }
+    this.nextNpcId = nextId
+    this.publishNpcState()
+  } catch (error) {
+    console.warn('Bloodvelt: não foi possível restaurar os NPCs.', error)
+  }
+}
+
+public addNpc(x: number, y: number, direction = 0): number | null {
+  if (!this.player || !this.canPlaceNpc(x, y)) return null
+  const id = this.nextNpcId++
+  this.spawnNpc(id, x, y, direction)
+  this.npcStorageDirty = true
+  this.saveNpcs()
   this.selectNpc(id)
-
   return id
 }
 
 public removeNpc(id: number): boolean {
   const npc = this.npcs.get(id)
-
   if (!npc) return false
-
+  if (this.movingNpc?.id === id) this.cancelNpcMove()
+  if (this.targetNpcId === id) this.setTargetNpc(null)
   npc.destroy()
-
   this.npcs.delete(id)
   this.npcDirections.delete(id)
-
+  this.npcAppearances.delete(id)
+  this.npcStorageDirty = true
+  this.saveNpcs()
   if (this.selectedNpcId === id) {
     this.selectNpc(null)
   } else {
     this.publishNpcState()
   }
-
   return true
 }
 
@@ -1904,6 +2375,8 @@ public removeNpc(id: number): boolean {
   // Vegetação e continuidade ambiental
   private createEnvironment() {
     this.objectColliders.clear()
+    this.environmentObjects.clear()
+    this.nextEnvironmentId = 1
     this.fadingPlants = []
     for (const key of ['oak-adult', 'oak-young', 'pine']) {
       this.prepareTreeLayers(key)
@@ -1912,16 +2385,7 @@ public removeNpc(id: number): boolean {
       'bloodvelt-environment-v2'
     ])
 
-    const assets = [
-      { key: 'oak-adult', height: 210, radius: 58, rx: 24, ry: 14, foot: 0.88 },
-      { key: 'oak-young', height: 135, radius: 38, rx: 14, ry: 9, foot: 0.82 },
-      { key: 'pine', height: 230, radius: 48, rx: 18, ry: 12, foot: 0.91 },
-      { key: 'bush', height: 60, radius: 24, rx: 0, ry: 0, foot: 0.77 },
-      { key: 'rock', height: 95, radius: 38, rx: 32, ry: 19, foot: 0.72 },
-      { key: 'rock-large', height: 160, radius: 65, rx: 54, ry: 31, foot: 0.77 },
-      { key: 'fallen-log', height: 85, radius: 55, rx: 43, ry: 16, foot: 0.64 },
-      { key: 'ground-plants', height: 40, radius: 14, rx: 0, ry: 0, foot: 0.73 }
-    ]
+    const assets = environmentAssets
 
     const margin = 24
     const occupied: { x: number; y: number; radius: number }[] = []
@@ -1978,6 +2442,8 @@ public removeNpc(id: number): boolean {
         y: position.y
       })
     }
+
+    if (this.restoreEnvironment()) return
 
     // Distribuição dos elementos naturais
     for (
@@ -2052,34 +2518,7 @@ public removeNpc(id: number): boolean {
         if (overlapping) continue
 
         const flip = random.frac() > 0.5
-        const isTree = ['oak-adult', 'oak-young', 'pine'].includes(asset.key)
-        const parts = isTree
-          ? ['base', 'trunk', 'leaves'].map(part => `${asset.key}-${part}`)
-          : [asset.key]
-        for (const part of parts) {
-          const sprite = this.add.image(x, y, part)
-          sprite.setOrigin(0.5, asset.foot)
-          sprite.setScale(asset.height / sprite.height * variation)
-          sprite.setFlipX(flip)
-          sprite.setTint(0xe0e5d7)
-          const groundDecoration = part.endsWith('-base') || part === 'ground-plants'
-          sprite.setDepth(groundDecoration ? 3.1 : this.actorDepth(y) + (part.endsWith('-leaves') ? 0.0000001 : 0))
-          if (part.endsWith('-leaves') || part === 'bush') {
-            this.fadingPlants.push(sprite)
-          }
-          this.hudCamera.ignore(sprite)
-          this.minimap.ignore(sprite)
-        }
-
-        // Colisão apenas na base física, não na copa.
-        if (asset.rx > 0) {
-          const footY = y
-          const collider = { x, y: footY, rx: asset.rx * variation, ry: asset.ry * variation, jumpable: asset.key === 'fallen-log' }
-          const key = `${Math.floor(x / 128)},${Math.floor(footY / 128)}`
-          const bucket = this.objectColliders.get(key) ?? []
-          bucket.push(collider)
-          this.objectColliders.set(key, bucket)
-        }
+        this.spawnEnvironmentObject(asset, x, y, variation, flip)
 
         occupied.push({
           x,
@@ -2089,6 +2528,238 @@ public removeNpc(id: number): boolean {
 
       }
     }
+  }
+
+  // Snapshot independente: inclui objetos originais, novos e exclusões.
+  private saveEnvironment() {
+    if (!import.meta.env.DEV) return
+    try {
+      const objects = Array.from(this.environmentObjects.values(), o => ({ id: o.id, model: o.asset.key, x: o.x, y: o.y, variation: o.variation, flip: o.flip }))
+      localStorage.setItem(this.environmentStorageKey, JSON.stringify({ version: 1, nextId: this.nextEnvironmentId, objects }))
+    } catch (error) { console.warn('Bloodvelt: não foi possível salvar o cenário.', error) }
+  }
+
+  private restoreEnvironment(): boolean {
+    try {
+      const raw = localStorage.getItem(this.environmentStorageKey)
+      if (raw === null) return false
+      const data = JSON.parse(raw)
+      if (data?.version !== 1 || !Array.isArray(data.objects) || data.objects.length > 50000) throw new Error('Formato inválido')
+      const ids = new Set<number>()
+      const records: { id: number; asset: EnvironmentAsset; x: number; y: number; variation: number; flip: boolean }[] = []
+      for (const entry of data.objects) {
+        const asset = environmentAssets.find(a => a.key === entry?.model)
+        if (!asset || !Number.isSafeInteger(entry.id) || entry.id < 1 || entry.id >= Number.MAX_SAFE_INTEGER - 1 || ids.has(entry.id) ||
+          !Number.isFinite(entry.x) || !Number.isFinite(entry.y) || Math.abs(entry.x) > 1000000 || Math.abs(entry.y) > 1000000 ||
+          !Number.isFinite(entry.variation) || entry.variation <= 0 || entry.variation > 4 || typeof entry.flip !== 'boolean') throw new Error('Objeto inválido')
+        ids.add(entry.id)
+        records.push({ ...entry, asset })
+      }
+      for (const o of records) this.spawnEnvironmentObject(o.asset, o.x, o.y, o.variation, o.flip, o.id)
+      this.nextEnvironmentId = records.reduce((next, o) => Math.max(next, o.id + 1), 1)
+      if (Number.isSafeInteger(data.nextId) && data.nextId >= this.nextEnvironmentId && data.nextId < Number.MAX_SAFE_INTEGER - 1) this.nextEnvironmentId = data.nextId
+      return true
+    } catch (error) {
+      console.warn('Bloodvelt: cenário salvo indisponível; usando cenário original.', error)
+      for (const o of this.environmentObjects.values()) for (const sprite of o.sprites) sprite.destroy()
+      this.environmentObjects.clear(); this.objectColliders.clear(); this.fadingPlants = []; this.nextEnvironmentId = 1
+      return false
+    }
+  }
+
+  private validPlayerPosition(x: number, y: number, mounted: boolean): boolean {
+    return Number.isFinite(x) && Number.isFinite(y) && this.canMoveOnTerrain(x, y, mounted) &&
+      Array.from(this.npcs.values()).every(npc => this.npcFootDistance(x, y, npc.x, npc.y, mounted) >= 1)
+  }
+
+  private findSafePlayerPosition(x: number, y: number, mounted: boolean): { x: number; y: number } | undefined {
+    if (this.validPlayerPosition(x, y, mounted)) return { x, y }
+    for (let radius = 12; radius <= 300; radius += 12) {
+      const count = Math.ceil(2 * Math.PI * radius / 12)
+      for (let i = 0; i < count; i++) {
+        const angle = i * 2 * Math.PI / count
+        const px = x + radius * Math.cos(angle), py = y + radius * Math.sin(angle)
+        if (this.validPlayerPosition(px, py, mounted)) return { x: px, y: py }
+      }
+    }
+    return undefined
+  }
+
+  private restorePlayer(spawnX: number, spawnY: number) {
+    try {
+      const raw = localStorage.getItem(this.playerStorageKey)
+      const data = raw === null ? null : JSON.parse(raw)
+      const valid = data?.version === 1 && Number.isFinite(data.x) && Number.isFinite(data.y) && Math.abs(data.x) <= 1000000 && Math.abs(data.y) <= 1000000
+      const mounted = false
+      const x = valid ? data.x : spawnX, y = valid ? data.y : spawnY
+      let position = this.findSafePlayerPosition(x, y, mounted)
+      if (!position) position = this.findSafePlayerPosition(spawnX, spawnY, false)
+      if (!position) { console.warn('Bloodvelt: nenhuma posição segura próxima encontrada.'); return }
+      this.player.setPosition(position.x, position.y)
+      this.playerShadow.setPosition(position.x, position.y).setScale(mounted ? 1.7 : 1)
+      this.isMounted = mounted
+      if (valid) {
+        const directions = ['east', 'north', 'northeast', 'south', 'southeast'] as const
+        const direction = directions.find(d => d === data.direction)
+        if (direction) this.facingDirection = direction
+        this.directionFlip = data.flip === true
+        this.facingLeft = this.directionFlip
+        if (Number.isFinite(data.stamina)) this.stamina = Phaser.Math.Clamp(data.stamina, 0, 100)
+        this.exhausted = this.stamina <= 0 || (data.exhausted === true && this.stamina < 10)
+      }
+      this.applyPlayerAppearance()
+      if (!mounted) this.showHumanFrame('idle', 0)
+      else this.player.setFlipX(this.facingLeft)
+    } catch (error) { console.warn('Bloodvelt: não foi possível restaurar o jogador.', error) }
+  }
+
+  private capturePlayer() {
+    if (!this.player || this.jumpMs >= 0 || !this.validPlayerPosition(this.player.x, this.player.y, this.isMounted)) return
+    this.stablePlayer = { x: this.player.x, y: this.player.y, direction: this.facingDirection, flip: this.directionFlip, stamina: this.stamina, exhausted: this.exhausted, mounted: this.isMounted }
+  }
+
+  private savePlayer() {
+    if (!this.persistenceReady) return
+    this.capturePlayer()
+    if (!this.stablePlayer) return
+    try {
+      const serialized = JSON.stringify({ version: 1, ...this.stablePlayer })
+      if (serialized !== this.lastPlayerSave) {
+        localStorage.setItem(this.playerStorageKey, serialized)
+        this.lastPlayerSave = serialized
+      }
+    } catch (error) { console.warn('Bloodvelt: não foi possível salvar o jogador.', error) }
+  }
+
+  private spawnEnvironmentObject(asset: EnvironmentAsset, x: number, y: number, variation: number, flip: boolean, id = this.nextEnvironmentId++) {
+    const parts = ['oak-adult', 'oak-young', 'pine'].includes(asset.key)
+      ? ['base', 'trunk', 'leaves'].map(part => `${asset.key}-${part}`) : [asset.key]
+    const object: EnvironmentObject = { id, asset, x, y, variation, flip, sprites: [] }
+    for (const part of parts) {
+      const sprite = this.add.image(x, y, part).setOrigin(0.5, asset.foot).setTint(0xe0e5d7)
+      sprite.setScale(asset.height / sprite.height * variation)
+      if (part.endsWith('-leaves') || part === 'bush') this.fadingPlants.push(sprite)
+      this.hudCamera.ignore(sprite)
+      this.minimap.ignore(sprite)
+      object.sprites.push(sprite)
+    }
+    this.positionEnvironmentObject(object)
+    this.attachEnvironmentCollider(object)
+    this.environmentObjects.set(object.id, object)
+    return object
+  }
+
+  private positionEnvironmentObject(object: EnvironmentObject) {
+    for (const sprite of object.sprites) {
+      const part = sprite.texture.key
+      sprite.setPosition(object.x, object.y).setFlipX(object.flip)
+      sprite.setDepth(part.endsWith('-base') || part === 'ground-plants' ? 3.1 : this.actorDepth(object.y) + (part.endsWith('-leaves') ? 0.0000001 : 0))
+    }
+  }
+
+  private attachEnvironmentCollider(object: EnvironmentObject) {
+    const { asset, x, y, variation } = object
+    if (asset.rx <= 0) return
+    const collider = { x, y, rx: asset.rx * variation, ry: asset.ry * variation, jumpable: asset.key === 'fallen-log' }
+    const key = `${Math.floor(x / 128)},${Math.floor(y / 128)}`
+    const bucket = this.objectColliders.get(key) ?? []
+    bucket.push(collider)
+    this.objectColliders.set(key, bucket)
+    object.collider = collider
+  }
+
+  private detachEnvironmentCollider(object: EnvironmentObject) {
+    const collider = object.collider
+    if (!collider) return
+    const key = `${Math.floor(collider.x / 128)},${Math.floor(collider.y / 128)}`
+    const bucket = (this.objectColliders.get(key) ?? []).filter(item => item !== collider)
+    if (bucket.length) this.objectColliders.set(key, bucket)
+    else this.objectColliders.delete(key)
+    object.collider = undefined
+  }
+
+  private canPlaceObject(asset: EnvironmentAsset, x: number, y: number, variation: number, ignoreId?: number) {
+    const rx = Math.max(6, asset.rx * variation), ry = Math.max(5, asset.ry * variation)
+    const overlaps = (ox: number, oy: number, orx: number, ory: number) => ((x - ox) / (rx + orx)) ** 2 + ((y - oy) / (ry + ory)) ** 2 < 1
+    if (!this.isWalkable(x, y)) return false
+    for (let i = 0; i < 12; i++) {
+      const angle = i * Math.PI / 6
+      if (!this.isWalkable(x + Math.cos(angle) * rx, y + Math.sin(angle) * ry)) return false
+    }
+    if (overlaps(this.player.x, this.player.y, this.isMounted ? 15 : 6, this.isMounted ? 10 : 6)) return false
+    for (const npc of this.npcs.values()) if (overlaps(npc.x, npc.y, 6, 6)) return false
+    for (const object of this.environmentObjects.values()) {
+      if (object.id === ignoreId) continue
+      if (overlaps(object.x, object.y, Math.max(6, object.asset.rx * object.variation), Math.max(5, object.asset.ry * object.variation))) return false
+    }
+    return true
+  }
+
+  private findEnvironmentObject(x: number, y: number) {
+    return Array.from(this.environmentObjects.values()).filter(object => object.sprites.some(sprite => {
+      if (!sprite.getBounds().contains(x, y)) return false
+      // Hit test on the opaque pixels of the original layer, not its transparent rectangle.
+      const localX = (x - sprite.x) / sprite.scaleX + sprite.displayOriginX
+      const localY = (y - sprite.y) / sprite.scaleY + sprite.displayOriginY
+      const px = Math.floor(sprite.flipX ? sprite.width - 1 - localX : localX)
+      const py = Math.floor(localY)
+      return (this.textures.getPixelAlpha(px, py, sprite.texture.key) ?? 0) > 32
+    })).sort((a, b) => b.y - a.y)[0]
+  }
+
+  private selectEnvironmentObject(id: number | null) {
+    this.objectSelection?.destroy()
+    this.objectSelection = undefined
+    const object = id === null ? undefined : this.environmentObjects.get(id)
+    this.selectedObjectId = object?.id ?? null
+    if (object && this.npcEditorEnabled) {
+      this.objectSelection = this.add.ellipse(object.x, object.y, Math.max(28, object.asset.rx * object.variation * 2), Math.max(14, object.asset.ry * object.variation * 2), 0xc2a779, 0.15)
+        .setStrokeStyle(2, 0xe1c58b).setDepth(this.actorDepth(object.y) - 0.0000001)
+      this.minimap.ignore(this.objectSelection)
+      this.hudCamera.ignore(this.objectSelection)
+    }
+    if (object && this.npcEditorEnabled) {
+      this.setTargetNpc(null)
+      this.targetObjectId = object.id
+      this.publishTarget()
+    } else if (this.targetObjectId !== null) {
+      this.targetObjectId = null
+      this.publishTarget()
+    }
+    window.dispatchEvent(new CustomEvent('bloodvelt:object-state' , { detail: object ? { id: object.id, model: object.asset.key, moving: this.movingObject?.id === object.id } : null }))
+  }
+
+  private beginObjectMove(object: EnvironmentObject) {
+    this.setPlacementModel(null)
+    this.movingObject = object
+    this.objectFlip = object.flip
+    this.placementGhost = this.add.image(object.x, object.y, object.asset.key).setAlpha(0.65)
+    this.minimap.ignore(this.placementGhost)
+    this.hudCamera.ignore(this.placementGhost)
+    for (const sprite of object.sprites) sprite.setAlpha(0.25)
+    this.selectEnvironmentObject(object.id)
+  }
+
+  private cancelObjectMove() {
+    const object = this.movingObject
+    if (!object) return
+    this.movingObject = undefined
+    for (const sprite of object.sprites) sprite.setAlpha(1)
+    this.placementGhost?.destroy()
+    this.placementGhost = undefined
+    this.selectEnvironmentObject(object.id)
+  }
+
+  private removeEnvironmentObject(id: number) {
+    const object = this.environmentObjects.get(id)
+    if (!object || !this.npcEditorEnabled) return
+    if (this.movingObject?.id === id) this.cancelObjectMove()
+    this.detachEnvironmentCollider(object)
+    this.fadingPlants = this.fadingPlants.filter(sprite => !object.sprites.includes(sprite))
+    for (const sprite of object.sprites) sprite.destroy()
+    this.environmentObjects.delete(id)
+    this.saveEnvironment()
+    this.selectEnvironmentObject(null)
   }
 
   // Máscaras dos sprites atuais: cada pixel pertence a apenas uma camada.
@@ -2135,6 +2806,7 @@ public removeNpc(id: number): boolean {
     const playerBounds = this.player.getBounds()
     const blend = 1 - Math.exp(-Math.min(delta, 50) / 100)
     for (const sprite of this.fadingPlants) {
+      if (this.movingObject?.sprites.includes(sprite)) continue
       // Apenas a vegetação situada à frente do personagem pode ocultá-lo.
       const overlaps = sprite.y > this.player.y &&
         Math.abs(sprite.x - this.player.x) < sprite.displayWidth / 2 + this.player.displayWidth / 2 &&
@@ -2249,8 +2921,37 @@ public removeNpc(id: number): boolean {
     return true
   }
 
-  // Área de colisão nos pés
-  private canMoveTo(
+  // Colisão de personagens na região dos pés, em coordenadas do mundo.
+  private npcFootDistance(x: number, y: number, otherX: number, otherY: number, mounted = false): number {
+    const rx = (mounted ? 15 : 6) + 6
+    const ry = (mounted ? 10 : 6) + 6
+    return ((x - otherX) / rx) ** 2 + ((y - otherY) / ry) ** 2
+  }
+
+  private canPlaceNpc(x: number, y: number, ignoreId?: number): boolean {
+    if (!this.canMoveOnTerrain(x, y, false)) return false
+    if (this.npcFootDistance(x, y, this.player.x, this.player.y, this.isMounted) < 1) return false
+    for (const [id, npc] of this.npcs) {
+      if (id !== ignoreId && this.npcFootDistance(x, y, npc.x, npc.y) < 1) return false
+    }
+    return true
+  }
+
+  private canMoveTo(x: number, y: number, mounted = this.isMounted, allowLog = false): boolean {
+    if (!this.canMoveOnTerrain(x, y, mounted, allowLog)) return false
+    for (const npc of this.npcs.values()) {
+      const distance = this.npcFootDistance(x, y, npc.x, npc.y, mounted)
+      if (distance >= 1) continue
+      // Permite sair de uma sobreposição antiga ou no ponto de nascimento,
+      // mas nunca aproximar-se mais do NPC enquanto houver colisão.
+      const previous = this.npcFootDistance(this.player.x, this.player.y, npc.x, npc.y, mounted)
+      if (distance <= previous) return false
+    }
+    return true
+  }
+
+  // Área de colisão nos pés contra terreno e objetos.
+  private canMoveOnTerrain(
     x: number,
     y: number,
     mounted = this.isMounted,
@@ -2318,8 +3019,10 @@ public removeNpc(id: number): boolean {
     }
   }
 
-  private clearDestination() {
+  private clearDestination(keepClickSequence = false) {
     this.destination = undefined
+    this.destinationRun = false
+    if (!keepClickSequence) this.lastGroundClickAt = undefined
     this.destinationMarker?.setVisible(false)
   }
 

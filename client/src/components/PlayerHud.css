@@ -1,0 +1,30 @@
+/* Preserva o fluxo, o padding e a altura original da barra de habilidades. */
+.action-panel.bloodvelt-action-hud { position: relative; }
+.bloodvelt-action-hud > .bloodvelt-skill-heading { visibility: hidden; }
+.player-hud {
+  position: absolute; top: 7px; bottom: 7px; left: 7px;
+  width: 195px; display: flex; align-items: stretch; gap: 7px;
+}
+.player-hud-portrait {
+  flex: 0 0 77px; min-height: 0; border: 1px solid #514737;
+  background-color: #151613; background-repeat: no-repeat;
+  /* Folha 1024x256, primeiro quadro, com enquadramento da parte superior. */
+  background-size: 640px 160px; background-position: -41px -18px;
+}
+.player-hud-info { flex: 1; min-width: 0; }
+.player-hud-name { color: var(--gold); font: bold 13px Georgia, serif; }
+.player-hud-meta { color: var(--muted); font-size: 9px; margin: 1px 0 3px; }
+.player-hud-resource + .player-hud-resource { margin-top: 2px; }
+.player-hud-label { display: flex; justify-content: space-between; gap: 4px; font-size: 9px; color: #d1c7b6; }
+.player-hud-meter { height: 4px; background: #111210; border: 1px solid #625747; overflow: hidden; border-radius: 2px; margin-top: 1px; }
+.player-hud-fill { height: 100%; transition: width 100ms linear; }
+.player-hud-health { background: #913d3d; }
+.player-hud-mana { background: #3e628a; }
+.player-hud-stamina { background: #687c47; }
+.player-hud-stamina.exhausted { background: #b36a45; }
+/* Em telas estreitas, evita sobrepor os atalhos. */
+@container bloodvelt-action (max-width: 810px) {
+  .player-hud { position: relative; inset: auto; height: 84px; }
+  .bloodvelt-action-hud > .bloodvelt-skill-heading { visibility: visible; }
+}
+.action-panel.bloodvelt-action-hud { container: bloodvelt-action / inline-size; }

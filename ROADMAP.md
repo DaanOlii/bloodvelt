@@ -227,10 +227,25 @@ As etapas 48 e 49 são marcos incrementais do protótipo, dentro das macroetapas
 - [x] 48 — Substituição dos 45 sprites e calibração visual aprovada.
 - [x] 49.1–49.3 — Creator Studio integrado, duas abas e criação/remoção de NPCs.
 - [x] 49.4 — Seleção, arraste, rotação, remoção e sincronização da lista (validação relatada pelo proprietário).
-- [ ] 49.5 — Persistência dos NPCs (próxima proposta, sujeita a autorização).
-- [ ] 49.6 — Modelos adicionais de personagens.
-- [ ] Criador de personagens integrado, reservado para etapa futura.
-- [ ] Integrar estamina Phaser ao HUD React.
+- [x] 49.5 — Persistência local dos NPCs (validada pelo proprietário).
+- [x] 49.6 — Colisões e exclusão individual de NPCs.
+- [x] 49.7 — Seleção de alvos e painel de informações.
+- [x] 49.8 — Biblioteca visual e posicionamento pelo mouse (validação relatada).
+- [x] 49.9A — Presets corporais integrados e validados.
+- [ ] 49.9B/C — Camadas gráficas e paletas; adiadas.
+- [x] 50.1 — Estamina integrada ao HUD React; consumo e recuperação confirmados.
+- [x] 50.2 — Distribuição funcional da HUD, equipamentos à esquerda, inventário à direita, abas Chat/Combate e consumíveis 2×2; visual aprovado.
+- [x] 50.3A–C — Movimento por dois cliques, biblioteca e manipulação de objetos.
+- [x] 50.3D–50.4 — Persistência local do cenário e jogador.
+- [x] 50.5 — Retorno desmontado, HUD sem valores provisórios na carga, alvo de objetos, velocidade e teleporte Dev.
+- [x] 50.6 — Editor compacto, categorias, zoom ampliado e teleporte direto.
+- [x] 50.7 — Corrida por cliques.
+- [ ] 50.8 — Consolidação: documentação entregue, conferir staging/tags e regressões, commit/push mediante autorização.
+- [ ] 51 — Sistema universal de atributos (próxima proposta).
+- [ ] Modelos adicionais, criador de personagens, IA e diálogos.
+- [ ] Refinamento definitivo da HUD.
 - [ ] Otimização de chunks e avaliação de desempenho.
 
-Na macroetapa 03, os primeiros NPCs existem como objetos estáticos de teste; diálogos e interação de gameplay ainda não existem.
+Na macroetapa 03 existem NPCs estáticos com seleção de alvo e persistência local; diálogos e interação de gameplay ainda não existem. As macroetapas e regras históricas acima permanecem preservadas.
+
+Checklist de regressão (procedimento recomendado antes de cada consolidação): build e editor; caminhada/corrida por teclado e cliques, salto, posturas, montaria e estamina; câmera/minimapa; HUD e alvo; biblioteca, colocação, movimento por dois cliques, cancelamento, rotação/espelhamento, exclusão e colisões de NPCs/objetos; presets e persistência após reload; retorno desmontado e carregamento sem valores iniciais fictícios; velocidade/zoom/teleporte Dev e restauração ao fechar; conferir staging seletivo e documentação. Registrar resultados reais, não presumir aprovação individual.

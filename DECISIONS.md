@@ -29,3 +29,23 @@ Nenhuma decisão conceitual da conversa antiga ou substituição específica de 
 - Persistência, modelos adicionais, comportamento e colisões de NPCs permanecem pendentes; não são entregas aprovadas como concluídas.
 
 As decisões desta seção substituem as orientações artísticas incompatíveis das entradas anteriores, sem apagar seu histórico.
+
+## Aprovações posteriores — 04/12/2026
+
+- 49.5–49.8: persistência local, colisões, exclusão individual, seleção de alvos e biblioteca visual com posicionamento pelo mouse. Aprovação relatada pelo proprietário nesta conversa; substitui a pendência anterior.
+- Personalização: corpo/cabelo em camadas, paletas e estilos predefinidos, três portes e três alturas, sem sliders livres; aprovada conceitualmente, execução artística adiada explicitamente. Reutilizar no Creator Studio e criador do jogador.
+- 50.1 revisada: manter dimensões da barra inferior e habilidades; mover informações do jogador para a esquerda e alvo semitransparente para canto inferior direito do mapa. Substitui a proposta anterior de alvo superior central.
+- 50.2: equipamentos acima do menu esquerdo, inventário acima das abas Chat/Combate à direita, consumíveis 2×2 junto ao HUD inferior. Aprovação visual por captura de tela e confirmação do proprietário. Refinamento estético reservado para fase própria.
+- Consolidar documentação e Git antes de novas funcionalidades; sem autorização automática para commit/push/tag.
+
+## Aprovações posteriores — etapas 50.3–50.7 (04/12/2026)
+
+Os presets corporais 49.9A foram integrados novamente ao posicionamento e validados pelo proprietário: três alturas (baixo, médio, alto: 0,92/1/1,08) e três portes (magro, normal, robusto: 0,90/1/1,10), por multiplicadores de escala, salvos por NPC. `NpcAppearance.ts` permanece em uso. Não são novos desenhos anatômicos. A personalização semi-modular de corpo/cabelo, estilos e paletas de pele/cabelo, roupas e acessórios continua aprovada para o futuro, sem sliders livres. Nenhum PNG foi alterado nas etapas 49.5–50.7. O refinamento visual definitivo da HUD também permanece adiado.
+
+Em 04/12/2026, o protótipo local alcançou a etapa 50.7, com funcionamento relatado pelo proprietário. O Creator Studio integrado (somente desenvolvimento) tem abas Personagens (reservada), Entidades e Dev; biblioteca pesquisável de nove modelos (um humano, cinco de vegetação, duas pedras e um tronco), categorias Personagens, Ambiente, Montarias e Objetos (as duas últimas reservadas). NPCs e objetos podem ser adicionados com prévia verde/vermelha, movidos por dois cliques (pegar e confirmar), cancelados por ESC e excluídos; scroll orienta NPCs ou espelha objetos. A lista de NPCs e o painel de aparência são recolhíveis. Seleção normal de alvo é independente da edição; objetos exibem imagem, nome, categoria, ID e coordenadas no alvo durante a edição. Colisões e camadas das árvores acompanham a edição. Não há IA, diálogos ou combate funcional.
+
+A persistência local utiliza `localStorage`: `bloodvelt:world:velturia:npcs:v1`, `bloodvelt:world:velturia:environment:v1` e `bloodvelt:world:velturia:player:v1`. O cenário salva adição, posição, exclusão e espelhamento; o jogador salva coordenadas, direção, espelhamento, estamina e exaustão a cada dois segundos e em eventos de saída/visibilidade, usando posição estável fora do salto. Retorna sempre desmontado e procura posição segura próxima caso necessário. Região é derivada da posição no mundo atual, não há armazenamento multi-conta nem servidor autoritativo. Vida/mana ainda provisórias; HUD aguarda o snapshot inicial em vez de exibir 100/100 antes da carga.
+
+A aba Dev oferece velocidade 1×/3×/5×, zoom ampliado de 25%–300% (restaurar 85%), coordenadas atuais, teleporte por botão direito com prévia verde/vermelha e teleporte direto por X/Y ou ID de NPC/objeto (posição segura próxima). Fechar o editor restaura velocidade normal e limites de zoom, desativa teleporte. Um clique válido no terreno caminha; dois ou mais cliques em até 300 ms ativam corrida até o destino, respeitando estamina e colisões; novo clique simples volta a caminhar. Teclado e prioridade dos modos de edição são preservados.
+
+Consolidar na etapa 50.8 antes de iniciar atributos. O proprietário prefere comandos encadeados com resultados esperados e prints somente em divergências ou validação visual.

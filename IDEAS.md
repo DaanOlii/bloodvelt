@@ -54,9 +54,16 @@ acima da extravagância.
 
 ## Registro de continuidade — 04/12/2026
 
-- Persistência local de NPCs: próxima proposta (49.5), ainda não implementada.
-- Outros modelos selecionáveis de NPCs, patrulha, diálogos, colisões e comportamento: reservados para o futuro.
+- Persistência local de NPCs: implementada na 49.5; ver CONTINUITY.md.
+- Outros modelos selecionáveis de NPCs, patrulha, diálogos e comportamento: reservados para o futuro.
 - Criador integrado de personagens: aba reservada, implementação futura.
 - Mochila como equipamento visual independente: decisão artística aprovada, integração ao jogo pendente.
 
 As ideias anteriores permanecem preservadas; a criação e edição básica de NPCs já foi implementada e consta em CONTINUITY.md.
+
+- Personalização semi-modular (aprovada, reservada): cabelo/cor e pele; três alturas e portes predefinidos já disponíveis por escala nos NPCs; posteriormente barba, roupas e acessórios, mediante aprovação específica.
+- Refinamento geral da HUD: aprovado para etapa futura, separado da organização funcional 50.2.
+- Biblioteca visual: expansão futura para NPCs comuns/especiais, monstros, chefes, animais e montarias; categorias e biblioteca de ambiente implementadas; novos modelos de personagens, monstros e montarias ainda pendentes.
+
+- Ferramentas Dev futuras (ideias, não implementadas): clima/horário, visualização de colisões, FPS e regeneração de atributos.
+- Migrar persistência local para servidor e conta do jogador quando a arquitetura multiplayer for desenvolvida.
