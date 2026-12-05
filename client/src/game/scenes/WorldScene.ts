@@ -1,3 +1,6 @@
+import { setPlayerAppearance } from '../playerAppearance'
+import { rangerClips, rangerKey, rangerUrl } from '../rangerCatalog'
+import { publishWorldLocation, resetWorldLocation } from '../rpg/worldLocation'
 import { publishPlayerStatus, resetPlayerStatus } from '../playerStatus'
 import { bodyPresets, heightPresets, normalizeAppearance, type NpcAppearance } from '../NpcAppearance'
 import v2runsouth from '../../assets/entities/player/base_v2/human_v2_run_south.png'
@@ -107,6 +110,11 @@ export class WorldScene extends Phaser.Scene {
   private npcEditorEnabled = false
 private selectedNpcId: number | null = null
 private movingNpc?: { id: number; direction: number; ghost: Phaser.GameObjects.Image }
+private npcModels = new Map<number, string>()
+private playerModel = 'human'
+private rangerRequested = new Set<string>()
+private rangerPrepared = new Set<string>()
+private cameraFollowMs = 110
 private npcDirections = new Map<number, number>()
 private npcAppearances = new Map<number, NpcAppearance>()
 private npcSelection?: Phaser.GameObjects.Ellipse
@@ -136,15 +144,14 @@ private npcWheelTime = -Infinity
   private crouchPhase = 0
   private crouchTransition: 'down' | 'up' | undefined
   private isSeated = false
+  private seatedMs = 0
   private seatPhase = 0
   private seatTransition: 'down' | 'up' | undefined
-  private sitKey?: Phaser.Input.Keyboard.Key
   private contextMenu?: HTMLDivElement
   private stamina = 100
   private exhausted = false
   private movementMode: 'idle' | 'walk' | 'run' | 'crouch' | 'crouch-run' | 'mount' = 'idle'
   private crouchKey?: Phaser.Input.Keyboard.Key
-  private mountKey?: Phaser.Input.Keyboard.Key
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys
   private movementKeys?: Record<string, Phaser.Input.Keyboard.Key>
 
@@ -176,7 +183,7 @@ private npcWheelTime = -Infinity
   private destinationMarker!: Phaser.GameObjects.Arc
 
   private minimapBaseZoom = 1
-  private minimapZoom = 25
+  private minimapZoom = 0
   private zoomLabel!: Phaser.GameObjects.Text
 
   private originX = 0
@@ -187,6 +194,10 @@ private npcWheelTime = -Infinity
   }
 
   preload() {
+    for (const [direction,file] of Object.entries(rangerClips[0].directions)) this.load.image(rangerKey('Idle_Loop',direction),rangerUrl(file))
+    for (const clip of rangerClips.filter(c => c.name.startsWith('Ground_Sit_'))) {
+      for (const [direction, file] of Object.entries(clip.directions)) this.load.image(rangerKey(clip.name, direction), rangerUrl(file))
+    }
     this.load.image('v2-idle-east', v2east)
     this.load.image('v2-idle-west', v2west)
     this.load.image('v2-idle-north', v2north)
@@ -282,7 +293,9 @@ private npcWheelTime = -Infinity
   }
 
   create() {
+    setPlayerAppearance(this.playerModel === 'ranger' ? 'ranger' : 'human')
     resetPlayerStatus()
+    resetWorldLocation()
     this.input.mouse?.disableContextMenu()
     this.persistenceReady = false
     this.stablePlayer = undefined
@@ -291,7 +304,7 @@ private npcWheelTime = -Infinity
     this.destination = undefined
     this.destinationRun = false
     this.lastGroundClickAt = undefined
-    this.minimapZoom = 25
+    this.minimapZoom = 0
     this.isMounted = false
     this.isCrouched = false
     this.crouchPhase = 0
@@ -299,6 +312,7 @@ private npcWheelTime = -Infinity
     this.isSeated = false
     this.seatPhase = 0
     this.seatTransition = undefined
+
     this.stamina = 100
     this.exhausted = false
     this.movementMode = 'idle'
@@ -330,7 +344,6 @@ private npcWheelTime = -Infinity
     for (const direction of ['east', 'west', 'north', 'south', 'northeast', 'northwest', 'southeast', 'southwest']) {
       this.textures.get(`v2-idle-${direction}`).setFilter(Phaser.Textures.FilterMode.LINEAR)
     }
-    this.mountKey = undefined
     this.prepareActorTexture('player-base-source', 'player-base')
     this.prepareActorTexture('player-mounted-source', 'player-mounted')
     this.prepareActorTexture('horse-mount-source', 'horse-mount')
@@ -482,10 +495,8 @@ private npcWheelTime = -Infinity
       this.movementKeys =
         this.input.keyboard.addKeys('W,A,S,D,SHIFT') as
         Record<string, Phaser.Input.Keyboard.Key>
-      this.mountKey = this.input.keyboard.addKey('M')
       this.crouchKey = this.input.keyboard.addKey('C')
       this.jumpKey = this.input.keyboard.addKey('SPACE')
-      this.sitKey = this.input.keyboard.addKey('X')
       this.previewV2Key = this.input.keyboard.addKey('F8')
     }
 
@@ -496,47 +507,41 @@ private npcWheelTime = -Infinity
 
     
 
-    main.setZoom(0.85)
+    main.setZoom(1.53)
 
     main.startFollow(
   this.player,
   true,
-  0.12,
-  0.12
+  0.15,
+  0.15
 )
 
     // Configuração visual do minimapa
     const miniX = 12
-    const miniY = 12
+    const miniY = 38
+    const miniW = 106
+    const miniH = 106
+    const buttonW = 18
+    const zoomX = miniX + miniW + 10
+    const zoomY = miniY + miniH / 2 - 11.5
+    const zoomInY = zoomY
+    const zoomOutY = zoomY + 23
 
-    const miniW = 140
-    const miniH = 105
-
-    const barH = 24
-    const barY = miniY + miniH - barH
-
-    const buttonW = 32
-
-    // Área exclusiva de renderização
-    this.minimap = this.cameras.add(
-      miniX + 1,
-      miniY + 1,
-      miniW - 2,
-      miniH - barH - 1
-    )
-
+    // Viewport normal: evita o filtro de máscara que ocultava o mapa.
+    this.minimap = this.cameras.add(miniX, miniY, miniW, miniH)
     this.minimap.setName('minimap')
+    this.minimap.visible = false
     this.minimap.setBackgroundColor('#242c20')
 
     // Aproximação mínima
     this.minimapBaseZoom = Math.min(
       130 / ((this.map.width + this.map.height) * halfWidth),
       95 / ((this.map.width + this.map.height) * halfHeight)
-    ) * 3
+    ) * 3 * (miniW / 120)
 
     this.minimap.setZoom(
       this.minimapBaseZoom *
-        (1 + this.minimapZoom / 100 * 2)
+        (1.6 + this.minimapZoom / 100 * 1.4)
     )
 
     this.minimap.centerOn(
@@ -611,91 +616,82 @@ private npcWheelTime = -Infinity
       }
     }
 
-    // Moldura e barra única
-    const frame = this.add.graphics()
-
-    frame.fillStyle(0x22241e, 1)
-
-    frame.fillRect(
-      miniX,
-      barY,
-      miniW,
-      barH
-    )
-
-    frame.lineStyle(1, 0x9a8766, 1)
-
-    frame.strokeRect(
-      miniX + 0.5,
-      miniY + 0.5,
-      miniW - 1,
-      miniH - 1
-    )
-
-    frame.lineBetween(
-      miniX,
-      barY,
-      miniX + miniW,
-      barY
-    )
-
-    frame.lineStyle(1, 0x514737, 1)
-
-    frame.lineBetween(
-      miniX + buttonW,
-      barY,
-      miniX + buttonW,
-      barY + barH
-    )
-
-    frame.lineBetween(
-      miniX + miniW - buttonW,
-      barY,
-      miniX + miniW - buttonW,
-      barY + barH
-    )
-
-    frame.setDepth(1000)
-
-    const buttonStyle = {
-      fontFamily: 'Arial',
-      fontSize: '18px',
-      color: '#e1d0a7'
-    }
-
-    const zoomOut = this.add.text(
-      miniX + buttonW / 2,
-      barY + barH / 2,
-      '−',
-      buttonStyle
-    )
-
-    zoomOut.setOrigin(0.5)
-    zoomOut.setDepth(1001)
-
-    const zoomIn = this.add.text(
-      miniX + miniW - buttonW / 2,
-      barY + barH / 2,
-      '+',
-      buttonStyle
-    )
-
-    zoomIn.setOrigin(0.5)
-    zoomIn.setDepth(1001)
-
-    this.zoomLabel = this.add.text(
-      miniX + miniW / 2,
-      barY + barH / 2,
-      `${this.minimapZoom}%`,
-      {
-        fontFamily: 'Arial',
-        fontSize: '12px',
-        color: '#e1d0a7'
+    // Mapa lógico pré-renderizado em Canvas 2D: recorte circular real, sem
+    // pintar os cantos do cenário principal nem usar máscaras de câmera.
+    const atlas = document.createElement('canvas')
+    const rasterScale = 0.25
+    atlas.width = Math.ceil(worldWidth * rasterScale)
+    atlas.height = Math.ceil(worldHeight * rasterScale)
+    const atlasCtx = atlas.getContext('2d')!
+    const terrainSource = this.textures.get('terrain-hd').getSourceImage() as HTMLImageElement
+    atlasCtx.scale(rasterScale, rasterScale)
+    for (const name of ['Ground', 'Road', 'Water', 'Details']) {
+      for (const sector of this.sectors) {
+        const layer = sector.map.getLayer(name)
+        if (!layer) continue
+        for (let y = 0; y < sector.map.height; y++) {
+          for (let x = 0; x < sector.map.width; x++) {
+            const tile = layer.data[y]?.[x]
+            if (!tile || tile.index < 1 || tile.index > 16) continue
+            const center = this.tileCenter(sector.gridX + x, sector.gridY + y)
+            const index = tile.index - 1
+            const w = sector.map.tileWidth, h = sector.map.tileHeight
+            atlasCtx.save()
+            atlasCtx.translate(center.x, center.y)
+            atlasCtx.rotate(tile.rotation || 0)
+            atlasCtx.scale(tile.flipX ? -1 : 1, tile.flipY ? -1 : 1)
+            atlasCtx.globalAlpha = tile.alpha
+            atlasCtx.drawImage(terrainSource, (index % 4) * 512, Math.floor(index / 4) * 256, 512, 256, -w / 2, -h / 2, w, h)
+            atlasCtx.restore()
+          }
+        }
       }
-    )
-
-    this.zoomLabel.setOrigin(0.5)
-    this.zoomLabel.setDepth(1001)
+    }
+    const miniSurface = document.createElement('canvas')
+    miniSurface.className = 'bv-minimap-surface'
+    miniSurface.width = miniW * 2
+    miniSurface.height = miniH * 2
+    Object.assign(miniSurface.style, { position: 'absolute', left: `${miniX}px`, top: `${miniY}px`, width: `${miniW}px`, height: `${miniH}px`, borderRadius: '50%', pointerEvents: 'none' })
+    miniSurface.setAttribute('aria-hidden', 'true')
+    this.game.canvas.parentElement?.appendChild(miniSurface)
+    const miniCtx = miniSurface.getContext('2d')!
+    let lastMiniX = NaN, lastMiniY = NaN, lastMiniZoom = NaN, lastMiniDraw = -Infinity
+    const drawMinimap = () => {
+      const zoom = this.minimap.zoom
+      if (lastMiniX === this.player.x && lastMiniY === this.player.y && lastMiniZoom === zoom) return
+      if (lastMiniZoom === zoom && this.time.now - lastMiniDraw < 33) return
+      lastMiniDraw = this.time.now
+      lastMiniX = this.player.x; lastMiniY = this.player.y; lastMiniZoom = zoom
+      const size = miniSurface.width, radius = size / 2
+      miniCtx.clearRect(0, 0, size, size)
+      miniCtx.save()
+      miniCtx.beginPath(); miniCtx.arc(radius, radius, radius - 1, 0, Math.PI * 2); miniCtx.clip()
+      miniCtx.fillStyle = '#242c20'; miniCtx.fillRect(0, 0, size, size)
+      const scale = zoom * 2 / rasterScale
+      // Renderiza somente o recorte visível do atlas, inclusive nas bordas do mundo.
+      const sourceX = this.player.x * rasterScale - radius / scale
+      const sourceY = this.player.y * rasterScale - radius / scale
+      const sx = Math.max(0, sourceX), sy = Math.max(0, sourceY)
+      const sw = Math.min(atlas.width, sourceX + size / scale) - sx
+      const sh = Math.min(atlas.height, sourceY + size / scale) - sy
+      if (sw > 0 && sh > 0) miniCtx.drawImage(atlas, sx, sy, sw, sh, (sx-sourceX)*scale, (sy-sourceY)*scale, sw*scale, sh*scale)
+      // Silhueta humana dourada com contorno, em escala de tela (independente do zoom).
+      miniCtx.save(); miniCtx.translate(radius, radius)
+      miniCtx.strokeStyle = '#252417'; miniCtx.fillStyle = '#f0d794'; miniCtx.lineWidth = 2.5
+      miniCtx.beginPath(); miniCtx.arc(0,-7,3.3,0,Math.PI*2); miniCtx.fill(); miniCtx.stroke()
+      miniCtx.beginPath(); miniCtx.moveTo(-3.8,-2.5); miniCtx.lineTo(-7,4); miniCtx.lineTo(-4.4,5.5); miniCtx.lineTo(-2.7,2.5); miniCtx.lineTo(-2.8,10); miniCtx.lineTo(-0.5,10); miniCtx.lineTo(0,4.5); miniCtx.lineTo(0.5,10); miniCtx.lineTo(2.8,10); miniCtx.lineTo(2.7,2.5); miniCtx.lineTo(4.4,5.5); miniCtx.lineTo(7,4); miniCtx.lineTo(3.8,-2.5); miniCtx.closePath(); miniCtx.stroke(); miniCtx.fill(); miniCtx.restore()
+      miniCtx.restore()
+      miniCtx.strokeStyle = '#9a8766'; miniCtx.lineWidth = 1.5
+      miniCtx.beginPath(); miniCtx.arc(radius, radius, radius - 1, 0, Math.PI * 2); miniCtx.stroke()
+    }
+    const frame = this.add.graphics()
+    frame.fillStyle(0x181b17, 0.48)
+    for (const y of [zoomInY, zoomOutY]) frame.fillRoundedRect(zoomX-buttonW/2,y-buttonW/2,buttonW,buttonW,3)
+    frame.setDepth(1000)
+    const buttonStyle = { fontFamily: 'Arial', fontSize: '13px', color: '#e1d0a7' }
+    const zoomOut = this.add.text(zoomX,zoomOutY,'−',buttonStyle).setOrigin(0.5).setDepth(1001)
+    const zoomIn = this.add.text(zoomX,zoomInY,'+',buttonStyle).setOrigin(0.5).setDepth(1001)
+    this.zoomLabel = this.add.text(zoomX,zoomOutY+17,`${this.minimapZoom}%`,{fontFamily:'Arial',fontSize:'9px',color:'#e1d0a7',backgroundColor:'#181b1755'}).setOrigin(0.5).setDepth(1001)
 
     const hudObjects = [
       frame,
@@ -715,7 +711,7 @@ private npcWheelTime = -Infinity
     ) => {
       return (
         pointer.x >= miniX &&
-        pointer.x <= miniX + miniW &&
+        pointer.x <= zoomX + buttonW / 2 &&
         pointer.y >= miniY &&
         pointer.y <= miniY + miniH
       )
@@ -743,17 +739,9 @@ private npcWheelTime = -Infinity
       if (pointer.button !== 0) return
 
       if (overMinimap(pointer)) {
-        if (pointer.y >= barY) {
-          if (
-            pointer.x <= miniX + buttonW
-          ) {
-            this.changeMinimapZoom(-5)
-          } else if (
-            pointer.x >=
-              miniX + miniW - buttonW
-          ) {
-            this.changeMinimapZoom(5)
-          }
+        if (Math.abs(pointer.x-zoomX)<=buttonW/2) {
+          if (Math.abs(pointer.y-zoomInY)<=buttonW/2) this.changeMinimapZoom(5)
+          else if (Math.abs(pointer.y-zoomOutY)<=buttonW/2) this.changeMinimapZoom(-5)
         }
 
         return
@@ -765,7 +753,7 @@ private npcWheelTime = -Infinity
       )
 
       if (this.placementModel && this.npcEditorEnabled) {
-        if (this.placementModel !== 'human') {
+        if (!['human','ranger'].includes(this.placementModel)) {
           const asset = environmentAssets.find(item => item.key === this.placementModel)
           if (asset && this.canPlaceObject(asset, point.x, point.y, 1)) {
             this.spawnEnvironmentObject(asset, point.x, point.y, 1, this.objectFlip)
@@ -774,7 +762,7 @@ private npcWheelTime = -Infinity
           this.updatePlacementGhost(pointer)
           return
         }
-        const id = this.addNpc(point.x, point.y, this.placementDirection)
+        const id = this.addNpc(point.x, point.y, this.placementDirection, this.placementModel)
         if (id !== null) this.selectNpc(null)
         this.updatePlacementGhost(pointer)
         window.dispatchEvent(new CustomEvent('bloodvelt:npc-added', { detail: { id } }))
@@ -892,7 +880,7 @@ private npcWheelTime = -Infinity
         return
       }
 
-if (this.npcEditorEnabled && (this.movingObject || (this.placementModel && this.placementModel !== 'human'))) {
+if (this.npcEditorEnabled && (this.movingObject || (this.placementModel && !['human','ranger'].includes(this.placementModel)))) {
   const now = performance.now()
   if (now - this.npcWheelTime >= 100) {
     this.objectFlip = !this.objectFlip
@@ -940,14 +928,21 @@ if (
       main.setZoom(
         Phaser.Math.Clamp(
           main.zoom * factor,
-          this.npcEditorEnabled ? 0.25 : 0.75,
-          this.npcEditorEnabled ? 3 : 1.15
+          this.npcEditorEnabled ? 0.25 : 0.91,
+          this.npcEditorEnabled ? 3 : 1.53
         )
       )
     }
 
     // Atualização do minimapa
+    let locationPublishedAt = -Infinity
     const updateMarker = () => {
+      const cameraBlend = this.cameraFollowMs === 0 ? 1 : 1 - Math.exp(-Math.max(0, Math.min(this.game.loop.delta, 100)) / this.cameraFollowMs)
+      main.setLerp(cameraBlend, cameraBlend)
+      if (this.time.now - locationPublishedAt >= 250) {
+        locationPublishedAt = this.time.now
+        publishWorldLocation(this.player.x, this.player.y)
+      }
       if (this.persistenceReady) {
         this.capturePlayer()
         if (this.time.now >= this.playerSaveAt) {
@@ -975,6 +970,7 @@ if (
         this.player.x,
         this.player.y
       )
+      drawMinimap()
     }
 
     const layoutMinimap = () => {
@@ -1009,6 +1005,32 @@ if (
       this.saveNpcs()
       this.publishNpcState()
     }
+    const changePlayerStamina = (event: Event) => {
+      const value = (event as CustomEvent<number>).detail
+      if (!import.meta.env.DEV || !this.npcEditorEnabled || !this.persistenceReady || !Number.isFinite(value)) return
+      this.stamina = Phaser.Math.Clamp(value, 0, 100)
+      if (this.stamina <= 0) { this.exhausted = true; this.destinationRun = false }
+      else if (this.stamina >= 10) this.exhausted = false
+      this.drawStamina()
+      this.savePlayer()
+    }
+    const changeModel = (event: Event) => {
+      const model = (event as CustomEvent<string>).detail
+      if (!this.npcEditorEnabled || !['human','ranger'].includes(model) || this.isMounted) return
+      this.isSeated = false
+      this.seatTransition = undefined
+      this.seatPhase = 0
+
+      this.playerModel = model
+      setPlayerAppearance(model === 'ranger' ? 'ranger' : 'human')
+      this.previewV2 = false
+      this.showHumanFrame('idle',0)
+      window.dispatchEvent(new CustomEvent('bloodvelt:player-model-state',{detail:model}))
+    }
+    const toggleMount = () => this.togglePlayerMount()
+    window.addEventListener('bloodvelt:toggle-mount', toggleMount)
+    window.addEventListener('bloodvelt:player-model',changeModel)
+    window.addEventListener('bloodvelt:editor-player-stamina', changePlayerStamina)
     const changeSpeed = (event: Event) => {
       const speed = (event as CustomEvent<number>).detail
       if (this.npcEditorEnabled && [1, 3, 5].includes(speed)) this.editorSpeed = speed
@@ -1021,6 +1043,13 @@ if (
       this.publishEditorNav()
     }
     const directTeleport = (event: Event) => this.editorDirectTeleport((event as CustomEvent<{ kind: string; x?: number; y?: number; id?: number }>).detail)
+    const changeFollow = (event: Event) => {
+      const value = (event as CustomEvent<number>).detail
+      if (!this.npcEditorEnabled || !import.meta.env.DEV || !Number.isFinite(value)) return
+      this.cameraFollowMs = Phaser.Math.Clamp(value, 0, 250)
+      this.publishEditorNav()
+    }
+    window.addEventListener('bloodvelt:editor-camera-follow', changeFollow)
     window.addEventListener('bloodvelt:editor-zoom', changeZoom)
     window.addEventListener('bloodvelt:editor-direct', directTeleport)
     window.addEventListener('bloodvelt:editor-speed', changeSpeed)
@@ -1093,13 +1122,25 @@ if (
   }
 }
 
+    const resetTypingKeys = (event: FocusEvent) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) this.input.keyboard?.resetKeys()
+    }
+    document.addEventListener('focusin', resetTypingKeys)
     window.addEventListener('keydown', escapeMenu)
     this.events.once('shutdown', () => {
+      miniSurface.remove()
+      atlas.width = atlas.height = 0
+      document.removeEventListener('focusin', resetTypingKeys)
       this.savePlayer()
       this.persistenceReady = false
       resetPlayerStatus()
+      resetWorldLocation()
       this.setEditorTeleport(false)
       this.editorSpeed = 1
+      window.removeEventListener('bloodvelt:toggle-mount', toggleMount)
+      window.removeEventListener('bloodvelt:player-model',changeModel)
+      window.removeEventListener('bloodvelt:editor-player-stamina', changePlayerStamina)
+      window.removeEventListener('bloodvelt:editor-camera-follow', changeFollow)
       window.removeEventListener('bloodvelt:editor-zoom', changeZoom)
       window.removeEventListener('bloodvelt:editor-direct', directTeleport)
       window.removeEventListener('bloodvelt:editor-speed', changeSpeed)
@@ -1124,6 +1165,9 @@ if (
 
 this.npcs.clear()
 this.npcDirections.clear()
+this.npcModels.clear()
+this.rangerRequested.clear()
+this.rangerPrepared.clear()
 this.npcAppearances.clear()
 this.nextNpcId = 1
 this.npcStorageDirty = false
@@ -1161,11 +1205,10 @@ this.npcEditorEnabled = false
     const y = this.player.y
     const elapsed = Math.max(0, Math.min(delta, 50))
     const spacePressed = this.jumpKey && Phaser.Input.Keyboard.JustDown(this.jumpKey)
+
     if (this.crouchTransition) {
       // Não acumula comandos de postura durante a transição.
       if (this.crouchKey) Phaser.Input.Keyboard.JustDown(this.crouchKey)
-      if (this.sitKey) Phaser.Input.Keyboard.JustDown(this.sitKey)
-      if (this.mountKey) Phaser.Input.Keyboard.JustDown(this.mountKey)
       this.crouchPhase = Phaser.Math.Clamp(this.crouchPhase + (this.crouchTransition === 'down' ? elapsed / 400 : -elapsed / 350), 0, 1)
       this.showCrouchTransition()
       if (this.crouchPhase === 1 && this.crouchTransition === 'down') {
@@ -1196,12 +1239,10 @@ this.npcEditorEnabled = false
     }
     if (this.seatTransition) {
       const moving = this.hasDirectionInput() || !!this.destination
-      const sitPressed = this.sitKey && Phaser.Input.Keyboard.JustDown(this.sitKey)
-      if (this.seatTransition === 'down' && (moving || sitPressed)) this.standFromSeat()
+      if (this.seatTransition === 'down' && moving) this.standFromSeat()
       // Consume other posture keys during transition, preventing delayed toggles.
       if (this.crouchKey) Phaser.Input.Keyboard.JustDown(this.crouchKey)
-      if (this.mountKey) Phaser.Input.Keyboard.JustDown(this.mountKey)
-      this.seatPhase = Phaser.Math.Clamp(this.seatPhase + (this.seatTransition === 'down' ? elapsed / 800 : -elapsed / 600), 0, 1)
+      this.seatPhase = Phaser.Math.Clamp(this.seatPhase + (this.seatTransition === 'down' ? elapsed / (this.playerModel === 'ranger' ? 1500 : 800) : -elapsed / (this.playerModel === 'ranger' ? 1500 : 600)), 0, 1)
       this.previousSpeed = 0
       this.previousDX = 0
       this.previousDY = 0
@@ -1210,6 +1251,7 @@ this.npcEditorEnabled = false
       this.drawStamina()
       if (this.seatPhase === 1 && this.seatTransition === 'down') {
         this.isSeated = true
+        this.seatedMs = 0
         this.seatTransition = undefined
         this.showHumanFrame('sit', 0)
       } else if (this.seatPhase === 0 && this.seatTransition === 'up') {
@@ -1274,6 +1316,7 @@ this.npcEditorEnabled = false
       return
     }
     if (this.isSeated) {
+      this.seatedMs += elapsed
       this.showHumanFrame('sit', 0)
       return
     }
@@ -1330,7 +1373,54 @@ this.npcEditorEnabled = false
     }
   }
 
+  private showRanger(actor: Phaser.GameObjects.Image, name: string, direction: string, index: number, lift = 0): boolean {
+    const clip = rangerClips.find(c => c.name === name)
+    const file = clip?.directions[direction]
+    if (!clip || !file) return false
+    const key = rangerKey(name,direction)
+    if (!this.textures.exists(key)) {
+      if (!this.rangerRequested.has(key)) {
+        this.rangerRequested.add(key)
+        this.load.image(key,rangerUrl(file))
+        if (!this.load.isLoading()) this.load.start()
+      }
+      return false
+    }
+    const texture = this.textures.get(key)
+    if (!this.rangerPrepared.has(key)) {
+      texture.setFilter(Phaser.Textures.FilterMode.NEAREST)
+      this.rangerPrepared.add(key)
+    }
+    const n = Math.max(0,Math.min(clip.frames-1,Math.floor(index)))
+    const f = `frame-${n}`
+    if (!texture.has(f)) texture.add(f,0,(n%clip.columns)*clip.width,Math.floor(n/clip.columns)*clip.height,clip.width,clip.height)
+    if (actor.texture.key !== key || actor.frame.name !== f) actor.setTexture(key,f)
+    if (actor.flipX) actor.setFlipX(false)
+    if (actor.scaleX !== 0.40 || actor.scaleY !== 0.40) actor.setScale(0.40)
+    const originY = clip.originY + lift/(0.40*clip.height)
+    if (actor.originX !== clip.originX || actor.originY !== originY) actor.setOrigin(clip.originX,originY)
+    return true
+  }
+
   private showHumanFrame(mode: string, frame: number, lift = 0) {
+    if (this.playerModel === 'ranger' && !this.isMounted) {
+      const base = mode.startsWith('sit') ? this.seatDirection : this.facingDirection
+      const flip = mode.startsWith('sit') ? this.seatFlip : this.directionFlip
+      const direction = flip ? ({east:'west',northeast:'northwest',southeast:'southwest'} as Record<string,string>)[base] ?? base : base
+      const names: Record<string,string> = {idle:'Idle_Loop',walk:'Walk_Loop',run:'Sprint_Loop','crouch-idle':'Crouch_Idle_Loop','crouch-walk':'Crouch_Fwd_Loop','crouch-run':'Crouch_Fwd_Loop',jump:'Jump_Start',sit:'Ground_Sit_Loop','sit-transition':this.seatTransition === 'up' ? 'Ground_Sit_Exit' : 'Ground_Sit_Enter'}
+      const name = names[mode] ?? 'Idle_Loop'
+      const clip = rangerClips.find(c=>c.name===name)
+      if (clip) {
+        const count = this.humanFrameCount(this.directionalMode(mode))
+        const index = mode === 'sit-transition'
+          ? Math.min(clip.frames - 1, Math.floor((this.seatTransition === 'up' ? 1 - this.seatPhase : this.seatPhase) * clip.frames))
+          : mode === 'sit' ? Math.floor(this.seatedMs * clip.fps / 1000) % clip.frames
+          : mode === 'idle' || mode === 'crouch-idle' ? Math.floor(this.time.now * clip.fps / 1000) % clip.frames
+          : Math.floor(frame * clip.frames / Math.max(1, count))
+        if (this.showRanger(this.player, name, direction, index, lift)) return
+      }
+      if (this.showRanger(this.player, 'Idle_Loop', direction, 0, lift)) return
+    }
     // Prévia gráfica: estados ainda não convertidos continuam com a arte v1.
     if (this.previewV2 && mode === 'idle') {
       const direction = this.directionFlip
@@ -1385,8 +1475,8 @@ this.player.setScale(
           this.exhausted = true
           this.destinationRun = false
         }
-      } else {
-        this.stamina = Math.min(100, this.stamina + (this.isSeated ? 6 : 3) * seconds)
+      } else if (this.isSeated && !this.seatTransition && !document.hidden) {
+        this.stamina = Math.min(100, this.stamina + 6 * seconds)
       }
       // Evita alternar corrida/repouso a cada quadro quando chega a zero.
       if (this.exhausted && this.stamina >= 10) this.exhausted = false
@@ -1395,7 +1485,7 @@ this.player.setScale(
   }
 
   private drawStamina() {
-    const posture = this.crouchTransition ? (this.crouchTransition === 'down' ? 'Agachando' : 'Levantando') : this.seatTransition ? (this.seatTransition === 'down' ? 'Sentando' : 'Levantando') : this.isMounted ? 'Montado' : this.isSeated ? 'Sentado' : this.isCrouched ? 'Agachado' : 'Em pé'
+    const posture = this.crouchTransition ? (this.crouchTransition === 'down' ? 'Agachando' : 'Levantando') : this.seatTransition ? (this.seatTransition === 'down' ? 'Sentando' : 'Levantando') : this.isMounted ? 'Montado' : this.isSeated ? 'Descansando' : this.isCrouched ? 'Agachado' : 'Em pé'
     publishPlayerStatus({ stamina: Math.floor(this.stamina), maxStamina: 100, exhausted: this.exhausted, posture })
   }
 
@@ -1495,6 +1585,7 @@ this.player.setScale(
   }
 
   private showCrouchTransition() {
+    if (this.playerModel === 'ranger') { this.showHumanFrame(this.crouchPhase < 0.5 ? 'idle' : 'crouch-idle',0); return }
     const frame = Math.round(this.crouchPhase * 3)
     if (frame === 0) { this.showHumanFrame('idle', 0); return }
     if (frame === 3) { this.showHumanFrame('crouch-idle', 0); return }
@@ -1508,22 +1599,20 @@ this.player.setScale(
     this.player.setFlipX(this.directionFlip)
   }
 
-  private toggleSit() {
-    if (this.crouchTransition) return
-    if (this.seatTransition) { if (this.seatTransition === 'down') this.standFromSeat(); return }
-    if (this.isSeated) { this.standFromSeat(); return }
-    if (this.isMounted || this.jumpMs >= 0 || this.previousSpeed > 1) return
-    this.pendingCardinal = 0
-    this.pendingCardinalMs = 0
+  private startRest() {
+    if (this.isMounted || this.jumpMs >= 0 || this.isCrouched || this.crouchTransition || this.isSeated || this.seatTransition) return
+    if (this.playerModel === 'ranger' && !['Ground_Sit_Enter', 'Ground_Sit_Loop', 'Ground_Sit_Exit'].every(name => rangerClips.some(c => c.name === name))) return
+    this.clearDestination()
     this.seatDirection = this.facingDirection
     this.seatFlip = this.directionFlip
-    this.clearDestination()
-    this.isCrouched = false
     this.seatPhase = 0
+    this.seatedMs = 0
     this.seatTransition = 'down'
+    this.previousSpeed = this.previousDX = this.previousDY = 0
+    this.movementMode = 'idle'
     this.animationMode = ''
-    this.walkDistance = 0
-    this.walkIdleMs = 100
+    this.showHumanFrame('sit-transition', 0)
+    this.drawStamina()
   }
 
   private standFromSeat() {
@@ -1552,7 +1641,7 @@ this.player.setScale(
     const title = document.createElement('div')
     const own = this.player.getBounds().contains(point.x, point.y)
     const npcId = own ? null : this.findNpcAt(point.x, point.y)
-    title.textContent = npcId !== null ? `Aventureiro ${npcId}` : own ? 'Aventureiro' : 'Terreno'
+    title.textContent = npcId !== null ? `${this.npcModels.get(npcId) === 'ranger' ? 'Patrulheiro' : 'Aventureiro'} ${npcId}` : own ? 'Aventureiro' : 'Terreno'
     title.style.padding = '6px'
     menu.appendChild(title)
     const add = (label: string, action: () => void, enabled = true) => {
@@ -1566,14 +1655,10 @@ this.player.setScale(
     if (npcId !== null) {
       add('Selecionar alvo', () => this.setTargetNpc(npcId))
     } else if (own) {
-      add(this.isSeated ? 'Levantar' : 'Sentar', () => this.toggleSit(), !this.isMounted && this.jumpMs < 0 && (this.isSeated || this.previousSpeed <= 1))
-      add(this.isCrouched ? 'Levantar' : 'Agachar', () => this.toggleCrouch(), !this.isMounted && this.jumpMs < 0 && !this.crouchTransition)
-      add(this.isMounted ? 'Desmontar' : 'Montar', () => {
-        if (this.isSeated || this.seatTransition) { this.standFromSeat(); return }
-        if (this.crouchTransition || this.jumpMs >= 0 || !this.canMoveTo(this.player.x, this.player.y, !this.isMounted)) return
-        this.isMounted = !this.isMounted; this.isSeated = false; this.isCrouched = false
-        this.clearDestination(); this.applyPlayerAppearance()
-      }, this.jumpMs < 0)
+      const resting = this.isSeated || !!this.seatTransition
+      add(resting ? 'Levantar' : 'Descansar', () => resting ? this.standFromSeat() : this.startRest(), !this.isMounted && this.jumpMs < 0 && !this.isCrouched && !this.crouchTransition && this.seatTransition !== 'up')
+      if (!resting) add(this.isCrouched ? 'Levantar' : 'Agachar', () => this.toggleCrouch(), !this.isMounted && this.jumpMs < 0 && !this.crouchTransition)
+      add(this.isMounted ? 'Desmontar' : 'Montar', () => this.togglePlayerMount(), this.jumpMs < 0)
     } else {
       add('Mover até aqui', () => {
         if (!this.canMoveTo(point.x, point.y)) return
@@ -1591,29 +1676,31 @@ this.player.setScale(
     menu.style.top = `${Math.max(0, Math.min(py, window.innerHeight - menu.offsetHeight))}px`
   }
 
+  private togglePlayerMount() {
+    if (!this.player || !this.persistenceReady || this.jumpMs >= 0 || this.crouchTransition) return
+    if (this.isSeated || this.seatTransition) { this.standFromSeat(); return }
+    const nextMounted = !this.isMounted
+    if (!this.canMoveTo(this.player.x, this.player.y, nextMounted)) return
+
+    this.isMounted = nextMounted
+    this.isSeated = false
+    this.isCrouched = false
+    this.walkDistance = 0
+    this.walkIdleMs = 100
+    this.clearDestination()
+    this.applyPlayerAppearance()
+    if (!nextMounted) this.showHumanFrame('idle', 0)
+    this.drawStamina()
+  }
+
   private updateMovement(delta: number) {
     if (!this.player) return
 
     this.movementMode = 'idle'
-    if (this.sitKey && Phaser.Input.Keyboard.JustDown(this.sitKey)) this.toggleSit()
     if (this.seatTransition) return
     if (this.crouchKey && Phaser.Input.Keyboard.JustDown(this.crouchKey) && !this.isMounted && this.jumpMs < 0) {
       this.toggleCrouch()
       return
-    }
-    if (this.mountKey && Phaser.Input.Keyboard.JustDown(this.mountKey) && this.jumpMs < 0) {
-      if (this.isSeated) { this.standFromSeat(); return }
-      const nextMounted = !this.isMounted
-      // Não permite montar em um espaço estreito demais.
-      if (this.canMoveTo(this.player.x, this.player.y, nextMounted)) {
-        this.isSeated = false
-        this.isMounted = nextMounted
-        this.isCrouched = false
-        this.walkDistance = 0
-        this.walkIdleMs = 100
-        this.applyPlayerAppearance()
-        this.clearDestination()
-      }
     }
 
     let horizontal = 0
@@ -1777,7 +1864,8 @@ private publishTarget() {
   }
   window.dispatchEvent(new CustomEvent('bloodvelt:target-changed', {
     detail: id === null ? null : {
-      id, name: `Aventureiro ${id}`, race: 'Humano', level: 1,
+      id, name: `${this.npcModels.get(id) === 'ranger' ? 'Patrulheiro' : 'Aventureiro'} ${id}`, race: 'Humano', level: 1,
+      model: this.npcModels.get(id) === 'ranger' ? 'ranger' : 'human',
       kind: 'NPC', disposition: 'Neutro',
       health: 100, maxHealth: 100, mana: 100, maxMana: 100,
     },
@@ -1829,7 +1917,7 @@ private updateTeleportGhost(pointer: Phaser.Input.Pointer) {
   const ghost = this.teleportGhost
   if (!ghost || !this.teleportEnabled) return
   if (pointer.x < 0 || pointer.y < 0 || pointer.x >= this.scale.width || pointer.y >= this.scale.height ||
-    (pointer.x >= 12 && pointer.x <= 152 && pointer.y >= 12 && pointer.y <= 117)) {
+    (pointer.x >= 12 && pointer.x <= 132 && pointer.y >= 12 && pointer.y <= 152)) {
     ghost.setVisible(false); return
   }
   const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y)
@@ -1844,7 +1932,7 @@ private canTeleportTo(x: number, y: number) {
 }
 
 private publishEditorNav() {
-  window.dispatchEvent(new CustomEvent('bloodvelt:editor-nav-state', { detail: { x: Math.round(this.player.x), y: Math.round(this.player.y), zoom: Math.round(this.cameras.main.zoom * 100) } }))
+  window.dispatchEvent(new CustomEvent('bloodvelt:editor-nav-state', { detail: { x: Math.round(this.player.x), y: Math.round(this.player.y), zoom: Math.round(this.cameras.main.zoom * 100), followMs: this.cameraFollowMs } }))
 }
 
 private editorDirectTeleport(data: { kind: string; x?: number; y?: number; id?: number }) {
@@ -1876,6 +1964,7 @@ private editorDirectTeleport(data: { kind: string; x?: number; y?: number; id?: 
 
 private teleportPlayer(x: number, y: number, direct = false) {
   if (!this.npcEditorEnabled || !import.meta.env.DEV || (!direct && !this.teleportEnabled) || !this.canTeleportTo(x, y)) return
+
   this.clearDestination()
   this.closeContextMenu()
   this.player.setPosition(x, y).setDepth(this.actorDepth(y))
@@ -1890,7 +1979,7 @@ private setPlacementModel(model: string | null) {
   this.cancelObjectMove()
   this.cancelNpcMove()
   this.selectEnvironmentObject(null)
-  this.placementModel = this.npcEditorEnabled && (model === 'human' || environmentAssets.some(asset => asset.key === model)) ? model : null
+  this.placementModel = this.npcEditorEnabled && (['human','ranger'].includes(model ?? '') || environmentAssets.some(asset => asset.key === model)) ? model : null
   this.placementGhost?.destroy()
   this.placementGhost = undefined
   if (this.placementModel) {
@@ -1898,7 +1987,7 @@ private setPlacementModel(model: string | null) {
     this.clearDestination()
     this.placementDirection = 0
     this.objectFlip = false
-    const ghost = this.placementModel === 'human' ? this.add.image(0, 0, 'human-idle', 'frame-0') : this.add.image(0, 0, this.placementModel)
+    const ghost = ['human','ranger'].includes(this.placementModel) ? this.add.image(0, 0, 'human-idle', 'frame-0') : this.add.image(0, 0, this.placementModel)
     ghost
       .setAlpha(0.55).setVisible(false)
     this.minimap.ignore(ghost)
@@ -1916,7 +2005,7 @@ private updatePlacementGhost(pointer: Phaser.Input.Pointer) {
   // A região do minimapa não aceita posicionamento.
   if (pointer.x < 0 || pointer.y < 0 || pointer.x >= this.scale.width ||
       pointer.y >= this.scale.height ||
-      (pointer.x >= 12 && pointer.x <= 152 && pointer.y >= 12 && pointer.y <= 117)) {
+      (pointer.x >= 12 && pointer.x <= 132 && pointer.y >= 12 && pointer.y <= 152)) {
     ghost.setVisible(false)
     return
   }
@@ -1929,7 +2018,7 @@ private updatePlacementGhost(pointer: Phaser.Input.Pointer) {
       .setTint(this.canPlaceObject(asset, point.x, point.y, variation, this.movingObject?.id) ? 0x92ef9a : 0xff6666).setVisible(true)
     return
   }
-  this.applyNpcVisual(ghost, this.placementDirection)
+  this.applyNpcVisual(ghost, this.placementDirection, this.placementModel ?? 'human')
   ghost.setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
     .setTint(this.canPlaceNpc(point.x, point.y) ? 0x92ef9a : 0xff6666)
     .setVisible(true)
@@ -1941,7 +2030,7 @@ public setNpcEditorEnabled(enabled: boolean) {
 
   if (!this.npcEditorEnabled) {
     this.editorSpeed = 1
-    this.cameras.main.setZoom(Phaser.Math.Clamp(this.cameras.main.zoom, 0.75, 1.15))
+    this.cameras.main.setZoom(Phaser.Math.Clamp(this.cameras.main.zoom, 0.91, 1.53))
     this.setEditorTeleport(false)
     this.setPlacementModel(null)
     this.selectNpc(null)
@@ -1955,6 +2044,7 @@ public publishNpcState() {
     new CustomEvent('bloodvelt:npc-state', {
       detail: {
         ids: Array.from(this.npcs.keys()),
+        models: Object.fromEntries(this.npcModels),
         selectedId: this.selectedNpcId,
         appearance: normalizeAppearance(this.selectedNpcId === null ? null : this.npcAppearances.get(this.selectedNpcId)),
       },
@@ -2015,12 +2105,12 @@ private updateNpcMoveGhost(pointer: Phaser.Input.Pointer) {
   const { ghost, id, direction } = move
   if (pointer.x < 0 || pointer.y < 0 || pointer.x >= this.scale.width ||
       pointer.y >= this.scale.height ||
-      (pointer.x >= 12 && pointer.x <= 152 && pointer.y >= 12 && pointer.y <= 117)) {
+      (pointer.x >= 12 && pointer.x <= 132 && pointer.y >= 12 && pointer.y <= 152)) {
     ghost.setVisible(false)
     return
   }
   const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y)
-  this.applyNpcVisual(ghost, direction)
+  this.applyNpcVisual(ghost, direction, this.npcModels.get(id))
   const appearance = normalizeAppearance(this.npcAppearances.get(id))
   ghost.setScale(ghost.scaleX * bodyPresets[appearance.body], ghost.scaleY * heightPresets[appearance.height])
   ghost.setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
@@ -2078,13 +2168,14 @@ private applyNpcDirection(id: number, direction: number) {
   const npc = this.npcs.get(id)
   if (!npc) return
 
-  this.applyNpcVisual(npc, direction)
+  this.applyNpcVisual(npc, direction, this.npcModels.get(id))
   const appearance = normalizeAppearance(this.npcAppearances.get(id))
   npc.setScale(npc.scaleX * bodyPresets[appearance.body], npc.scaleY * heightPresets[appearance.height])
   this.npcDirections.set(id, direction)
 }
 
-private applyNpcVisual(npc: Phaser.GameObjects.Image, direction: number) {
+private applyNpcVisual(npc: Phaser.GameObjects.Image, direction: number, model = 'human') {
+  if (model === 'ranger' && this.showRanger(npc, 'Idle_Loop', ['east','southeast','south','southwest','west','northwest','north','northeast'][direction], 0)) return
   const directions = [
     'east', 'southeast', 'south', 'southeast',
     'east', 'northeast', 'north', 'northeast',
@@ -2100,7 +2191,8 @@ private applyNpcVisual(npc: Phaser.GameObjects.Image, direction: number) {
   npc.setOrigin(0.5, 240 / 256)
 }
 
-private spawnNpc(id: number, x: number, y: number, direction: number, appearance?: NpcAppearance) {
+private spawnNpc(id: number, x: number, y: number, direction: number, appearance?: NpcAppearance, model = 'human') {
+  this.npcModels.set(id, model)
   this.npcAppearances.set(id, normalizeAppearance(appearance))
   const npc = this.add.image(x, y, 'human-idle', 'frame-0')
   npc.setDepth(this.actorDepth(y))
@@ -2115,7 +2207,7 @@ private saveNpcs() {
   try {
     const npcs = Array.from(this.npcs, ([id, npc]) => ({
       id,
-      model: 'human',
+      model: this.npcModels.get(id) ?? 'human',
       x: npc.x,
       y: npc.y,
       direction: this.npcDirections.get(id) ?? 0,
@@ -2146,7 +2238,7 @@ private restoreNpcs() {
       ? data.nextId : 1
     for (const entry of data.npcs) {
       if (!entry || !Number.isSafeInteger(entry.id) || entry.id < 1 || entry.id >= Number.MAX_SAFE_INTEGER - 1 ||
-          entry.model !== 'human' || !Number.isFinite(entry.x) || !Number.isFinite(entry.y) ||
+          !['human','ranger'].includes(entry.model) || !Number.isFinite(entry.x) || !Number.isFinite(entry.y) ||
           !Number.isInteger(entry.direction) || entry.direction < 0 || entry.direction > 7) {
         console.warn('Bloodvelt: registro de NPC inválido ignorado.')
         continue
@@ -2156,7 +2248,7 @@ private restoreNpcs() {
         console.warn('Bloodvelt: NPC duplicado ou em terreno inválido ignorado.', entry.id)
         continue
       }
-      this.spawnNpc(entry.id, entry.x, entry.y, entry.direction, normalizeAppearance(entry.appearance))
+      this.spawnNpc(entry.id, entry.x, entry.y, entry.direction, normalizeAppearance(entry.appearance), entry.model)
     }
     this.nextNpcId = nextId
     this.publishNpcState()
@@ -2165,10 +2257,10 @@ private restoreNpcs() {
   }
 }
 
-public addNpc(x: number, y: number, direction = 0): number | null {
+public addNpc(x: number, y: number, direction = 0, model = 'human'): number | null {
   if (!this.player || !this.canPlaceNpc(x, y)) return null
   const id = this.nextNpcId++
-  this.spawnNpc(id, x, y, direction)
+  this.spawnNpc(id, x, y, direction, undefined, model)
   this.npcStorageDirty = true
   this.saveNpcs()
   this.selectNpc(id)
@@ -2183,6 +2275,7 @@ public removeNpc(id: number): boolean {
   npc.destroy()
   this.npcs.delete(id)
   this.npcDirections.delete(id)
+  this.npcModels.delete(id)
   this.npcAppearances.delete(id)
   this.npcStorageDirty = true
   this.saveNpcs()
@@ -3038,7 +3131,7 @@ public removeNpc(id: number): boolean {
       )
 
     const zoomFactor =
-      1 + (this.minimapZoom / 100) * 2
+      1.6 + (this.minimapZoom / 100) * 1.4
 
     this.minimap.setZoom(
       this.minimapBaseZoom * zoomFactor

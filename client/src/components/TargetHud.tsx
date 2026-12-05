@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import portraitSheet from '../assets/entities/player/animations/human_idle_south.png'
+import CharacterPortrait from './CharacterPortrait'
+import type { CharacterModel } from '../game/playerAppearance'
 import './TargetHud.css'
 
 type ObjectTarget = { id: number; name: string; kind: 'Objeto'; category: string; image: string; collision: boolean; x: number; y: number }
@@ -9,6 +10,7 @@ type NpcTarget = {
   name: string
   race: string
   level: number
+  model?: CharacterModel
   kind: 'NPC'
   disposition: string
   health: number
@@ -51,7 +53,9 @@ export default function TargetHud() {
   return (
     <section className="target-hud" aria-label="Alvo selecionado">
       <div className="target-hud-portrait" aria-hidden="true"
-        style={target.kind === 'Objeto' ? { backgroundImage: `url(${target.image})`, backgroundSize: 'contain', backgroundPosition: 'center' } : { backgroundImage: `url(${portraitSheet})` }} />
+        style={target.kind === 'Objeto' ? { backgroundImage: `url(${target.image})`, backgroundSize: 'contain', backgroundPosition: 'center' } : {overflow:'hidden'}}>
+        {target.kind === 'NPC' && <CharacterPortrait model={target.model ?? 'human'} bust />}
+      </div>
       <div className="target-hud-info">
         <div className="target-hud-name">{target.name}</div>
         {target.kind === 'Objeto' ? <>

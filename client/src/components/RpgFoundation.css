@@ -1,0 +1,186 @@
+/* Base visual provisória: mesma paleta do jogo, sem recursos do WoW. */
+.bv-rpg { color:#d5ccba; font-size:12px; min-width:0; }
+.bv-rpg h3,.bv-rpg h4 { color:var(--gold); font-family:Georgia,serif; font-weight:normal; margin:8px 0; }
+.bv-rpg small { color:#aba397; display:block; font-size:11px; line-height:1.4; }
+.bv-rpg p { color:#bcb4a3; margin:6px 0; line-height:1.5; }
+.bv-rpg button,.bv-rpg input:not([type=checkbox]),.bv-rpg select { color:#dac9a7; background:#24251f; border:1px solid #62533c; border-radius:3px; padding:5px 8px; font:inherit; }
+.bv-rpg button { cursor:pointer; }
+.bv-rpg button:hover:not(:disabled),.bv-rpg button[aria-pressed=true] { border-color:var(--gold); background:#403729; }
+.bv-rpg button:disabled { opacity:.45; cursor:default; }
+.bv-rpg input { max-width:100%; }
+.bv-rpg-tabs { display:flex; flex-wrap:wrap; gap:5px; margin:7px 0; }
+.bv-rpg-empty { color:#a29b8d; font-size:11px; }
+.bv-rpg-tile { border:1px solid #4f4839; background:#151713; padding:9px; margin:6px 0; min-width:0; }
+.bv-rpg-tile strong { color:var(--gold); }
+.bv-rpg-tile progress { width:100%; accent-color:#718a58; }
+.bv-rpg-tracker-title { width:100%; display:flex; justify-content:space-between; text-align:left; }
+.bv-rpg-tracker article { padding:6px 0; border-top:1px solid #3f392d; line-height:1.5; overflow-wrap:anywhere; }
+.bv-rpg-tracker article strong { color:var(--gold); }
+.bv-rpg-complete { color:#9abd83; }
+.bv-rpg-effects { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+.bv-rpg-effect { border:1px solid #6f8562; padding:4px 6px; border-radius:3px; background:#252e24; }
+.bv-rpg-effect.negative { border-color:#ab6b43; background:#382a22; }
+.bv-rpg-effect.debilitating { border-color:#a45b54; background:#392324; }
+.bv-rpg-map-meta { position:absolute; top:46px; right:10px; z-index:11; max-width:calc(100% - 175px); pointer-events:none; }
+.bv-rpg-map-line { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; background:#181b17df; border:1px solid #514737; padding:4px; pointer-events:auto; }
+.bv-rpg-map-line span { font-size:10px; }
+.bv-rpg-calendar { width:242px; max-width:100%; background:#1b1c19f8; border:1px solid #756344; padding:8px; margin-left:auto; pointer-events:auto; box-shadow:0 4px 12px #0008; }
+.bv-rpg-calendar header { display:flex; justify-content:space-between; align-items:center; gap:3px; }
+.bv-rpg-calendar strong { text-transform:capitalize; font-size:11px; }
+.bv-rpg-days { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin:8px 0; text-align:center; }
+.bv-rpg-days span { padding:3px; }
+.bv-rpg-days .today { border:1px solid var(--gold); color:var(--gold); }
+.map-storage-window.bv-rpg-character-window { width:570px; max-height:min(390px, 75vh); }
+.bv-rpg-character { display:grid; grid-template-columns:78px minmax(90px,1fr) 78px minmax(100px,1fr); gap:5px; align-items:start; }
+.bv-rpg-equip-col { display:grid; gap:4px; }
+.bv-rpg .bv-rpg-equip-slot { min-height:28px; padding:3px; font-size:10px; overflow-wrap:anywhere; }
+.bv-rpg-character-center { text-align:center; min-width:0; }
+.bv-rpg-portrait { width:100%; max-width:144px; aspect-ratio:1; margin:0 auto; background-size:400% 100%; background-position:left center; background-repeat:no-repeat; }
+.bv-rpg-weapons { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.bv-rpg-attributes { padding-left:4px; border-left:1px solid #514737; }
+.bv-rpg-attributes div { display:flex; justify-content:space-between; gap:3px; font-size:10px; line-height:1.55; }
+.bv-rpg-collection { display:grid; grid-template-columns:minmax(120px,1fr) minmax(140px,1.5fr); gap:8px; }
+.bv-rpg-entry { display:block; width:100%; text-align:left; margin:4px 0; }
+.bv-rpg-branches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:8px 0; }
+.bv-rpg-branches button { min-height:65px; overflow-wrap:anywhere; }
+.bv-rpg-branches small { margin-top:5px; }
+.bv-rpg-tree { position:relative; width:min(100%,420px); aspect-ratio:300/175; margin:16px auto; }
+.bv-rpg-tree svg { width:100%; height:100%; position:absolute; inset:0; }
+.bv-rpg-tree button { position:absolute; transform:translate(-50%,-50%); width:82px; font-size:10px; }
+.bv-rpg-tree button.learned { background:#38482e; border-color:#b2a067; }
+.bv-rpg-book { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.bv-rpg-book .bv-rpg-empty { grid-column:1/-1; }
+@media(max-width:650px) { .bv-rpg-character { grid-template-columns:65px minmax(80px,1fr) 65px; } .bv-rpg-attributes { grid-column:1/-1; border:0; } .bv-rpg-collection,.bv-rpg-book { grid-template-columns:1fr; } .bv-rpg-map-meta { max-width:calc(100% - 160px); } }
+.bv-rpg-demo { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.skill-slot small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:8px; color:var(--gold); }
+
+/* 50.12 — HUD integrada ao mapa, sem ocupar a coluna do chat. */
+.bv-hud-512 .bv-rpg-map-meta { top:194px; left:12px; right:auto; width:120px; max-width:none; z-index:15; }
+.bv-hud-512 .bv-rpg-map-line { position:relative; display:grid; grid-template-columns:1fr 23px; gap:2px 4px; padding:4px 5px; border-radius:4px; background:#181b17d9; }
+.bv-hud-512 .bv-rpg-map-line span { grid-column:1; font-size:9px; line-height:1.4; }
+.bv-hud-512 .bv-rpg-map-line button { grid-column:2; grid-row:1/3; align-self:center; padding:3px; display:grid; place-items:center; }
+.bv-hud-512 .bv-rpg-calendar { position:absolute; top:100%; left:0; width:242px; max-width:none; margin:4px 0 0; }
+.bv-hud-512 .map-panel > .bv-rpg-tracker { position:absolute; z-index:11; top:54px; right:12px; width:min(215px,32%); max-height:48%; overflow:auto; padding:6px; background:linear-gradient(90deg,#151713b3,#151713e8); border:1px solid #77674680; border-radius:4px; }
+.bv-hud-512 .bv-rpg-tracker-title { background:#24251fd9; font-size:11px; }
+.bv-hud-512 .map-panel > .bv-rpg-effects { position:absolute; top:54px; left:148px; right:calc(min(215px,32%) + 23px); z-index:12; align-items:flex-start; pointer-events:none; }
+.bv-hud-512 .bv-rpg-effects .bv-rpg-effect { position:relative; width:32px; height:32px; display:grid; place-items:center; padding:0; pointer-events:auto; color:#a2c788; border-color:#779461; background:#28392bef; }
+.bv-hud-512 .bv-rpg-effects .negative { color:#e2ae72; border-color:#ad784d; background:#402d20ef; }
+.bv-hud-512 .bv-rpg-effects .debilitating { color:#e29a90; border-color:#a45b54; background:#422528ef; }
+.bv-effect-stack { position:absolute; bottom:0; right:2px; font-size:9px; text-shadow:0 1px 2px #000; }
+.bv-effect-tooltip { display:none; position:absolute; top:calc(100% + 5px); left:0; width:190px; padding:8px; text-align:left; color:#e4dac7; background:#171914fa; border:1px solid #86744d; border-radius:4px; box-shadow:0 4px 12px #0009; z-index:5; white-space:normal; }
+.bv-effect-tooltip strong,.bv-effect-tooltip span,.bv-effect-tooltip small { display:block; margin-bottom:4px; }
+.bv-rpg-effect:hover .bv-effect-tooltip { display:block; }
+.bv-hud-512 .right-panel { display:flex; flex-direction:column; min-height: min(500px,65vh); min-width:0; }
+.bv-hud-512 .right-panel .communication-panel { flex:1; display:flex; flex-direction:column; height: min(500px,65vh); min-height:320px; }
+.bv-hud-512 .communication-content { flex:1; min-height:0; overflow:auto; overflow-wrap:anywhere; }
+.bv-hud-512 .communication-content p { margin:0 0 8px; }
+.bv-hud-512 .communication-content strong { color:var(--gold); }
+.bv-chat-form { margin-top:auto; padding:8px; border-top:1px solid var(--border); }
+.bv-chat-form small { display:block; font-size:10px; color:var(--muted); margin-bottom:6px; }
+.bv-chat-compose { display:flex; gap:5px; }
+.bv-chat-compose input { flex:1; min-width:0; padding:7px 6px; color:#e1d0b0; background:#131611; border:1px solid #62533c; border-radius:3px; font:inherit; font-size:11px; }
+.bv-chat-compose button { background:#302b22; border:1px solid #756344; border-radius:3px; color:var(--gold); padding:6px 8px; font:inherit; font-size:11px; cursor:pointer; }
+.bv-chat-compose button:disabled { opacity:.45; cursor:default; }
+.bv-hud-512 .game-canvas canvas { cursor:url('../assets/ui/bloodvelt-cursor.svg') 3 2, auto !important; }
+@media(max-width:650px) { .bv-hud-512 .map-panel > .bv-rpg-tracker { width:36%; } .bv-hud-512 .map-panel > .bv-rpg-effects { right:39%; } }
+
+/* 50.13 — HUD compacta e janela de personagem com navegação lateral. */
+.bv-hud-512 .bv-rpg-map-meta { top:50px; left:12px; width:140px; height:166px; pointer-events:none; }
+.bv-mini-clock { display:flex; gap:4px; align-items:center; }
+.bv-mini-clock button { padding:3px; display:grid; place-items:center; pointer-events:auto; }
+.bv-mini-clock span,.bv-mini-coords { background:#181b17e8; color:#d5ccba; padding:3px 5px; border-radius:3px; font-size:10px; white-space:nowrap; }
+.bv-mini-coords { position:absolute; top:152px; left:0; width:120px; text-align:center; box-sizing:border-box; }
+.bv-hud-512 .bv-rpg-calendar { top:30px; z-index:20; }
+.bv-hud-512 .map-panel > .bv-rpg-effects { left:176px; }
+.bv-hud-512 .bv-rpg-effects .bv-rpg-effect { cursor:default; user-select:none; }
+.bv-effect-tooltip { pointer-events:none; user-select:none; }
+.map-storage-window.bv-rpg-character-window { width:610px; max-width:100%; max-height:min(460px,65vh); background:#171a15f7; }
+.bv-character-shell { display:grid; grid-template-columns:minmax(0,1fr) 78px; gap:8px; }
+.bv-character-page { min-width:0; }
+.bv-character-shell > .bv-rpg-tabs { flex-direction:column; flex-wrap:nowrap; align-self:start; margin:0; gap:6px; }
+.bv-character-shell > .bv-rpg-tabs button { min-height:44px; font-size:10px; padding:5px 2px; }
+.bv-rpg-character { grid-template-columns:52px minmax(110px,1fr) 52px minmax(116px, .85fr); gap:6px; align-items:start; }
+.bv-rpg-character .bv-rpg-equip-col { gap:4px; }
+.bv-rpg-character .bv-rpg-equip-slot { width:100%; aspect-ratio:1; min-height:0; padding:3px 1px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; background:#20241d; border-color:#6b604b; }
+.bv-rpg-equip-slot span { font-size:8px; line-height:1.05; text-align:center; }
+.bv-rpg-character-center { align-self:stretch; padding-top:5px; background:radial-gradient(ellipse at center,#35382b,#151713 75%); border:1px solid #4d4636; border-radius:4px; display:flex; flex-direction:column; justify-content:flex-start; }
+.bv-rpg-portrait { width:100%; max-width:240px; margin:auto; }
+.bv-rpg-character .bv-rpg-attributes { align-self:end; border:1px solid #514737; background:#1d2019; padding:8px; border-radius:3px; }
+.bv-rpg-attributes h4 { margin:0 0 7px; border-bottom:1px solid #514737; padding-bottom:5px; }
+.bv-rpg-character .bv-rpg-attributes div { font-size:11px; line-height:1.7; }
+.bv-rpg-character .bv-rpg-weapons { grid-column:2/4; grid-row:2; display:flex; justify-content:center; gap:8px; }
+.bv-rpg-character .bv-rpg-weapons .bv-rpg-equip-slot { width:58px; }
+.bv-equip-detail { margin-top:5px; }
+.bv-bag-tabs { display:flex; gap:5px; margin-bottom:8px; }
+.bv-bag-tabs button { flex:1; }
+.bv-wallet-row { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 2px; border-bottom:1px solid #514737; }
+.bv-wallet-row strong { color:var(--gold); }
+@media(max-width:650px) { .bv-character-shell { grid-template-columns:minmax(0,1fr) 66px; } .bv-rpg-character { grid-template-columns:42px minmax(70px,1fr) 42px; } .bv-rpg-character .bv-rpg-attributes { grid-column:1/-1; grid-row:3; } .bv-rpg-character .bv-rpg-weapons { grid-column:2; } .bv-rpg-character .bv-rpg-equip-slot svg { width:18px; height:18px; } }
+
+/* 50.14 — escala compacta e transparência da HUD. */
+.bv-hud-512 .bv-rpg-map-meta { width:116px; height:142px; }
+.bv-mini-clock span,.bv-mini-coords { background:rgba(15,18,14,.23); text-shadow:0 1px 2px #000,0 0 3px #000; }
+.bv-mini-clock button { background:rgba(15,18,14,.28); border-color:#75634466; }
+.bv-mini-coords { top:128px; width:96px; padding:3px 0; }
+.bv-hud-512 .map-panel > .bv-rpg-effects { left:152px; right:calc(min(180px,32%) + 23px); }
+.bv-hud-512 .map-panel > .bv-rpg-tracker { width:min(180px,32%); padding:4px; max-height:42%; background:rgba(15,18,14,.30); border-color:#77674640; text-shadow:0 1px 2px #000; }
+.bv-hud-512 .bv-rpg-tracker-title { background:rgba(15,18,14,.28); padding:4px; border-color:#75634466; }
+.bv-tracker-tabs .bv-rpg-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; margin:4px 0; }
+.bv-tracker-tabs .bv-rpg-tabs button { padding:3px 1px; font-size:9px; background:rgba(15,18,14,.30); border-color:#75634466; }
+.bv-tracker-tabs .bv-rpg-tabs button[aria-pressed=true] { background:#403729b3; border-color:var(--gold); }
+.bv-rpg-tracker h4 { margin:4px 0; font-size:11px; }
+.bv-rpg-tracker article { padding:4px 0; font-size:10px; }
+/* Não permitir que metadados flutuantes atravessem uma janela aberta. */
+.bv-hud-512 .map-panel:has(.map-storage-window) .bv-rpg-map-meta { visibility:hidden; }
+.bv-hud-512 .map-storage { z-index:18; }
+.map-storage-window.bv-rpg-character-window { width:460px; max-width:100%; max-height:min(340px,54vh); padding:8px; }
+.map-storage-window.bv-rpg-character-window:has(.bv-character-compact) { width:330px; }
+.bv-character-shell { grid-template-columns:minmax(0,1fr) 62px; gap:5px; }
+.bv-character-shell > .bv-rpg-tabs { gap:4px; }
+.bv-character-shell > .bv-rpg-tabs button { min-height:32px; font-size:10px; }
+.bv-rpg-character { grid-template-columns:34px minmax(64px,1fr) 34px minmax(100px,1fr); gap:4px; }
+.bv-rpg-character .bv-rpg-equip-col { gap:3px; }
+.bv-rpg-character .bv-rpg-equip-slot { min-height:30px; aspect-ratio:1; }
+.bv-rpg-character .bv-rpg-equip-slot svg { width:17px; height:17px; }
+.bv-rpg-equip-slot span { font-size:7px; }
+.bv-rpg-character .bv-rpg-portrait { max-width:175px; }
+.bv-rpg-character .bv-rpg-attributes { padding:5px; }
+.bv-rpg-character .bv-rpg-attributes div { font-size:10px; line-height:1.45; }
+.bv-rpg-character .bv-rpg-attributes small { font-size:9px; }
+.bv-rpg-character .bv-rpg-weapons { gap:4px; }
+.bv-rpg-character .bv-rpg-weapons .bv-rpg-equip-slot { width:46px; aspect-ratio:auto; min-height:33px; }
+.bv-character-compact .bv-rpg-tile { padding:5px; margin:4px 0; }
+.bv-character-compact .bv-rpg-tile progress { height:7px; }
+.bv-character-compact .bv-rpg-tile button { padding:3px 5px; font-size:10px; }
+.bv-character-compact h4 { margin:4px 0; }
+@media(max-width:650px) { .bv-rpg-character { grid-template-columns:32px minmax(55px,1fr) 32px; } .bv-rpg-character .bv-rpg-attributes { grid-column:1/-1; grid-row:3; } }
+
+/* 50.15 — acabamento bruto: cabeçalho, navegação e retrato. */
+.bv-hud-512 .map-heading { height:42px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:2px 0; text-align:center; }
+.bv-hud-512 .map-heading small { font-size:10px; line-height:1.2; }
+.bv-hud-512 .bv-rpg-map-meta { top:0; left:0; right:0; width:auto; height:42px; max-width:none; }
+.bv-hud-512 .bv-mini-clock { position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+.bv-hud-512 .bv-mini-coords { top:50px; left:12px; width:96px; }
+.bv-hud-512 .bv-rpg-calendar { top:42px; right:12px; left:auto; }
+/* Não ampliar a janela: o recorte do primeiro quadro remove a margem do sprite. */
+.bv-rpg-character .bv-rpg-portrait { display:block; width:100%; height:100%; min-height:0; max-width:none; aspect-ratio:auto; flex:1 1 0; margin:3px 0 0; overflow:hidden; }
+.bv-rpg-character-center { min-height:0; padding:4px 3px 3px; box-sizing:border-box; }
+.bv-rpg-character .bv-rpg-attributes { align-self:center; min-width:0; }
+.bv-rpg-character .bv-rpg-equip-slot span { white-space:nowrap; font-size:7px; overflow-wrap:normal; }
+.bv-rpg-character .bv-rpg-equip-slot { cursor:default; }
+.bv-rpg-character .bv-rpg-weapons .bv-rpg-equip-slot span { white-space:normal; }
+.bv-rpg-character .bv-rpg-equip-slot:focus:not(:focus-visible) { outline:none; }
+@media(max-width:650px) { .bv-rpg-character-center { min-height:190px; } .bv-rpg-character .bv-rpg-attributes { align-self:center; } }
+
+/* 50.21 — vitrine do personagem: alinhamento superior e cenário próprio em CSS. */
+.bv-rpg-character .bv-rpg-attributes { align-self:start; margin:0; }
+.bv-rpg-character-center { position:relative; isolation:isolate; min-height:0; background:radial-gradient(ellipse at 50% 38%,#57533b66,transparent 60%),linear-gradient(155deg,#292d24,#111711 65%,#20251a); border-color:#716346; }
+.bv-rpg-character-center::before { content:""; position:absolute; z-index:-1; inset:23px 5px 5px; border:1px solid #b39b6630; border-radius:48% 48% 3px 3px; background:radial-gradient(ellipse at 50% 95%,#b59a5633,transparent 38%); pointer-events:none; }
+.bv-preview-meta { margin:2px 0; }
+.bv-rpg-character .bv-rotatable-portrait { cursor:grab; touch-action:none; user-select:none; }
+.bv-rpg-character .bv-rotatable-portrait:active { cursor:grabbing; }
+.bv-preview-turn { display:flex; justify-content:center; align-items:center; gap:5px; font-size:9px; color:#b5a484; }
+.bv-preview-turn button { width:20px; height:18px; padding:0; line-height:1; }
+.bv-storage-header-actions { display:flex; gap:5px; align-items:center; }
+.bv-storage-header-actions button { display:grid; place-items:center; padding:0; }
+.map-storage-window.bv-rpg-character-window { max-height:min(410px,65vh); }

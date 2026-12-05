@@ -2,6 +2,8 @@
 .creator-toggle:hover { background: #40372a; border-color: var(--gold); }
 .creator-studio { position: fixed; top: 76px; right: 12px; width: 340px; max-width: calc(100vw - 24px); max-height: calc(100vh - 90px); display: flex; flex-direction: column; background: #1b1c19; border: 1px solid #756344; border-radius: 4px; box-shadow: 0 8px 30px #0009; z-index: 900; overflow: hidden; }
 .creator-header { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: linear-gradient(#302b22, #20211b); border-bottom: 1px solid var(--border); }
+.creator-header.creator-header-draggable { cursor: grab; user-select: none; }
+.creator-header.creator-header-draggable:active { cursor: grabbing; }
 .creator-header h2 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 20px; color: var(--gold); }
 .creator-header small { font-size: 11px; color: var(--muted); }
 .creator-close { background: transparent; border: none; color: var(--gold); font-size: 25px; cursor: pointer; }
@@ -44,40 +46,3 @@
 .creator-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .creator-presets button { padding: 8px 2px; font-size: 11px; color: var(--muted); background: #20211b; border: 1px solid var(--border); cursor: pointer; }
 .creator-presets button[aria-pressed="true"] { color: var(--gold); background: #393326; border-color: var(--gold); }
-
-.creator-library-note { margin: 8px 0 !important; font-size: 11px !important; }
-.creator-model-object { display: block; width: 80px; max-width: 100%; aspect-ratio: 1; object-fit: contain; }
-.creator-studio .creator-model:disabled { opacity: 1; cursor: default; }
-.creator-studio .creator-model:disabled:hover { background: #151613; border-color: var(--border); }
-.creator-model .creator-model-pending { color: #a38d62; font-size: 9px; }
-
-/* 50.6 — compact editor */
-.creator-studio { width: 300px; }
-.creator-header { padding: 9px 12px; }
-.creator-header h2 { font-size: 17px; margin-bottom: 2px; }
-.creator-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.creator-tabs button { padding: 8px 2px; font-size: 12px; }
-.creator-content { padding: 10px; }
-.creator-content h3 { margin: 4px 0 8px; font-size: 13px; }
-.creator-content p { margin: 5px 0 8px; font-size: 11px; }
-.creator-divider { margin: 10px 0; }
-.creator-footer { padding: 6px; }
-.creator-npc label { margin: 8px 0 4px; }
-.creator-npc select, .creator-npc input:not([type=range]) { box-sizing: border-box; width: 100%; min-width: 0; padding: 6px; background: #141511; border: 1px solid var(--border); color: var(--gold); }
-.creator-npc input[type=range] { width: 100%; accent-color: #a38d62; }
-.creator-categories, .creator-method { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; margin: 6px 0; }
-.creator-categories { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.creator-categories button, .creator-method button { min-width: 0; padding: 6px 1px; font-size: 10px; background: #151613; color: var(--muted); border: 1px solid var(--border); cursor: pointer; }
-.creator-categories button[aria-pressed=true], .creator-method button[aria-pressed=true] { color: var(--gold); border-color: var(--gold); background: #393326; }
-.creator-library { max-height: 185px; gap: 4px; }
-.creator-model-sprite, .creator-model-object { width: 58px; }
-.creator-model { padding: 3px 2px; gap: 2px; }
-.creator-model strong { font-size: 10px; }
-.creator-model small { font-size: 9px; }
-.creator-npc-list { max-height: 125px; margin-top: 6px; }
-.creator-npc-row .creator-npc-item { padding: 7px; }
-.creator-appearance { padding: 8px; margin: 0; }
-.creator-studio summary { cursor: pointer; color: var(--gold); font-size: 12px; }
-.creator-action { padding: 7px; margin-top: 6px; }
-.creator-placement { padding: 6px; margin-top: 6px; }
-.creator-coords { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }

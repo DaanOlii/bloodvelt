@@ -1,11 +1,21 @@
+import EconomyAdministration from './EconomyAdministration'
+import QuestAdministration from './QuestAdministration'
+import type { AdminQuest } from '../game/rpg/adminQuests'
+import CharacterPortrait from './CharacterPortrait'
+import AnimationLab from './AnimationLab'
+import EntityConfiguration from './EntityConfiguration'
+import { rangerUrl } from '../game/rangerCatalog'
 import { normalizeAppearance, type NpcAppearance } from '../game/NpcAppearance'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import './CreatorStudio.css'
+import { getPlayerStatus, subscribePlayerStatus } from '../game/playerStatus'
 import humanSheet from '../assets/entities/player/animations/human_idle_south.png'
 
 const environmentPath = '/game/sprites/environment/'
 const entityModels = [
   { id: 'human', name: 'Aventureiro humano', category: 'Personagens', image: humanSheet, sheet: true, placeable: true },
+  { id: 'ranger', name: 'Patrulheiro', category: 'Personagens', image: rangerUrl('ranger_idle_loop_south.png'), sheet: true, placeable: true },
   ...[
     { id: 'oak-adult', name: 'Carvalho adulto', category: 'Vegetação' },
     { id: 'oak-young', name: 'Carvalho jovem', category: 'Vegetação' },
@@ -21,18 +31,22 @@ const categories = ['Personagens', 'Ambiente', 'Montarias', 'Objetos']
 const modelGroup = (category: string) => category === 'Personagens' ? 'Personagens' : 'Ambiente'
 const normalizeSearch = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
-type CreatorStudioProps = { onClose: () => void }
+type CreatorStudioProps = { onClose: () => void; onPlace: () => void; visible: boolean; adminQuests: AdminQuest[]; onAdminQuests: (next: AdminQuest[]) => void; draggable?: boolean; onHeaderPointerDown?: (event: ReactPointerEvent<HTMLElement>) => void }
 type Npc = { id: number; name: string }
 
-export default function CreatorStudio({ onClose }: CreatorStudioProps) {
-  const [activeTab, setActiveTab] = useState<'character' | 'npc' | 'dev'>('npc')
+export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, onAdminQuests, draggable = false, onHeaderPointerDown }: CreatorStudioProps) {
+  const playerStatus = useSyncExternalStore(subscribePlayerStatus, getPlayerStatus)
+  const [staminaInput, setStaminaInput] = useState('100')
+  const setPlayerStamina = (value: number) => window.dispatchEvent(new CustomEvent('bloodvelt:editor-player-stamina', { detail: value }))
+  const [activeTab, setActiveTab] = useState<'character' | 'npc' | 'dev' | 'quests' | 'economy'>('npc')
   const [npcs, setNpcs] = useState<Npc[]>([])
   const [selectedNpc, setSelectedNpc] = useState<number | null>(null)
   const [message, setMessage] = useState('')
   const [placement, setPlacement] = useState<string | null>(null)
   const [speed, setSpeed] = useState(1)
   const [teleport, setTeleport] = useState(false)
-  const [zoom, setZoom] = useState(85)
+  const [zoom, setZoom] = useState(153)
+  const [followMs, setFollowMs] = useState(110)
   const [coords, setCoords] = useState({ x: 0, y: 0 })
   const [method, setMethod] = useState<'coords' | 'id'>('coords')
   const [x, setX] = useState('')
@@ -48,17 +62,18 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
   const [appearance, setAppearance] = useState<NpcAppearance>(() => normalizeAppearance(null))
 
   useEffect(() => {
-    const handleDev = (event: Event) => { const d = (event as CustomEvent<{ x: number; y: number; zoom: number }>).detail; setCoords({ x: d.x, y: d.y }); setZoom(d.zoom) }
+    const handleDev = (event: Event) => { const d = (event as CustomEvent<{ x: number; y: number; zoom: number; followMs: number }>).detail; setCoords({ x: d.x, y: d.y }); setZoom(d.zoom); setFollowMs(d.followMs) }
     const handleResult = (event: Event) => setDevMessage((event as CustomEvent<string>).detail)
     window.addEventListener('bloodvelt:editor-nav-state', handleDev)
     window.addEventListener('bloodvelt:editor-nav-result', handleResult)
     const handleState = (event: Event) => {
-      const { ids, selectedId, appearance } = (event as CustomEvent<{
+      const { ids, selectedId, appearance, models } = (event as CustomEvent<{
         ids: number[]
+        models?: Record<number,string>
         selectedId: number | null
         appearance?: NpcAppearance
       }>).detail
-      setNpcs(ids.map(id => ({ id, name: `Aventureiro ${id}` })))
+      setNpcs(ids.map(id => ({ id, name: `${models?.[id] === 'ranger' ? 'Patrulheiro' : 'Aventureiro'} ${id}` })))
       setSelectedNpc(selectedId)
       setAppearance(normalizeAppearance(appearance))
     }
@@ -93,7 +108,10 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
     }
   }, [])
 
-  const chooseModel = (id: string | null) => window.dispatchEvent(new CustomEvent('bloodvelt:placement-model', { detail: id }))
+  const chooseModel = (id: string | null) => {
+    window.dispatchEvent(new CustomEvent('bloodvelt:placement-model', { detail: id }))
+    if (id !== null) onPlace()
+  }
   const selectNpc = (id: number) => window.dispatchEvent(new CustomEvent('bloodvelt:select-npc', { detail: id }))
   const removeNpc = (id: number) => window.dispatchEvent(new CustomEvent('bloodvelt:remove-npc', { detail: id }))
 
@@ -103,27 +121,34 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
   }
 
   return (
-    <aside className="creator-studio">
-      <header className="creator-header">
-        <div><h2>Creator Studio</h2><small>Ferramentas de desenvolvimento</small></div>
-        <button type="button" className="creator-close" onClick={onClose} aria-label="Fechar Creator Studio">×</button>
+    <aside className="creator-studio velt-studio" onPointerDown={e=>e.stopPropagation()} onWheel={e=>e.stopPropagation()}>
+      <header className={`creator-header${draggable ? ' creator-header-draggable' : ''}`} onPointerDown={draggable ? onHeaderPointerDown : undefined}>
+        <div><h2>VeltStudio</h2><small>Painel administrativo · desenvolvimento local</small></div>
+        <button type="button" className="creator-close" onClick={onClose} aria-label="Recolher VeltStudio">×</button>
       </header>
       <nav className="creator-tabs">
         <button type="button" className={activeTab === 'character' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('character') }}>Personagens</button>
         <button type="button" className={activeTab === 'npc' ? 'active' : ''} onClick={() => setActiveTab('npc')}>Entidades</button>
         <button type="button" className={activeTab === 'dev' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('dev') }}>Dev</button>
+        <button type="button" className={activeTab === 'quests' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('quests') }}>Missões</button>
+        <button type="button" className={activeTab==='economy'?'active':''} onClick={()=>{chooseModel(null);setActiveTab('economy')}}>Economia</button>
       </nav>
       <div className="creator-content">
+        {activeTab==='economy' && <EconomyAdministration/>}
+        {activeTab==='quests' && <QuestAdministration records={adminQuests} onChange={onAdminQuests}/>}
         {activeTab === 'dev' && <section className="creator-npc creator-appearance">
           <h3>Ferramentas do desenvolvedor</h3>
           <label>Velocidade de movimentação</label>
           <div className="creator-presets">{[1, 3, 5].map(value => <button key={value} type="button" aria-pressed={speed === value} onClick={() => { setSpeed(value); window.dispatchEvent(new CustomEvent('bloodvelt:editor-speed', { detail: value })) }}>{value}×</button>)}</div>
-          <button className="creator-action" type="button" aria-pressed={teleport} onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:editor-teleport', { detail: !teleport }))}>{teleport ? 'Desativar teleporte' : 'Ativar teleporte'}</button>
+          <button className="creator-action" type="button" aria-pressed={teleport} onClick={() => { window.dispatchEvent(new CustomEvent('bloodvelt:editor-teleport', { detail: !teleport })); if (!teleport) onPlace() }}>{teleport ? 'Desativar teleporte' : 'Ativar teleporte'}</button>
           {teleport && <div className="creator-placement" role="status"><strong>Teleporte ativo</strong><span>Botão direito no mapa · ESC para cancelar.</span></div>}
           <div className="creator-divider" />
           <label htmlFor="creator-zoom">Zoom da câmera: {zoom}%</label>
-          <input id="creator-zoom" type="range" min={25} max={300} step={5} value={zoom} onChange={e => window.dispatchEvent(new CustomEvent('bloodvelt:editor-zoom', { detail: Number(e.target.value) }))} />
-          <button type="button" className="creator-action" onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:editor-zoom', { detail: 85 }))}>Restaurar zoom</button>
+          <input id="creator-zoom" type="range" min={25} max={300} step={1} value={zoom} onChange={e => window.dispatchEvent(new CustomEvent('bloodvelt:editor-zoom', { detail: Number(e.target.value) }))} />
+          <button type="button" className="creator-action" onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:editor-zoom', { detail: 153 }))}>Restaurar zoom</button>
+          <label htmlFor="creator-follow">Suavização da câmera: {followMs} ms</label>
+          <input id="creator-follow" type="range" min={0} max={250} step={10} value={followMs} onChange={e=>window.dispatchEvent(new CustomEvent('bloodvelt:editor-camera-follow',{detail:Number(e.target.value)}))}/>
+          <small>0 ms: acompanhamento imediato. 110 ms: padrão de teste.</small>
           <div className="creator-divider" />
           <h3>Teleporte direto</h3>
           <small>Posição atual: X {coords.x} · Y {coords.y}</small>
@@ -134,7 +159,29 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
           </form>
           {devMessage && <p role="status">{devMessage}</p>}
         </section>}
-        {activeTab === 'character' && <section className="creator-empty">Criação de modelos — reservada para desenvolvimento futuro.</section>}
+        {activeTab === 'character' && <section className="creator-npc creator-appearance">
+          <h3>Personagem controlado</h3>
+          <small>Desmonte antes de trocar a aparência.</small>
+          {['human','ranger'].map(model => <button key={model} type="button" className="creator-action" onClick={()=>window.dispatchEvent(new CustomEvent('bloodvelt:player-model',{detail:model}))}>Assumir {model==='human'?'Aventureiro':'Patrulheiro'}</button>)}
+          {visible && <AnimationLab />}
+          <EntityConfiguration />
+          <div className="creator-divider" />
+          <label>Estamina atual: {playerStatus ? `${playerStatus.stamina} / ${playerStatus.maxStamina}` : 'Carregando…'}</label>
+          <button type="button" className="creator-action" disabled={!playerStatus} onClick={() => setPlayerStamina(playerStatus?.maxStamina ?? 100)}>Recuperar estamina</button>
+          <form onSubmit={e => { e.preventDefault(); if (staminaInput.trim() !== '') setPlayerStamina(Number(staminaInput)) }}>
+            <label>Definir estamina<input type="number" min={0} max={playerStatus?.maxStamina ?? 100} step={1} required value={staminaInput} onChange={e => setStaminaInput(e.target.value)} /></label>
+            <button type="submit" className="creator-action" disabled={!playerStatus}>Aplicar valor</button>
+          </form>
+          <div className="creator-divider" />
+          <h3>Efeitos e recursos</h3>
+          <button type="button" className="creator-action" disabled>Imunidade a danos</button>
+          <button type="button" className="creator-action" disabled>Recuperar vida (primário)</button>
+          <button type="button" className="creator-action" disabled>Recuperar mana (secundário)</button>
+          <small>Aguardando sistema de atributos e combate.</small>
+          <div className="creator-divider" />
+          <h3>Atributos</h3>
+          {['Vida', 'Mana', 'Força', 'Inteligência', 'Destreza', 'Constituição', 'Espírito'].map(label => <label key={label}>{label}<input type="number" disabled placeholder="Etapa 51" /></label>)}
+        </section>}
         {activeTab === 'npc' && (
           <section className="creator-npc">
             <h3>Gerenciador de entidades</h3>
@@ -146,7 +193,7 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
             <div className="creator-library">
               {visibleModels.map(model => (
                 <button type="button" key={model.id} className={`creator-model ${placement === model.id ? 'active' : ''}`} aria-pressed={placement === model.id} disabled={!model.placeable} title={model.placeable ? model.name : "Posicionamento em desenvolvimento"} onClick={() => chooseModel(placement === model.id ? null : model.id)}>
-                  {model.sheet ? <span className="creator-model-sprite" style={{ backgroundImage: `url(${model.image})` }} aria-hidden="true" /> : <img className="creator-model-object" src={model.image} alt="" />}
+                  {model.sheet ? <span style={{display:'block',width:56,height:64,margin:'0 auto'}}><CharacterPortrait model={model.id === 'ranger' ? 'ranger' : 'human'} animate={false}/></span> : <img className="creator-model-object" src={model.image} alt="" />}
                   {!model.placeable && <small className="creator-model-pending">Em breve</small>}
                   <strong>{model.name}</strong><small>{model.category}</small>
                 </button>
@@ -158,7 +205,7 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
               <button type="button" onClick={() => chooseModel(null)}>Cancelar</button>
             </div>}
             {movingNpc !== null && <div className="creator-placement" role="status">
-              <strong>Movendo Aventureiro {movingNpc}</strong>
+              <strong>Movendo NPC {movingNpc}</strong>
               <span>Clique no mapa para confirmar. Scroll para girar. ESC para cancelar.</span>
               <button type="button" onClick={() => chooseModel(null)}>Cancelar</button>
             </div>}
@@ -190,7 +237,7 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
             <div className="creator-divider" />
             {selectedNpc !== null && !placement && (
               <details className="creator-appearance" open>
-                <summary>Aparência — Aventureiro {selectedNpc}</summary>
+                <summary>Aparência — {npcs.find(n=>n.id===selectedNpc)?.name ?? selectedNpc}</summary>
                 <label>Tipo corporal</label>
                 <div className="creator-presets">
                   {([['slim', 'Magro'], ['normal', 'Normal'], ['robust', 'Robusto']] as const).map(([id, name]) => (
@@ -204,13 +251,14 @@ export default function CreatorStudio({ onClose }: CreatorStudioProps) {
                   ))}
                 </div>
                 <small>Presets de proporção — versão piloto.</small>
+                <EntityConfiguration key={selectedNpc} npcId={selectedNpc} />
               </details>
             )}
             {message && <p className="creator-message" role="status">{message}</p>}
           </section>
         )}
       </div>
-      <footer className="creator-footer">Bloodvelt · Modo desenvolvedor</footer>
+      <footer className="creator-footer">Bloodvelt · Modo administrativo · tecla ' para desativar</footer>
     </aside>
   )
 }

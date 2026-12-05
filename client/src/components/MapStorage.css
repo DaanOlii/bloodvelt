@@ -1,0 +1,25 @@
+.map-storage { position:absolute; left:14px; bottom:8px; z-index:12; display:flex; flex-direction:column; align-items:flex-start; gap:8px; max-width:calc(100% - 28px); pointer-events:none; }
+.map-storage-shortcuts { display:flex; gap:12px; pointer-events:auto; }
+.map-storage button { background:#1b1c19e8; color:var(--gold); border:1px solid #756344; border-radius:4px; cursor:pointer; }
+.map-storage-shortcuts button { width:40px; height:40px; display:grid; place-items:center; }
+.map-storage button:hover,.map-storage button[aria-expanded="true"] { background:#393326; border-color:var(--gold); }
+.map-storage-window { box-sizing:border-box; width:224px; max-width:100%; max-height:min(320px, 35vh); overflow:auto; padding:10px; background:#1b1c19f2; border:1px solid #756344; border-radius:4px; pointer-events:auto; box-shadow:0 4px 15px #0007; }
+.map-storage-window header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.map-storage-window h3 { margin:0; color:var(--gold); font:normal 15px Georgia,serif; }
+.map-storage-window header button { width:25px; height:25px; font-size:17px; }
+.map-storage-window .inventory-grid,.map-storage-window .equipment-grid { display:grid; gap:4px; }
+.map-storage-window .inventory-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.map-storage-window .equipment-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.map-storage-window .item-slot { aspect-ratio:1; min-width:0; min-height:0; background:#141511; border:1px solid var(--border); }
+
+/* 50.18 — atalho da montaria e estábulo compacto. */
+.map-storage-window.bv-mount-menu { width:176px; }
+.bv-mount-actions { display:grid; gap:6px; }
+.bv-mount-actions button { padding:8px 10px; text-align:left; }
+.map-storage-window.bv-stable-window { width:310px; max-height:min(330px, 54vh); }
+.bv-stable-content { display:grid; gap:8px; }
+.bv-stable-horse { display:grid; grid-template-columns:90px minmax(0,1fr); align-items:center; gap:9px; padding:8px; border:1px solid #514737; background:#151812; }
+.bv-stable-horse img { width:90px; height:85px; object-fit:contain; }
+.bv-stable-horse div { display:grid; gap:4px; }
+.bv-stable-horse button { padding:6px; }
+.bv-stable-content h4 { margin:4px 0 0; }

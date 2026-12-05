@@ -1,0 +1,15 @@
+/* VeltStudio: painel contido no mapa, sem ocupar a lateral do chat. */
+.bv-hud-512 .map-panel > .velt-admin-launch { position:absolute; top:7px; left:10px; z-index:32; }
+.velt-admin-launch button { display:flex; align-items:center; gap:6px; color:#d4bf94; border:1px solid #756344; border-radius:4px; background:#24291f; padding:5px 8px; font-size:12px; }
+.velt-admin-dot { width:6px; height:6px; border-radius:50%; background:#91b77c; }
+.bv-hud-512 .map-panel > .velt-studio-host { position:absolute; inset:49px 12px 12px; z-index:40; display:flex; justify-content:center; align-items:stretch; pointer-events:none; }
+.bv-hud-512 .map-panel > .velt-studio-host[hidden] { display:none; }
+.velt-studio-host .creator-studio.velt-studio { position:relative; inset:auto; width:min(100%,900px); max-width:100%; height:100%; max-height:100%; min-height:0; margin:0; display:flex; flex-direction:column; overflow:hidden; pointer-events:auto; background:#1a1d17f7; border:1px solid #81704d; border-radius:6px; box-shadow:0 5px 24px #0007; }
+.velt-studio-host .creator-header { flex:none; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; }
+.velt-studio-host .creator-tabs { flex:none; display:flex; gap:0; }
+.velt-studio-host .creator-tabs button { flex:1; }
+.velt-studio-host .creator-content { flex:1; min-height:0; overflow:auto; padding:12px; }
+.velt-studio-host .creator-content > section { width:100%; max-width:none; }
+.velt-studio-host .creator-library { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:8px; }
+.velt-studio-host .creator-categories { display:flex; flex-wrap:wrap; gap:5px; }
+.velt-studio-host .creator-footer { flex:none; padding:5px 10px; }

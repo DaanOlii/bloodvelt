@@ -1,0 +1,8 @@
+.right-panel .sidebar-minimap { padding: 10px; border-bottom: 1px solid var(--border); }
+.sidebar-minimap canvas { display: block; width: 100%; height: auto; background: #242c20; border: 1px solid #9a8766; box-sizing: border-box; }
+.sidebar-minimap-controls { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; text-align: center; background: #22241e; border: 1px solid #9a8766; border-top: 0; color: var(--gold); font-size: 12px; }
+.sidebar-minimap-controls button { background: #22241e; border: 0; color: #e1d0a7; font-size: 18px; cursor: pointer; min-height: 28px; }
+.sidebar-minimap-controls button:first-child { border-right: 1px solid #514737; }
+.sidebar-minimap-controls button:last-child { border-left: 1px solid #514737; }
+.sidebar-minimap-controls button:disabled { opacity: .4; cursor: default; }
+.sidebar-minimap-controls button:hover:not(:disabled) { background: #393326; }
