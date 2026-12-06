@@ -1,0 +1,110 @@
+[
+  {
+    "id": "bva-01-6dd986124bfc21248319",
+    "name": "CommonTree_1",
+    "category": "arvores",
+    "targetHeight": 5,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_1.fbx",
+    "sha256": "FDDDC50C46EB286A68CEDACECEF5CCF937837D2BD9326FF9B4AB2B030C7D842B",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-62a25563d140206a2a9e",
+    "name": "Pine_1",
+    "category": "arvores",
+    "targetHeight": 6,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_1.fbx",
+    "sha256": "298CE6F57D0C8F5419A5F3D1011762937392061FE73F2C05C6956DA6C50A97F8",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-99e0fd4aa2530ab6e208",
+    "name": "DeadTree_1",
+    "category": "arvores",
+    "targetHeight": 4,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\DeadTree_1.fbx",
+    "sha256": "5D233409D4FEEECFED6D58869B1E0FE8AB79E1AB2880402826CE8F920168D760",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-10e011c555b2a4e9e8f8",
+    "name": "Rock_Medium_1",
+    "category": "rochas",
+    "targetHeight": 0.9,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Rock_Medium_1.fbx",
+    "sha256": "428D46FCD894115070BA323212E443249BB98D6A21FA3BE933891124D0480787",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-f9acbdb3eebcdd1ed35b",
+    "name": "Rock_Medium_2",
+    "category": "rochas",
+    "targetHeight": 0.7,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Rock_Medium_2.fbx",
+    "sha256": "178576F884FDCC3A5C3CD824DBDCEB54C8B96C791D06A69045D6553BF65CC526",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-0df0aaee36b5782b7dc9",
+    "name": "Pebble_Round_1",
+    "category": "rochas",
+    "targetHeight": 0.2,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pebble_Round_1.fbx",
+    "sha256": "ECCF1350E7619E926CF4F44ACA15D18CDC9242FB755C588E843B2DD26BCC66AC",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-0b9fa15d5bfce1a2b2d7",
+    "name": "Bush_Common",
+    "category": "vegetacao",
+    "targetHeight": 0.85,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bush_Common.fbx",
+    "sha256": "88D06836C90D6EA9EA135DE0E977996E4A46F99AA2886B0D9F68C1D869101ECA",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-33b5ec183ab459455983",
+    "name": "Fern_1",
+    "category": "vegetacao",
+    "targetHeight": 0.45,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Fern_1.fbx",
+    "sha256": "CDCEC5AEB0F1FAF854F6A524C62A51196A83ACD472831B99F08E91C05C8733B4",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-01-66df648e60243580f68d",
+    "name": "Grass_Common_Short",
+    "category": "vegetacao",
+    "targetHeight": 0.25,
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Grass_Common_Short.fbx",
+    "sha256": "D1D5466C089B41B5A7C9981F5EE2F3B234B0171F39499B3829BFD04CF44DA78C",
+    "pack": "01 — Stylized Nature MegaKit"
+  },
+  {
+    "id": "bva-03-ba0ba156bdc6af192f99",
+    "name": "WoodLog",
+    "category": "madeiras",
+    "targetHeight": 0.55,
+    "source": "Bibliotecas principais\\03 — Ultimate Nature Pack\\FBX\\WoodLog.fbx",
+    "sha256": "EFC0EACF35939E10B6CA13CAC145FDA682AE65A624448FD43FAEBC84D98DBB02",
+    "pack": "03 — Ultimate Nature Pack"
+  },
+  {
+    "id": "bva-08-cfd11ce927fcdea01bf9",
+    "name": "Wall_Plaster_Straight",
+    "category": "construcoes",
+    "targetHeight": 2.8,
+    "source": "Bibliotecas complementares\\08 — Medieval Village MegaKit\\FBX\\Wall_Plaster_Straight.fbx",
+    "sha256": "5EF84F632E74AB0B6703853F137443C289D3A2792600B9BC90945DA95B76C373",
+    "pack": "08 — Medieval Village MegaKit"
+  },
+  {
+    "id": "bva-08-168a7c1e2215bdeba632",
+    "name": "Prop_WoodenFence_Single",
+    "category": "construcoes",
+    "targetHeight": 1.1,
+    "source": "Bibliotecas complementares\\08 — Medieval Village MegaKit\\FBX\\Prop_WoodenFence_Single.fbx",
+    "sha256": "7B1DE4665567EA0CA5E56CE30E2223F9AC99161CF94D444049F4FA63BDE25986",
+    "pack": "08 — Medieval Village MegaKit"
+  }
+]

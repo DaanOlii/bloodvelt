@@ -1,0 +1,26 @@
+{
+  "total": 1348,
+  "validos": 1348,
+  "problemas": [],
+  "arquivosExtras": [
+    "rejeitados/agricultura/bva-12-076f90c62c1a2d502bbf.png",
+    "rejeitados/agricultura/bva-12-2574ab24c677c2d379c4.png",
+    "rejeitados/agricultura/bva-12-bcae184a1c13ecd049a1.png",
+    "rejeitados/agricultura/bva-12-e2c10f60c4b0e4673deb.png",
+    "rejeitados/arvores/bva-03-2294821835b82679b174.png",
+    "rejeitados/arvores/bva-03-46a1f0ab00e76400db2e.png",
+    "rejeitados/arvores/bva-03-bd0f979730698f3da643.png",
+    "rejeitados/arvores/bva-03-dcaac20bceb93bd37eec.png",
+    "rejeitados/arvores/bva-03-f8dbf18bd9fca2ac4825.png",
+    "rejeitados/especiais/bva-10-bc9bcd33dd08e72df4b3.png",
+    "rejeitados/nao_classificados/bva-10-bf0a8c9fc325f63983da.png",
+    "rejeitados/nao_classificados/bva-11-a9d31817be08948f2bfc.png",
+    "rejeitados/objetos/bva-10-8194103d129310b3a9d0.png",
+    "rejeitados/objetos/bva-10-e4ea9aaca71a97ac595a.png",
+    "rejeitados/objetos/bva-11-35096e3a178f1171d9f1.png",
+    "rejeitados/objetos/bva-11-5806fa64ce3cf5c55a24.png",
+    "rejeitados/objetos/bva-11-8f1b51afe4cc689ee4ec.png",
+    "rejeitados/objetos/bva-11-a0ba760089bf23a6adfd.png",
+    "rejeitados/objetos/bva-11-c69021bb132669857b28.png"
+  ]
+}

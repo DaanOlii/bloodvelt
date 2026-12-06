@@ -1,0 +1,255 @@
+
+>>> print("STATUS:", processo_recuperacao.poll()); print(log_recuperacao.read_text(encoding="utf-8", errors="replace")[-4000:])
+STATUS: None
+vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\Blends\Chest.blend
+00:27.609  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-a0ba760089bf23a6adfd.png'
+BV AMBIENTAL 1339 / 1348 OK Chest
+00:28.156  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-35096e3a178f1171d9f1.png'
+FBX version: 7400
+TENTATIVA FALHOU Chest_Gold baseline Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\Blends\Chest_Gold.blend
+00:28.343  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-35096e3a178f1171d9f1.png'
+TENTATIVA FALHOU Chest_Gold baseline Alpha vazio
+00:28.750  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-35096e3a178f1171d9f1.png'
+FBX version: 7400
+TENTATIVA FALHOU Chest_Gold evaluated Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\Blends\Chest_Gold.blend
+00:29.125  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-35096e3a178f1171d9f1.png'
+BV AMBIENTAL 1340 / 1348 OK Chest_Gold
+00:29.547  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-8f1b51afe4cc689ee4ec.png'
+FBX version: 7400
+TENTATIVA FALHOU Crate baseline Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\Blends\Crate.blend
+00:29.718  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-8f1b51afe4cc689ee4ec.png'
+TENTATIVA FALHOU Crate baseline Alpha vazio
+00:30.078  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-8f1b51afe4cc689ee4ec.png'
+FBX version: 7400
+TENTATIVA FALHOU Crate evaluated Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\Blends\Crate.blend
+00:30.453  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\objetos\bva-11-8f1b51afe4cc689ee4ec.png'
+BV AMBIENTAL 1341 / 1348 OK Crate
+00:30.859  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\nao_classificados\bva-11-a9d31817be08948f2bfc.png'
+FBX version: 7400
+TENTATIVA FALHOU Skull baseline Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\Blends\Skull.blend
+00:31.047  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\nao_classificados\bva-11-a9d31817be08948f2bfc.png'
+TENTATIVA FALHOU Skull baseline Alpha vazio
+00:31.375  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\nao_classificados\bva-11-a9d31817be08948f2bfc.png'
+FBX version: 7400
+TENTATIVA FALHOU Skull evaluated Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\Blends\Skull.blend
+
+
+>>> print("STATUS:", processo_recuperacao.poll()); print(log_recuperacao.read_text(encoding="utf-8", errors="replace")[-4000:])
+STATUS: 1
+7400
+TENTATIVA FALHOU Mushroom_4 baseline Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\12 — Ultimate Crops Pack\Blends\Mushroom_4.blend
+00:36.359  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-bcae184a1c13ecd049a1.png'
+TENTATIVA FALHOU Mushroom_4 baseline Alpha vazio
+00:36.718  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-bcae184a1c13ecd049a1.png'
+FBX version: 7400
+TENTATIVA FALHOU Mushroom_4 evaluated Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\12 — Ultimate Crops Pack\Blends\Mushroom_4.blend
+00:37.047  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-bcae184a1c13ecd049a1.png'
+BV AMBIENTAL 1346 / 1348 OK Mushroom_4
+00:37.468  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-e2c10f60c4b0e4673deb.png'
+FBX version: 7400
+TENTATIVA FALHOU Mushroom_Crop baseline Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\12 — Ultimate Crops Pack\Blends\Mushroom_Crop.blend
+00:37.625  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-e2c10f60c4b0e4673deb.png'
+TENTATIVA FALHOU Mushroom_Crop baseline Alpha vazio
+00:37.984  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-e2c10f60c4b0e4673deb.png'
+FBX version: 7400
+TENTATIVA FALHOU Mushroom_Crop evaluated Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\12 — Ultimate Crops Pack\Blends\Mushroom_Crop.blend
+00:38.343  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-e2c10f60c4b0e4673deb.png'
+BV AMBIENTAL 1347 / 1348 OK Mushroom_Crop
+00:38.734  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-2574ab24c677c2d379c4.png'
+FBX version: 7400
+TENTATIVA FALHOU Mushroom_Harvested baseline Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\12 — Ultimate Crops Pack\Blends\Mushroom_Harvested.blend
+00:38.906  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-2574ab24c677c2d379c4.png'
+TENTATIVA FALHOU Mushroom_Harvested baseline Alpha vazio
+00:39.281  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-2574ab24c677c2d379c4.png'
+FBX version: 7400
+TENTATIVA FALHOU Mushroom_Harvested evaluated Alpha vazio
+FONTE ALTERNATIVA E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\12 — Ultimate Crops Pack\Blends\Mushroom_Harvested.blend
+00:39.672  render           | Saved: 'E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1\agricultura\bva-12-2574ab24c677c2d379c4.png'
+BV AMBIENTAL 1348 / 1348 OK Mushroom_Harvested
+BV FINAL 1348 / 1348 FALHAS 0 PENDENTES 0 DESTINO E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\ambiental_v1\producao_v1
+AUDITORIA 0 VALIDOS 1348 PROBLEMAS
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+
+>>> exec("""
+... from pathlib import Path
+... 
+... pasta = Path("E:/PROJETO/002 BloodVelt/experimentos/Bloodvelt-Laboratorio-3D/sprites/ambiental_v1/producao_v1")
+... 
+... pngs = list(pasta.rglob("*.png"))
+... 
+... validos = []
+... invalidos = []
+... 
+... for p in pngs:
+...     with p.open("rb") as f:
+...         assinatura = f.read(8)
+... 
+...     if assinatura.hex() == "89504e470d0a1a0a":
+...         validos.append(p)
+...     else:
+...         invalidos.append(p)
+... 
+... print("=== AUDITORIA INDEPENDENTE ===")
+... print("TOTAL PNG:", len(pngs))
+... print("CABECALHOS VALIDOS:", len(validos))
+... print("CABECALHOS INVALIDOS:", len(invalidos))
+... print("TOTAL MB:", round(sum(p.stat().st_size for p in pngs) / 1048576, 2))
+... 
+... print("=== RELATORIOS DISPONIVEIS ===")
+... for p in pasta.rglob("*.json"):
+...     print(p.name, p.stat().st_size, "bytes")
+... 
+... print("=== CONCLUIDO ===")
+... """)
+=== AUDITORIA INDEPENDENTE ===
+TOTAL PNG: 1367
+CABECALHOS VALIDOS: 1367
+CABECALHOS INVALIDOS: 0
+TOTAL MB: 102.13
+=== RELATORIOS DISPONIVEIS ===
+auditoria-recuperacao.json 134900 bytes
+manifest.json 3833813 bytes
+=== CONCLUIDO ===
+
+>>> import os; os.startfile("E:/PROJETO/002 BloodVelt/experimentos/Bloodvelt-Laboratorio-3D/sprites/ambiental_v1/producao_v1")
+>>> exec("""
+... from pathlib import Path
+... from collections import Counter
+... import json
+... import hashlib
+... import struct
+... import zlib
+... 
+... pasta = Path("E:/PROJETO/002 BloodVelt/experimentos/Bloodvelt-Laboratorio-3D/sprites/ambiental_v1/producao_v1")
+... manifesto = json.loads((pasta / "manifest.json").read_text(encoding="utf-8-sig"))
+... 
+... validos = []
+... problemas = []
+... 
+... for item in manifesto["assets"]:
+...     try:
+...         p = pasta / item["png"]
+...         raw = p.read_bytes()
+... 
+...         assert raw[:8].hex() == "89504e470d0a1a0a", "Assinatura invalida"
+...         assert hashlib.sha256(raw).hexdigest() == item["pngSha256"], "SHA256 divergente"
+... 
+...         w, h, depth, color = struct.unpack(">IIBB", raw[16:26])
+...         assert (w, h) == (item["width"], item["height"]), "Dimensoes divergentes"
+...         assert depth == 8 and color == 6, "Formato RGBA invalido"
+... 
+...         pos = 8
+...         idat = []
+...         terminou = False
+... 
+...         while pos + 12 <= len(raw):
+...             n = struct.unpack(">I", raw[pos:pos+4])[0]
+...             assert pos + 12 + n <= len(raw), "PNG truncado"
+... 
+...             tipo = raw[pos+4:pos+8]
+...             dados = raw[pos+8:pos+8+n]
+...             crc = struct.unpack(">I", raw[pos+8+n:pos+12+n])[0]
+... 
+...             assert zlib.crc32(tipo + dados) & 0xffffffff == crc, "CRC invalido"
+... 
+...             pos += 12 + n
+... 
+...             if tipo == b"IDAT":
+...                 idat.append(dados)
+... 
+...             if tipo == b"IEND":
+...                 terminou = True
+...                 break
+... 
+...         assert terminou and idat, "PNG incompleto"
+...         pixels = zlib.decompress(b"".join(idat))
+...         assert len(pixels) == h * (w * 4 + 1), "Dados de imagem invalidos"
+... 
+...         validos.append(item["id"])
+... 
+...     except Exception as e:
+...         problemas.append({"id": item["id"], "erro": str(e)})
+... 
+... referenciados = {item["png"] for item in manifesto["assets"]}
+... extras = [p.relative_to(pasta).as_posix() for p in pasta.rglob("*.png") if p.relative_to(pasta).as_posix() not in referenciados]
+... 
+... relatorio = {
+...     "total": len(manifesto["assets"]),
+...     "validos": len(validos),
+...     "problemas": problemas,
+...     "arquivosExtras": extras
+... }
+... 
+... (pasta / "auditoria-final-corrigida.json").write_text(json.dumps(relatorio, ensure_ascii=False, indent=2), encoding="utf-8")
+... 
+... print("=== AUDITORIA FINAL BLOODVELT ===")
+... print("REGISTRADOS:", len(manifesto["assets"]))
+... print("VALIDOS:", len(validos))
+... print("PROBLEMAS:", len(problemas))
+... print("PNG EXTRAS:", len(extras))
+... print("ERROS:", Counter(p["erro"] for p in problemas))
+... print("=== CONCLUIDO ===")
+... """)
+=== AUDITORIA FINAL BLOODVELT ===
+REGISTRADOS: 1348
+VALIDOS: 1348
+PROBLEMAS: 0
+PNG EXTRAS: 19
+ERROS: Counter()
+=== CONCLUIDO ===
+
+>>> exec("""
+... from pathlib import Path
+... import zipfile
+... import os
+... 
+... raiz = Path("E:/PROJETO/002 BloodVelt")
+... client = raiz / "client"
+... 
+... destino = raiz / "Bloodvelt-Base-Ambiental-Completa.zip"
+... 
+... with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+...     for p in (client / "src").rglob("*"):
+...         if p.is_file():
+...             z.write(p, p.relative_to(raiz))
+... 
+...     for nome in [
+...         "vite.config.ts",
+...         "package.json",
+...         "tsconfig.json",
+...         "tsconfig.app.json"
+...     ]:
+...         p = client / nome
+...         if p.exists():
+...             z.write(p, p.relative_to(raiz))
+... 
+...     for p in (client / "public").rglob("*"):
+...         if p.is_file() and p.suffix.lower() in [
+...             ".png", ".jpg", ".jpeg", ".webp"
+...         ]:
+...             if any(t in p.name.lower() for t in [
+...                 "terrain", "ground", "grass", "road",
+...                 "tile", "atlas", "stone", "floor",
+...                 "grama", "terreno"
+...             ]):
+...                 z.write(p, p.relative_to(raiz))
+... 
+... print("ZIP CRIADO:", destino)
+... print("TAMANHO MB:", round(destino.stat().st_size / 1048576, 2))
+... os.startfile(str(raiz))
+... """)
+ZIP CRIADO: E:\PROJETO\002 BloodVelt\Bloodvelt-Base-Ambiental-Completa.zip
+TAMANHO MB: 38.61
