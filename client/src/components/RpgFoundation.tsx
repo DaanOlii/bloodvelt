@@ -3,7 +3,8 @@ import { getPlayerStatus, subscribePlayerStatus } from '../game/playerStatus'
 import { getWorldLocation, subscribeWorldLocation } from '../game/rpg/worldLocation'
 import { racialBranches, classBranches, treeLevels, primaryAttributes, equipmentSlots, collectionCategories, demoQuest, demoTalents, canLearn } from '../game/rpg/foundation'
 import type { RpgView, Skill, Title, CollectionCategory, Effect } from '../game/rpg/foundation'
-import CharacterPortrait, { usePlayerAppearance, portraitDirections } from './CharacterPortrait'
+import CharacterPortrait from './CharacterPortrait'
+import { usePlayerAppearance, portraitDirections } from './characterPortraitHelpers'
 import './RpgFoundation.css'
 
 type Props = { view: RpgView }

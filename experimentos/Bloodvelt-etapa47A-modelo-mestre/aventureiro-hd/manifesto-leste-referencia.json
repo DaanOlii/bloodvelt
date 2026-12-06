@@ -1,0 +1,1035 @@
+{
+  "direction": "east",
+  "sourceDensity": 4,
+  "categories": {
+    "corpo": "Corpo",
+    "cabelo": "Cabelo",
+    "vestimentas": "Vestimentas",
+    "armaduras": "Armaduras",
+    "acessorios": "Acessórios",
+    "mochilas": "Mochilas",
+    "armas": "Armas"
+  },
+  "parts": [
+    {
+      "id": "mochila_e_rolo",
+      "file": "mochilas/mochila_e_rolo_leste.png",
+      "category": "mochilas",
+      "item": "mochila",
+      "dimensions": [
+        244,
+        284
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "chest",
+      "attachment": "Tronco",
+      "pivot": [
+        196,
+        120
+      ],
+      "layer": 12,
+      "overlap": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "braco_superior_e",
+      "file": "corpo/braco_superior_e_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        128,
+        200
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "shoulderL",
+      "attachment": "Braço superior esquerdo",
+      "pivot": [
+        68,
+        52
+      ],
+      "layer": 27,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "manga_e",
+      "file": "vestimentas/manga_e_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        144,
+        212
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "shoulderL",
+      "attachment": "Braço superior esquerdo",
+      "pivot": [
+        76,
+        56
+      ],
+      "layer": 29,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "ombreira_e",
+      "file": "armaduras/ombreira_e_leste.png",
+      "category": "armaduras",
+      "item": "armadura",
+      "dimensions": [
+        188,
+        160
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "shoulderL",
+      "attachment": "Braço superior esquerdo",
+      "pivot": [
+        92,
+        68
+      ],
+      "layer": 30,
+      "overlap": [
+        16,
+        8
+      ]
+    },
+    {
+      "id": "antebraco_e",
+      "file": "corpo/antebraco_e_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        140,
+        172
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "elbowL",
+      "attachment": "Antebraço esquerdo",
+      "pivot": [
+        64,
+        36
+      ],
+      "layer": 32,
+      "overlap": [
+        16,
+        12
+      ]
+    },
+    {
+      "id": "bracadeira_e",
+      "file": "armaduras/bracadeira_e_leste.png",
+      "category": "armaduras",
+      "item": "armadura",
+      "dimensions": [
+        156,
+        184
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "elbowL",
+      "attachment": "Antebraço esquerdo",
+      "pivot": [
+        68,
+        36
+      ],
+      "layer": 35,
+      "overlap": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "mao_e",
+      "file": "corpo/mao_e_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        116,
+        140
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "wristL",
+      "attachment": "Mão esquerda",
+      "pivot": [
+        48,
+        28
+      ],
+      "layer": 37,
+      "overlap": [
+        12,
+        0
+      ]
+    },
+    {
+      "id": "coxa_e",
+      "file": "corpo/coxa_e_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        144,
+        220
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "hipL",
+      "attachment": "Coxa esquerda",
+      "pivot": [
+        76,
+        40
+      ],
+      "layer": 42,
+      "overlap": [
+        20,
+        16
+      ]
+    },
+    {
+      "id": "calca_coxa_e",
+      "file": "vestimentas/calca_coxa_e_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        156,
+        232
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "hipL",
+      "attachment": "Coxa esquerda",
+      "pivot": [
+        80,
+        44
+      ],
+      "layer": 44,
+      "overlap": [
+        20,
+        16
+      ]
+    },
+    {
+      "id": "canela_e",
+      "file": "corpo/canela_e_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        132,
+        200
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "kneeL",
+      "attachment": "Canela esquerda",
+      "pivot": [
+        64,
+        40
+      ],
+      "layer": 47,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "calca_canela_e",
+      "file": "vestimentas/calca_canela_e_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        144,
+        212
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "kneeL",
+      "attachment": "Canela esquerda",
+      "pivot": [
+        68,
+        44
+      ],
+      "layer": 49,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "pe_e",
+      "file": "corpo/pe_e_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        160,
+        124
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "ankleL",
+      "attachment": "Pé esquerdo",
+      "pivot": [
+        60,
+        36
+      ],
+      "layer": 52,
+      "overlap": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "bota_e",
+      "file": "vestimentas/bota_e_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        180,
+        172
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "ankleL",
+      "attachment": "Pé esquerdo",
+      "pivot": [
+        76,
+        76
+      ],
+      "layer": 55,
+      "overlap": [
+        24,
+        0
+      ]
+    },
+    {
+      "id": "coxa_d",
+      "file": "corpo/coxa_d_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        148,
+        224
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "hipR",
+      "attachment": "Coxa direita",
+      "pivot": [
+        88,
+        44
+      ],
+      "layer": 62,
+      "overlap": [
+        20,
+        16
+      ]
+    },
+    {
+      "id": "calca_coxa_d",
+      "file": "vestimentas/calca_coxa_d_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        156,
+        232
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "hipR",
+      "attachment": "Coxa direita",
+      "pivot": [
+        92,
+        48
+      ],
+      "layer": 64,
+      "overlap": [
+        20,
+        16
+      ]
+    },
+    {
+      "id": "canela_d",
+      "file": "corpo/canela_d_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        140,
+        244
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "kneeR",
+      "attachment": "Canela direita",
+      "pivot": [
+        72,
+        36
+      ],
+      "layer": 67,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "calca_canela_d",
+      "file": "vestimentas/calca_canela_d_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        152,
+        252
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "kneeR",
+      "attachment": "Canela direita",
+      "pivot": [
+        76,
+        40
+      ],
+      "layer": 69,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "pe_d",
+      "file": "corpo/pe_d_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        188,
+        148
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "ankleR",
+      "attachment": "Pé direito",
+      "pivot": [
+        64,
+        44
+      ],
+      "layer": 70,
+      "overlap": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "pelve",
+      "file": "corpo/pelve_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        196,
+        156
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "pelvis",
+      "attachment": "Pelve",
+      "pivot": [
+        100,
+        76
+      ],
+      "layer": 72,
+      "overlap": [
+        24,
+        20
+      ]
+    },
+    {
+      "id": "calca_pelve",
+      "file": "vestimentas/calca_pelve_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        212,
+        164
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "pelvis",
+      "attachment": "Pelve",
+      "pivot": [
+        108,
+        76
+      ],
+      "layer": 76,
+      "overlap": [
+        24,
+        20
+      ]
+    },
+    {
+      "id": "bota_d",
+      "file": "vestimentas/bota_d_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        212,
+        208
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "ankleR",
+      "attachment": "Pé direito",
+      "pivot": [
+        80,
+        100
+      ],
+      "layer": 78,
+      "overlap": [
+        24,
+        0
+      ]
+    },
+    {
+      "id": "cachecol_atras",
+      "file": "acessorios/cachecol_atras_leste.png",
+      "category": "acessorios",
+      "item": "cachecol",
+      "dimensions": [
+        200,
+        192
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "neck",
+      "attachment": "Pescoço",
+      "pivot": [
+        96,
+        56
+      ],
+      "layer": 94,
+      "overlap": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "tronco",
+      "file": "corpo/tronco_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        204,
+        292
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "chest",
+      "attachment": "Tronco",
+      "pivot": [
+        108,
+        80
+      ],
+      "layer": 100,
+      "overlap": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "camisa_tronco",
+      "file": "vestimentas/camisa_tronco_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        228,
+        304
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "chest",
+      "attachment": "Tronco",
+      "pivot": [
+        120,
+        84
+      ],
+      "layer": 106,
+      "overlap": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "colete",
+      "file": "vestimentas/colete_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        228,
+        304
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "chest",
+      "attachment": "Tronco",
+      "pivot": [
+        120,
+        84
+      ],
+      "layer": 115,
+      "overlap": [
+        16,
+        20
+      ]
+    },
+    {
+      "id": "alca_e",
+      "file": "mochilas/alca_e_leste.png",
+      "category": "mochilas",
+      "item": "mochila",
+      "dimensions": [
+        228,
+        276
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "chest",
+      "attachment": "Tronco",
+      "pivot": [
+        124,
+        88
+      ],
+      "layer": 119,
+      "overlap": [
+        16,
+        12
+      ]
+    },
+    {
+      "id": "peitoral",
+      "file": "armaduras/peitoral_leste.png",
+      "category": "armaduras",
+      "item": "armadura",
+      "dimensions": [
+        252,
+        320
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "chest",
+      "attachment": "Tronco",
+      "pivot": [
+        132,
+        92
+      ],
+      "layer": 121,
+      "overlap": [
+        16,
+        20
+      ]
+    },
+    {
+      "id": "alca_d",
+      "file": "mochilas/alca_d_leste.png",
+      "category": "mochilas",
+      "item": "mochila",
+      "dimensions": [
+        228,
+        276
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "chest",
+      "attachment": "Tronco",
+      "pivot": [
+        124,
+        88
+      ],
+      "layer": 124,
+      "overlap": [
+        16,
+        12
+      ]
+    },
+    {
+      "id": "cinto_e_bolsa",
+      "file": "vestimentas/cinto_e_bolsa_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        220,
+        160
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "pelvis",
+      "attachment": "Pelve",
+      "pivot": [
+        112,
+        80
+      ],
+      "layer": 135,
+      "overlap": [
+        12,
+        0
+      ]
+    },
+    {
+      "id": "pescoco",
+      "file": "corpo/pescoco_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        112,
+        112
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "neck",
+      "attachment": "Pescoço",
+      "pivot": [
+        52,
+        52
+      ],
+      "layer": 140,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "cachecol_frente",
+      "file": "acessorios/cachecol_frente_leste.png",
+      "category": "acessorios",
+      "item": "cachecol",
+      "dimensions": [
+        200,
+        192
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "neck",
+      "attachment": "Pescoço",
+      "pivot": [
+        96,
+        56
+      ],
+      "layer": 151,
+      "overlap": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "cabelo_atras",
+      "file": "cabelo/cabelo_atras_leste.png",
+      "category": "cabelo",
+      "dimensions": [
+        184,
+        176
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "head",
+      "attachment": "Cabeça",
+      "pivot": [
+        104,
+        88
+      ],
+      "layer": 158,
+      "overlap": [
+        12,
+        0
+      ]
+    },
+    {
+      "id": "cabeca",
+      "file": "corpo/cabeca_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        160,
+        160
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "head",
+      "attachment": "Cabeça",
+      "pivot": [
+        84,
+        76
+      ],
+      "layer": 170,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "cabelo_frente",
+      "file": "cabelo/cabelo_frente_leste.png",
+      "category": "cabelo",
+      "dimensions": [
+        184,
+        176
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "head",
+      "attachment": "Cabeça",
+      "pivot": [
+        104,
+        88
+      ],
+      "layer": 177,
+      "overlap": [
+        12,
+        0
+      ]
+    },
+    {
+      "id": "braco_superior_d",
+      "file": "corpo/braco_superior_d_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        156,
+        212
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "shoulderR",
+      "attachment": "Braço superior direito",
+      "pivot": [
+        80,
+        56
+      ],
+      "layer": 200,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "manga_d",
+      "file": "vestimentas/manga_d_leste.png",
+      "category": "vestimentas",
+      "item": "traje",
+      "dimensions": [
+        168,
+        224
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "shoulderR",
+      "attachment": "Braço superior direito",
+      "pivot": [
+        84,
+        60
+      ],
+      "layer": 205,
+      "overlap": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "ombreira_d",
+      "file": "armaduras/ombreira_d_leste.png",
+      "category": "armaduras",
+      "item": "armadura",
+      "dimensions": [
+        216,
+        176
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "shoulderR",
+      "attachment": "Braço superior direito",
+      "pivot": [
+        104,
+        76
+      ],
+      "layer": 211,
+      "overlap": [
+        16,
+        8
+      ]
+    },
+    {
+      "id": "antebraco_d",
+      "file": "corpo/antebraco_d_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        160,
+        188
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "elbowR",
+      "attachment": "Antebraço direito",
+      "pivot": [
+        72,
+        36
+      ],
+      "layer": 218,
+      "overlap": [
+        16,
+        12
+      ]
+    },
+    {
+      "id": "bracadeira_d",
+      "file": "armaduras/bracadeira_d_leste.png",
+      "category": "armaduras",
+      "item": "armadura",
+      "dimensions": [
+        172,
+        204
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "elbowR",
+      "attachment": "Antebraço direito",
+      "pivot": [
+        76,
+        40
+      ],
+      "layer": 223,
+      "overlap": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "arma_mao_d",
+      "file": "armas/arma_mao_d_leste.png",
+      "category": "armas",
+      "item": "arma",
+      "dimensions": [
+        472,
+        400
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "wristR",
+      "attachment": "Mão direita",
+      "pivot": [
+        176,
+        92
+      ],
+      "layer": 236,
+      "overlap": [
+        12,
+        0
+      ]
+    },
+    {
+      "id": "mao_d",
+      "file": "corpo/mao_d_leste.png",
+      "category": "corpo",
+      "dimensions": [
+        136,
+        140
+      ],
+      "orientation": "Leste, olhando para a direita; lado anatômico direito próximo da câmera",
+      "joint": "wristR",
+      "attachment": "Mão direita",
+      "pivot": [
+        60,
+        28
+      ],
+      "layer": 240,
+      "overlap": [
+        12,
+        0
+      ]
+    }
+  ],
+  "slots": [
+    [
+      "vestimentas",
+      "traje",
+      "Traje original",
+      true
+    ],
+    [
+      "armaduras",
+      "armadura",
+      "Conjunto de armadura",
+      false
+    ],
+    [
+      "acessorios",
+      "cachecol",
+      "Cachecol",
+      true
+    ],
+    [
+      "mochilas",
+      "mochila",
+      "Mochila com alças",
+      false
+    ],
+    [
+      "armas",
+      "arma",
+      "Arma de mão direita",
+      false
+    ]
+  ],
+  "cell": [
+    256,
+    256
+  ],
+  "hd": [
+    1024,
+    1024
+  ],
+  "groundAnchor": [
+    128,
+    240
+  ],
+  "gameScale": 0.48,
+  "controls": {
+    "head": [
+      140,
+      57
+    ],
+    "neck": [
+      137,
+      77
+    ],
+    "chest": [
+      136,
+      92
+    ],
+    "mid": [
+      137,
+      108
+    ],
+    "lumbar": [
+      138,
+      124
+    ],
+    "pelvis": [
+      137,
+      142
+    ],
+    "clavR": [
+      133,
+      81
+    ],
+    "shoulderR": [
+      129,
+      89
+    ],
+    "elbowR": [
+      126,
+      117
+    ],
+    "wristR": [
+      134,
+      142
+    ],
+    "hipR": [
+      133,
+      147
+    ],
+    "kneeR": [
+      130,
+      180
+    ],
+    "ankleR": [
+      128,
+      219
+    ],
+    "toeR": [
+      150,
+      231
+    ],
+    "clavL": [
+      139,
+      82
+    ],
+    "shoulderL": [
+      135,
+      89
+    ],
+    "elbowL": [
+      133,
+      115
+    ],
+    "wristL": [
+      140,
+      138
+    ],
+    "hipL": [
+      138,
+      145
+    ],
+    "kneeL": [
+      137,
+      177
+    ],
+    "ankleL": [
+      137,
+      205
+    ],
+    "toeL": [
+      152,
+      217
+    ]
+  },
+  "overlapUnit": "Pixels do PNG, na ordem proximal e distal, incluídos nas dimensões."
+}

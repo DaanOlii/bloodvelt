@@ -1,0 +1,28 @@
+.animation-lab {min-width:0;box-sizing:border-box;padding:8px;margin:8px 0;}
+.animation-lab summary {cursor:pointer;}
+.animation-lab-toolbar {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.animation-lab-toolbar label {margin:6px 0;min-width:0;}
+.animation-lab-toolbar select {padding:6px!important;}
+.animation-lab-preview {display:grid;grid-template-columns:minmax(96px,160px) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;}
+.animation-lab-preview>canvas {width:100%;height:auto;background:#141812;border:1px solid var(--border);box-sizing:border-box;}
+.animation-lab-meta {display:grid;gap:5px;min-width:0;}
+.animation-lab-meta strong {color:var(--gold);font-size:14px;}
+.animation-lab-meta small {margin:0;overflow-wrap:anywhere;}
+.animation-lab-meta input[type=range] {width:100%;}
+.animation-lab-actions {display:flex;gap:6px;flex-wrap:wrap;}
+.animation-lab-actions button {padding:5px 8px;background:#302b22;border:1px solid var(--border);color:var(--gold);cursor:pointer;}
+.animation-lab-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;max-height:300px;overflow:auto;}
+.animation-card {display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px;background:#151613;border:1px solid var(--border);color:var(--gold);cursor:pointer;text-align:center;}
+.animation-card canvas {width:68px;height:68px;max-width:100%;object-fit:contain;background:#141812;}
+.animation-card strong {font-size:11px;font-weight:normal;line-height:1.2;overflow-wrap:anywhere;}
+.animation-card small {font-size:9px;margin:0;overflow-wrap:anywhere;}
+.animation-card:hover,.animation-card.active {background:#302b22;border-color:var(--gold);}
+.velt-studio-host .creator-content {padding:8px;overflow-x:hidden;}
+.velt-studio-host .creator-content *, .velt-studio-host .creator-content *::before,.velt-studio-host .creator-content *::after {box-sizing:border-box;}
+.velt-studio-host .creator-content h3 {font-size:14px;margin:8px 0;}
+.velt-studio-host .creator-content .creator-action {padding:6px;margin-top:5px;}
+.velt-studio-host .creator-content .creator-divider {margin:10px 0;}
+.velt-studio-host .creator-content .creator-appearance {padding:8px;margin-bottom:8px;}
+.velt-studio-host .creator-content .creator-npc label {margin:6px 0 4px;}
+.velt-studio-host .creator-content .creator-npc select {padding:6px;}
+.velt-studio-host .creator-tabs button {padding:8px 4px;font-size:12px;}

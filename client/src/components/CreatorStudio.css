@@ -46,3 +46,32 @@
 .creator-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .creator-presets button { padding: 8px 2px; font-size: 11px; color: var(--muted); background: #20211b; border: 1px solid var(--border); cursor: pointer; }
 .creator-presets button[aria-pressed="true"] { color: var(--gold); background: #393326; border-color: var(--gold); }
+
+/* VeltStudio workspace: navigation and inspector scroll independently. */
+.creator-studio.velt-studio {color:#c6c7bc;background:#141612;font-size:12px}
+.velt-studio-host .creator-header {padding:7px 12px;background:#22251d}
+.velt-studio-host .creator-header h2 {font:600 14px/1.3 Arial,sans-serif;letter-spacing:1px;margin:0 0 2px;color:#dbc79e}
+.velt-studio-host .creator-header small {font-size:10px}
+.velt-studio-host .creator-close {font-size:20px}
+.vs-workspace {display:flex;flex:1;min-height:0;min-width:0;overflow:hidden}
+.vs-sidebar {width:156px;flex:0 0 156px;overflow:auto;background:#191c16;border-right:1px solid #393d31;padding:5px 0}
+.vs-sidebar button {width:100%;display:flex;align-items:center;gap:7px;text-align:left;background:transparent;color:#b9bcaf;border:0;border-left:2px solid transparent;padding:7px 8px;font-size:11px;cursor:pointer}
+.vs-sidebar button.active {background:#33382b;border-left-color:#b6a16c;color:#e0cba0}
+.vs-sidebar button:hover {background:#292e23}
+.vs-sidebar button span:first-child {width:16px;flex:none;text-align:center;color:#b4a783}
+.vs-group {font-size:9px;letter-spacing:.7px;color:#9a9e90;padding:10px 10px 3px}
+.vs-nav-compact .vs-sidebar {width:36px;flex-basis:36px}
+.vs-nav-compact .vs-nav-label,.vs-nav-compact .vs-group {display:none}
+.vs-workspace .creator-content {flex:1;min-width:0;padding:10px;overflow:auto}
+.vs-breadcrumb {font-size:10px;letter-spacing:.5px;color:#9da28f;margin-bottom:9px}
+.vs-workspace h3 {font-size:14px;font-weight:500;color:#c6b181;margin:8px 0}
+.vs-workspace .creator-npc label {font-size:11px;margin:7px 0 4px}
+.vs-workspace .creator-action {padding:7px;margin-top:6px;font-size:11px}
+.vs-workspace .creator-divider {margin:12px 0}
+.vs-workspace .creator-appearance {padding:9px;margin-bottom:10px}
+.vs-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.vs-stats > * {padding:10px;background:#1b1e18;border:1px solid #373c30;color:#c6c7bc;text-align:left;border-radius:3px;font-size:11px}
+.vs-stats strong {display:block;font-size:18px;color:#d3c29b;margin:5px 0}
+.vs-stats small {display:block;font-size:10px;color:#a0a693}
+.vs-stats button {cursor:pointer}
+@media(max-width:500px){.vs-sidebar {width:112px;flex-basis:112px}.vs-sidebar button{font-size:10px;padding:6px 3px}.vs-stats{grid-template-columns:1fr}}

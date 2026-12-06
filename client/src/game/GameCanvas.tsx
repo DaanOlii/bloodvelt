@@ -36,6 +36,31 @@ export default function GameCanvas() {
       scene: [WorldScene],
     })
 
+    // Soft input focus: leaving the canvas by moving the mouse alone does
+    // not release gameplay input. Clicking elsewhere does; no pointer lock.
+    let gameplayFocused = true
+    const syncKeyboard = () => {
+      if (!game.scene.isActive('WorldScene')) return
+      const scene = game.scene.getScene('WorldScene') as WorldScene
+      const keyboard = scene.input.keyboard
+      if (!keyboard) return
+      if (!gameplayFocused) keyboard.resetKeys()
+      keyboard.enabled = gameplayFocused
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target
+      gameplayFocused = target instanceof Node && container.contains(target)
+      syncKeyboard()
+    }
+    const onBlur = () => {
+      if (game.scene.isActive('WorldScene')) {
+        const scene = game.scene.getScene('WorldScene') as WorldScene
+        scene.input.keyboard?.resetKeys()
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown, true)
+    window.addEventListener('blur', onBlur)
+
     const addNpc = () => {
       if (!game.scene.isActive('WorldScene')) return
 
@@ -103,6 +128,8 @@ window.addEventListener('bloodvelt:select-npc', selectNpc)
       window.removeEventListener('bloodvelt:remove-npc', removeNpc)
       window.removeEventListener('bloodvelt:npc-editor', editorState)
       window.removeEventListener('bloodvelt:select-npc', selectNpc)
+      document.removeEventListener('pointerdown', onPointerDown, true)
+      window.removeEventListener('blur', onBlur)
       game.destroy(true)
     }
   }, [])

@@ -212,3 +212,92 @@ Arquivos entregues consultados: WorldScene.ts (50.1 revisada), playerStatus.ts, 
 Checklist de regressão (procedimento recomendado antes de cada consolidação): build e editor; caminhada/corrida por teclado e cliques, salto, posturas, montaria e estamina; câmera/minimapa; HUD e alvo; biblioteca, colocação, movimento por dois cliques, cancelamento, rotação/espelhamento, exclusão e colisões de NPCs/objetos; presets e persistência após reload; retorno desmontado e carregamento sem valores iniciais fictícios; velocidade/zoom/teleporte Dev e restauração ao fechar; conferir staging seletivo e documentação. Registrar resultados reais, não presumir aprovação individual.
 
 Foram corrigidas regressões de posicionamento e presets causadas por substituição de versões do Creator Studio. Usar a última base validada; mesclar funcionalidades, não restaurar versões antigas integralmente. Evidência consultada: ZIP 50.2 da documentação, WorldScene.ts do ZIP 50.7, CreatorStudio.tsx do ZIP 50.6, NpcAppearance.ts do ZIP de integração dos presets e relatos/capturas do proprietário. Não se trata de auditoria do workspace instalado.
+
+
+## Consolidação de recuperação — 05/12/2026
+
+Este adendo prevalece sobre descrições de estado anteriores apenas nos pontos explicitamente atualizados. Fontes: diagnóstico Git fornecido pelo proprietário, ZIP `Bloodvelt-Auditoria.zip` (código e relatórios locais) e registros parciais de conversas de 04–05/12. Inspeção estática; sem execução de build, lint, Blender ou jogo nesta revisão. Não atribuir validação em execução nem inventar a sequência individual das etapas 50.8–50.27.
+
+- Git: `103b351` (04/12 12:44:21), consolidação até 50.7; `b0f38bc` (05/12 03:14:06), progresso 50.27; `main` alinhada à referência local `origin/main` no diagnóstico. Seis arquivos rastreados modificados fora do índice; arquivos experimentais e diagnósticos não rastreados. Não houve novo commit, push ou tag nesta revisão.
+- VeltStudio: painel administrativo local em DEV, abas Personagens, Entidades, Dev, Missões e Economia; laboratório de animações, seleção do Patrulheiro e do aventureiro legado e configuração de entidades. Perfis locais registram modelo, raça prevista, controle, arma prevista e público do equipamento (NPC/jogador/compartilhado); não equipam itens, não transformam raças nem transferem controle.
+- Fundação RPG: `foundation.ts` define atributos, ramos raciais/de classe, níveis de árvores, slots, coleções, missões, efeitos, reputações, moedas, títulos, habilidades, calendário e terrenos. Interfaces de consulta e dados demonstrativos, sem progressão ou combate autoritativo. Nove vínculos de habilidades (teclas 1–9), apenas habilidades desbloqueadas e não passivas; seleção de slot não executa combate. Vida e mana continuam fixas.
+- Missões administrativas: `adminQuests.ts` e `QuestAdministration.tsx`, persistência local `bloodvelt.admin-quests.v1`, destinatário geral ou ID local; não há concessão de recompensas pelo servidor. Economia: `EconomyAdministration.tsx`, ledger de teste `bloodvelt:economy-admin-v1`, Gold/Cash, entradas/saídas, escopo territorial, motivo obrigatório, saldo não negativo, confirmação para zerar, registros de preços/leilões/pedidos; não é mercado ou economia real.
+- Interface: `RpgFoundation.tsx`, `MapStorage.tsx`, `SidebarMinimap.tsx`, `Layout522.css`, `CharacterPortrait.tsx`, `PlayerHud.tsx`; rastreador/diário de missões, calendário, efeitos, coleções, grimório e painéis de desenvolvimento. `worldLocation.ts` publica coordenadas arredondadas. Não presumir que todos os painéis são sistemas funcionais.
+- Descanso manual: `WorldScene.ts` contém `startRest`, `standFromSeat` e menu Descansar/Levantar; não há descanso automático identificado. Patrulheiro usa Ground_Sit_Enter/Loop/Exit. Recuperação efetiva no código é de **estamina** (variável `stamina`, 6/s sentado; caminhada comum +1/s, parado em pé sem recuperação); o pedido histórico fala em vigor. Não equiparar vigor e estamina definitivamente: GDD os define separados. Confirmar nomenclatura e regra antes de mudar código. Validação em jogo pendente.
+
+- Manifesto atual do Patrulheiro: 46 ações, oito direções cada, 368 referências de folhas, 12 FPS, célula lógica 256×256, origem (0,5; 0,875), Y=224, escala ortográfica 2,35. O conjunto legado preserva Y=240; não unificar contratos sem validação. O script incremental admite célula maior para casos específicos (MAX_CELL=512).
+- `Ground_Sit_Loop` 36 quadros; `Ground_Sit_Enter` e `Ground_Sit_Exit` 18 cada; loop somente no repouso sentado. `exportar_ground_sit.py` e `exportar_sprites.py` preservados no laboratório. Manifestos do laboratório e cliente devem ser sincronizados na integração autorizada.
+- Biblioteca universal: `inventario-animacoes.txt` tem 711 linhas (700 Kevin Iglesias, 7 UAL2, 4 UAL); não confundir inventário de caminhos com movimentos. `relatorio-retarget.txt` tem 639 registros OK, 357 nomes-base distintos, 714 identificadores de ações distintos; 282 ocorrências excedentes em relação aos nomes-base. Risco de sobrescrita; recuperar variantes com identificador único e origem do pacote. Não foi recebido `relatorio-variantes.txt` nem arquivo BLEND; recuperação e qualidade visual não confirmadas. Compatibilidade de esqueletos e conversão experimental de mineração ainda requerem teste visual.
+- Organização Padrões/Jogadores/Biblioteca geral recuperada parcialmente do contexto; confirmar regra final de categorização antes de implementar. Não substituir animações atuais automaticamente.
+
+Limites: ZIP não contém a árvore Git, configuração completa de build, arquivos FBX/BLEND ou folhas públicas do Patrulheiro. Não comprova existência física de todas as 368 folhas, desempenho, licenças, execução ou estado remoto atual. O arquivo animations.rar aparece adicionado no diff histórico; revisar tamanho e necessidade, sem remover automaticamente.
+
+
+## Checkpoint intermediário — 05/12/2026, 17h33 (Fortaleza)
+
+Este registro atualiza os estados conflitantes dos adendos anteriores, sem apagar seu histórico. Não constitui nova versão do jogo.
+
+- Biblioteca Universal 3D V3: 639 origens FBX, 520 recursos binariamente distintos no catálogo, 1.040 ações T1/T2 (corpo e roupas, não masculino/feminino). Conversão integral: 514 novos recursos mais seis do piloto, zero falhas registradas. Após reabrir o checkpoint, proprietário confirmou 2.491 ações totais, 1.040 V3 e todas as 1.040 protegidas por fake user.
+- Sete amostras definitivas aprovadas pelo proprietário: ataque 2H, disparo de arco, corrida, magia, arremesso, mineração e dança. Aprovação por amostragem, não revisão individual de 520 movimentos.
+- Exportador 2D 0.1: 3 recursos × 8 direções, 24/24 PNGs, saída normal após cerca de 3min17s. Exportador 0.2: execução integral em andamento, reaproveita piloto. Último progresso informado pelo proprietário às 17h33: 93/520 recursos completos (17,88%); contagem exata de PNGs e pendências nesse instante não informadas. Meta teórica 4.160 folhas, sujeita a pendências de enquadramento.
+- Primeira execução integral encerrou com código 1 ao gravar `_frame.png` (OpenImageIO), 519 folhas e 64 recursos completos, zero pendências naquela consulta. Unidade E: 517,41 GiB livres, teste de gravação OK. Remoção exclusiva do temporário e retomada autorizadas; causa exata não confirmada. Se recorrente, implementar temporários exclusivos e tentativas limitadas, sem sobrescrever folhas válidas.
+- Nenhum sprite universal foi integrado ao cliente nesta sessão. Preservar 368 folhas do Patrulheiro e recursos legados. Próximo passo: finalizar renderização, auditar manifesto/PNGs, tratar pendências, integrar automaticamente catálogo e arquivos ao VeltStudio e ao motor, carregar sob demanda, validar dentro do jogo; não repetir rodadas manuais de Blender sem necessidade técnica concreta.
+- Último Git relatado: `b0f38bc` (50.27), estado local com alterações pendentes; não reconferido agora. Sem novo build, lint, commit, push, tag ou mudança de versão nesta atualização documental.
+
+- Mapeamento de 52 ossos entre origem e alvo de 65 ossos. T1/T2 correspondem ao corpo e vestimentas. V3 usa nomes `BV3__<40 caracteres do SHA-256>__T1/T2`, preservando variantes e ações anteriores. Perfil A normaliza escala/rotação do root e objeto; B preserva transformação de origem; A-RM corrige também deslocamento de root. Não aplicar normalização indiscriminadamente.
+- Conferência direta dos dois JSONs de conversão: 520 IDs únicos, 1.040 nomes de ações distintos, 158 A, 310 B, 52 A-RM; FPS de origem 25 (210), 30 (274), 60 (36); 15.317 quadros-fonte somados (não quantidade de PNGs). Erro máximo de root registrado zero; quadril 2,980232238769531e-7 em `HumanF@Sprint01_ForwardLeft [RM]`. Métricas não comprovam qualidade de todas as articulações.
+- Cena confirmada pelo proprietário: EEVEE, Bloodvelt_Camera ORTHO, escala original 2,10; exportador fixa 2,35 na célula base, câmera 25°, oito direções, 12 FPS de saída conforme FPS de origem. 12 malhas autorizadas, quatro esferas excluídas apenas no processo; luzes AREA principal 650, preenchimento 250, contorno 400. Célula base 256×256, âncora (128,224); padding simétrico até 512 preserva densidade, folhas limitadas a 4096 por eixo; validar suporte runtime. Root Motion horizontal centralizado no render, deslocamento original registrado; não confundir movimento visual com física.
+- Exportador 0.2 valida PNG RGBA8, dimensões, CRC e SHA-256, quadros vazios/bordas, manifesto e pares; checkpoints por direção; lock exclusivo e saída separada. Política de loop de parte da biblioteca provisória. Falha de gravação ainda pode encerrar processo; recuperação não significa garantia de conclusão.
+- Reutilização de movimentos para homens/mulheres e outras estruturas humanoides compatíveis é objetivo; PNGs atuais são do Patrulheiro e não mudam aparência por si só. Novos modelos/vestes exigirão renderização/adaptação. Disponibilidade por classe, arma, habilidade ou profissão é regra futura, não sistema implementado.
+
+Laboratório: `experimentos/Bloodvelt-Laboratorio-3D/` (raiz Windows `E:\PROJETO\002 BloodVelt`).
+- Checkpoint final: `projetos/conversao-retarget-v3-20261205-140411-711756/BV3-Checkpoint-520-150028-705050.blend`.
+- Catálogo: `projetos/manifesto-biblioteca-universal.json` (SHA-256 `503dd1c8c01610c5af897d252309f8f64e821fc96e8a638e1ac4589b5f8f5dfa`).
+- Auditoria: `projetos/auditoria-retarget-v3-20261205-134241/relatorio.json`.
+- Conversão piloto: `projetos/conversao-retarget-v3-20261205-135859-042538/relatorio-conversao.json`; integral: `projetos/conversao-retarget-v3-20261205-140411-711756/relatorio-conversao.json`.
+- Saída 2D: `sprites/universal_v3_piloto_20261205-152514-538420/manifest.json`; backup do manifesto piloto `manifest-piloto-v0.1.json`.
+- Scripts: `auditar_retarget_v3.py`, `retarget_universal_v2.py`, `retarget_universal_v3.py`, `exportar_biblioteca_universal.py`, `exportar_biblioteca_universal_v02.py`, além dos exportadores anteriores, em `scripts/`.
+- Históricos: `historicos/console-retarget-v3-20261205-133935.txt`, `historicos/console-retarget-v3-20261205-135838.txt`, `historicos/exportacao-universal-piloto-20261205-152507.log` e logs integrais/retomada com data. A captura final da sessão ainda deve ser feita no Blender local; não confundir o histórico antigo enviado com o atual.
+
+Limites: relatórios e scripts inspecionados nesta atualização; arquivos BLEND, PNGs finais e ambiente Windows não acessados diretamente. Progresso 93 é relato do proprietário.
+
+## Consolidação de encerramento — sessão de 05/12/2026 (Fortaleza)
+
+Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não atribui nova versão ou tag. O proprietário informou que instalou e testou a última atualização e que está tudo OK para prosseguir posteriormente; refinamentos permanecem. Não há saída de build/lint final nem inspeção independente do workspace instalado.
+
+### Biblioteca humanoide
+- Conversão V3: 639 FBX de origem, 520 recursos, 1.040 ações para corpo/vestes. Checkpoint final: `projetos/conversao-retarget-v3-20261205-140411-711756/BV3-Checkpoint-520-150028-705050.blend`.
+- Exportação interrompida anteriormente por erro OpenImageIO no `_frame.png`; retomada concluída com status 0, 520/520 recursos, 4.160/4.160 folhas, zero pendências. Causa do erro não confirmada.
+- Pasta de saída relativa ao laboratório: `sprites/universal_v3_piloto_20261205-152514-538420`. 2.174,05 MiB. Auditorias locais enviadas: `auditoria-final-exportacao-v3.json` e `auditoria-integridade-v3.json`: 4.160 válidos, zero falhas, zero sem canal alfa, 4.160 hashes distintos. Não equivale à inspeção visual de todos os quadros ou verificação de transparência efetiva.
+- Manifesto original v0.2.0: 520 IDs, 357 nomes, 32 categorias, 53.480 quadros direcionais, 12 FPS, oito direções, 23 dimensões de folhas, células 256/288/320/352/384/416 px (406/86/18/2/4/4 recursos). Zero edgeFrames registrados. 16 loops e 504 once no manifesto original; política de reprodução deve ser validada por função, sem modificar originais.
+- Catálogo unificado entregue: 520 V3 + 46 Patrulheiro legado + 9 Aventureiro = 575 entradas, não necessariamente movimentos semanticamente distintos. Filtros por função/origem, busca, direção, velocidade, loop, quadro e prévia temporária no Patrulheiro em repouso. Movimento encerra teste. V3 local para repouso, andar e correr; fallback legado. Agachar, sentar, levantar e salto preservados. Outros movimentos não vinculados automaticamente a combate/coleta.
+- Vite serve PNGs sob demanda exclusivamente em desenvolvimento, caminho `/game/sprites/universal-v3/`; sem duplicar biblioteca. Build de produção mantém movimentos básicos legados; distribuição produtiva/mobile ainda pendente. Preservar manifesto de produção e originais; avaliar licença de distribuição antes de publicar.
+
+### VeltStudio e HUD
+- Estrutura aprovada Creator & Game Master: navegação lateral compacta/recolhível; Visão geral, Mundo e mapas, Ambientes, Entidades, Personagens, Animações, Itens e recursos, Missões e eventos, Combate, Economia, Game Master, Diagnóstico, Configurações. Ferramentas futuras indicadas como planejadas; não confundir protótipo com sistemas ativos. Permissões de administração e desenvolvimento separadas futuramente.
+- Painel flutuante interno ao navegador, não popup externo; abre desacoplado pelo atalho habitual (`"`), acoplamento pela seta. Preservar ferramentas existentes. Chat fixo, sem cadeado/redimensionamento; painel do jogador à direita, menu abaixo; cabeçalho compacto; priorizar maior área jogável proporcional. Barra de habilidades com nove colunas, inferiores 36 px e superiores 24 px, fundo 50% transparente; consumíveis laterais removidos. Painel animado de montaria retirado da HUD, sistema preservado. Grimório ao lado da mochila; mercado sem atalho, acesso físico na cidade planejado. Foco do mapa mantido até clique externo, sem prisão física do cursor.
+- Estamina: recuperação em pé/agachado parado 3/s, sentado 6/s, caminhada normal 1/s; consumo corrida/salto preservado conforme patch. Calibração posterior.
+
+### Ambiental e versionamento
+- 12 pacotes adquiridos e organizados em `Biblioteca-Ambiental` no laboratório; 8.610 arquivos e 1.521 FBX conforme inventário relatado; 1.348 entradas no manifesto ambiental V1, 173 variantes Unity, zero duplicidades binárias FBX segundo auditoria relatada. Identidade geométrica e classificação visual pendentes. Licenças CC0 informadas nos relatórios; pacote 02 com texto trocado, confirmação oficial relatada (guardar evidência). Ultimate RPG Pack adiado para conceito de equipamentos; Platformer não adquirir agora. 3.160 créditos Tripo preservados segundo relato.
+- `.gitignore` da raiz protege bibliotecas brutas, sprites/renders experimentais, arquivos .blend e backups do laboratório e pacote de auditoria. Último diagnóstico antes dos patches: 110 não rastreados, 17 modificados, zero staging, nenhum não rastreado acima de 10 MiB. Não tratar como estado atual. Último commit conhecido `b0f38bc`; conferir HEAD/remoto/staging novamente.
+- Não fazer commit indiscriminado, nem push/tag sem autorização. Ignorar não é backup. Backup independente dos originais, biblioteca exportada e checkpoint final ainda não confirmado. Salvar histórico final Blender datado, scripts e relatórios; revisar build, lint, status e diff; staging seletivo, documentação e commit após autorização.
+
+### Orientação específica deste documento
+
+Evidência nesta atualização: leitura programática do manifesto exportado e manifesto ambiental, relatórios de auditoria enviados, inspeção do ZIP final e configuração Vite. Não houve acesso aos PNGs locais nem execução do jogo independente. Aprovação geral é relato do proprietário; build/lint e estado atual do Git pendentes.
+
+## Validacao tecnica de encerramento - 05/12/2026
+
+- ESLint: aprovado, status 0, zero erros.
+- Oito erros anteriores corrigidos sem desativar regras.
+- Build: aprovado em 1,45 segundos.
+- JavaScript: 2.179,62 kB (gzip: 507,81 kB).
+- CSS: 59,18 kB.
+- Aviso de tamanho do bundle permanece como melhoria futura.
+- VeltStudio e Patrulheiro V3 testados e aprovados pelo desenvolvedor.
+- Refinamentos visuais e funcionais adiados para a proxima sessao.
+- Nenhum arquivo novo acima de 10 MiB identificado no diagnostico.
+- Protecao do diretorio de sprites pelo .gitignore confirmada.
+- Backup independente e versionamento final pendentes de confirmacao.
+

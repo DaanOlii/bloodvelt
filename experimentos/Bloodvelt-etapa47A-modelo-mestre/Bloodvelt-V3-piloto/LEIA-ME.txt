@@ -1,0 +1,1 @@
+Pacote V3-r2. 16 PNGs separados. Referencia-leste.png é referência visual, não sprite. Validar postura e pivôs no laboratório. Preservar pacote anterior e jogo principal.

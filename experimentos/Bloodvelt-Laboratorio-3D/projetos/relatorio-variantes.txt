@@ -1,0 +1,641 @@
+('Combat', 'HumanF@CombatDamage01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Combat\HumanF@CombatDamage01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Combat\HumanF@CombatDamage01.fbx
+
+('Combat', 'HumanF@CombatIdle01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Combat\HumanF@CombatIdle01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Combat\HumanF@CombatIdle01.fbx
+
+('Combat', 'HumanM@CombatDamage01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Combat\HumanM@CombatDamage01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Combat\HumanM@CombatDamage01.fbx
+
+('Combat', 'HumanM@CombatIdle01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Combat\HumanM@CombatIdle01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Combat\HumanM@CombatIdle01.fbx
+
+('Idles', 'HumanF@Idle01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Idles\HumanF@Idle01.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Idles\HumanF@Idle01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Idles\HumanF@Idle01.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Female\Idles\HumanF@Idle01.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Female\Idles\HumanF@Idle01.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Idles\HumanF@Idle01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Idles\HumanF@Idle01.fbx
+
+('Idles', 'HumanF@Idle01-Idle02')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Idles\HumanF@Idle01-Idle02.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Idles\HumanF@Idle01-Idle02.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Idles\HumanF@Idle01-Idle02.fbx
+
+('Idles', 'HumanF@Idle01-Idle03')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Idles\HumanF@Idle01-Idle03.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Idles\HumanF@Idle01-Idle03.fbx
+
+('Idles', 'HumanF@Idle02')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Idles\HumanF@Idle02.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Idles\HumanF@Idle02.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Idles\HumanF@Idle02.fbx
+
+('Idles', 'HumanF@Idle02-Idle01')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Idles\HumanF@Idle02-Idle01.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Idles\HumanF@Idle02-Idle01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Idles\HumanF@Idle02-Idle01.fbx
+
+('Idles', 'HumanF@Idle03')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Idles\HumanF@Idle03.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Idles\HumanF@Idle03.fbx
+
+('Idles', 'HumanF@Idle03-Idle01')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Idles\HumanF@Idle03-Idle01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Idles\HumanF@Idle03-Idle01.fbx
+
+('Idles', 'HumanM@Idle01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Idles\HumanM@Idle01.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Idles\HumanM@Idle01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Idles\HumanM@Idle01.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Male\Idles\HumanM@Idle01.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Male\Idles\HumanM@Idle01.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Idles\HumanM@Idle01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Idles\HumanM@Idle01.fbx
+
+('Idles', 'HumanM@Idle01-Idle02')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Idles\HumanM@Idle01-Idle02.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Idles\HumanM@Idle01-Idle02.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Idles\HumanM@Idle01-Idle02.fbx
+
+('Idles', 'HumanM@Idle01-Idle03')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Idles\HumanM@Idle01-Idle03.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Idles\HumanM@Idle01-Idle03.fbx
+
+('Idles', 'HumanM@Idle02')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Idles\HumanM@Idle02.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Idles\HumanM@Idle02.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Idles\HumanM@Idle02.fbx
+
+('Idles', 'HumanM@Idle02-Idle01')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Idles\HumanM@Idle02-Idle01.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Idles\HumanM@Idle02-Idle01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Idles\HumanM@Idle02-Idle01.fbx
+
+('Idles', 'HumanM@Idle03')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Idles\HumanM@Idle03.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Idles\HumanM@Idle03.fbx
+
+('Idles', 'HumanM@Idle03-Idle01')
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Idles\HumanM@Idle03-Idle01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Idles\HumanM@Idle03-Idle01.fbx
+
+('Masked Poses', 'Human@HandsClosed01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Masked Poses\Human@HandsClosed01.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Masked Poses\Human@HandsClosed01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\Human@HandsClosed01.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\Human@HandsClosed01.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\Human@HandsClosed01.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Masked Poses\Human@HandsClosed01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Masked Poses\Human@HandsClosed01.fbx
+
+('Masked Poses', 'Human@ObjectGripHands01')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Masked Poses\Human@ObjectGripHands01.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Masked Poses\Human@ObjectGripHands01.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\Human@ObjectGripHands01.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\Human@ObjectGripHands01.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\Human@ObjectGripHands01.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Masked Poses\Human@ObjectGripHands01.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Masked Poses\Human@ObjectGripHands01.fbx
+
+('Masked Poses', 'HumanF@ObjectGripShoulder01_L')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder01_L.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder01_L.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder01_L.fbx
+
+('Masked Poses', 'HumanF@ObjectGripShoulder01_R')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder01_R.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder01_R.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder01_R.fbx
+
+('Masked Poses', 'HumanF@ObjectGripShoulder02_L')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder02_L.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder02_L.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder02_L.fbx
+
+('Masked Poses', 'HumanF@ObjectGripShoulder02_R')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder02_R.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder02_R.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanF@ObjectGripShoulder02_R.fbx
+
+('Masked Poses', 'HumanM@ObjectGripShoulder01_L')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder01_L.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder01_L.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder01_L.fbx
+
+('Masked Poses', 'HumanM@ObjectGripShoulder01_R')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder01_R.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder01_R.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder01_R.fbx
+
+('Masked Poses', 'HumanM@ObjectGripShoulder02_L')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder02_L.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder02_L.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder02_L.fbx
+
+('Masked Poses', 'HumanM@ObjectGripShoulder02_R')
+    Kevin-Iglesias\Human Melee Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder02_R.fbx
+    Kevin-Iglesias\Human Dance Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder02_R.fbx
+    Kevin-Iglesias\Human Crafting Animations\Animations\Masked Poses\HumanM@ObjectGripShoulder02_R.fbx
+
+('RootMotion', 'HumanF@Run01_Backward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Backward [RM].fbx
+
+('RootMotion', 'HumanF@Run01_BackwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardLeft [RM].fbx
+
+('RootMotion', 'HumanF@Run01_BackwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_BackwardRight [RM].fbx
+
+('RootMotion', 'HumanF@Run01_Forward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Forward [RM].fbx
+
+('RootMotion', 'HumanF@Run01_ForwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardLeft [RM].fbx
+
+('RootMotion', 'HumanF@Run01_ForwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_ForwardRight [RM].fbx
+
+('RootMotion', 'HumanF@Run01_Left [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Left [RM].fbx
+
+('RootMotion', 'HumanF@Run01_Right [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\RootMotion\HumanF@Run01_Right [RM].fbx
+
+('RootMotion', 'HumanF@StrafeRun01_BackwardLeft [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_BackwardLeft [RM].fbx
+
+('RootMotion', 'HumanF@StrafeRun01_BackwardRight [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_BackwardRight [RM].fbx
+
+('RootMotion', 'HumanF@StrafeRun01_ForwardLeft [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_ForwardLeft [RM].fbx
+
+('RootMotion', 'HumanF@StrafeRun01_ForwardRight [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_ForwardRight [RM].fbx
+
+('RootMotion', 'HumanF@StrafeRun01_Left [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_Left [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_Left [RM].fbx
+
+('RootMotion', 'HumanF@StrafeRun01_Right [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_Right [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\RootMotion\HumanF@StrafeRun01_Right [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_Backward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Backward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Backward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Backward [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_BackwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_BackwardLeft [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_BackwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_BackwardRight [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_Forward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Forward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Forward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Forward [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_ForwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_ForwardLeft [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_ForwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_ForwardRight [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_Left [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Left [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Left [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Left [RM].fbx
+
+('RootMotion', 'HumanF@Walk01_Right [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Right [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Right [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\RootMotion\HumanF@Walk01_Right [RM].fbx
+
+('RootMotion', 'HumanM@Run01_Backward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Backward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Backward [RM].fbx
+
+('RootMotion', 'HumanM@Run01_BackwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardLeft [RM].fbx
+
+('RootMotion', 'HumanM@Run01_BackwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_BackwardRight [RM].fbx
+
+('RootMotion', 'HumanM@Run01_Forward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Forward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Forward [RM].fbx
+
+('RootMotion', 'HumanM@Run01_ForwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardLeft [RM].fbx
+
+('RootMotion', 'HumanM@Run01_ForwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_ForwardRight [RM].fbx
+
+('RootMotion', 'HumanM@Run01_Left [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Left [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Left [RM].fbx
+
+('RootMotion', 'HumanM@Run01_Right [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Right [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\RootMotion\HumanM@Run01_Right [RM].fbx
+
+('RootMotion', 'HumanM@StrafeRun01_BackwardLeft [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_BackwardLeft [RM].fbx
+
+('RootMotion', 'HumanM@StrafeRun01_BackwardRight [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_BackwardRight [RM].fbx
+
+('RootMotion', 'HumanM@StrafeRun01_ForwardLeft [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_ForwardLeft [RM].fbx
+
+('RootMotion', 'HumanM@StrafeRun01_ForwardRight [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_ForwardRight [RM].fbx
+
+('RootMotion', 'HumanM@StrafeRun01_Left [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_Left [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_Left [RM].fbx
+
+('RootMotion', 'HumanM@StrafeRun01_Right [RM]')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_Right [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\RootMotion\HumanM@StrafeRun01_Right [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_Backward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Backward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Backward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Backward [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_BackwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_BackwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_BackwardLeft [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_BackwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_BackwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_BackwardRight [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_Forward [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Forward [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Forward [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Forward [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_ForwardLeft [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_ForwardLeft [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_ForwardLeft [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_ForwardRight [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_ForwardRight [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_ForwardRight [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_Left [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Left [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Left [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Left [RM].fbx
+
+('RootMotion', 'HumanM@Walk01_Right [RM]')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Right [RM].fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Right [RM].fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\RootMotion\HumanM@Walk01_Right [RM].fbx
+
+('Run', 'HumanF@Run01_Backward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_Backward.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_Backward.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_Backward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_Backward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_Backward.fbx
+
+('Run', 'HumanF@Run01_BackwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_BackwardLeft.fbx
+
+('Run', 'HumanF@Run01_BackwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_BackwardRight.fbx
+
+('Run', 'HumanF@Run01_Forward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_Forward.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_Forward.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_Forward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_Forward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_Forward.fbx
+
+('Run', 'HumanF@Run01_ForwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_ForwardLeft.fbx
+
+('Run', 'HumanF@Run01_ForwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_ForwardRight.fbx
+
+('Run', 'HumanF@Run01_Left')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_Left.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_Left.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_Left.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_Left.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_Left.fbx
+
+('Run', 'HumanF@Run01_Right')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Run\HumanF@Run01_Right.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Female\Movement\Run\HumanF@Run01_Right.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Run\HumanF@Run01_Right.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Run\HumanF@Run01_Right.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Run\HumanF@Run01_Right.fbx
+
+('Run', 'HumanM@Run01_Backward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_Backward.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_Backward.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_Backward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_Backward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_Backward.fbx
+
+('Run', 'HumanM@Run01_BackwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_BackwardLeft.fbx
+
+('Run', 'HumanM@Run01_BackwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_BackwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_BackwardRight.fbx
+
+('Run', 'HumanM@Run01_Forward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_Forward.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_Forward.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_Forward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_Forward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_Forward.fbx
+
+('Run', 'HumanM@Run01_ForwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_ForwardLeft.fbx
+
+('Run', 'HumanM@Run01_ForwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_ForwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_ForwardRight.fbx
+
+('Run', 'HumanM@Run01_Left')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_Left.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_Left.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_Left.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_Left.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_Left.fbx
+
+('Run', 'HumanM@Run01_Right')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Run\HumanM@Run01_Right.fbx
+    Kevin-Iglesias\Human Spellcasting Animations\Human Spellcasting Animations FREE\Animations\Male\Movement\Run\HumanM@Run01_Right.fbx
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Run\HumanM@Run01_Right.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Run\HumanM@Run01_Right.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Run\HumanM@Run01_Right.fbx
+
+('StrafeRun', 'HumanF@StrafeRun01_BackwardLeft')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_BackwardLeft.fbx
+
+('StrafeRun', 'HumanF@StrafeRun01_BackwardRight')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_BackwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_BackwardRight.fbx
+
+('StrafeRun', 'HumanF@StrafeRun01_ForwardLeft')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_ForwardLeft.fbx
+
+('StrafeRun', 'HumanF@StrafeRun01_ForwardRight')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_ForwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_ForwardRight.fbx
+
+('StrafeRun', 'HumanF@StrafeRun01_Left')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_Left.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_Left.fbx
+
+('StrafeRun', 'HumanF@StrafeRun01_Right')
+    Kevin-Iglesias\Human Melee Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_Right.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Strafe\StrafeRun\HumanF@StrafeRun01_Right.fbx
+
+('StrafeRun', 'HumanM@StrafeRun01_BackwardLeft')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_BackwardLeft.fbx
+
+('StrafeRun', 'HumanM@StrafeRun01_BackwardRight')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_BackwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_BackwardRight.fbx
+
+('StrafeRun', 'HumanM@StrafeRun01_ForwardLeft')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_ForwardLeft.fbx
+
+('StrafeRun', 'HumanM@StrafeRun01_ForwardRight')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_ForwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_ForwardRight.fbx
+
+('StrafeRun', 'HumanM@StrafeRun01_Left')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_Left.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_Left.fbx
+
+('StrafeRun', 'HumanM@StrafeRun01_Right')
+    Kevin-Iglesias\Human Melee Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_Right.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Strafe\StrafeRun\HumanM@StrafeRun01_Right.fbx
+
+('Unsheathe', 'HumanF@SheatheBack01_R')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Misc\Unsheathe\HumanF@SheatheBack01_R.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Misc\Unsheathe\HumanF@SheatheBack01_R.fbx
+
+('Unsheathe', 'HumanF@UnsheatheBack01_R')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Misc\Unsheathe\HumanF@UnsheatheBack01_R.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Misc\Unsheathe\HumanF@UnsheatheBack01_R.fbx
+
+('Unsheathe', 'HumanM@SheatheBack01_R')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Misc\Unsheathe\HumanM@SheatheBack01_R.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Misc\Unsheathe\HumanM@SheatheBack01_R.fbx
+
+('Unsheathe', 'HumanM@UnsheatheBack01_R')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Misc\Unsheathe\HumanM@UnsheatheBack01_R.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Misc\Unsheathe\HumanM@UnsheatheBack01_R.fbx
+
+('Walk', 'HumanF@Walk01_Backward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Backward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_Backward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Backward.fbx
+
+('Walk', 'HumanF@Walk01_BackwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_BackwardLeft.fbx
+
+('Walk', 'HumanF@Walk01_BackwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_BackwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_BackwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_BackwardRight.fbx
+
+('Walk', 'HumanF@Walk01_Forward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Forward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_Forward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Forward.fbx
+
+('Walk', 'HumanF@Walk01_ForwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_ForwardLeft.fbx
+
+('Walk', 'HumanF@Walk01_ForwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_ForwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_ForwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_ForwardRight.fbx
+
+('Walk', 'HumanF@Walk01_Left')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Left.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_Left.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Left.fbx
+
+('Walk', 'HumanF@Walk01_Right')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Right.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Female\Movement\Walk\HumanF@Walk01_Right.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Female\Movement\Walk\HumanF@Walk01_Right.fbx
+
+('Walk', 'HumanM@Walk01_Backward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Backward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_Backward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Backward.fbx
+
+('Walk', 'HumanM@Walk01_BackwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_BackwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_BackwardLeft.fbx
+
+('Walk', 'HumanM@Walk01_BackwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_BackwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_BackwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_BackwardRight.fbx
+
+('Walk', 'HumanM@Walk01_Forward')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Forward.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_Forward.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Forward.fbx
+
+('Walk', 'HumanM@Walk01_ForwardLeft')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_ForwardLeft.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_ForwardLeft.fbx
+
+('Walk', 'HumanM@Walk01_ForwardRight')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_ForwardRight.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_ForwardRight.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_ForwardRight.fbx
+
+('Walk', 'HumanM@Walk01_Left')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Left.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_Left.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Left.fbx
+
+('Walk', 'HumanM@Walk01_Right')
+    Kevin-Iglesias\Human Throwing Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Right.fbx
+    Kevin-Iglesias\Human Basic Motions\Animations\Male\Movement\Walk\HumanM@Walk01_Right.fbx
+    Kevin-Iglesias\Human Archer Animations\Animations\Male\Movement\Walk\HumanM@Walk01_Right.fbx

@@ -99,7 +99,7 @@
 .bv-layout-522 .bv-action-center button.skill-slot[aria-pressed=true] { border-color:var(--gold,#c5ae7d); background:#302b22; }
 /* 50.25 */
 .bv-layout-522 .map-panel > .velt-studio-host.bv-studio-right {justify-content:flex-end;align-items:flex-start;inset:70px 24px 64px 12px;pointer-events:none;}
-.bv-studio-frame {position:absolute;top:0;right:0;pointer-events:auto;width:min(710px,100%);height:min(420px,100%);min-width:min(340px,100%);min-height:220px;max-width:100%;max-height:100%;overflow:hidden;box-sizing:border-box;will-change:transform;}
+.bv-studio-frame {position:absolute;top:0;right:0;pointer-events:auto;width:min(900px,100%);height:min(560px,100%);min-width:min(340px,100%);min-height:min(220px,100%);max-width:100%;max-height:100%;overflow:hidden;box-sizing:border-box;will-change:transform;}
 .bv-studio-frame.unlocked {resize:both;overflow:auto;}
 .bv-studio-frame.locked {resize:none;}
 .bv-studio-frame .creator-studio.velt-studio {width:100%;height:100%;box-sizing:border-box;}
@@ -127,3 +127,409 @@
 .bv-econ-fields label,.bv-admin-economy>label {display:grid;gap:3px;}
 .bv-econ-fields input,.bv-econ-fields select {min-width:0;width:100%;box-sizing:border-box;}
 @media(max-width:700px){.bv-layout-522 .bv-rpg-character{grid-template-columns:34px minmax(90px,1fr) 34px}.bv-layout-522 .bv-rpg-character .bv-rpg-attributes{grid-column:1/-1;grid-row:3}.bv-layout-522 .bv-action-cluster{flex-basis:100%}.bv-layout-522 .map-panel > .velt-studio-host.bv-studio-right{inset:55px 8px 55px}.bv-studio-frame{min-width:0}.velt-studio-host .creator-tabs button{font-size:10px;padding:4px}}
+
+/* 50.28 — VeltStudio */
+.bv-studio-frame .creator-studio.velt-studio {position:relative;inset:auto;max-width:100%;max-height:100%;z-index:0;}
+.bv-studio-frame .bv-studio-lock {z-index:5;right:42px;top:12px;}
+.bv-studio-frame .creator-header-draggable {touch-action:none;}
+.bv-layout-522 .map-panel > .velt-studio-host.bv-studio-right {inset:52px 12px 12px;}
+
+/* 50.29 — VeltStudio compacto e translúcido; retratos sem corte. */
+.bv-layout-522 .map-panel > .velt-studio-host.bv-studio-right .bv-studio-frame {
+  width:min(730px,100%);
+  height:min(380px,100%);
+}
+.bv-layout-522 .bv-studio-frame .creator-studio.velt-studio {
+  background:rgba(20,23,17,.74);
+  box-shadow:0 5px 20px #0006;
+}
+.bv-layout-522 .bv-studio-frame .creator-header {background:rgba(36,35,27,.82);padding:8px 12px;}
+.bv-layout-522 .bv-studio-frame .creator-tabs {background:rgba(19,21,16,.70);}
+.bv-layout-522 .bv-studio-frame .creator-tabs button.active {background:rgba(62,53,38,.82);}
+.bv-layout-522 .bv-studio-frame .creator-appearance,
+.bv-layout-522 .bv-studio-frame .creator-controls {background:rgba(17,20,15,.52);}
+.bv-layout-522 .bv-studio-frame .creator-model,
+.bv-layout-522 .bv-studio-frame .animation-card {background:rgba(17,20,15,.65);}
+.bv-layout-522 .bv-studio-frame .creator-model.active,
+.bv-layout-522 .bv-studio-frame .animation-card.active,
+.bv-layout-522 .bv-studio-frame .creator-model:hover,
+.bv-layout-522 .bv-studio-frame .animation-card:hover {background:rgba(62,53,38,.85);}
+.bv-layout-522 .bv-studio-frame .creator-content {text-shadow:0 1px 2px #0009;}
+.bv-layout-522 .bv-studio-frame .animation-lab-preview>canvas,
+.bv-layout-522 .bv-studio-frame .animation-card canvas {background:rgba(14,18,13,.60);}
+.bv-layout-522 .map-storage-window.bv-rpg-character-window:not(:has(.bv-character-compact)) {width:460px;max-width:calc(100% - 24px);max-height:min(410px,80vh);}
+.bv-layout-522 .bv-rpg-character {grid-template-columns:34px minmax(110px,1fr) 34px minmax(90px,.78fr);}
+.bv-layout-522 .bv-rpg-character-center {min-height:264px;}
+.bv-layout-522 .bv-rpg-character .bv-rpg-portrait {min-height:0;flex:1 1 0;display:flex;align-items:center;justify-content:center;}
+.bv-layout-522 .bloodvelt-action-hud > .player-hud .player-hud-portrait {
+  flex:0 0 64px; min-width:0; display:flex; align-items:center;justify-content:center;
+  box-sizing:border-box;padding:2px;overflow:hidden;background-image:none;
+}
+.bv-layout-522 .player-hud-portrait canvas {display:block;max-width:100%;max-height:100%;object-fit:contain;}
+.bv-layout-522 .bv-mount-portrait-canvas {width:100%;height:100%;}
+@media(max-width:700px){
+ .bv-layout-522 .bv-rpg-character {grid-template-columns:34px minmax(80px,1fr) 34px;}
+ .bv-layout-522 .bv-rpg-character .bv-rpg-attributes {grid-column:1/-1;grid-row:3;}
+}
+
+/* Correções de exploração — mapa ocupa toda a largura; menu permanece abaixo. */
+.bv-layout-522 .game-layout > .map-panel {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  height: clamp(500px, calc(100dvh - 190px), 1050px);
+}
+.bv-layout-522 .game-layout > .map-panel .game-canvas {
+  top: 42px;
+  bottom: 0;
+  height: auto;
+  width: 100%;
+}
+.bv-layout-522 .game-layout > .central-panel { grid-column: 1; grid-row: 2; }
+.bv-layout-522 .game-layout > .left-panel { grid-column: 2; grid-row: 2; }
+.bv-layout-522 .map-storage-window.bv-spellbook-window {
+  width: min(430px, calc(100vw - 48px));
+  max-width: 100%;
+  max-height: min(500px, 65vh);
+}
+.bv-spellbook-window > .bv-rpg > h3 { display:none; }
+.bv-spellbook-window .bv-rpg label { display:block; margin:6px 0; }
+@media(max-width:700px) {
+  .bv-layout-522 .game-layout > .map-panel { grid-row:1; height:calc(clamp(300px, 65vh, 600px) + 42px); }
+  .bv-layout-522 .game-layout > .central-panel { grid-column:1; grid-row:2; order:0; }
+  .bv-layout-522 .game-layout > .left-panel { grid-column:1; grid-row:3; }
+  .bv-layout-522 .map-storage-shortcuts { gap:6px; }
+}
+
+
+/* Teste de HUD: barra de ações centralizada sobre a área jogável. */
+.bv-layout-522 .map-panel > .bv-map-action-bar {
+  --bv-action-gap: 4px;
+  --bv-action-size: 36px;
+  --bv-action-small: 24px;
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 11;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--bv-action-gap);
+  width: min(calc(9 * var(--bv-action-size) + 8 * var(--bv-action-gap)), calc(100% - 24px));
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+.bv-layout-522 .bv-map-action-bar .bv-action-center {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: var(--bv-action-gap);
+}
+.bv-layout-522 .bv-map-action-bar .bv-action-center .skill-slots,
+.bv-layout-522 .bv-map-action-bar .bv-action-center .bv-quick-row {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--bv-action-gap);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.bv-layout-522 .bv-map-action-bar .bv-action-center button.skill-slot {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  background: rgba(20, 23, 17, 0.5);
+  border: 1px solid rgba(178, 151, 104, 0.65);
+  border-radius: 2px;
+  box-shadow: none;
+  color: var(--gold, #c5ae7d);
+  text-shadow: 0 1px 2px #000;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.bv-layout-522 .bv-map-action-bar .skill-slots button.skill-slot {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+.bv-layout-522 .bv-map-action-bar .bv-action-center .bv-quick-row button.skill-slot {
+  width: min(100%, var(--bv-action-small));
+  height: auto;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+}
+.bv-layout-522 .bv-map-action-bar .bv-action-center button.skill-slot[aria-pressed=true] {
+  background: rgba(48, 43, 34, 0.5);
+  border-color: var(--gold, #c5ae7d);
+}
+.bv-layout-522 .bv-map-action-bar .bv-action-center button.skill-slot:hover {
+  background: rgba(48, 43, 34, 0.8);
+  border-color: var(--gold, #c5ae7d);
+}
+/* Em larguras reduzidas, a barra sobe acima do chat e dos atalhos laterais. */
+@media (max-width: 1150px) {
+  .bv-layout-522 .map-panel > .bv-map-action-bar {
+    bottom: 166px;
+  }
+}
+@media (max-width: 700px) {
+  .bv-layout-522 .map-panel > .bv-map-action-bar {
+    --bv-action-size: 28px;
+    --bv-action-small: 19px;
+    --bv-action-gap: 3px;
+    bottom: 214px;
+  }
+  .bv-layout-522 .bv-map-action-bar .bv-action-center button.skill-slot {
+    padding: 2px;
+  }
+}
+
+/* HUD inferior: comunicação à esquerda, personagem e montaria à direita. */
+.bv-layout-522 .bloodvelt-action-hud {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; padding:6px;
+}
+.bv-layout-522 .bloodvelt-action-hud > .bv-map-chat {
+  position:relative; flex:0 1 auto; max-width:100%; min-width:0;
+  box-sizing:border-box; margin:0; background:rgba(19,22,17,.76);
+  border:1px solid #75634499; border-radius:4px;
+}
+.bv-layout-522 .bloodvelt-action-hud .communication-panel {
+  background:transparent; border:0; overflow:hidden; box-sizing:border-box;
+}
+.bv-layout-522 .bloodvelt-action-hud .bv-chat-resize-y {top:auto;bottom:-4px;cursor:ns-resize;}
+.bv-layout-522 .bloodvelt-action-hud .bv-chat-resize-both {
+  top:auto;bottom:-4px;cursor:nwse-resize;border-top:0;border-bottom:2px solid #8c7952;
+}
+.bv-layout-522 .bv-status-right {
+  display:flex; flex:0 1 auto; flex-wrap:wrap; gap:8px; align-items:center;
+  justify-content:flex-end; margin-left:auto; min-width:0; max-width:100%;
+}
+.bv-layout-522 .bv-status-right > .player-hud {
+  position:relative; inset:auto; width:210px; max-width:100%;
+  flex:0 1 210px; min-width:165px; height:84px; margin:0;
+}
+.bv-layout-522 .bv-status-right .player-hud-portrait {
+  flex:0 0 64px; min-width:0; display:flex; align-items:center;justify-content:center;
+  box-sizing:border-box;padding:2px;overflow:hidden;background-image:none;
+}
+@media(max-width:1150px) {
+  .bv-layout-522 .map-panel > .bv-map-action-bar {bottom:62px;}
+}
+@media(max-width:700px) {
+  .bv-layout-522 .bloodvelt-action-hud > .bv-map-chat {flex:1 1 100%;}
+  .bv-layout-522 .bv-status-right {width:100%;justify-content:flex-end;}
+  .bv-layout-522 .bv-status-right > .player-hud {min-width:0;flex:1 1 165px;}
+}
+
+/* HUD: cabeçalho compacto e personagem acima do menu direito. */
+.bv-layout-522 .game-header {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 5px 18px;
+  gap: 12px;
+}
+.bv-layout-522 .game-header h1 {
+  font-size: 23px;
+  line-height: 1.15;
+}
+.bv-layout-522 .game-header .location {
+  line-height: 1.2;
+}
+.bv-layout-522 .bv-menu-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+}
+.bv-layout-522 .bv-player-sidebar {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 6px;
+  background: var(--panel, #1b1c19);
+  border: 1px solid var(--border, #514737);
+}
+.bv-layout-522 .bv-player-sidebar > .player-hud {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  height: 84px;
+  margin: 0;
+  box-sizing: border-box;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-portrait {
+  flex: 0 0 64px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-image: none;
+}
+.bv-layout-522 .bv-menu-right > .game-menu {
+  background: var(--panel, #1b1c19);
+  border: 1px solid var(--border, #514737);
+}
+@media (max-width:700px) {
+  .bv-layout-522 .game-header { padding: 5px 10px; gap: 6px; }
+  .bv-layout-522 .game-header h1 { font-size: 19px; }
+  .bv-layout-522 .bv-player-sidebar > .player-hud { max-width: 240px; }
+}
+
+
+/* HUD inferior — chat completo no viewport e retrato ampliado. */
+.bv-layout-522 .game-layout {
+  --bv-bottom-height: max(158px, calc(var(--bv-chat-height, 144px) + 14px));
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 280px);
+}
+.bv-layout-522 .game-layout > .map-panel {
+  /* Cabeçalho, margens e faixa inferior reservados sem ocultar o chat. */
+  height: clamp(220px, calc(100dvh - var(--bv-bottom-height) - 88px), 1050px);
+}
+.bv-layout-522 .bloodvelt-action-hud {
+  box-sizing: border-box;
+  height: var(--bv-bottom-height);
+  min-height: var(--bv-bottom-height);
+  align-items: stretch;
+  padding: 6px;
+}
+.bv-layout-522 .bloodvelt-action-hud > .bv-map-chat {
+  align-self: stretch;
+  height: 100% !important;
+  max-height: 100%;
+}
+.bv-layout-522 .bv-map-chat .communication-tabs {
+  flex-shrink: 0;
+}
+.bv-layout-522 .bv-map-chat .communication-content {
+  min-height: 0;
+  overflow-y: auto;
+}
+.bv-layout-522 .bv-map-chat .bv-chat-form {
+  flex-shrink: 0;
+}
+.bv-layout-522 .bv-player-sidebar {
+  height: var(--bv-bottom-height);
+  min-height: var(--bv-bottom-height);
+  padding: 6px;
+}
+.bv-layout-522 .bv-player-sidebar > .player-hud {
+  height: 100%;
+  max-width: none;
+  gap: 9px;
+  align-items: stretch;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-portrait {
+  flex: 0 0 100px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-name {
+  font-size: 15px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-meta {
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-label {
+  font-size: 11px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-meter {
+  height: 6px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-resource + .player-hud-resource {
+  margin-top: 5px;
+}
+/* Os painéis permanecem empilhados no celular, sem comprimir o mapa. */
+@media (max-width: 700px) {
+  .bv-layout-522 .game-layout > .map-panel {
+    height: calc(clamp(300px, 65vh, 600px) + 42px);
+  }
+  .bv-layout-522 .bv-player-sidebar {
+    height: 158px;
+    min-height: 158px;
+  }
+  .bv-layout-522 .bv-player-sidebar > .player-hud {
+    max-width: none;
+  }
+}
+
+/* HUD fixa — faixa inferior compacta, mapa prioritário. */
+.bv-layout-522 .game-layout {
+  --bv-bottom-height: 112px;
+}
+.bv-layout-522 .game-layout > .map-panel {
+  box-sizing: border-box;
+  height: max(500px, calc(100dvh - var(--bv-bottom-height) - 88px));
+}
+.bv-layout-522 .bloodvelt-action-hud {
+  height: var(--bv-bottom-height);
+  min-height: var(--bv-bottom-height);
+  padding: 4px;
+  flex-wrap: nowrap;
+}
+.bv-layout-522 .bloodvelt-action-hud > .bv-map-chat {
+  flex: 0 1 340px;
+  width: 340px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  resize: none;
+}
+.bv-layout-522 .bv-map-chat .communication-tabs button {
+  padding: 3px 2px;
+}
+.bv-layout-522 .bv-map-chat .communication-content {
+  padding: 3px 5px;
+  overflow-y: auto;
+}
+.bv-layout-522 .bv-map-chat .bv-chat-form {
+  padding: 2px 4px;
+}
+.bv-layout-522 .bv-map-chat .bv-chat-compose input,
+.bv-layout-522 .bv-map-chat .bv-chat-compose button {
+  min-height: 24px;
+  padding-block: 3px;
+}
+.bv-layout-522 .bv-player-sidebar {
+  height: var(--bv-bottom-height);
+  min-height: var(--bv-bottom-height);
+  padding: 4px;
+}
+.bv-layout-522 .bv-player-sidebar > .player-hud {
+  gap: 7px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-portrait {
+  flex: 0 0 82px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-meta {
+  margin-bottom: 2px;
+}
+.bv-layout-522 .bv-player-sidebar .player-hud-resource + .player-hud-resource {
+  margin-top: 2px;
+}
+@media(max-width:700px) {
+  .bv-layout-522 .game-layout > .map-panel {
+    height: max(500px, 65dvh);
+  }
+  .bv-layout-522 .bloodvelt-action-hud > .bv-map-chat {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

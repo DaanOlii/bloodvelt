@@ -1,0 +1,23 @@
+Bloodvelt 47C.2 — lote piloto corpo e cabelo
+18 PNGs, dimensões do manifesto, sem ampliação.
+Recortes centralizados; pivôs não calibrados. Verificar encaixes, orientação dos lados, cabelo e bordas antes de aprovar.
+Sem roupas, mochila, armas ou armaduras. Não simular recursos ausentes.
+
+cabeca: (111, 42, 279, 239), (130, 152), canvas 160x160; pivô provisório do manifesto
+pescoco: (112, 134, 223, 229), (104, 89), canvas 112x112; pivô provisório do manifesto
+tronco: (86, 12, 246, 256), (160, 244), canvas 204x292; pivô provisório do manifesto
+pelve: (88, 60, 273, 242), (150, 148), canvas 196x156; pivô provisório do manifesto
+braco_superior_d: (110, 31, 226, 241), (113, 204), canvas 156x212; pivô provisório do manifesto
+antebraco_d: (87, 51, 225, 240), (131, 180), canvas 160x188; pivô provisório do manifesto
+mao_d: (112, 59, 246, 224), (107, 132), canvas 136x140; pivô provisório do manifesto
+coxa_d: (107, 15, 229, 242), (116, 216), canvas 148x224; pivô provisório do manifesto
+canela_d: (116, 13, 225, 244), (109, 231), canvas 140x244; pivô provisório do manifesto
+pe_d: (101, 68, 280, 195), (179, 127), canvas 188x148; pivô provisório do manifesto
+braco_superior_e: (106, 13, 230, 215), (118, 192), canvas 128x200; pivô provisório do manifesto
+antebraco_e: (101, 31, 233, 215), (118, 164), canvas 140x172; pivô provisório do manifesto
+mao_e: (111, 26, 238, 194), (100, 132), canvas 116x140; pivô provisório do manifesto
+coxa_e: (98, 0, 229, 221), (126, 212), canvas 144x220; pivô provisório do manifesto
+canela_e: (118, 0, 214, 221), (83, 192), canvas 132x200; pivô provisório do manifesto
+pe_e: (90, 58, 279, 191), (152, 107), canvas 160x124; pivô provisório do manifesto
+cabelo_atras: (50, 0, 271, 224), (166, 168), canvas 184x176; pivô provisório do manifesto
+cabelo_frente: (41, 0, 287, 215), (176, 154), canvas 184x176; pivô provisório do manifesto

@@ -249,3 +249,64 @@ As etapas 48 e 49 são marcos incrementais do protótipo, dentro das macroetapas
 Na macroetapa 03 existem NPCs estáticos com seleção de alvo e persistência local; diálogos e interação de gameplay ainda não existem. As macroetapas e regras históricas acima permanecem preservadas.
 
 Checklist de regressão (procedimento recomendado antes de cada consolidação): build e editor; caminhada/corrida por teclado e cliques, salto, posturas, montaria e estamina; câmera/minimapa; HUD e alvo; biblioteca, colocação, movimento por dois cliques, cancelamento, rotação/espelhamento, exclusão e colisões de NPCs/objetos; presets e persistência após reload; retorno desmontado e carregamento sem valores iniciais fictícios; velocidade/zoom/teleporte Dev e restauração ao fechar; conferir staging seletivo e documentação. Registrar resultados reais, não presumir aprovação individual.
+
+
+## Consolidação de recuperação — 05/12/2026
+
+Este adendo prevalece sobre descrições de estado anteriores apenas nos pontos explicitamente atualizados. Fontes: diagnóstico Git fornecido pelo proprietário, ZIP `Bloodvelt-Auditoria.zip` (código e relatórios locais) e registros parciais de conversas de 04–05/12. Inspeção estática; sem execução de build, lint, Blender ou jogo nesta revisão. Não atribuir validação em execução nem inventar a sequência individual das etapas 50.8–50.27.
+
+- [x] 50.8: consolidação até 50.7 registrada em `103b351`.
+- [ ] 50.9–50.27: progresso registrado em `b0f38bc`; sequência individual e validações em recuperação.
+- [ ] Fundação RPG e VeltStudio: estruturas e protótipos locais presentes; não marcar sistemas completos.
+- [ ] Patrulheiro: validar animações, descanso e integração.
+- [ ] Biblioteca universal: recuperar variantes, testar e salvar.
+- [ ] Água, clima, recursos ambientais e refinamento de HUD: etapas futuras, sem antecipar.
+
+Próximo passo recuperado: finalizar Patrulheiro e laboratório gráfico; recuperar variantes preservando origem, conferir relatório, validar no Blender e salvar biblioteca universal (nome pretendido `Bloodvelt-Biblioteca-Universal-01.blend`, a confirmar). Não substituir sprites do jogo nesta etapa. Depois, recursos ambientais conforme prioridade recuperada. Otimização de equipamentos/VeltStudio adiada; etapa 51 não deve ser iniciada automaticamente. Validar descanso, regressões e estado Git antes de consolidação final.
+
+
+## Checkpoint intermediário — 05/12/2026, 17h33 (Fortaleza)
+
+Este registro atualiza os estados conflitantes dos adendos anteriores, sem apagar seu histórico. Não constitui nova versão do jogo.
+
+### Prioridade vigente: biblioteca e Patrulheiro
+- [x] Catalogação, auditoria, retarget V3, persistência e sete amostras.
+- [x] Exportação piloto 24/24.
+- [ ] Exportação integral: em execução, 93/520 completos às 17h33.
+- [ ] Auditoria final, resolução de pendências e classificação de loops.
+- [ ] Integração automatizada ao VeltStudio e motor, carregamento sob demanda, testes no jogo.
+- [ ] Finalização do Patrulheiro; depois recursos ambientais conforme planejamento anterior.
+- [ ] Melhorias gráficas/iluminação: retomar sombras projetadas e dinâmicas.
+- [ ] Infraestrutura online, portal, mobile web, PWA e aplicativos Android/iOS (sequência técnica a confirmar; considerar responsividade desde agora).
+- [ ] Atualizar documentação e histórico Blender ao encerrar sessão; conferir Git e build mediante escopo/autorização. Não abrir etapa 51 automaticamente.
+
+## Consolidação de encerramento — sessão de 05/12/2026 (Fortaleza)
+
+Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não atribui nova versão ou tag. O proprietário informou que instalou e testou a última atualização e que está tudo OK para prosseguir posteriormente; refinamentos permanecem. Não há saída de build/lint final nem inspeção independente do workspace instalado.
+
+### Biblioteca humanoide
+- Conversão V3: 639 FBX de origem, 520 recursos, 1.040 ações para corpo/vestes. Checkpoint final: `projetos/conversao-retarget-v3-20261205-140411-711756/BV3-Checkpoint-520-150028-705050.blend`.
+- Exportação interrompida anteriormente por erro OpenImageIO no `_frame.png`; retomada concluída com status 0, 520/520 recursos, 4.160/4.160 folhas, zero pendências. Causa do erro não confirmada.
+- Pasta de saída relativa ao laboratório: `sprites/universal_v3_piloto_20261205-152514-538420`. 2.174,05 MiB. Auditorias locais enviadas: `auditoria-final-exportacao-v3.json` e `auditoria-integridade-v3.json`: 4.160 válidos, zero falhas, zero sem canal alfa, 4.160 hashes distintos. Não equivale à inspeção visual de todos os quadros ou verificação de transparência efetiva.
+- Manifesto original v0.2.0: 520 IDs, 357 nomes, 32 categorias, 53.480 quadros direcionais, 12 FPS, oito direções, 23 dimensões de folhas, células 256/288/320/352/384/416 px (406/86/18/2/4/4 recursos). Zero edgeFrames registrados. 16 loops e 504 once no manifesto original; política de reprodução deve ser validada por função, sem modificar originais.
+- Catálogo unificado entregue: 520 V3 + 46 Patrulheiro legado + 9 Aventureiro = 575 entradas, não necessariamente movimentos semanticamente distintos. Filtros por função/origem, busca, direção, velocidade, loop, quadro e prévia temporária no Patrulheiro em repouso. Movimento encerra teste. V3 local para repouso, andar e correr; fallback legado. Agachar, sentar, levantar e salto preservados. Outros movimentos não vinculados automaticamente a combate/coleta.
+- Vite serve PNGs sob demanda exclusivamente em desenvolvimento, caminho `/game/sprites/universal-v3/`; sem duplicar biblioteca. Build de produção mantém movimentos básicos legados; distribuição produtiva/mobile ainda pendente. Preservar manifesto de produção e originais; avaliar licença de distribuição antes de publicar.
+
+### VeltStudio e HUD
+- Estrutura aprovada Creator & Game Master: navegação lateral compacta/recolhível; Visão geral, Mundo e mapas, Ambientes, Entidades, Personagens, Animações, Itens e recursos, Missões e eventos, Combate, Economia, Game Master, Diagnóstico, Configurações. Ferramentas futuras indicadas como planejadas; não confundir protótipo com sistemas ativos. Permissões de administração e desenvolvimento separadas futuramente.
+- Painel flutuante interno ao navegador, não popup externo; abre desacoplado pelo atalho habitual (`"`), acoplamento pela seta. Preservar ferramentas existentes. Chat fixo, sem cadeado/redimensionamento; painel do jogador à direita, menu abaixo; cabeçalho compacto; priorizar maior área jogável proporcional. Barra de habilidades com nove colunas, inferiores 36 px e superiores 24 px, fundo 50% transparente; consumíveis laterais removidos. Painel animado de montaria retirado da HUD, sistema preservado. Grimório ao lado da mochila; mercado sem atalho, acesso físico na cidade planejado. Foco do mapa mantido até clique externo, sem prisão física do cursor.
+- Estamina: recuperação em pé/agachado parado 3/s, sentado 6/s, caminhada normal 1/s; consumo corrida/salto preservado conforme patch. Calibração posterior.
+
+### Ambiental e versionamento
+- 12 pacotes adquiridos e organizados em `Biblioteca-Ambiental` no laboratório; 8.610 arquivos e 1.521 FBX conforme inventário relatado; 1.348 entradas no manifesto ambiental V1, 173 variantes Unity, zero duplicidades binárias FBX segundo auditoria relatada. Identidade geométrica e classificação visual pendentes. Licenças CC0 informadas nos relatórios; pacote 02 com texto trocado, confirmação oficial relatada (guardar evidência). Ultimate RPG Pack adiado para conceito de equipamentos; Platformer não adquirir agora. 3.160 créditos Tripo preservados segundo relato.
+- `.gitignore` da raiz protege bibliotecas brutas, sprites/renders experimentais, arquivos .blend e backups do laboratório e pacote de auditoria. Último diagnóstico antes dos patches: 110 não rastreados, 17 modificados, zero staging, nenhum não rastreado acima de 10 MiB. Não tratar como estado atual. Último commit conhecido `b0f38bc`; conferir HEAD/remoto/staging novamente.
+- Não fazer commit indiscriminado, nem push/tag sem autorização. Ignorar não é backup. Backup independente dos originais, biblioteca exportada e checkpoint final ainda não confirmado. Salvar histórico final Blender datado, scripts e relatórios; revisar build, lint, status e diff; staging seletivo, documentação e commit após autorização.
+
+### Orientação específica deste documento
+
+- [x] Exportação V3 e auditorias estruturais.
+- [x] Catálogo unificado e primeira integração local, teste geral relatado.
+- [ ] Fechamento: backup independente, histórico final, build/lint, revisão Git e autorização.
+- [ ] Refinamentos de animação e VeltStudio; validar transições e loops.
+- [ ] Definir padrões ambientais e exportador, depois integrar ao editor.
+- [ ] Distribuição de recursos em produção, mobile e demais sistemas conforme planejamento anterior.

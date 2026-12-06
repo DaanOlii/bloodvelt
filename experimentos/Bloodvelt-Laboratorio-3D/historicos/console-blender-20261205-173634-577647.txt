@@ -1,0 +1,4926 @@
+import bpy
+from pathlib import Path
+LAB = Path(
+    r"E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D"
+)
+BASE = LAB / "Universal Base Characters[Standard]"
+# Localizar os modelos disponíveis
+modelos = sorted(
+    p for p in BASE.rglob("*")
+    if p.suffix.lower() in (".gltf", ".glb")
+)
+print("\n=== BLOODVELT - LABORATORIO 3D ===")
+for pasta in ["scripts", "projetos", "renders", "sprites"]:
+    (LAB / pasta).mkdir(exist_ok=True)
+if not modelos:
+    raise RuntimeError("Nenhum modelo encontrado.")
+print(f"Modelos encontrados: {len(modelos)}")
+for i, modelo in enumerate(modelos):
+    print(f"[{i}] {modelo.relative_to(BASE)}")
+print("Biblioteca localizada com sucesso.")
+print(*[(i, str(p.relative_to(BASE))) for i, p in enumerate(modelos) if "hairstyles" not in str(p).lower()], sep="\n")
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.delete()
+bpy.ops.import_scene.gltf(filepath=str(modelos[1]))
+print(*[str(p.relative_to(BASE)) for p in BASE.rglob("*.png") if "normal" in p.name.lower()], sep="\n")
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.delete()
+bpy.ops.import_scene.gltf(filepath=str(modelos[1]))
+exec("""
+for img in bpy.data.images:
+    nome = Path(img.filepath).name
+    if nome in ("T_Hair_1_Normal_png.png", "T_Eye_Normal_png.png"):
+        correto = nome.replace("_png.png", ".png")
+        arquivo = BASE / "Base Characters" / "Textures" / "Normals Unity - Godot" / correto
+        if arquivo.exists():
+            img.filepath = str(arquivo)
+            img.reload()
+            print("Textura corrigida:", correto)
+        else:
+            print("Arquivo nao encontrado:", correto)
+""")
+ROUPAS = LAB / "Modular Character Outfits - Fantasy[Standard]"
+vestuarios = sorted(p for p in ROUPAS.rglob("*") if p.suffix.lower() in (".gltf", ".glb"))
+print(*[(i, str(p.relative_to(ROUPAS))) for i, p in enumerate(vestuarios)], sep="\n")
+bpy.ops.import_scene.gltf(filepath=str(vestuarios[23]))
+for area in bpy.context.screen.areas:
+    if area.type == 'VIEW_3D':
+        area.spaces.active.shading.type = 'MATERIAL'
+        
+print(*[(o.name, o.type, o.parent.name if o.parent else "-") for o in bpy.context.scene.objects if o.type in ("MESH", "ARMATURE")], sep="\n")
+print(*[(o.name, [m.name for m in o.data.materials if m]) for o in bpy.context.scene.objects if o.type == "MESH"], sep="\n")
+bpy.data.objects["SuperHero_Male"].hide_set(True)
+exec("for area in bpy.context.screen.areas:\n    if area.type == 'VIEW_3D':\n        area.spaces.active.overlay.show_overlays = False")
+corpo = bpy.data.objects["SuperHero_Male"]
+cabeca = corpo.copy()
+cabeca.data = corpo.data.copy()
+bpy.context.collection.objects.link(cabeca)
+cabeca.name = "Bloodvelt_Head"
+cabeca.hide_set(False)
+print(*[g.name for g in cabeca.vertex_groups if any(t in g.name.lower() for t in ("head", "neck"))], sep="\n")
+print([g.name for g in cabeca.vertex_groups if any(t in g.name.lower() for t in ("head", "neck"))])
+print([(o.name, len(o.data.bones)) for o in bpy.context.scene.objects if o.type == "ARMATURE"])
+exec("""
+import bmesh
+grupos = {g.index for g in cabeca.vertex_groups
+          if g.name in ("Head", "neck_01")}
+manter = {
+    v.index for v in cabeca.data.vertices
+    if sum(g.weight for g in v.groups
+           if g.group in grupos) >= 0.5
+}
+assert manter, "Nenhum vertice encontrado."
+bm = bmesh.new()
+bm.from_mesh(cabeca.data)
+bm.verts.ensure_lookup_table()
+remover = [v for v in bm.verts if v.index not in manter]
+bmesh.ops.delete(bm, geom=remover, context='VERTS')
+bm.to_mesh(cabeca.data)
+bm.free()
+cabeca.data.update()
+corpo.hide_render = True
+print("Separacao experimental concluida.")
+""")
+exec("""
+rig_base = bpy.data.objects["Armature"]
+rig_roupa = bpy.data.objects["Armature.001"]
+ossos_base = set(rig_base.data.bones.keys())
+ossos_roupa = set(rig_roupa.data.bones.keys())
+print("Ossos em comum:", len(ossos_base & ossos_roupa))
+print("Diferencas:", ossos_base ^ ossos_roupa)
+erros = [
+    nome for nome in sorted(ossos_base & ossos_roupa)
+    if max(
+        abs(a-b)
+        for linha_a, linha_b in zip(
+            rig_base.matrix_world @ rig_base.data.bones[nome].matrix_local,
+            rig_roupa.matrix_world @ rig_roupa.data.bones[nome].matrix_local
+        )
+        for a, b in zip(linha_a, linha_b)
+    ) > 0.0001
+]
+print("Ossos com transformacoes diferentes:", len(erros))
+print(erros)
+""")
+ANIM = LAB / "Universal Animation Library[Standard]"
+print(*[str(p.relative_to(ANIM)) for p in ANIM.rglob("*.glb")], sep="\n")
+antes = set(bpy.data.objects)
+arquivo_anim = ANIM / "Unreal-Godot" / "UAL1_Standard.glb"
+bpy.ops.import_scene.gltf(filepath=str(arquivo_anim))
+novos = set(bpy.data.objects) - antes
+print([(o.name, len(o.data.bones)) for o in novos if o.type == "ARMATURE"])
+print("Total de animacoes:", len(bpy.data.actions))
+print([a.name for a in bpy.data.actions])
+rig_anim = bpy.data.objects["Armature.002"]
+exec("for o in novos:\n    if o.type == 'MESH':\n        o.hide_set(True)\n        o.hide_render = True")
+exec("""
+acao = bpy.data.actions["Idle_Loop"]
+for rig in (rig_base, rig_roupa):
+    rig.animation_data_create()
+    rig.animation_data.action = acao
+cena = bpy.context.scene
+cena.frame_start = int(acao.frame_range[0])
+cena.frame_end = int(acao.frame_range[1])
+cena.frame_set(cena.frame_start)
+print("Animacao de repouso aplicada.")
+""")
+exec("""
+acao = bpy.data.actions["Idle_Loop"]
+for rig in (rig_base, rig_roupa):
+    ad = rig.animation_data_create()
+    ad.action = acao
+    slots = ad.action_suitable_slots
+    if slots:
+        ad.action_slot = slots[0]
+        print(rig.name, "- Slot vinculado:", ad.action_slot.identifier)
+    else:
+        print(rig.name, "- Nenhum slot compativel")
+    rig.data.pose_position = 'POSE'
+    ad.use_nla = False
+bpy.context.scene.frame_set(20)
+bpy.context.view_layer.update()
+print("Teste de animacao concluido.")
+""")
+exec("""
+def testar_animacao(nome):
+    acao = bpy.data.actions[nome]
+    for rig in (rig_base, rig_roupa):
+        ad = rig.animation_data_create()
+        ad.action = acao
+        if ad.action_suitable_slots:
+            ad.action_slot = ad.action_suitable_slots[0]
+        ad.use_nla = False
+        rig.data.pose_position = 'POSE'
+    cena = bpy.context.scene
+    cena.frame_start = int(acao.frame_range[0])
+    cena.frame_end = int(acao.frame_range[1])
+    cena.frame_set(cena.frame_start)
+    bpy.context.view_layer.update()
+    print("Animacao ativa:", nome)
+testar_animacao("Walk_Loop")
+""")
+exec("""
+import bpy
+import math
+from mathutils import Vector
+from pathlib import Path
+cena = bpy.context.scene
+# Configuracao da renderizacao
+cena.render.engine = 'BLENDER_EEVEE'
+cena.render.resolution_x = 256
+cena.render.resolution_y = 256
+cena.render.resolution_percentage = 100
+cena.render.film_transparent = True
+cena.render.image_settings.file_format = 'PNG'
+cena.render.image_settings.color_mode = 'RGBA'
+# Criar camera
+dados = bpy.data.cameras.new("Bloodvelt_Camera")
+camera = bpy.data.objects.new("Bloodvelt_Camera", dados)
+cena.collection.objects.link(camera)
+camera.data.type = 'ORTHO'
+camera.data.ortho_scale = 2.6
+centro = Vector((0, 0, 1.0))
+camera.location = (
+    0,
+    -6,
+    1.0 + 6 * math.tan(math.radians(25))
+)
+camera.rotation_euler = (
+    centro - camera.location
+).to_track_quat('-Z', 'Y').to_euler()
+cena.camera = camera
+# Iluminacao
+def criar_luz(nome, posicao, energia, tamanho):
+    dados = bpy.data.lights.new(nome, 'AREA')
+    dados.energy = energia
+    dados.shape = 'DISK'
+    dados.size = tamanho
+    luz = bpy.data.objects.new(nome, dados)
+    cena.collection.objects.link(luz)
+    luz.location = posicao
+    luz.rotation_euler = (
+        centro - luz.location
+    ).to_track_quat('-Z', 'Y').to_euler()
+criar_luz("Bloodvelt_Principal", (-3, -4, 6), 650, 4)
+criar_luz("Bloodvelt_Preenchimento", (4, -2, 3), 250, 4)
+criar_luz("Bloodvelt_Contorno", (0, 4, 5), 400, 3)
+print("Camera e iluminacao configuradas.")
+""")
+ cam = bpy.data.objects["Bloodvelt_Camera"]
+cam.data.ortho_scale = 1.6
+print("Novo ortho_scale:", cam.data.ortho_scale)
+cam = bpy.data.objects["Bloodvelt_Camera"]
+cam.data.ortho_scale = 1.6
+print("Novo ortho_scale:", cam.data.ortho_scale)
+cam = bpy.context.scene.camera
+cam.data.ortho_scale = 2.1
+cam.data.shift_y = -0.08
+bpy.context.scene.camera.data.shift_y = 0.0
+exec(compile(open(r"E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\scripts\exportar_sprites.py", encoding="utf-8").read(), "exportar_sprites.py", "exec"))
+exec("import bpy\nfor obj in bpy.data.objects:\n    if obj.type == 'ARMATURE':\n        print('\\nESQUELETO:', obj.name)\n        for bone in obj.pose.bones:\n            print(bone.name)")
+exec("import bpy\nfor obj in bpy.data.objects:\n    if obj.type == 'ARMATURE':\n        print('\\nESQUELETO:', obj.name)\n        print([bone.name for bone in obj.pose.bones])")
+exec("import bpy\nr = bpy.data.objects['Armature']\nfor n in ['root','pelvis','thigh_l','thigh_r','calf_l','calf_r','foot_l','foot_r']:\n    b = r.data.bones[n]\n    print(n, 'HEAD:', tuple(round(v,3) for v in b.head_local), 'TAIL:', tuple(round(v,3) for v in b.tail_local), 'AXES:', [tuple(round(v,3) for v in a) for a in b.matrix_local.to_3x3().col])")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+rig = bpy.data.objects['Armature']
+# Preservar o estado atual para restauracao.
+bv_pose_backup = {
+    b.name: b.matrix_basis.copy()
+    for b in rig.pose.bones
+}
+bv_action_backup = rig.animation_data.action if rig.animation_data else None
+rig.animation_data_create()
+rig.animation_data.action = None
+for b in rig.pose.bones:
+    b.matrix_basis.identity()
+# Rotacao dos ossos em coordenadas locais.
+def rot(name, axis, angle):
+    b = rig.pose.bones[name]
+    b.rotation_mode = 'QUATERNION'
+    b.rotation_quaternion = Quaternion(Vector(axis), radians(angle))
+# Abaixar o quadril.
+rig.pose.bones['root'].location.z = -0.78
+# Coxas.
+rot('thigh_l', (1, 0, 0), -80)
+rot('thigh_r', (1, 0, 0), -80)
+for side, sign in [('l', 1), ('r', -1)]:
+    b = rig.pose.bones['thigh_' + side]
+    b.rotation_quaternion = Quaternion(Vector((0, 0, 1)), radians(-35 * sign)) @ b.rotation_quaternion
+# Joelhos.
+rot('calf_l', (1, 0, 0), 105)
+rot('calf_r', (1, 0, 0), 105)
+# Pes.
+rot('foot_l', (1, 0, 0), -20)
+rot('foot_r', (1, 0, 0), -20)
+bpy.context.view_layer.update()
+print('BLOODVELT: postura experimental aplicada.')
+""")
+exec("""
+rig.animation_data.action = bv_action_backup
+for b in rig.pose.bones:
+    b.matrix_basis = bv_pose_backup[b.name]
+bpy.context.view_layer.update()
+print('Postura original restaurada.')
+""")
+exec("""
+for obj in bpy.data.objects:
+    if obj.type == 'ARMATURE':
+        ad = obj.animation_data
+        print(obj.name, 'ACAO:', ad.action.name if ad and ad.action else 'Nenhuma')
+        print('CONSTRAINTS:', [(b.name, c.type) for b in obj.pose.bones for c in b.constraints][:10])
+        print('NLA:', len(ad.nla_tracks) if ad else 0)
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+rigs = [bpy.data.objects[n] for n in ['Armature', 'Armature.001']]
+bv_sit_backup = [
+    (r, r.animation_data.action, r.animation_data.action_slot,
+     {b.name: b.matrix_basis.copy() for b in r.pose.bones})
+    for r in rigs
+]
+for r in rigs:
+    r.animation_data.action = None
+    for b in r.pose.bones:
+        b.matrix_basis.identity()
+    def rot(name, axis, angle):
+        b = r.pose.bones[name]
+        b.rotation_mode = 'QUATERNION'
+        b.rotation_quaternion = Quaternion(Vector(axis), radians(angle))
+    r.pose.bones['root'].location.z = -0.78
+    for side, sign in [('l', 1), ('r', -1)]:
+        rot('thigh_' + side, (1, 0, 0), -80)
+        b = r.pose.bones['thigh_' + side]
+        b.rotation_quaternion = Quaternion(
+            Vector((0, 0, 1)), radians(-35 * sign)
+        ) @ b.rotation_quaternion
+        rot('calf_' + side, (1, 0, 0), 105)
+        rot('foot_' + side, (1, 0, 0), -20)
+bpy.context.view_layer.update()
+print('BLOODVELT: postura sincronizada.')
+""")exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+rigs = [bpy.data.objects[n] for n in ['Armature', 'Armature.001']]
+bv_sit_backup = [
+    (r, r.animation_data.action, r.animation_data.action_slot,
+     {b.name: b.matrix_basis.copy() for b in r.pose.bones})
+    for r in rigs
+]
+for r in rigs:
+    r.animation_data.action = None
+    for b in r.pose.bones:
+        b.matrix_basis.identity()
+    def rot(name, axis, angle):
+        b = r.pose.bones[name]
+        b.rotation_mode = 'QUATERNION'
+        b.rotation_quaternion = Quaternion(Vector(axis), radians(angle))
+    r.pose.bones['root'].location.z = -0.78
+    for side, sign in [('l', 1), ('r', -1)]:
+        rot('thigh_' + side, (1, 0, 0), -80)
+        b = r.pose.bones['thigh_' + side]
+        b.rotation_quaternion = Quaternion(
+            Vector((0, 0, 1)), radians(-35 * sign)
+        ) @ b.rotation_quaternion
+        rot('calf_' + side, (1, 0, 0), 105)
+        rot('foot_' + side, (1, 0, 0), -20)
+bpy.context.view_layer.update()
+print('BLOODVELT: postura sincronizada.')
+""")exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+rigs = [bpy.data.objects[n] for n in ['Armature', 'Armature.001']]
+bv_sit_backup = [
+    (r, r.animation_data.action, r.animation_data.action_slot,
+     {b.name: b.matrix_basis.copy() for b in r.pose.bones})
+    for r in rigs
+]
+for r in rigs:
+    r.animation_data.action = None
+    for b in r.pose.bones:
+        b.matrix_basis.identity()
+    def rot(name, axis, angle):
+        b = r.pose.bones[name]
+        b.rotation_mode = 'QUATERNION'
+        b.rotation_quaternion = Quaternion(Vector(axis), radians(angle))
+    r.pose.bones['root'].location.z = -0.78
+    for side, sign in [('l', 1), ('r', -1)]:
+        rot('thigh_' + side, (1, 0, 0), -80)
+        b = r.pose.bones['thigh_' + side]
+        b.rotation_quaternion = Quaternion(
+            Vector((0, 0, 1)), radians(-35 * sign)
+        ) @ b.rotation_quaternion
+        rot('calf_' + side, (1, 0, 0), 105)
+        rot('foot_' + side, (1, 0, 0), -20)
+bpy.context.view_layer.update()
+print('BLOODVELT: postura sincronizada.')
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+rigs = [bpy.data.objects[n] for n in ['Armature', 'Armature.001']]
+bv_sit_backup = [
+    (r, r.animation_data.action, r.animation_data.action_slot,
+     {b.name: b.matrix_basis.copy() for b in r.pose.bones})
+    for r in rigs
+]
+for r in rigs:
+    r.animation_data.action = None
+    for b in r.pose.bones:
+        b.matrix_basis.identity()
+    def rot(name, axis, angle):
+        b = r.pose.bones[name]
+        b.rotation_mode = 'QUATERNION'
+        b.rotation_quaternion = Quaternion(Vector(axis), radians(angle))
+    r.pose.bones['root'].location.z = -0.78
+    for side, sign in [('l', 1), ('r', -1)]:
+        rot('thigh_' + side, (1, 0, 0), -80)
+        b = r.pose.bones['thigh_' + side]
+        b.rotation_quaternion = Quaternion(
+            Vector((0, 0, 1)), radians(-35 * sign)
+        ) @ b.rotation_quaternion
+        rot('calf_' + side, (1, 0, 0), 105)
+        rot('foot_' + side, (1, 0, 0), -20)
+bpy.context.view_layer.update()
+print('BLOODVELT: postura sincronizada.')
+""")
+exec("""
+from mathutils import Vector
+def aim_bone(r, name, direction):
+    bpy.context.view_layer.update()
+    b = r.pose.bones[name]
+    m = b.matrix.copy()
+    current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+    target = Vector(direction).normalized()
+    q = current.rotation_difference(target)
+    result = (q.to_matrix() @ m.to_3x3()).to_4x4()
+    result.translation = m.translation
+    b.matrix = result
+    bpy.context.view_layer.update()
+for r in rigs:
+    for side, s in [('l',1),('r',-1)]:
+        aim_bone(r, 'thigh_'+side, (s*0.65,-0.85,-0.12))
+        aim_bone(r, 'calf_'+side, (-s*0.85,-0.35,-0.12))
+        aim_bone(r, 'foot_'+side, (-s*0.8,-0.3,0))
+        aim_bone(r, 'upperarm_'+side, (s*0.35,-0.15,-1))
+        aim_bone(r, 'lowerarm_'+side, (-s*0.2,-0.85,-0.5))
+        aim_bone(r, 'hand_'+side, (-s*0.2,-0.85,-0.3))
+bpy.context.view_layer.update()
+print('BLOODVELT: postura sentada V2.')
+""")
+exec("""
+for r in rigs:
+    # Ajustar pernas e evitar sobreposicao.
+    aim_bone(r, 'thigh_l', (0.85,-0.65,-0.18))
+    aim_bone(r, 'thigh_r', (-0.85,-0.65,-0.18))
+    aim_bone(r, 'calf_l', (-0.85,-0.55,-0.08))
+    aim_bone(r, 'calf_r', (0.85,-0.35,-0.18))
+    aim_bone(r, 'foot_l', (-0.85,0.15,0))
+    aim_bone(r, 'foot_r', (0.85,0.15,0))
+    # Relaxar a coluna.
+    aim_bone(r, 'spine_01', (0,-0.08,1))
+    # Aproximar as maos dos joelhos.
+    for side, s in [('l',1),('r',-1)]:
+        aim_bone(r, 'upperarm_'+side, (s*0.45,-0.25,-1))
+        aim_bone(r, 'lowerarm_'+side, (s*0.18,-0.85,-0.65))
+        aim_bone(r, 'hand_'+side, (s*0.15,-0.85,-0.25))
+bpy.context.view_layer.update()
+print('BLOODVELT: postura sentada V3.')
+""")
+exec("""
+for r in rigs:
+    aim_bone(r, 'calf_l', (-0.85,-0.60,-0.05))
+    aim_bone(r, 'calf_r', (0.85,-0.25,-0.20))
+    for side, s in [('l',1),('r',-1)]:
+        aim_bone(r, 'lowerarm_'+side, (s*0.15,-0.65,-0.85))
+        aim_bone(r, 'hand_'+side, (0,-0.75,-0.55))
+bpy.context.view_layer.update()
+print('BLOODVELT: postura sentada V4.')
+""")
+exec("""
+for r in rigs:
+    r.pose.bones['root'].location.z = -0.77
+    # Tronco e cabeca.
+    aim_bone(r, 'spine_01', (0.10,0.12,1))
+    aim_bone(r, 'spine_02', (0.08,0.06,1))
+    aim_bone(r, 'spine_03', (0,0,1))
+    aim_bone(r, 'neck_01', (0,-0.10,1))
+    # Perna direita com joelho elevado.
+    aim_bone(r, 'thigh_r', (-0.20,-0.80,0.85))
+    aim_bone(r, 'calf_r', (0.05,-0.35,-1))
+    aim_bone(r, 'foot_r', (0,-1,-0.15))
+    # Perna esquerda dobrada no chao.
+    aim_bone(r, 'thigh_l', (0.85,-0.60,-0.15))
+    aim_bone(r, 'calf_l', (-0.90,-0.35,-0.05))
+    aim_bone(r, 'foot_l', (-0.85,0.25,0))
+    # Braco esquerdo apoiado no chao.
+    aim_bone(r, 'upperarm_l', (0.65,0.20,-1))
+    aim_bone(r, 'lowerarm_l', (0.35,0.10,-1))
+    aim_bone(r, 'hand_l', (0,-1,0))
+    # Cotovelo direito apoiado no joelho.
+    aim_bone(r, 'upperarm_r', (-0.25,-0.70,-0.65))
+    aim_bone(r, 'lowerarm_r', (0.15,-1,0.20))
+    aim_bone(r, 'hand_r', (0.10,-0.65,-0.60))
+bpy.context.view_layer.update()
+print('BLOODVELT: postura de descanso V5.')
+""")
+exec("""
+for r in rigs:
+    aim_bone(r, 'spine_01', (0.18,0.08,1))
+    aim_bone(r, 'spine_02', (0.12,0.04,1))
+    aim_bone(r, 'upperarm_l', (0.30,0.05,-1))
+    aim_bone(r, 'lowerarm_l', (0.12,0.05,-1))
+    aim_bone(r, 'hand_l', (0.65,-0.75,-0.08))
+    aim_bone(r, 'neck_01', (0,-0.15,1))
+    aim_bone(r, 'Head', (0,-0.18,1))
+bpy.context.view_layer.update()
+print('BLOODVELT: postura de descanso V6.')
+""")
+exec("""
+for r in rigs:
+    # Braco esquerdo: apoio no chao.
+    aim_bone(r, 'upperarm_l', (0.08,0.12,-1))
+    aim_bone(r, 'lowerarm_l', (0.05,0.08,-1))
+    aim_bone(r, 'hand_l', (0.85,0.45,0))
+    # Braco direito: antebraco sobre o joelho.
+    aim_bone(r, 'upperarm_r', (-0.12,-0.25,-1))
+    aim_bone(r, 'lowerarm_r', (0,-1,0.12))
+    aim_bone(r, 'hand_r', (0,-1,-0.35))
+    # Perna esquerda mais estendida.
+    aim_bone(r, 'thigh_l', (0.45,-0.90,-0.20))
+    aim_bone(r, 'calf_l', (-0.25,-1,-0.08))
+    aim_bone(r, 'foot_l', (0,-1,0.05))
+bpy.context.view_layer.update()
+print('BLOODVELT: postura de descanso V7.')
+""")
+exec("""
+import bpy
+from math import radians
+from mathutils import Quaternion
+rigs = [obj for obj in bpy.data.objects if obj.type == 'ARMATURE']
+def qmul(pb, axis, deg):
+    pb.rotation_mode = 'QUATERNION'
+    pb.rotation_quaternion = Quaternion(axis, radians(deg)) @ pb.rotation_quaternion
+for r in rigs:
+    # =========================
+    # 1) PERNAS / PÉS
+    # =========================
+    # Levantar mais a direção da perna esquerda e corrigir o pé
+    qmul(r.pose.bones['thigh_l'], (1,0,0), -12)
+    qmul(r.pose.bones['calf_l'],  (1,0,0),  18)
+    qmul(r.pose.bones['foot_l'],  (1,0,0),  28)
+    qmul(r.pose.bones['foot_l'],  (0,1,0), -10)
+    # Ajuste leve na direita para acompanhar
+    qmul(r.pose.bones['thigh_r'], (1,0,0), -6)
+    qmul(r.pose.bones['calf_r'],  (1,0,0),  10)
+    qmul(r.pose.bones['foot_r'],  (1,0,0),  18)
+    qmul(r.pose.bones['foot_r'],  (0,1,0),  -6)
+    # =========================
+    # 2) MÃO ESQUERDA NO CHÃO
+    # palma virada para baixo
+    # =========================
+    qmul(r.pose.bones['upperarm_l'], (0,0,1), -12)
+    qmul(r.pose.bones['lowerarm_l'], (0,0,1), -18)
+    qmul(r.pose.bones['hand_l'],     (1,0,0), -20)
+    qmul(r.pose.bones['hand_l'],     (0,1,0), -85)
+    qmul(r.pose.bones['hand_l'],     (0,0,1), -12)
+    # =========================
+    # 3) MÃO DIREITA NO JOELHO
+    # =========================
+    qmul(r.pose.bones['upperarm_r'], (0,0,1),  10)
+    qmul(r.pose.bones['lowerarm_r'], (0,0,1),  18)
+    qmul(r.pose.bones['hand_r'],     (1,0,0),  10)
+    qmul(r.pose.bones['hand_r'],     (0,1,0),  35)
+    qmul(r.pose.bones['hand_r'],     (0,0,1),  20)
+bpy.context.view_layer.update()
+print('BLOODVELT: ajuste fino V8 aplicado.')
+""")
+exec("""
+import bpy
+body = bpy.data.objects['Armature']
+clothes = bpy.data.objects['Armature.001']
+for r in (body, clothes):
+    r.animation_data.action = None
+    for b in r.pose.bones:
+        b.matrix_basis.identity()
+for b in clothes.pose.bones:
+    c = b.constraints.new('COPY_TRANSFORMS')
+    c.name = 'BV_Pose_Sync'
+    c.target = body
+    c.subtarget = b.name
+    c.target_space = 'POSE'
+    c.owner_space = 'POSE'
+bpy.ops.object.select_all(action='DESELECT')
+body.hide_set(False)
+body.select_set(True)
+body.show_in_front = True
+bpy.context.view_layer.objects.active = body
+bpy.ops.object.mode_set(mode='POSE')
+bpy.context.view_layer.update()
+""")
+exec("""
+body = bpy.data.objects['Armature']
+body.show_in_front = True
+body.data.display_type = 'OCTAHEDRAL'
+for area in bpy.context.screen.areas:
+    if area.type == 'VIEW_3D':
+        area.spaces.active.overlay.show_overlays = True
+        area.spaces.active.overlay.show_bones = True
+for b in body.data.bones:
+    b.hide = False
+for collection in body.data.collections_all:
+    collection.is_visible = True
+bpy.context.view_layer.update()
+""")
+body.data.show_names = True
+body.data.display_type = 'STICK'
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+def aim(name, direction):
+    bpy.context.view_layer.update()
+    b = body.pose.bones[name]
+    m = b.matrix.copy()
+    current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+    target = Vector(direction).normalized()
+    q = current.rotation_difference(target)
+    result = (q.to_matrix() @ m.to_3x3()).to_4x4()
+    result.translation = m.translation
+    b.matrix = result
+    bpy.context.view_layer.update()
+for b in body.pose.bones:
+    b.matrix_basis.identity()
+body.pose.bones['root'].location.z = -0.77
+aim('spine_01', (0.10,0.12,1))
+aim('spine_02', (0.08,0.06,1))
+aim('spine_03', (0,0,1))
+aim('neck_01', (0,-0.10,1))
+aim('thigh_r', (-0.20,-0.80,0.85))
+aim('calf_r', (0.05,-0.35,-1))
+aim('foot_r', (0,-1,-0.15))
+aim('thigh_l', (0.85,-0.60,-0.15))
+aim('calf_l', (-0.90,-0.35,-0.05))
+aim('foot_l', (-0.85,0.25,0))
+aim('upperarm_l', (0.65,0.20,-1))
+aim('lowerarm_l', (0.35,0.10,-1))
+aim('hand_l', (0,-1,0))
+aim('upperarm_r', (-0.25,-0.70,-0.65))
+aim('lowerarm_r', (0.15,-1,0.20))
+aim('hand_r', (0.10,-0.65,-0.60))
+bpy.context.view_layer.update()
+print('Postura base recuperada.')
+""")
+exec("for area in bpy.context.screen.areas:\n    if area.type == 'VIEW_3D':\n        area.spaces.active.overlay.show_overlays = False")
+bv_sit_base = {b.name: b.matrix_basis.copy() for b in body.pose.bones}
+exec("""
+bpy.ops.pose.select_all(action='DESELECT')
+body.data.bones.active = body.data.bones['foot_l']
+body.data.bones['foot_l'].select = True
+""")
+exec("""
+bpy.ops.pose.select_all(action='DESELECT')
+body.data.bones.active = body.data.bones['foot_l']
+body.data.bones['foot_l'].select = True
+""")
+exec("""
+from mathutils import Quaternion
+from math import radians
+b = body.pose.bones['foot_l']
+m = b.matrix.copy()
+q = Quaternion((0,0,1), radians(15))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+from mathutils import Quaternion
+from math import radians
+b = body.pose.bones['foot_l']
+m = b.matrix.copy()
+q = Quaternion((0,0,1), radians(15))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+from mathutils import Quaternion
+from math import radians
+b = body.pose.bones['foot_l']
+m = b.matrix.copy()
+q = Quaternion((0,0,1), radians(15))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['foot_l']
+m = b.matrix.copy()
+q = Quaternion((0,0,1), radians(15))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Pe esquerdo ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['foot_l']
+m = b.matrix.copy()
+q = Quaternion((0,0,1), radians(60))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_l']
+bv_calf_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+nova = m @ Quaternion((0,1,0), radians(180)).to_matrix().to_4x4()
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Rotacao da canela esquerda aplicada.')
+""")
+exec("""
+import bpy
+body = bpy.data.objects['Armature']
+for b in body.pose.bones:
+    b.matrix_basis = bv_sit_base[b.name].copy()
+bpy.context.view_layer.update()
+print('Postura sentada original restaurada.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_l']
+m = b.matrix.copy()
+b.matrix = m @ Quaternion((0,1,0), radians(160)).to_matrix().to_4x4()
+bpy.context.view_layer.update()
+print('Panturrilha esquerda: 160 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_l']
+m = b.matrix.copy()
+b.matrix = m @ Quaternion((0,1,0), radians(-30)).to_matrix().to_4x4()
+bpy.context.view_layer.update()
+print('Panturrilha esquerda: 130 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_l']
+b.matrix_basis = bv_sit_base['calf_l'].copy()
+bpy.context.view_layer.update()
+m = b.matrix.copy()
+b.matrix = m @ Quaternion((0,1,0), radians(-130)).to_matrix().to_4x4()
+bpy.context.view_layer.update()
+print('Panturrilha esquerda: -130 graus.')
+print('Panturrilha esquerda: -130 graus.
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_l']
+b.matrix_basis = bv_sit_base['calf_l'].copy()
+bpy.context.view_layer.update()
+m = b.matrix.copy()
+b.matrix = m @ Quaternion((0,1,0), radians(-130)).to_matrix().to_4x4()
+bpy.context.view_layer.update()
+print('Panturrilha esquerda: 130 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_l']
+bv_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0,0,-1))
+q = current.rotation_difference(target)
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco esquerdo ajustado.')
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+b = body.pose.bones['hand_l']
+bv_hand_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0,0,-1))
+q = current.rotation_difference(target)
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Mao esquerda direcionada para baixo.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+# braço da DIREITA na tela = normalmente lado esquerdo do rig
+side = 'l'   # se mexer no braço errado, troque para 'r'
+def aim_bone(name, target):
+    b = body.pose.bones[name]
+    m = b.matrix.copy()
+    current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+    target = target.normalized()
+    q = current.rotation_difference(target)
+    new = (q.to_matrix() @ m.to_3x3()).to_4x4()
+    new.translation = m.translation
+    b.matrix = new
+# 1) aproxima o ombro do corpo
+aim_bone(f'clavicle_{side}', Vector((0.30, -0.12, -0.10)))
+# 2) deixa o braço mais reto e mais colado no tronco
+aim_bone(f'upperarm_{side}', Vector((0.16, -0.18, -1.00)))
+# 3) acompanha o antebraço para baixo
+aim_bone(f'lowerarm_{side}', Vector((0.08, -0.05, -1.00)))
+bpy.context.view_layer.update()
+print('Ombro aproximado do corpo e braço mais reto.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+body.pose.bones['clavicle_l'].matrix_basis = bv_sit_base['clavicle_l'].copy()
+body.pose.bones['upperarm_l'].matrix_basis = bv_sit_base['upperarm_l'].copy()
+bpy.context.view_layer.update()
+def aim(name, direction):
+    b = body.pose.bones[name]
+    m = b.matrix.copy()
+    current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+    q = current.rotation_difference(Vector(direction).normalized())
+    nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+    nova.translation = m.translation
+    b.matrix = nova
+    bpy.context.view_layer.update()
+aim('upperarm_l', (0.50,0.20,-1))
+aim('lowerarm_l', (0,0,-1))
+aim('hand_l', (0,0,-1))
+print('Ajuste suave do braco esquerdo aplicado.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+bv_arm_backup = {
+    n: body.pose.bones[n].matrix_basis.copy()
+    for n in ['upperarm_l', 'lowerarm_l', 'hand_l']
+}
+b = body.pose.bones['upperarm_l']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0,0,-1))
+from math import radians
+q = current.rotation_difference(target)
+q = q.identity() if False else q
+angle = min(radians(5), q.angle)
+from mathutils import Quaternion
+q = Quaternion(q.axis, angle)
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+aim('lowerarm_l', (0,0,-1))
+aim('hand_l', (0,0,-1))
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['upperarm_l']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0,0,-1))
+q = current.rotation_difference(target)
+q = Quaternion(q.axis, min(radians(10), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+aim('lowerarm_l', (0,0,-1))
+aim('hand_l', (0,0,-1))
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['upperarm_l']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0,0,-1))
+q = current.rotation_difference(target)
+q = Quaternion(q.axis, min(radians(10), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+aim('lowerarm_l', (0,0,-1))
+aim('hand_l', (0,0,-1))
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+bv_hand_backup = body.pose.bones['hand_l'].matrix_basis.copy()
+aim('hand_l', (0.45, 0.85, -0.10))
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from math import radians
+from mathutils import Matrix
+body = bpy.data.objects['Armature']
+pb = body.pose.bones['hand_l']
+# backup da mão atual
+bv_hand_backup_2 = pb.matrix_basis.copy()
+# gira a mão no próprio eixo para virar a palma
+m = pb.matrix.copy()
+rot = Matrix.Rotation(radians(-90), 4, 'Y')
+nova = m @ rot
+pb.matrix = nova
+bpy.context.view_layer.update()
+print('Palma da mão esquerda girada.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['upperarm_l']
+bv_arm_backup = {
+    n: body.pose.bones[n].matrix_basis.copy()
+    for n in ['upperarm_l', 'lowerarm_l', 'hand_l']
+}
+saved = {
+    n: body.pose.bones[n].matrix.to_quaternion()
+    for n in ['lowerarm_l', 'hand_l']
+}
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+q = current.rotation_difference(Vector((0,0,-1)))
+q = Quaternion(q.axis, min(radians(5), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+for n in ['lowerarm_l', 'hand_l']:
+    p = body.pose.bones[n]
+    loc, rot, scale = p.matrix.decompose()
+    from mathutils import Matrix
+    p.matrix = Matrix.LocRotScale(loc, saved[n], scale)
+    bpy.context.view_layer.update()
+print('Biceps aproximado mais 5 graus.')
+""")
+exec("""
+for area in bpy.context.screen.areas:
+    if area.type == 'VIEW_3D':
+        o = area.spaces.active.overlay
+        o.show_overlays = True
+        o.show_bones = False
+        o.show_extras = False
+        o.show_floor = True
+body = bpy.data.objects['Armature']
+body.data.show_names = False
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+b = body.pose.bones['root']
+bv_root_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+m.translation += body.matrix_world.inverted().to_3x3() @ Vector((0,0,-0.05))
+b.matrix = m
+bpy.context.view_layer.update()
+print('Personagem rebaixado em 5 cm.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+b = body.pose.bones['root']
+m = b.matrix.copy()
+m.translation += body.matrix_world.inverted().to_3x3() @ Vector((0,0,-0.05))
+b.matrix = m
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['foot_l']
+bv_foot_final_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(15))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['hand_l']
+bv_hand_final_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((current.x, current.y, -0.35)).normalized()
+q = current.rotation_difference(target)
+q = Quaternion(q.axis, min(radians(15), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Inclinacao da mao esquerda ajustada.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['hand_l']
+bv_palm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((current.x,current.y,0)).normalized()
+q = current.rotation_difference(target)
+q = Quaternion(q.axis,min(radians(10),q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Vector
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['clavicle_l']
+bv_shoulder_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q_back = Quaternion((0,0,1), radians(5))
+q_down = Quaternion((0,1,0), radians(10))
+nova = (q_down.to_matrix() @ q_back.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Ombro esquerdo ajustado.')
+""")exec("""
+import bpy
+from mathutils import Quaternion, Vector
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['clavicle_l']
+bv_shoulder_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q_back = Quaternion((0,0,1), radians(5))
+q_down = Quaternion((0,1,0), radians(10))
+nova = (q_down.to_matrix() @ q_back.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Ombro esquerdo ajustado.')
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['clavicle_l']
+b.matrix_basis = bv_shoulder_backup.copy()
+bpy.context.view_layer.update()
+m = b.matrix.copy()
+q_back = Quaternion((0,0,1), radians(5))
+q_down = Quaternion((0,1,0), radians(10))
+nova = (q_down.to_matrix() @ q_back.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Ombro esquerdo reajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+b = body.pose.bones['root']
+b.matrix_basis = bv_root_backup.copy()
+bpy.context.view_layer.update()
+m = b.matrix.copy()
+m.translation += body.matrix_world.inverted().to_3x3() @ Vector((0,0,-0.10))
+b.matrix = m
+bpy.context.view_layer.update()
+print('Altura anterior restaurada.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['clavicle_l']
+m = b.matrix.copy()
+q = Quaternion((0,1,0), radians(-5))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Ombro elevado em 5 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Matrix
+body = bpy.data.objects['Armature']
+hand = body.pose.bones['hand_l']
+hand_rot = hand.matrix.to_quaternion()
+b = body.pose.bones['lowerarm_l']
+bv_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0.15,0.15,-1)).normalized()
+q = current.rotation_difference(target)
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+loc, rot, scale = hand.matrix.decompose()
+hand.matrix = Matrix.LocRotScale(loc,hand_rot,scale)
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['upperarm_l']
+bv_biceps_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(5))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['foot_l']
+bv_foot_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Matrix
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['upperarm_l']
+hand = body.pose.bones['hand_l']
+hand_rot = hand.matrix.to_quaternion()
+m = b.matrix.copy()
+q = Quaternion((0,1,0), radians(-5))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+loc, rot, scale = hand.matrix.decompose()
+hand.matrix = Matrix.LocRotScale(loc, hand_rot, scale)
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Matrix, Vector
+from math import radians
+body = bpy.data.objects['Armature']
+pb = body.pose.bones
+forearm = pb['lowerarm_l']
+hand = pb['hand_l']
+# guarda a mão esquerda como está agora
+hloc, hrot, hsca = hand.matrix.decompose()
+# gira o antebraço esquerdo no próprio eixo
+m = forearm.matrix.copy()
+axis = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+# teste inicial: 20 graus
+q = Quaternion(axis, radians(20))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+forearm.matrix = nova
+bpy.context.view_layer.update()
+# recoloca a mão na posição/orientação que estava
+hand.matrix = Matrix.LocRotScale(hloc, hrot, hsca)
+bpy.context.view_layer.update()
+print("Antebraço esquerdo ajustado.")
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Matrix, Vector
+from math import radians
+body = bpy.data.objects['Armature']
+pb = body.pose.bones
+forearm = pb['lowerarm_l']
+hand = pb['hand_l']
+# guarda a mão esquerda como está agora
+hloc, hrot, hsca = hand.matrix.decompose()
+# gira o antebraço esquerdo no próprio eixo
+m = forearm.matrix.copy()
+axis = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+# teste inicial: 20 graus
+q = Quaternion(axis, radians(-20))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+forearm.matrix = nova
+bpy.context.view_layer.update()
+# recoloca a mão na posição/orientação que estava
+hand.matrix = Matrix.LocRotScale(hloc, hrot, hsca)
+bpy.context.view_layer.update()
+print("Antebraço esquerdo ajustado.")
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Matrix, Vector
+from math import radians
+body = bpy.data.objects['Armature']
+pb = body.pose.bones
+forearm = pb['lowerarm_l']
+hand = pb['hand_l']
+# guarda a mão esquerda como está agora
+hloc, hrot, hsca = hand.matrix.decompose()
+# gira o antebraço esquerdo no próprio eixo
+m = forearm.matrix.copy()
+axis = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+# teste inicial: 20 graus
+q = Quaternion(axis, radians(-20))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+forearm.matrix = nova
+bpy.context.view_layer.update()
+# recoloca a mão na posição/orientação que estava
+hand.matrix = Matrix.LocRotScale(hloc, hrot, hsca)
+bpy.context.view_layer.update()
+print("Antebraço esquerdo ajustado.")
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Matrix, Vector
+from math import radians
+body = bpy.data.objects['Armature']
+pb = body.pose.bones
+forearm = pb['lowerarm_l']
+hand = pb['hand_l']
+# guarda a mão esquerda como está agora
+hloc, hrot, hsca = hand.matrix.decompose()
+# gira o antebraço esquerdo no próprio eixo
+m = forearm.matrix.copy()
+axis = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+# teste inicial: 20 graus
+q = Quaternion(axis, radians(-20))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+forearm.matrix = nova
+bpy.context.view_layer.update()
+# recoloca a mão na posição/orientação que estava
+hand.matrix = Matrix.LocRotScale(hloc, hrot, hsca)
+bpy.context.view_layer.update()
+print("Antebraço esquerdo ajustado.")
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Matrix, Vector
+from math import radians
+body = bpy.data.objects['Armature']
+pb = body.pose.bones
+forearm = pb['lowerarm_l']
+hand = pb['hand_l']
+# guarda a mão esquerda como está agora
+hloc, hrot, hsca = hand.matrix.decompose()
+# gira o antebraço esquerdo no próprio eixo
+m = forearm.matrix.copy()
+axis = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+# teste inicial: 20 graus
+q = Quaternion(axis, radians(-20))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+forearm.matrix = nova
+bpy.context.view_layer.update()
+# recoloca a mão na posição/orientação que estava
+hand.matrix = Matrix.LocRotScale(hloc, hrot, hsca)
+bpy.context.view_layer.update()
+print("Antebraço esquerdo ajustado.")
+""")
+exec("""
+import bpy
+from mathutils import Vector
+arm = bpy.context.object
+if not arm or arm.type != 'ARMATURE':
+    raise Exception('Selecione a armature em Pose Mode.')
+hand = arm.pose.bones['hand_l']
+# desce a mão um pouco
+delta_world = Vector((0.0, 0.0, -0.018))
+delta_local = arm.matrix_world.inverted().to_3x3() @ delta_world
+m = hand.matrix.copy()
+m.translation += delta_local
+hand.matrix = m
+bpy.context.view_layer.update()
+print('Mão esquerda abaixada.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Vector
+from math import radians
+arm = bpy.context.object
+if not arm or arm.type != 'ARMATURE':
+    raise Exception('Selecione a armature em Pose Mode.')
+hand = arm.pose.bones['hand_l']
+m = hand.matrix.copy()
+axis = (m.to_3x3() @ Vector((1,0,0))).normalized()
+q = Quaternion(axis, radians(8))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+hand.matrix = nova
+bpy.context.view_layer.update()
+print('Mão esquerda deitada um pouco mais.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+hand = body.pose.bones['hand_l']
+bv_hand_height_backup = hand.matrix_basis.copy()
+m = hand.matrix.copy()
+m.translation += body.matrix_world.inverted().to_3x3() @ Vector((0,0,-0.015))
+hand.matrix = m
+bpy.context.view_layer.update()
+print('Mao esquerda abaixada mais 1,5 cm.')
+""")
+exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+hand = body.pose.bones['hand_l']
+bv_hand_height_backup = hand.matrix_basis.copy()
+m = hand.matrix.copy()
+m.translation += body.matrix_world.inverted().to_3x3() @ Vector((0,0,-0.015))
+hand.matrix = m
+bpy.context.view_layer.update()
+print('Mao esquerda abaixada mais 1,5 cm.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['thigh_l']
+bv_thigh_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Joelho esquerdo elevado em 3 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_l']
+bv_ankle_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo esquerdo elevado em 3 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 3 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 3 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 6 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 10 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 10 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 10 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 10 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 10 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 10 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+axis = current.cross(Vector((0,0,1))).normalized()
+q = Quaternion(axis, radians(3))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito elevado em 10 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['calf_r']
+bv_ankle_right_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+side = Vector((-1,0,0))
+down = Vector((0,0,-1))
+q_side = Quaternion(current.cross(side).normalized(), radians(4))
+direction = q_side @ current
+q_down = Quaternion(direction.cross(down).normalized(), radians(2))
+nova = (q_down.to_matrix() @ q_side.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Tornozelo direito ajustado.')
+""")
+    exec("""
+import bpy
+from mathutils import Vector
+body = bpy.data.objects['Armature']
+pb = body.pose.bones
+bv_right_arm_backup = {
+    n: pb[n].matrix_basis.copy()
+    for n in ['upperarm_r','lowerarm_r','hand_r']
+}
+def aim_right(name, direction):
+    b = pb[name]
+    m = b.matrix.copy()
+    current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+    q = current.rotation_difference(Vector(direction).normalized())
+    nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+    nova.translation = m.translation
+    b.matrix = nova
+    bpy.context.view_layer.update()
+# Direcionar o cotovelo para o joelho.
+knee = pb['calf_r'].head.copy()
+shoulder = pb['upperarm_r'].head.copy()
+target = knee + Vector((0,0,0.06))
+aim_right('upperarm_r', target - shoulder)
+# Antebraco inclinado para baixo e para dentro.
+aim_right('lowerarm_r', (0.65,-0.30,-0.85))
+# Mao relaxada.
+aim_right('hand_r', (0.45,-0.20,-1))
+print('Braco direito ajustado.')
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_right_forearm_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-10))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco direito ajustado.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['hand_r']
+bv_right_hand_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0.35,-0.20,-1)).normalized()
+q = current.rotation_difference(target)
+q = Quaternion(q.axis, min(radians(10), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Mao direita ajustada.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['hand_r']
+bv_right_hand_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0.35,-0.20,-1)).normalized()
+q = current.rotation_difference(target)
+q = Quaternion(q.axis, min(radians(10), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Mao direita ajustada.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['hand_r']
+bv_right_hand_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0.35,-0.20,-1)).normalized()
+q = current.rotation_difference(target)
+q = Quaternion(q.axis, min(radians(10), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Mao direita ajustada.')
+""")
+exec("""
+import bpy
+from mathutils import Vector, Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['hand_r']
+bv_right_hand_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+current = (m.to_3x3() @ Vector((0,1,0))).normalized()
+target = Vector((0.35,-0.20,-1)).normalized()
+q = current.rotation_difference(target)
+q = Quaternion(q.axis, min(radians(10), q.angle))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Mao direita ajustada.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_r']
+bv_forearm_turn_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((0,0,1), radians(-15))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Antebraco e mao direita girados em 15 graus.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['pelvis']
+bv_pelvis_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((0,1,0), radians(-2))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Quadril direito inclinado 2 graus para baixo.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['pelvis']
+bv_pelvis_backup = b.matrix_basis.copy()
+m = b.matrix.copy()
+q = Quaternion((0,1,0), radians(-2))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+print('Quadril direito inclinado 2 graus para baixo.')
+""")
+exec("""
+import bpy
+from mathutils import Quaternion, Matrix
+from math import radians
+body = bpy.data.objects['Armature']
+b = body.pose.bones['lowerarm_l']
+hand = body.pose.bones['hand_l']
+bv_wrist_final_backup = {
+    n: body.pose.bones[n].matrix_basis.copy()
+    for n in ['lowerarm_l', 'hand_l']
+}
+hand_rot = hand.matrix.to_quaternion()
+m = b.matrix.copy()
+q = Quaternion((1,0,0), radians(-5))
+nova = (q.to_matrix() @ m.to_3x3()).to_4x4()
+nova.translation = m.translation
+b.matrix = nova
+bpy.context.view_layer.update()
+loc, rot, scale = hand.matrix.decompose()
+hand.matrix = Matrix.LocRotScale(loc, hand_rot, scale)
+bpy.context.view_layer.update()
+print('Punho esquerdo aproximado em 5 graus.')
+""")
+exec("""
+import bpy
+import json
+from pathlib import Path
+body = bpy.data.objects['Armature']
+pose = {
+    b.name: [list(row) for row in b.matrix_basis]
+    for b in body.pose.bones
+}
+folder = Path(bpy.data.filepath).parent
+path = folder / 'Bloodvelt-Ground-Sit-Pose.json'
+path.write_text(json.dumps(pose, indent=2), encoding='utf-8')
+print('POSTURA SALVA:', path)
+print('Ossos registrados:', len(pose))
+""")
+exec("""
+import bpy
+import json
+from pathlib import Path
+from mathutils import Matrix, Quaternion
+from math import radians, sin, pi
+body = bpy.data.objects['Armature']
+path = Path(bpy.data.filepath).parent / 'Bloodvelt-Ground-Sit-Pose.json'
+pose = json.loads(path.read_text(encoding='utf-8'))
+body.animation_data_create()
+action = bpy.data.actions.new('Ground_Sit_Loop')
+action.use_fake_user = True
+body.animation_data.action = action
+scene = bpy.context.scene
+for frame in [1, 10, 19, 28, 37]:
+    scene.frame_set(frame)
+    for b in body.pose.bones:
+        b.rotation_mode = 'QUATERNION'
+        b.matrix_basis = Matrix(pose[b.name])
+    breath = sin(2*pi*(frame-1)/36)
+    b = body.pose.bones['spine_03']
+    b.rotation_quaternion = b.rotation_quaternion @ Quaternion((1,0,0), radians(0.6*breath))
+    b = body.pose.bones['Head']
+    b.rotation_quaternion = b.rotation_quaternion @ Quaternion((1,0,0), radians(0.4*breath))
+    bpy.context.view_layer.update()
+    for b in body.pose.bones:
+        b.keyframe_insert(data_path='location', frame=frame)
+        b.keyframe_insert(data_path='rotation_quaternion', frame=frame)
+        b.keyframe_insert(data_path='scale', frame=frame)
+scene.render.fps = 12
+scene.render.fps_base = 1.0
+scene.frame_start = 1
+scene.frame_end = 36
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('BLOODVELT: Ground_Sit_Loop criada.')
+""")
+exec("""
+import bpy
+import json
+from pathlib import Path
+from mathutils import Matrix
+body = bpy.data.objects['Armature']
+scene = bpy.context.scene
+path = Path(bpy.data.filepath).parent / 'Bloodvelt-Ground-Sit-Pose.json'
+sit = {
+    n: Matrix(m)
+    for n, m in json.loads(path.read_text(encoding='utf-8')).items()
+}
+# Capturar a postura original em pe.
+idle = bpy.data.actions.get('Idle_Loop')
+if idle is None:
+    raise RuntimeError('Idle_Loop nao encontrada.')
+body.animation_data.action = idle
+scene.frame_set(int(idle.frame_range[0]))
+bpy.context.view_layer.update()
+stand = {
+    b.name: b.matrix_basis.copy()
+    for b in body.pose.bones
+}
+def create_transition(name, reverse=False):
+    action = bpy.data.actions.new(name)
+    action.use_fake_user = True
+    body.animation_data.action = action
+    for frame in range(1, 19):
+        scene.frame_set(frame)
+        t = (frame - 1) / 17
+        t = t*t*(3 - 2*t)
+        if reverse:
+            t = 1 - t
+        for b in body.pose.bones:
+            a_loc, a_rot, a_scale = stand[b.name].decompose()
+            z_loc, z_rot, z_scale = sit[b.name].decompose()
+            b.rotation_mode = 'QUATERNION'
+            b.location = a_loc.lerp(z_loc, t)
+            b.rotation_quaternion = a_rot.slerp(z_rot, t)
+            b.scale = a_scale.lerp(z_scale, t)
+            b.keyframe_insert(data_path='location', frame=frame)
+            b.keyframe_insert(data_path='rotation_quaternion', frame=frame)
+            b.keyframe_insert(data_path='scale', frame=frame)
+        bpy.context.view_layer.update()
+    print('ANIMACAO CRIADA:', action.name)
+    return action
+enter = create_transition('Ground_Sit_Enter')
+exit = create_transition('Ground_Sit_Exit', True)
+body.animation_data.action = enter
+scene.render.fps = 12
+scene.render.fps_base = 1.0
+scene.frame_start = 1
+scene.frame_end = 18
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('BLOODVELT: transicoes criadas.')
+""")exec("""
+import bpy
+import json
+from pathlib import Path
+from mathutils import Matrix
+body = bpy.data.objects['Armature']
+scene = bpy.context.scene
+path = Path(bpy.data.filepath).parent / 'Bloodvelt-Ground-Sit-Pose.json'
+sit = {
+    n: Matrix(m)
+    for n, m in json.loads(path.read_text(encoding='utf-8')).items()
+}
+# Capturar a postura original em pe.
+idle = bpy.data.actions.get('Idle_Loop')
+if idle is None:
+    raise RuntimeError('Idle_Loop nao encontrada.')
+body.animation_data.action = idle
+scene.frame_set(int(idle.frame_range[0]))
+bpy.context.view_layer.update()
+stand = {
+    b.name: b.matrix_basis.copy()
+    for b in body.pose.bones
+}
+def create_transition(name, reverse=False):
+    action = bpy.data.actions.new(name)
+    action.use_fake_user = True
+    body.animation_data.action = action
+    for frame in range(1, 19):
+        scene.frame_set(frame)
+        t = (frame - 1) / 17
+        t = t*t*(3 - 2*t)
+        if reverse:
+            t = 1 - t
+        for b in body.pose.bones:
+            a_loc, a_rot, a_scale = stand[b.name].decompose()
+            z_loc, z_rot, z_scale = sit[b.name].decompose()
+            b.rotation_mode = 'QUATERNION'
+            b.location = a_loc.lerp(z_loc, t)
+            b.rotation_quaternion = a_rot.slerp(z_rot, t)
+            b.scale = a_scale.lerp(z_scale, t)
+            b.keyframe_insert(data_path='location', frame=frame)
+            b.keyframe_insert(data_path='rotation_quaternion', frame=frame)
+            b.keyframe_insert(data_path='scale', frame=frame)
+        bpy.context.view_layer.update()
+    print('ANIMACAO CRIADA:', action.name)
+    return action
+enter = create_transition('Ground_Sit_Enter')
+exit = create_transition('Ground_Sit_Exit', True)
+body.animation_data.action = enter
+scene.render.fps = 12
+scene.render.fps_base = 1.0
+scene.frame_start = 1
+scene.frame_end = 18
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('BLOODVELT: transicoes criadas.')
+""")
+exec("""
+body = bpy.data.objects['Armature']
+body.animation_data.action = bpy.data.actions['Ground_Sit_Exit']
+bpy.context.scene.frame_set(1)
+bpy.context.view_layer.update()
+""")
+exec("""
+import bpy
+body = bpy.data.objects['Armature']
+print('ACAO ATIVA:', body.animation_data.action)
+print('SLOT ATIVO:', body.animation_data.action_slot)
+for name in ['Ground_Sit_Enter','Ground_Sit_Loop','Ground_Sit_Exit']:
+    a = bpy.data.actions.get(name)
+    if a:
+        print(name, 'QUADROS:', tuple(a.frame_range), 'SLOTS:', len(a.slots))
+    else:
+        print(name, 'NAO ENCONTRADA')
+""")
+exec("""
+import bpy
+body = bpy.data.objects['Armature']
+action = bpy.data.actions['Ground_Sit_Enter']
+body.animation_data.action = action
+if len(action.slots) == 0:
+    raise RuntimeError('Animacao sem slots registrados.')
+body.animation_data.action_slot = action.slots[0]
+scene = bpy.context.scene
+scene.frame_start = 1
+scene.frame_end = 18
+scene.frame_set(18)
+bpy.context.view_layer.update()
+print('ACAO:', action.name)
+print('SLOT:', body.animation_data.action_slot)
+exec("""
+import bpy
+import json
+from pathlib import Path
+from mathutils import Matrix, Quaternion
+from math import radians, sin, pi
+body = bpy.data.objects['Armature']
+scene = bpy.context.scene
+ad = body.animation_data_create()
+path = Path(bpy.data.filepath).parent / 'Bloodvelt-Ground-Sit-Pose.json'
+sit = {
+    n: Matrix(m)
+    for n, m in json.loads(path.read_text(encoding='utf-8')).items()
+}
+idle = bpy.data.actions['Idle_Loop']
+ad.action = idle
+ad.action_slot = idle.slots[0]
+scene.frame_set(int(idle.frame_range[0]))
+bpy.context.view_layer.update()
+stand = {
+    b.name: b.matrix_basis.copy()
+    for b in body.pose.bones
+}
+def create_animation(name, frames, mode):
+    ad.action = None
+    old = bpy.data.actions.get(name)
+    if old:
+        old.name = name + '_backup'
+    action = bpy.data.actions.new(name)
+    action.use_fake_user = True
+    slot = action.slots.new(
+        id_type='OBJECT',
+        name=body.name
+    )
+    ad.action = action
+    ad.action_slot = slot
+    for frame in range(1, frames+1):
+        scene.frame_set(frame)
+        t = (frame-1)/(frames-1)
+        t = t*t*(3-2*t)
+        if mode == 'exit':
+            t = 1-t
+        if mode == 'loop':
+            t = 1
+        for b in body.pose.bones:
+            a_loc, a_rot, a_scale = stand[b.name].decompose()
+            z_loc, z_rot, z_scale = sit[b.name].decompose()
+            b.rotation_mode = 'QUATERNION'
+            b.location = a_loc.lerp(z_loc,t)
+            b.rotation_quaternion = a_rot.slerp(z_rot,t)
+            b.scale = a_scale.lerp(z_scale,t)
+            if mode == 'loop' and b.name == 'Head':
+                breath = sin(2*pi*(frame-1)/36)
+                b.rotation_quaternion = (
+                    b.rotation_quaternion @
+                    Quaternion((1,0,0),radians(0.4*breath))
+                )
+            for prop in ['location','rotation_quaternion','scale']:
+                ok = b.keyframe_insert(data_path=prop,frame=frame)
+                if not ok:
+                    raise RuntimeError(
+                        'Falha ao registrar: '+b.name+' '+prop
+                    )
+        bpy.context.view_layer.update()
+    print('CRIADA:',action.name,
+          'SLOTS:',len(action.slots),
+          'QUADROS:',tuple(action.frame_range))
+    return action
+enter = create_animation('Ground_Sit_Enter',18,'enter')
+loop = create_animation('Ground_Sit_Loop',37,'loop')
+exit = create_animation('Ground_Sit_Exit',18,'exit')
+ad.action = enter
+ad.action_slot = enter.slots[0]
+scene.render.fps = 12
+scene.render.fps_base = 1.0
+scene.frame_start = 1
+scene.frame_end = 18
+scene.frame_set(18)
+bpy.context.view_layer.update()
+print('BLOODVELT: ANIMACOES REGISTRADAS.')
+""")
+exec("""
+import bpy
+body = bpy.data.objects['Armature']
+scene = bpy.context.scene
+ad = body.animation_data
+ad.action = None
+track = ad.nla_tracks.new()
+track.name = 'BV_Ground_Sit_Test'
+sequence = [
+    ('Ground_Sit_Enter', 1, 18),
+    ('Ground_Sit_Loop', 18, 37),
+    ('Ground_Sit_Exit', 54, 18)
+]
+for name, start, frames in sequence:
+    action = bpy.data.actions[name]
+    strip = track.strips.new(name, start, action)
+    strip.action_slot = action.slots[0]
+    strip.action_frame_start = 1
+    strip.action_frame_end = frames
+    strip.extrapolation = 'NOTHING'
+    strip.blend_type = 'REPLACE'
+scene.render.fps = 12
+scene.render.fps_base = 1.0
+scene.frame_start = 1
+scene.frame_end = 71
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('BLOODVELT: SEQUENCIA COMPLETA PRONTA.')
+""")
+exec("""
+import bpy
+body = bpy.data.objects['Armature']
+ad = body.animation_data
+scene = bpy.context.scene
+for track in ad.nla_tracks:
+    if track.name == 'BV_Ground_Sit_Test':
+        track.mute = True
+action = bpy.data.actions['Ground_Sit_Enter']
+ad.action = action
+ad.action_slot = action.slots[0]
+scene.frame_start = 1
+scene.frame_end = 18
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('QUADRO 1 - Personagem deve estar em pe.')
+""")
+exec("""
+import bpy
+body = bpy.data.objects['Armature']
+ad = body.animation_data
+scene = bpy.context.scene
+action = bpy.data.actions['Ground_Sit_Exit']
+ad.action = action
+ad.action_slot = action.slots[0]
+scene.frame_start = 1
+scene.frame_end = 18
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('Ground_Sit_Exit pronta para teste.')
+""")
+exec("""
+import bpy
+from pathlib import Path
+body = bpy.data.objects['Armature']
+clothes = bpy.data.objects['Armature.001']
+scene = bpy.context.scene
+names = [
+    'Ground_Sit_Enter',
+    'Ground_Sit_Loop',
+    'Ground_Sit_Exit'
+]
+for name in names:
+    action = bpy.data.actions[name]
+    if not len(action.slots):
+        raise RuntimeError('Slot ausente: ' + name)
+    action.use_fake_user = True
+# Remover somente a sequencia experimental.
+for track in list(body.animation_data.nla_tracks):
+    if track.name == 'BV_Ground_Sit_Test':
+        body.animation_data.nla_tracks.remove(track)
+# Sincronizar corpo e vestimentas.
+action = bpy.data.actions['Ground_Sit_Loop']
+for rig in [body, clothes]:
+    ad = rig.animation_data_create()
+    ad.action = action
+    ad.action_slot = action.slots[0]
+    for bone in rig.pose.bones:
+        bone.rotation_mode = 'QUATERNION'
+# Remover as restricoes temporarias.
+for bone in clothes.pose.bones:
+    for c in list(bone.constraints):
+        if c.name.startswith('BV_Pose_Sync'):
+            bone.constraints.remove(c)
+scene.render.fps = 12
+scene.render.fps_base = 1.0
+scene.frame_start = 1
+scene.frame_end = 36
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('BLOODVELT: ANIMACOES CONSOLIDADAS.')
+""")
+exec("""
+import bpy
+scene = bpy.context.scene
+action = bpy.data.actions['Ground_Sit_Enter']
+for name in ['Armature', 'Armature.001']:
+    rig = bpy.data.objects[name]
+    rig.animation_data.action = action
+    rig.animation_data.action_slot = action.slots[0]
+scene.frame_start = 1
+scene.frame_end = 18
+scene.frame_set(1)
+bpy.context.view_layer.update()
+print('Corpo e roupas sincronizados: Ground_Sit_Enter')
+""")
+exec("""
+import bpy
+from pathlib import Path
+bpy.context.scene.frame_set(1)
+path = Path(bpy.data.filepath).parent / 'Bloodvelt-Ground-Sit-Validado.blend'
+bpy.ops.wm.save_as_mainfile(
+    filepath=str(path),
+    copy=True
+)
+print('COPIA SALVA:', path)
+""")
+exec("""
+from pathlib import Path
+path = Path(r'E:/PROJETO/002 BloodVelt/experimentos/Bloodvelt-Laboratorio-3D/scripts/exportar_sprites.py')
+print(path.read_text(encoding='utf-8'))
+""")
+exec("""
+import bpy
+from pathlib import Path
+LAB = Path(r'E:/PROJETO/002 BloodVelt/experimentos/Bloodvelt-Laboratorio-3D')
+original = LAB / 'scripts' / 'exportar_sprites.py'
+destino = LAB / 'scripts' / 'exportar_ground_sit.py'
+codigo = original.read_text(encoding='utf-8')
+alteracoes = [
+    ('PENDENTES = ("Swim_Idle_Loop",)',
+     'PENDENTES = ("Ground_Sit_Loop",)'),
+    "PLACEHOLDER"
+]
+alteracoes.pop()
+alteracoes.extend([
+    ("assert len(bpy.data.actions)==43, 'Biblioteca de acoes divergente'",
+     "assert all(bpy.data.actions.get(n) for n in PENDENTES), 'Animacoes ausentes'"),
+    ("if e['name'] != 'Swim_Idle_Loop'",
+     "if not e['name'].startswith('Ground_Sit_')"),
+    ("assert len(other) == 42 and len({e['name'] for e in other}) == 42",
+     "assert len(other) == 43 and len({e['name'] for e in other}) == 43"),
+    ('Esperadas 42 animacoes anteriores',
+     'Esperadas 43 animacoes anteriores'),
+    ('PRESERVADAS: 336 folhas anteriores',
+     'PRESERVADAS: 344 folhas anteriores'),
+    ("'de 344'",
+     "'de 368 previstas'"),
+    ("manifest['pendingReview'].get('Swim_Idle_Loop')",
+     "manifest['pendingReview'].get('Ground_Sit_Loop')")
+])
+for antigo, novo in alteracoes:
+    if antigo not in codigo:
+        raise RuntimeError('Trecho nao encontrado: ' + antigo)
+    codigo = codigo.replace(antigo, novo)
+destino.write_text(codigo, encoding='utf-8')
+print('EXPORTADOR CRIADO:', destino)
+""")
+exec("""
+import bpy
+bpy.context.scene.render.fps = 12
+bpy.context.scene.render.fps_base = 1.0
+exec(compile(
+    destino.read_text(encoding='utf-8'),
+    str(destino),
+    'exec'
+))
+""")
+exec("""
+from pathlib import Path
+path = Path(r'E:/PROJETO/002 BloodVelt/experimentos/Bloodvelt-Laboratorio-3D/scripts/exportar_ground_sit.py')
+codigo = path.read_text(encoding='utf-8')
+codigo = codigo.replace(
+    'PENDENTES = ("Ground_Sit_Loop",)',
+    'PENDENTES = ("Ground_Sit_Enter", "Ground_Sit_Exit",)'
+)
+path.write_text(codigo, encoding='utf-8')
+exec(compile(codigo, str(path), 'exec'))
+""")
+print([(o.name, len(o.data.bones)) for o in bpy.data.objects if o.type == 'ARMATURE'])
+exec("""
+from pathlib import Path
+if bpy.context.object and bpy.context.object.mode != 'OBJECT':
+    bpy.ops.object.mode_set(mode='OBJECT')
+pasta = Path(r'E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Kevin-Iglesias')
+arquivo = next(pasta.rglob('HumanM@MiningOneHand01_R - Wall.fbx'))
+antes = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo))
+novos = set(bpy.data.objects) - antes
+for obj in novos:
+    if obj.type == 'ARMATURE':
+        print(obj.name, len(obj.data.bones))
+        print([b.name for b in obj.data.bones])
+""")
+exec("""
+for nome in ['Armature', 'Armature.003']:
+    obj = bpy.data.objects[nome]
+    print('\\nESQUELETO:', nome)
+    for b in obj.data.bones:
+        print(b.name, '->', b.parent.name if b.parent else 'ROOT')
+""")
+exec("""
+import json
+from pathlib import Path
+dados = {}
+for nome in ['Armature', 'Armature.001', 'Armature.003']:
+    obj = bpy.data.objects[nome]
+    dados[nome] = {
+        'matrix_world': [list(r) for r in obj.matrix_world],
+        'bones': [
+            {
+                'name': b.name,
+                'parent': b.parent.name if b.parent else None,
+                'head': list(b.head_local),
+                'tail': list(b.tail_local),
+                'matrix': [list(r) for r in b.matrix_local]
+            }
+            for b in obj.data.bones
+        ]
+    }
+arquivo = Path(bpy.data.filepath).parent / 'diagnostico-esqueletos.json'
+arquivo.write_text(json.dumps(dados, indent=2), encoding='utf-8')
+print('CONCLUIDO:', arquivo)
+""")
+exec("""
+import bpy
+import math
+from mathutils import Matrix
+src = bpy.data.objects['Armature.003']
+targets = [bpy.data.objects[n] for n in ['Armature', 'Armature.001']]
+scene = bpy.context.scene
+mapping = {
+    'root': 'B-root',
+    'pelvis': 'B-hips',
+    'spine_01': 'B-spine',
+    'spine_03': 'B-chest',
+    'neck_01': 'B-neck',
+    'Head': 'B-head'
+}
+for side in ['l', 'r']:
+    suffix = '.' + side.upper()
+    for a, b in [
+        ('clavicle', 'shoulder'),
+        ('upperarm', 'upperArm'),
+        ('lowerarm', 'forearm'),
+        ('hand', 'hand'),
+        ('thigh', 'thigh'),
+        ('calf', 'shin'),
+        ('foot', 'foot'),
+        ('ball', 'toe')
+    ]:
+        mapping[a + '_' + side] = 'B-' + b + suffix
+    for finger in ['index', 'middle', 'ring', 'pinky', 'thumb']:
+        prefix = finger + 'Finger' if finger in ['index', 'middle', 'ring'] else finger
+        for i in range(1, 4):
+            mapping[f'{finger}_{i:02d}_{side}'] = f'B-{prefix}{i:02d}{suffix}'
+action = src.animation_data.action
+assert action is not None, 'Animacao de origem ausente'
+start = math.floor(action.frame_range[0])
+end = math.ceil(action.frame_range[1])
+for dst in targets:
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = bpy.data.actions.new('BV_Test_Mining_' + dst.name)
+    ad.action.use_fake_user = True
+    for pb in dst.pose.bones:
+        pb.matrix_basis = Matrix.Identity(4)
+        pb.rotation_mode = 'QUATERNION'
+previous = {}
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for pb in dst.pose.bones:
+            pb.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for name, source_name in mapping.items():
+            sb = src.pose.bones[source_name]
+            tb = dst.pose.bones[name]
+            sr = (src.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            tb.matrix = mat
+            if name == 'pelvis':
+                delta = src.matrix_world.to_3x3() @ (sb.head - sb.bone.head_local)
+                pos = tb.matrix.copy()
+                pos.translation = tb.bone.head_local + dst.matrix_world.to_3x3().inverted() @ delta
+                tb.matrix = pos
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, name)
+            if key in previous and q.dot(previous[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            previous[key] = q.copy()
+            tb.scale = (1, 1, 1)
+            tb.keyframe_insert(data_path='rotation_quaternion', frame=frame)
+            if name == 'pelvis':
+                tb.keyframe_insert(data_path='location', frame=frame)
+            bpy.context.view_layer.update()
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+src.hide_set(True)
+print('CONVERSAO CONCLUIDA')
+print('Ossos mapeados:', len(mapping))
+print('Quadros:', end - start + 1)
+""")
+exec("""
+from pathlib import Path
+pasta = Path(r'E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Kevin-Iglesias')
+arquivo = next(pasta.rglob('HumanM@MiningOneHand01_R - Ground.fbx'))
+antes = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo))
+novos = set(bpy.data.objects) - antes
+src = next(o for o in novos if o.type == 'ARMATURE')
+src.name = 'BV_Source_Mining_Ground'
+print('IMPORTADO:', arquivo.name)
+print('ESQUELETO:', src.name)
+print('OSSOS:', len(src.data.bones))
+""")
+exec("""
+import bpy
+import math
+from mathutils import Matrix
+src = bpy.data.objects['BV_Source_Mining_Ground']
+targets = [bpy.data.objects[n] for n in ['Armature', 'Armature.001']]
+scene = bpy.context.scene
+action = src.animation_data.action
+start = math.floor(action.frame_range[0])
+end = math.ceil(action.frame_range[1])
+for dst in targets:
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = bpy.data.actions.new('BV_Mining_Ground_' + dst.name)
+    ad.action.use_fake_user = True
+    for pb in dst.pose.bones:
+        pb.matrix_basis = Matrix.Identity(4)
+        pb.rotation_mode = 'QUATERNION'
+previous = {}
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for pb in dst.pose.bones:
+            pb.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for name, source_name in mapping.items():
+            sb = src.pose.bones[source_name]
+            tb = dst.pose.bones[name]
+            sr = (src.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            tb.matrix = mat
+            if name == 'pelvis':
+                delta = src.matrix_world.to_3x3() @ (sb.head - sb.bone.head_local)
+                pos = tb.matrix.copy()
+                pos.translation = tb.bone.head_local + dst.matrix_world.to_3x3().inverted() @ delta
+                tb.matrix = pos
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, name)
+            if key in previous and q.dot(previous[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            previous[key] = q.copy()
+            tb.scale = (1, 1, 1)
+            tb.keyframe_insert(data_path='rotation_quaternion', frame=frame)
+            if name == 'pelvis':
+                tb.keyframe_insert(data_path='location', frame=frame)
+            bpy.context.view_layer.update()
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+src.hide_set(True)
+print('MINERACAO NO CHAO CONVERTIDA')
+print('Quadros:', end - start + 1)
+""")
+exec(r"""
+import bpy
+import math
+import re
+from pathlib import Path
+from mathutils import Matrix
+# =========================================================
+# AJUSTES
+# =========================================================
+ROOT = Path(r"E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Kevin-Iglesias")
+TARGET_NAMES = ["Armature", "Armature.001"]  # patrulheiro(s) alvo(s)
+# Usa o mesmo mapping que funcionou na mineração.
+if "mapping" not in globals():
+    raise RuntimeError("A variável 'mapping' não existe nesta sessão. Pare aqui e me avise.")
+targets = []
+for name in TARGET_NAMES:
+    obj = bpy.data.objects.get(name)
+    if obj and obj.type == "ARMATURE":
+        targets.append(obj)
+if not targets:
+    raise RuntimeError("Nenhuma armature alvo foi encontrada.")
+def slug(texto):
+    texto = re.sub(r"[^A-Za-z0-9_]+", "_", texto)
+    texto = re.sub(r"_+", "_", texto).strip("_")
+    return texto
+def action_name_from_file(path_obj, target_name):
+    pack = slug(path_obj.parent.name)
+    clip = slug(path_obj.stem)
+    tg = slug(target_name)
+    nome = f"BV__{pack}__{clip}__{tg}"
+    return nome[:63]
+def remove_imported_objects(objs):
+    for obj in list(objs):
+        if obj.name in bpy.data.objects:
+            bpy.data.objects.remove(obj, do_unlink=True)
+def purge_new_actions(before_actions):
+    now_actions = set(bpy.data.actions)
+    new_actions = now_actions - before_actions
+    for act in list(new_actions):
+        if act.users == 0 and not act.use_fake_user:
+            bpy.data.actions.remove(act)
+def collect_fbx_files(root):
+    arquivos = []
+    for f in root.rglob("*.fbx"):
+        s = str(f).lower()
+        # Ignora modelos/base sem utilidade direta para retarget de clips
+        if "character dummy" in s:
+            continue
+        if "\\models\\" in s or "/models/" in s:
+            continue
+        if "\\textures\\" in s or "/textures/" in s:
+            continue
+        arquivos.append(f)
+    arquivos.sort()
+    return arquivos
+def find_imported_source_armature(new_objects):
+    armatures = [o for o in new_objects if o.type == "ARMATURE"]
+    if not armatures:
+        return None
+    # Prioriza armature que já veio com action
+    for arm in armatures:
+        ad = arm.animation_data
+        if ad and ad.action:
+            return arm
+    return armatures[0]
+def retarget_action(src, dst, out_name):
+    scene = bpy.context.scene
+    if not src.animation_data or not src.animation_data.action:
+        return False, "sem action no source"
+    source_action = src.animation_data.action
+    start = math.floor(source_action.frame_range[0])
+    end = math.ceil(source_action.frame_range[1])
+    # cria nova action no alvo
+    if out_name in bpy.data.actions:
+        bpy.data.actions.remove(bpy.data.actions[out_name])
+    out_action = bpy.data.actions.new(out_name)
+    out_action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = out_action
+    # reset inicial
+    for pb in dst.pose.bones:
+        pb.matrix_basis = Matrix.Identity(4)
+        pb.rotation_mode = "QUATERNION"
+    prev_quats = {}
+    # confere mapeamento mínimo
+    missing = []
+    for dst_name, src_name in mapping.items():
+        if src.pose.bones.get(src_name) is None:
+            missing.append(f"source:{src_name}")
+        if dst.pose.bones.get(dst_name) is None:
+            missing.append(f"target:{dst_name}")
+    if missing:
+        return False, "ossos ausentes: " + ", ".join(missing[:10])
+    for frame in range(start, end + 1):
+        scene.frame_set(frame)
+        bpy.context.view_layer.update()
+        for pb in dst.pose.bones:
+            pb.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            tb.matrix = mat
+            if dst_name == "pelvis":
+                delta = src.matrix_world.to_3x3() @ (sb.head - sb.bone.head_local)
+                pos = tb.matrix.copy()
+                pos.translation = tb.bone.head_local + dst.matrix_world.to_3x3().inverted() @ delta
+                tb.matrix = pos
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.scale = (1, 1, 1)
+            tb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
+            if dst_name == "pelvis":
+                tb.keyframe_insert(data_path="location", frame=frame)
+        bpy.context.view_layer.update()
+    out_action.frame_range = (start, end)
+    scene.frame_start = start
+    scene.frame_end = end
+    return True, f"{start}-{end}"
+# =========================================================
+# PROCESSAMENTO EM LOTE
+# =========================================================
+fbx_files = collect_fbx_files(ROOT)
+if not fbx_files:
+    raise RuntimeError("Nenhum FBX encontrado em: " + str(ROOT))
+relatorio = []
+print("========================================")
+print("INICIANDO RETARGET EM LOTE")
+print("PASTA:", ROOT)
+print("ARQUIVOS ENCONTRADOS:", len(fbx_files))
+print("========================================")
+for i, arquivo in enumerate(fbx_files, start=1):
+    print(f"[{i}/{len(fbx_files)}] IMPORTANDO: {arquivo}")
+    before_objects = set(bpy.data.objects)
+    before_actions = set(bpy.data.actions)
+    try:
+        bpy.ops.import_scene.fbx(filepath=str(arquivo))
+    except Exception as e:
+        relatorio.append(f"ERRO IMPORT {arquivo.name}: {e}")
+        print("  -> ERRO NA IMPORTAÇÃO:", e)
+        continue
+    new_objects = set(bpy.data.objects) - before_objects
+    src = find_imported_source_armature(new_objects)
+    if src is None:
+        relatorio.append(f"SEM ARMATURE: {arquivo.name}")
+        print("  -> Nenhuma armature importada.")
+        remove_imported_objects(new_objects)
+        purge_new_actions(before_actions)
+        continue
+    src.name = f"BV_SRC_{slug(arquivo.stem)}"
+    ok_any = False
+    status_msgs = []
+    for dst in targets:
+        out_name = action_name_from_file(arquivo, dst.name)
+        ok, msg = retarget_action(src, dst, out_name)
+        prefix = f"{dst.name}: {out_name}"
+        if ok:
+            ok_any = True
+            status_msgs.append(f"OK {prefix} [{msg}]")
+            print("  -> OK:", prefix, msg)
+        else:
+            status_msgs.append(f"FALHA {prefix} [{msg}]")
+            print("  -> FALHA:", prefix, msg)
+    relatorio.append(f"{arquivo.name} => " + " | ".join(status_msgs))
+    # limpa objetos importados temporários
+    remove_imported_objects(new_objects)
+    purge_new_actions(before_actions)
+print("========================================")
+print("RETARGET FINALIZADO")
+print("========================================")
+report_path = ROOT.parent / "relatorio-retarget.txt"
+report_path.write_text("\n".join(relatorio), encoding="utf-8")
+print("RELATÓRIO SALVO EM:", report_path)
+# volta para a primeira action convertida do primeiro alvo, se existir
+for act in bpy.data.actions:
+    if act.name.startswith("BV__") and targets:
+        targets[0].animation_data_create()
+        targets[0].animation_data.action = act
+        break
+bpy.context.scene.frame_set(bpy.context.scene.frame_start)
+print("CONCLUÍDO.")
+""")
+exec("""
+for nome in ['Armature', 'Armature.001']:
+    obj = bpy.data.objects[nome]
+    obj.animation_data.use_nla = False
+    obj.animation_data.action = bpy.data.actions['BV_Mining_Ground_' + nome]
+bpy.context.scene.frame_set(1)
+bpy.context.view_layer.update()
+print('PERSONAGEM RESTAURADO')
+""")
+exec("""
+from pathlib import Path
+destino = Path(bpy.data.filepath).parent / 'Bloodvelt-Biblioteca-Universal-01.blend'
+assert not destino.exists(), 'Arquivo ja existe'
+bpy.ops.wm.save_as_mainfile(filepath=str(destino))
+print('BIBLIOTECA SALVA COM SUCESSO')
+""")
+print("ARQUIVO:", bpy.data.filepath); print("TOTAL DE ACOES:", len(bpy.data.actions)); print("ACOES BV:", sum(a.name.startswith("BV__") for a in bpy.data.actions)); print("ACOES PROTEGIDAS:", sum(a.use_fake_user for a in bpy.data.actions)); print("ARMACOES:", len(bpy.data.armatures)); print("ALTERACOES NAO SALVAS:", bpy.data.is_dirty)
+exec("""
+from pathlib import Path
+p = Path(bpy.data.filepath).parent / "catalogo-biblioteca-universal.txt"
+linhas = ["NOME | QUADRO INICIAL | QUADRO FINAL | USUARIOS | FAKE USER"]
+for a in sorted(bpy.data.actions, key=lambda a: a.name):
+    linhas.append(f"{a.name} | {a.frame_range[0]:.2f} | {a.frame_range[1]:.2f} | {a.users} | {a.use_fake_user}")
+p.write_text("\\n".join(linhas), encoding="utf-8")
+print("CATALOGO GERADO:", p)
+print("TOTAL:", len(bpy.data.actions))
+""")
+exec("""
+from pathlib import Path
+destino = Path(bpy.data.filepath).parent / "Bloodvelt-Biblioteca-Universal-Backup-01.blend"
+assert not destino.exists(), "Backup ja existe"
+bpy.ops.wm.save_as_mainfile(filepath=str(destino), copy=True)
+print("BACKUP CRIADO COM SUCESSO")
+print("ARQUIVO:", bpy.data.filepath); print("TOTAL DE ACOES:", len(bpy.data.actions)); print("ACOES V2:", [a.name for a in bpy.data.actions if a.name.startswith("BV2__")]); print("ACOES BV ORIGINAIS:", sum(a.name.startswith("BV__") for a in bpy.data.actions))
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+identificador = "BV2__028548346482d96d79edadc8"
+for nome, sufixo in [("Armature", "T1"), ("Armature.001", "T2")]:
+    rig = bpy.data.objects[nome]
+    acao = bpy.data.actions[identificador + "__" + sufixo]
+    ad = rig.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+cena = bpy.context.scene
+cena.frame_start = 1
+cena.frame_end = 69
+cena.frame_set(1)
+bpy.context.view_layer.update()
+print("IDLE ARCHER PRONTO PARA TESTE")
+""")
+exec("""
+for nome in ["Armature", "Armature.001"]:
+    rig = bpy.data.objects[nome]
+    print("\\nESQUELETO:", nome)
+    print("POSICAO:", tuple(rig.location))
+    print("ESCALA:", tuple(rig.scale))
+    for n in ["root", "pelvis", "Head"]:
+        b = rig.pose.bones[n]
+        print(n)
+        print("  POSICAO:", tuple(b.location))
+        print("  ESCALA:", tuple(b.scale))
+        print("  POSICAO GLOBAL:", tuple(rig.matrix_world @ b.head))
+""")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+for nome in ["Armature", "Armature.001"]:
+    rig = bpy.data.objects[nome]
+    rig.pose.bones["pelvis"].location = (0, 0, 0)
+bpy.context.view_layer.update()
+print("DESLOCAMENTO DO QUADRIL NEUTRALIZADO")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+for nome, sufixo in [
+    ("Armature", "Armature"),
+    ("Armature.001", "Armature_001")
+]:
+    rig = bpy.data.objects[nome]
+    acao = bpy.data.actions["BV__Idles__HumanM_Idle01__" + sufixo]
+    ad = rig.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+cena = bpy.context.scene
+cena.frame_start = 1
+cena.frame_end = 69
+cena.frame_set(1)
+bpy.context.view_layer.update()
+print("IDLE DA CONVERSAO ORIGINAL ATIVADO")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+acao = bpy.data.actions["Idle_Loop"]
+for nome in ["Armature", "Armature.001"]:
+    rig = bpy.data.objects[nome]
+    ad = rig.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+cena = bpy.context.scene
+cena.frame_start = int(acao.frame_range[0])
+cena.frame_end = int(acao.frame_range[1])
+cena.frame_set(cena.frame_start)
+bpy.context.view_layer.update()
+print("IDLE NATIVO ATIVADO")
+""")
+exec("""
+for nome in ["Armature", "Armature.001", "Armature.002", "Armature.003", "BV_Source_Mining_Ground"]:
+    rig = bpy.data.objects.get(nome)
+    if rig and rig.type == "ARMATURE":
+        print("")
+        print("ESQUELETO:", nome)
+        print("ESCALA GLOBAL:", tuple(rig.matrix_world.to_scale()))
+        print("ROTACAO GLOBAL:", tuple(rig.matrix_world.to_euler()))
+        print("POSICAO GLOBAL:", tuple(rig.matrix_world.translation))
+        for n in ["root", "pelvis", "B-root", "B-hips"]:
+            b = rig.data.bones.get(n)
+            if b:
+                print(n, "HEAD:", tuple(b.head_local))
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+for nome in ["Armature", "Armature.003", "BV_Source_Mining_Ground"]:
+    rig = bpy.data.objects[nome]
+    print("")
+    print("ESQUELETO:", nome)
+    for n in ["root", "pelvis", "B-root", "B-hips"]:
+        b = rig.pose.bones.get(n)
+        if b:
+            print("OSSO:", n)
+            print("REPOUSO GLOBAL:", tuple(rig.matrix_world @ b.bone.head_local))
+            print("POSE GLOBAL:", tuple(rig.matrix_world @ b.head))
+            print("ROTACAO REPOUSO:", tuple(b.bone.matrix_local.to_quaternion()))
+            print("ROTACAO POSE:", tuple(b.matrix.to_quaternion()))
+            print("DESLOCAMENTO LOCAL:", tuple(b.location))
+""")
+exec("""
+from pathlib import Path
+assert "Piloto-V2" in bpy.data.filepath
+raiz = Path(bpy.data.filepath).parent.parent
+arquivo = raiz / "Kevin-Iglesias" / "Human Archer Animations" / "Animations" / "Male" / "Idles" / "HumanM@Idle01.fbx"
+assert arquivo.is_file(), "FBX nao encontrado"
+antes = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo))
+novos = set(bpy.data.objects) - antes
+src = next(o for o in novos if o.type == "ARMATURE" and o.animation_data and o.animation_data.action)
+acao = src.animation_data.action
+bpy.context.scene.frame_set(int(acao.frame_range[0]))
+bpy.context.view_layer.update()
+print("ORIGEM:", src.name)
+print("ACAO:", acao.name)
+print("ESCALA GLOBAL:", tuple(src.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src.matrix_world.to_euler()))
+for nome in ["B-root", "B-hips", "B-head"]:
+    b = src.pose.bones[nome]
+    print("")
+    print("OSSO:", nome)
+    print("REPOUSO GLOBAL:", tuple(src.matrix_world @ b.bone.head_local))
+    print("POSE GLOBAL:", tuple(src.matrix_world @ b.head))
+    print("ROTACAO REPOUSO:", tuple(b.bone.matrix_local.to_quaternion()))
+    print("ROTACAO POSE:", tuple(b.matrix.to_quaternion()))
+print("DIAGNOSTICO CONCLUIDO")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+antes_teste = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(
+    filepath=str(arquivo),
+    use_manual_orientation=True,
+    axis_forward='-Z',
+    axis_up='Y',
+    global_scale=1.0
+)
+novos_teste = set(bpy.data.objects) - antes_teste
+src_teste = next(
+    o for o in novos_teste
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_teste = src_teste.animation_data.action
+bpy.context.scene.frame_set(int(acao_teste.frame_range[0]))
+bpy.context.view_layer.update()
+print("ESQUELETO:", src_teste.name)
+print("ESCALA:", tuple(src_teste.matrix_world.to_scale()))
+print("ROTACAO:", tuple(src_teste.matrix_world.to_euler()))
+for nome in ["B-root", "B-hips", "B-head"]:
+    b = src_teste.pose.bones[nome]
+    print(nome)
+    print("REPOUSO:", tuple(src_teste.matrix_world @ b.bone.head_local))
+    print("POSE:", tuple(src_teste.matrix_world @ b.head))
+print("TESTE DE IMPORTACAO CONCLUIDO")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+rig = bpy.data.objects["Rig"]
+print("ESQUELETO:", rig.name)
+for nome in ["B-root", "B-hips", "B-head"]:
+    b = rig.pose.bones[nome]
+    print("")
+    print("OSSO:", nome)
+    print("LOCATION:", tuple(b.location))
+    print("ROTATION MODE:", b.rotation_mode)
+    print("QUATERNION:", tuple(b.rotation_quaternion))
+    print("EULER:", tuple(b.rotation_euler))
+    print("SCALE:", tuple(b.scale))
+    print("MATRIX BASIS:")
+    for linha in b.matrix_basis:
+        print(tuple(linha))
+print("DIAGNOSTICO CONCLUIDO")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+rig = bpy.data.objects["Rig"]
+root = rig.pose.bones["B-root"]
+bv_root_original = root.matrix_basis.copy()
+root.scale = (1, 1, 1)
+root.rotation_mode = "QUATERNION"
+root.rotation_quaternion = (1, 0, 0, 0)
+bpy.context.view_layer.update()
+for nome in ["B-root", "B-hips", "B-head"]:
+    b = rig.pose.bones[nome]
+    print("OSSO:", nome)
+    print("POSICAO GLOBAL:", tuple(rig.matrix_world @ b.head))
+    print("ESCALA LOCAL:", tuple(b.scale))
+print("NORMALIZACAO TEMPORARIA CONCLUIDA")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+rig = bpy.data.objects["Rig"]
+bv_world_original = rig.matrix_world.copy()
+rig.rotation_mode = "XYZ"
+rig.rotation_euler = (0, 0, 0)
+bpy.context.view_layer.update()
+for nome in ["B-root", "B-hips", "B-head"]:
+    b = rig.pose.bones[nome]
+    print("OSSO:", nome)
+    print("POSICAO GLOBAL:", tuple(rig.matrix_world @ b.head))
+print("ORIENTACAO TEMPORARIA CORRIGIDA")
+""")
+exec("""
+from mathutils import Matrix
+assert "Piloto-V2" in bpy.data.filepath
+src = bpy.data.objects["Rig"]
+assert abs(src.pose.bones["B-root"].scale.x - 1) < 0.001
+for nome in ["Armature", "Armature.001"]:
+    dst = bpy.data.objects[nome]
+    dst.animation_data.action = None
+    for b in dst.pose.bones:
+        b.matrix_basis = Matrix.Identity(4)
+        b.rotation_mode = "QUATERNION"
+    bpy.context.view_layer.update()
+    for dst_name, src_name in mapping.items():
+        sb = src.pose.bones[src_name]
+        tb = dst.pose.bones[dst_name]
+        sr = (src.matrix_world @ sb.bone.matrix_local).to_quaternion()
+        sp = (src.matrix_world @ sb.matrix).to_quaternion()
+        tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+        desired = sp @ sr.inverted() @ tr
+        local = dst.matrix_world.to_quaternion().inverted() @ desired
+        mat = local.to_matrix().to_4x4()
+        mat.translation = tb.head.copy()
+        if dst_name == "pelvis":
+            delta = src.matrix_world.to_3x3() @ (sb.head - sb.bone.head_local)
+            mat.translation = tb.bone.head_local + dst.matrix_world.to_3x3().inverted() @ delta
+        tb.matrix = mat
+        tb.scale = (1, 1, 1)
+        bpy.context.view_layer.update()
+print("TESTE DE POSE NORMALIZADA CONCLUIDO")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+mapping = {
+    "root": "B-root",
+    "pelvis": "B-hips",
+    "spine_01": "B-spine",
+    "spine_03": "B-chest",
+    "neck_01": "B-neck",
+    "Head": "B-head"
+}
+for lado, sufixo in [("l", ".L"), ("r", ".R")]:
+    for destino, origem in [
+        ("clavicle", "shoulder"),
+        ("upperarm", "upperArm"),
+        ("lowerarm", "forearm"),
+        ("hand", "hand"),
+        ("thigh", "thigh"),
+        ("calf", "shin"),
+        ("foot", "foot"),
+        ("ball", "toe")
+    ]:
+        mapping[destino + "_" + lado] = "B-" + origem + sufixo
+    for dedo in ["index", "middle", "ring", "pinky", "thumb"]:
+        origem = dedo + "Finger" if dedo in ["index", "middle", "ring"] else dedo
+        for i in range(1, 4):
+            mapping[f"{dedo}_{i:02d}_{lado}"] = f"B-{origem}{i:02d}{sufixo}"
+src = bpy.data.objects["Rig"]
+print("TOTAL MAPEADO:", len(mapping))
+faltantes = []
+for destino, origem in mapping.items():
+    if origem not in src.pose.bones:
+        faltantes.append(("ORIGEM", origem))
+    for nome in ["Armature", "Armature.001"]:
+        if destino not in bpy.data.objects[nome].pose.bones:
+            faltantes.append((nome, destino))
+print("OSSOS FALTANTES:", faltantes)
+print("MAPEAMENTO VALIDADO:", len(mapping) == 52 and not faltantes)
+""")
+exec("""
+from mathutils import Matrix
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+src = bpy.data.objects["Rig"]
+src.rotation_mode = "XYZ"
+src.rotation_euler = (0, 0, 0)
+root = src.pose.bones["B-root"]
+root.scale = (1, 1, 1)
+root.rotation_mode = "QUATERNION"
+root.rotation_quaternion = (1, 0, 0, 0)
+bpy.context.view_layer.update()
+for nome in ["Armature", "Armature.001"]:
+    dst = bpy.data.objects[nome]
+    dst.animation_data.action = None
+    for b in dst.pose.bones:
+        b.matrix_basis = Matrix.Identity(4)
+        b.rotation_mode = "QUATERNION"
+    bpy.context.view_layer.update()
+    for dst_name, src_name in mapping.items():
+        sb = src.pose.bones[src_name]
+        tb = dst.pose.bones[dst_name]
+        sr = (src.matrix_world @ sb.bone.matrix_local).to_quaternion()
+        sp = (src.matrix_world @ sb.matrix).to_quaternion()
+        tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+        desired = sp @ sr.inverted() @ tr
+        local = dst.matrix_world.to_quaternion().inverted() @ desired
+        mat = local.to_matrix().to_4x4()
+        mat.translation = tb.head.copy()
+        if dst_name == "pelvis":
+            delta = src.matrix_world.to_3x3() @ (sb.head - sb.bone.head_local)
+            mat.translation = tb.bone.head_local + dst.matrix_world.to_3x3().inverted() @ delta
+        tb.matrix = mat
+        tb.scale = (1, 1, 1)
+        bpy.context.view_layer.update()
+    print("TRANSFERENCIA CONCLUIDA:", nome)
+print("TESTE DE POSE NORMALIZADA CONCLUIDO")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+print("ESQUELETOS DISPONIVEIS:")
+for obj in bpy.data.objects:
+    if obj.type == "ARMATURE":
+        print(
+            obj.name,
+            "| OSSOS:", len(obj.data.bones),
+            "| B-root:", "B-root" in obj.data.bones
+        )
+print("MAPEAMENTO DISPONIVEL:", "mapping" in globals())
+print("DIAGNOSTICO CONCLUIDO")
+""")
+exec("""
+from pathlib import Path
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+raiz = Path(bpy.data.filepath).parent.parent
+arquivo = raiz / "Kevin-Iglesias" / "Human Archer Animations" / "Animations" / "Male" / "Idles" / "HumanM@Idle01.fbx"
+assert arquivo.is_file(), "FBX nao encontrado"
+antes = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo))
+novos = set(bpy.data.objects) - antes
+src = next(
+    o for o in novos
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao = src.animation_data.action
+bpy.context.scene.frame_set(int(acao.frame_range[0]))
+bpy.context.view_layer.update()
+src.rotation_mode = "XYZ"
+src.rotation_euler = (0, 0, 0)
+root = src.pose.bones["B-root"]
+root.scale = (1, 1, 1)
+root.rotation_mode = "QUATERNION"
+root.rotation_quaternion = (1, 0, 0, 0)
+bpy.context.view_layer.update()
+print("ESQUELETO IMPORTADO:", src.name)
+print("ACAO:", acao.name)
+print("ESCALA ROOT:", tuple(root.scale))
+for nome in ["B-hips", "B-head"]:
+    b = src.pose.bones[nome]
+    print(nome, tuple(src.matrix_world @ b.head))
+print("ORIGEM NORMALIZADA")
+""")
+TRANSFERENCIA CONCLUIDA: Armature
+TRANSFERENCIA CONCLUIDA: Armature.001
+exec("""
+from mathutils import Matrix
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+src.rotation_mode = "XYZ"
+src.rotation_euler = (0, 0, 0)
+root = src.pose.bones["B-root"]
+root.scale = (1, 1, 1)
+root.rotation_mode = "QUATERNION"
+root.rotation_quaternion = (1, 0, 0, 0)
+bpy.context.view_layer.update()
+for nome in ["Armature", "Armature.001"]:
+    dst = bpy.data.objects[nome]
+    dst.animation_data.action = None
+    for b in dst.pose.bones:
+        b.rotation_mode = "QUATERNION"
+        b.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    for dst_name, src_name in mapping.items():
+        sb = src.pose.bones[src_name]
+        tb = dst.pose.bones[dst_name]
+        sr = (src.matrix_world @ sb.bone.matrix_local).to_quaternion()
+        sp = (src.matrix_world @ sb.matrix).to_quaternion()
+        tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+        desired = sp @ sr.inverted() @ tr
+        local = dst.matrix_world.to_quaternion().inverted() @ desired
+        mat = local.to_matrix().to_4x4()
+        mat.translation = tb.head.copy()
+        if dst_name == "pelvis":
+            delta = src.matrix_world.to_3x3() @ (sb.head - sb.bone.head_local)
+            mat.translation = tb.bone.head_local + dst.matrix_world.to_3x3().inverted() @ delta
+        tb.matrix = mat
+        tb.scale = (1, 1, 1)
+        bpy.context.view_layer.update()
+    print("TRANSFERENCIA CONCLUIDA:", nome)
+print("TESTE DE POSE NORMALIZADA CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+source_action = src.animation_data.action
+start = math.floor(source_action.frame_range[0])
+end = math.ceil(source_action.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Idle_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    src.rotation_mode = "XYZ"
+    src.rotation_euler = (0, 0, 0)
+    root = src.pose.bones["B-root"]
+    root.scale = (1, 1, 1)
+    root.rotation_mode = "QUATERNION"
+    root.rotation_quaternion = (1, 0, 0, 0)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name == "pelvis":
+                delta = src.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name == "pelvis":
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame % 10 == 0:
+        print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("ANIMACOES EXPERIMENTAIS V3 CRIADAS")
+""")
+exec("""
+from pathlib import Path
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+raiz = Path(bpy.data.filepath).parent.parent
+arquivos = [
+    p for p in raiz.rglob("*.fbx")
+    if "basic" in str(p).lower()
+    and "male" in [parte.lower() for parte in p.parts]
+    and "run01" in p.stem.lower()
+    and "forward" in p.stem.lower()
+]
+assert arquivos, "Animacao de corrida nao encontrada"
+for i, p in enumerate(sorted(arquivos)):
+    print(i, "|", p.relative_to(raiz))
+print("TOTAL DE ARQUIVOS:", len(arquivos))
+print("BUSCA CONCLUIDA")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_run = sorted(arquivos)[0]
+assert arquivo_run.stem == "HumanM@Run01_Forward"
+antes_run = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_run))
+novos_run = set(bpy.data.objects) - antes_run
+src_run = next(
+    o for o in novos_run
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_run = src_run.animation_data.action
+bpy.context.scene.frame_set(int(acao_run.frame_range[0]))
+bpy.context.view_layer.update()
+root_run = src_run.pose.bones["B-root"]
+print("ARQUIVO:", arquivo_run.name)
+print("ESQUELETO:", src_run.name)
+print("ACAO:", acao_run.name)
+print("QUADROS:", tuple(acao_run.frame_range))
+print("ESCALA GLOBAL:", tuple(src_run.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_run.matrix_world.to_euler()))
+print("ESCALA ROOT:", tuple(root_run.scale))
+print("ROTACAO ROOT:", tuple(root_run.rotation_quaternion))
+for nome in ["B-hips", "B-head"]:
+    b = src_run.pose.bones[nome]
+    print(nome, tuple(src_run.matrix_world @ b.head))
+print("DIAGNOSTICO DA CORRIDA CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_run.frame_range[0])
+end = math.ceil(acao_run.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Run_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_run.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_run.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_run.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name == "pelvis":
+                delta = src_run.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name == "pelvis":
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 CORRIDA CONCLUIDA")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_rm = next(
+    p for p in arquivos
+    if p.stem == "HumanM@Run01_Forward [RM]"
+)
+antes_rm = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_rm))
+novos_rm = set(bpy.data.objects) - antes_rm
+src_rm = next(
+    o for o in novos_rm
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_rm = src_rm.animation_data.action
+scene = bpy.context.scene
+print("ARQUIVO:", arquivo_rm.name)
+print("ESQUELETO:", src_rm.name)
+print("QUADROS:", tuple(acao_rm.frame_range))
+print("ESCALA GLOBAL:", tuple(src_rm.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_rm.matrix_world.to_euler()))
+inicio = int(acao_rm.frame_range[0])
+fim = int(acao_rm.frame_range[1])
+for frame in [inicio, (inicio + fim) // 2, fim]:
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    root = src_rm.pose.bones["B-root"]
+    hips = src_rm.pose.bones["B-hips"]
+    print("")
+    print("QUADRO:", frame)
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("POSICAO ROOT:", tuple(src_rm.matrix_world @ root.head))
+    print("POSICAO HIPS:", tuple(src_rm.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO ROOT MOTION CONCLUIDO")
+""")
+ exec("""
+from pathlib import Path
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+raiz = Path(bpy.data.filepath).parent.parent
+arquivo_rm = raiz / "Kevin-Iglesias" / "Human Basic Motions" / "Animations" / "Male" / "Movement" / "Run" / "RootMotion" / "HumanM@Run01_Forward [RM].fbx"
+assert arquivo_rm.is_file(), "FBX nao encontrado"
+antes_rm = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_rm))
+novos_rm = set(bpy.data.objects) - antes_rm
+src_rm = next(
+    o for o in novos_rm
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_rm = src_rm.animation_data.action
+scene = bpy.context.scene
+print("ARQUIVO:", arquivo_rm.name)
+print("ESQUELETO:", src_rm.name)
+print("QUADROS:", tuple(acao_rm.frame_range))
+print("ESCALA GLOBAL:", tuple(src_rm.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_rm.matrix_world.to_euler()))
+inicio = int(acao_rm.frame_range[0])
+fim = int(acao_rm.frame_range[1])
+for frame in [inicio, (inicio + fim) // 2, fim]:
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    root = src_rm.pose.bones["B-root"]
+    hips = src_rm.pose.bones["B-hips"]
+    print("")
+    print("QUADRO:", frame)
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("POSICAO ROOT:", tuple(src_rm.matrix_world @ root.head))
+    print("POSICAO HIPS:", tuple(src_rm.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO ROOT MOTION CONCLUIDO")
+exec("assert 'Piloto-V2' in bpy.data.filepath\nassert 'src_rm' in globals()\nscene = bpy.context.scene\nfor f in [inicio, (inicio+fim)//2, fim]:\n    scene.frame_set(f)\n    bpy.context.view_layer.update()\n    print('QUADRO:', f)\n    print('ROOT:', tuple(src_rm.matrix_world @ src_rm.pose.bones['B-root'].head))\n    print('HIPS:', tuple(src_rm.matrix_world @ src_rm.pose.bones['B-hips'].head))\n    print('ESCALA ROOT:', tuple(src_rm.pose.bones['B-root'].scale))\n    print('ROTACAO ROOT:', tuple(src_rm.pose.bones['B-root'].rotation_quaternion))\nscene.frame_set(inicio)")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_rm.frame_range[0])
+end = math.ceil(acao_rm.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Run_RM_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_rm.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_rm.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_rm.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_rm.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO ROOT MOTION CONCLUIDA")
+""")
+exec("assert 'Piloto-V2' in bpy.data.filepath\nscene = bpy.context.scene\nfor f in [1, 10, 19]:\n    scene.frame_set(f)\n    bpy.context.view_layer.update()\n    print('QUADRO:', f)\n    for nome in ['Armature', 'Armature.001']:\n        rig = bpy.data.objects[nome]\n        print(nome, 'ROOT:', tuple(rig.matrix_world @ rig.pose.bones['root'].head), 'PELVIS:', tuple(rig.matrix_world @ rig.pose.bones['pelvis'].head))\nscene.frame_set(1)")
+exec("from pathlib import Path\nassert 'Piloto-V2' in bpy.data.filepath\nraiz = Path(bpy.data.filepath).parent.parent\narquivos_jump = sorted(p for p in raiz.rglob('*.fbx') if 'basic' in str(p).lower() and 'male' in [x.lower() for x in p.parts] and 'jump' in p.stem.lower())\nfor i, p in enumerate(arquivos_jump):\n    print(i, '|', p.relative_to(raiz))\nprint('TOTAL DE ARQUIVOS:', len(arquivos_jump))\nprint('BUSCA CONCLUIDA')")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_jump = arquivos_jump[4]
+assert arquivo_jump.stem == "HumanM@Jump01 [RM]"
+antes_jump = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_jump))
+novos_jump = set(bpy.data.objects) - antes_jump
+src_jump = next(
+    o for o in novos_jump
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_jump = src_jump.animation_data.action
+scene = bpy.context.scene
+inicio = int(acao_jump.frame_range[0])
+fim = int(acao_jump.frame_range[1])
+print("ARQUIVO:", arquivo_jump.name)
+print("ESQUELETO:", src_jump.name)
+print("QUADROS:", inicio, fim)
+print("ESCALA GLOBAL:", tuple(src_jump.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_jump.matrix_world.to_euler()))
+for f in sorted(set([inicio, inicio+(fim-inicio)//4, (inicio+fim)//2, inicio+3*(fim-inicio)//4, fim])):
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_jump.pose.bones["B-root"]
+    hips = src_jump.pose.bones["B-hips"]
+    print("QUADRO:", f)
+    print("ROOT:", tuple(src_jump.matrix_world @ root.head))
+    print("HIPS:", tuple(src_jump.matrix_world @ hips.head))
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+scene.frame_set(inicio)
+print("DIAGNOSTICO DO SALTO CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_jump.frame_range[0])
+end = math.ceil(acao_jump.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Jump_RM_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_jump.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_jump.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_jump.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_jump.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame % 5 == 0:
+        print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 SALTO CONCLUIDA")
+""")
+exec("from pathlib import Path\nassert 'Piloto-V2' in bpy.data.filepath\nraiz = Path(bpy.data.filepath).parent.parent\narquivos_melee = sorted(p for p in raiz.rglob('*.fbx') if 'melee' in str(p).lower() and 'male' in [x.lower() for x in p.parts] and 'attack' in p.stem.lower())\nfor i, p in enumerate(arquivos_melee):\n    print(i, '|', p.relative_to(raiz))\nprint('TOTAL DE ARQUIVOS:', len(arquivos_melee))\nprint('BUSCA CONCLUIDA')")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_melee = arquivos_melee[2]
+assert arquivo_melee.stem == "HumanM@Attack2H01"
+antes_melee = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_melee))
+novos_melee = set(bpy.data.objects) - antes_melee
+src_melee = next(
+    o for o in novos_melee
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_melee = src_melee.animation_data.action
+scene = bpy.context.scene
+inicio = int(acao_melee.frame_range[0])
+fim = int(acao_melee.frame_range[1])
+print("ARQUIVO:", arquivo_melee.name)
+print("ESQUELETO:", src_melee.name)
+print("QUADROS:", inicio, fim)
+print("ESCALA GLOBAL:", tuple(src_melee.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_melee.matrix_world.to_euler()))
+for f in sorted(set([inicio, (inicio+fim)//2, fim])):
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_melee.pose.bones["B-root"]
+    hips = src_melee.pose.bones["B-hips"]
+    print("QUADRO:", f)
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("ROOT:", tuple(src_melee.matrix_world @ root.head))
+    print("HIPS:", tuple(src_melee.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO MELEE CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_melee.frame_range[0])
+end = math.ceil(acao_melee.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Attack2H_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_melee.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_melee.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_melee.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_melee.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame % 5 == 0:
+        print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 MELEE CONCLUIDA")
+""")
+exec("from pathlib import Path\nassert 'Piloto-V2' in bpy.data.filepath\nraiz = Path(bpy.data.filepath).parent.parent\narquivos_spell = sorted(p for p in raiz.rglob('*.fbx') if 'spellcasting' in str(p).lower() and 'male' in [x.lower() for x in p.parts] and any(t in p.stem.lower() for t in ['cast', 'spell', 'magic']))\nfor i, p in enumerate(arquivos_spell):\n    print(i, '|', p.relative_to(raiz))\nprint('TOTAL DE ARQUIVOS:', len(arquivos_spell))\nprint('BUSCA CONCLUIDA')")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_spell = arquivos_spell[15]
+assert arquivo_spell.stem == "HumanM@MagicAttackDirect2H01"
+antes_spell = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_spell))
+novos_spell = set(bpy.data.objects) - antes_spell
+src_spell = next(
+    o for o in novos_spell
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_spell = src_spell.animation_data.action
+scene = bpy.context.scene
+inicio = int(acao_spell.frame_range[0])
+fim = int(acao_spell.frame_range[1])
+print("ARQUIVO:", arquivo_spell.name)
+print("ESQUELETO:", src_spell.name)
+print("QUADROS:", inicio, fim)
+print("ESCALA GLOBAL:", tuple(src_spell.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_spell.matrix_world.to_euler()))
+for f in sorted(set([inicio, (inicio+fim)//2, fim])):
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_spell.pose.bones["B-root"]
+    hips = src_spell.pose.bones["B-hips"]
+    print("QUADRO:", f)
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("ROOT:", tuple(src_spell.matrix_world @ root.head))
+    print("HIPS:", tuple(src_spell.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO SPELLCASTING CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_spell.frame_range[0])
+end = math.ceil(acao_spell.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Spell2H_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    src_spell.rotation_mode = "XYZ"
+    src_spell.rotation_euler = (0, 0, 0)
+    root = src_spell.pose.bones["B-root"]
+    root.scale = (1, 1, 1)
+    root.rotation_mode = "QUATERNION"
+    root.rotation_quaternion = (1, 0, 0, 0)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_spell.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_spell.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_spell.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_spell.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame % 5 == 0:
+        print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 SPELLCASTING CONCLUIDA")
+""")
+exec("from pathlib import Path\nassert 'Piloto-V2' in bpy.data.filepath\nraiz = Path(bpy.data.filepath).parent.parent\narquivos_throw = sorted(p for p in raiz.rglob('*.fbx') if 'throwing' in str(p).lower() and 'male' in [x.lower() for x in p.parts] and 'throw' in p.stem.lower())\nfor i, p in enumerate(arquivos_throw):\n    print(i, '|', p.relative_to(raiz))\nprint('TOTAL DE ARQUIVOS:', len(arquivos_throw))\nprint('BUSCA CONCLUIDA')")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_throw = arquivos_throw[9]
+assert arquivo_throw.stem == "HumanM@ThrowSpear01_R"
+antes_throw = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_throw))
+novos_throw = set(bpy.data.objects) - antes_throw
+src_throw = next(
+    o for o in novos_throw
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_throw = src_throw.animation_data.action
+scene = bpy.context.scene
+inicio = int(acao_throw.frame_range[0])
+fim = int(acao_throw.frame_range[1])
+print("ARQUIVO:", arquivo_throw.name)
+print("ESQUELETO:", src_throw.name)
+print("QUADROS:", inicio, fim)
+print("ESCALA GLOBAL:", tuple(src_throw.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_throw.matrix_world.to_euler()))
+for f in sorted(set([inicio, (inicio+fim)//2, fim])):
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_throw.pose.bones["B-root"]
+    hips = src_throw.pose.bones["B-hips"]
+    print("QUADRO:", f)
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("ROOT:", tuple(src_throw.matrix_world @ root.head))
+    print("HIPS:", tuple(src_throw.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO THROWING CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_throw.frame_range[0])
+end = math.ceil(acao_throw.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_ThrowSpear_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    src_throw.rotation_mode = "XYZ"
+    src_throw.rotation_euler = (0, 0, 0)
+    root = src_throw.pose.bones["B-root"]
+    root.scale = (1, 1, 1)
+    root.rotation_mode = "QUATERNION"
+    root.rotation_quaternion = (1, 0, 0, 0)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_throw.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_throw.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_throw.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_throw.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame % 5 == 0:
+        print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 THROWING CONCLUIDA")
+""")
+exec("from pathlib import Path\nassert 'Piloto-V2' in bpy.data.filepath\nraiz = Path(bpy.data.filepath).parent.parent\narquivos_craft = sorted(p for p in raiz.rglob('*.fbx') if 'crafting' in str(p).lower() and 'male' in [x.lower() for x in p.parts] and any(t in p.stem.lower() for t in ['mining', 'mine']))\nfor i, p in enumerate(arquivos_craft):\n    print(i, '|', p.relative_to(raiz))\nprint('TOTAL DE ARQUIVOS:', len(arquivos_craft))\nprint('BUSCA CONCLUIDA')")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_craft = arquivos_craft[2]
+assert arquivo_craft.stem == "HumanM@MiningOneHand01_R - Ground"
+antes_craft = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_craft))
+novos_craft = set(bpy.data.objects) - antes_craft
+src_craft = next(
+    o for o in novos_craft
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_craft = src_craft.animation_data.action
+scene = bpy.context.scene
+inicio = int(acao_craft.frame_range[0])
+fim = int(acao_craft.frame_range[1])
+print("ARQUIVO:", arquivo_craft.name)
+print("ESQUELETO:", src_craft.name)
+print("QUADROS:", inicio, fim)
+print("ESCALA GLOBAL:", tuple(src_craft.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_craft.matrix_world.to_euler()))
+for f in sorted(set([inicio, (inicio+fim)//2, fim])):
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_craft.pose.bones["B-root"]
+    hips = src_craft.pose.bones["B-hips"]
+    print("QUADRO:", f)
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("ROOT:", tuple(src_craft.matrix_world @ root.head))
+    print("HIPS:", tuple(src_craft.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO CRAFTING CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_craft.frame_range[0])
+end = math.ceil(acao_craft.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Mining_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_craft.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_craft.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_craft.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_craft.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame % 5 == 0:
+        print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 CRAFTING CONCLUIDA")
+""")
+exec("from pathlib import Path\nassert 'Piloto-V2' in bpy.data.filepath\nraiz = Path(bpy.data.filepath).parent.parent\narquivos_dance = sorted(p for p in raiz.rglob('*.fbx') if 'dance' in str(p).lower() and 'male' in [x.lower() for x in p.parts] and 'dance' in p.stem.lower())\nfor i, p in enumerate(arquivos_dance):\n    print(i, '|', p.relative_to(raiz))\nprint('TOTAL DE ARQUIVOS:', len(arquivos_dance))\nprint('BUSCA CONCLUIDA')")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_dance = arquivos_dance[6]
+assert arquivo_dance.stem == "HumanM@Dance01"
+antes_dance = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_dance))
+novos_dance = set(bpy.data.objects) - antes_dance
+src_dance = next(
+    o for o in novos_dance
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_dance = src_dance.animation_data.action
+scene = bpy.context.scene
+inicio = int(acao_dance.frame_range[0])
+fim = int(acao_dance.frame_range[1])
+print("ARQUIVO:", arquivo_dance.name)
+print("ESQUELETO:", src_dance.name)
+print("QUADROS:", inicio, fim)
+print("ESCALA GLOBAL:", tuple(src_dance.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_dance.matrix_world.to_euler()))
+for f in sorted(set([inicio, inicio+(fim-inicio)//4, (inicio+fim)//2, inicio+3*(fim-inicio)//4, fim])):
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_dance.pose.bones["B-root"]
+    hips = src_dance.pose.bones["B-hips"]
+    print("QUADRO:", f)
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("ROOT:", tuple(src_dance.matrix_world @ root.head))
+    print("HIPS:", tuple(src_dance.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO DANCE CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_dance.frame_range[0])
+end = math.ceil(acao_dance.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Dance_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_dance.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (src_dance.matrix_world @ sb.bone.matrix_local).to_quaternion()
+            sp = (src_dance.matrix_world @ sb.matrix).to_quaternion()
+            tr = (dst.matrix_world @ tb.bone.matrix_local).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = dst.matrix_world.to_quaternion().inverted() @ desired
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_dance.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame % 10 == 0:
+        print("QUADRO PROCESSADO:", frame)
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 DANCE CONCLUIDA")
+""")
+exec("""
+from pathlib import Path
+from datetime import datetime
+assert "Piloto-V2" in bpy.data.filepath
+pasta = Path(bpy.data.filepath).parent
+data = datetime.now().strftime("%Y%m%d-%H%M%S")
+acoes_v3 = sorted(
+    a.name for a in bpy.data.actions
+    if a.name.startswith("BV3_TEST_")
+)
+print("ACOES V3:", len(acoes_v3))
+assert len(acoes_v3) == 18
+for nome in acoes_v3:
+    bpy.data.actions[nome].use_fake_user = True
+    print(nome)
+historicos = pasta.parent / "historicos"
+historicos.mkdir(exist_ok=True)
+historico = historicos / f"console-retarget-v3-{data}.txt"
+historico.write_text(
+    chr(10).join(h.body for h in bpy.context.space_data.history),
+    encoding="utf-8"
+)
+destino = pasta / f"Bloodvelt-Retarget-V3-Validado-{data}.blend"
+assert not destino.exists()
+bpy.ops.wm.save_as_mainfile(
+    filepath=str(destino),
+    copy=True
+)
+print("HISTORICO SALVO:", historico)
+print("COPIA DE SEGURANCA:", destino)
+print("CHECKPOINT V3 CONCLUIDO")
+""")
+exec("""
+from pathlib import Path
+import subprocess
+assert "Piloto-V2" in bpy.data.filepath
+lab = Path(bpy.data.filepath).parent.parent
+script = lab / "scripts" / "auditar_retarget_v3.py"
+assert script.is_file(), "Script nao encontrado"
+processo_auditoria = subprocess.Popen([
+    bpy.app.binary_path,
+    "--background",
+    "--factory-startup",
+    "--python-exit-code", "1",
+    "--python", str(script)
+], creationflags=subprocess.CREATE_NEW_CONSOLE)
+print("AUDITORIA INICIADA")
+print("PROCESSO:", processo_auditoria.pid)
+""")
+exec("""
+from pathlib import Path
+assert "Piloto-V2" in bpy.data.filepath
+lab = Path(bpy.data.filepath).parent.parent
+arquivo_arm = lab / "Kevin-Iglesias" / "Human Archer Animations" / "Animations" / "Male" / "Movement" / "Run" / "RootMotion" / "HumanM@Run01_Forward [RM].fbx"
+assert arquivo_arm.is_file()
+antes_arm = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_arm))
+src_arm = next(
+    o for o in set(bpy.data.objects) - antes_arm
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_arm = src_arm.animation_data.action
+scene = bpy.context.scene
+for f in [1, 8, 16]:
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_arm.pose.bones["B-root"]
+    print("QUADRO:", f)
+    print("ROOT LOCAL:", tuple(root.location))
+    print("ROOT GLOBAL:", tuple(src_arm.matrix_world @ root.head))
+    print("ESCALA:", tuple(root.scale))
+    print("ROTACAO:", tuple(root.rotation_quaternion))
+scene.frame_set(1)
+print("DIAGNOSTICO ARCHER ROOT MOTION CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix, Vector
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_arm.frame_range[0])
+end = math.ceil(acao_arm.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_Archer_RM_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    root = src_arm.pose.bones["B-root"]
+    # Preservar o deslocamento global original.
+    root_original = src_arm.matrix_world @ root.head
+    root_corrigido = root_original / 100.0
+    # Normalizar a orientacao e a escala.
+    src_arm.rotation_mode = "XYZ"
+    src_arm.rotation_euler = (0, 0, 0)
+    root.rotation_mode = "QUATERNION"
+    root.rotation_quaternion = (1, 0, 0, 0)
+    root.scale = (1, 1, 1)
+    root.location = (0, 0, 0)
+    bpy.context.view_layer.update()
+    # Restaurar a trajetoria na escala correta.
+    mat_root = root.matrix.copy()
+    mat_root.translation = (
+        src_arm.matrix_world.inverted() @ root_corrigido
+    )
+    root.matrix = mat_root
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_arm.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (
+                src_arm.matrix_world @ sb.bone.matrix_local
+            ).to_quaternion()
+            sp = (
+                src_arm.matrix_world @ sb.matrix
+            ).to_quaternion()
+            tr = (
+                dst.matrix_world @ tb.bone.matrix_local
+            ).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = (
+                dst.matrix_world.to_quaternion().inverted()
+                @ desired
+            )
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_arm.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame in [start, (start + end) // 2, end]:
+        print("QUADRO:", frame)
+        print("ROOT ORIGINAL:", tuple(root_original))
+        print("ROOT ESPERADO:", tuple(root_corrigido))
+        for dst in targets:
+            rb = dst.pose.bones["root"]
+            print(
+                dst.name,
+                "ROOT FINAL:",
+                tuple(dst.matrix_world @ rb.head)
+            )
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 ARCHER RM CONCLUIDA")
+""")
+exec("""
+from pathlib import Path
+lab = Path(bpy.data.filepath).parent.parent
+arquivos_residual = sorted(
+    p for p in lab.rglob("*.fbx")
+    if "Human Archer Animations" in p.parts
+    and p.stem.startswith("HumanF@Walk")
+    and "[RM]" not in p.stem
+)
+for i, p in enumerate(arquivos_residual):
+    print(i, "|", p.relative_to(lab))
+print("TOTAL:", len(arquivos_residual))
+print("BUSCA CONCLUIDA")
+""")
+exec("""
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+arquivo_res = arquivos_residual[3]
+assert arquivo_res.stem == "HumanF@Walk01_Forward"
+antes_res = set(bpy.data.objects)
+bpy.ops.import_scene.fbx(filepath=str(arquivo_res))
+src_res = next(
+    o for o in set(bpy.data.objects) - antes_res
+    if o.type == "ARMATURE"
+    and o.animation_data
+    and o.animation_data.action
+)
+acao_res = src_res.animation_data.action
+scene = bpy.context.scene
+inicio = int(acao_res.frame_range[0])
+fim = int(acao_res.frame_range[1])
+print("ARQUIVO:", arquivo_res.name)
+print("ESQUELETO:", src_res.name)
+print("QUADROS:", inicio, fim)
+print("ESCALA GLOBAL:", tuple(src_res.matrix_world.to_scale()))
+print("ROTACAO GLOBAL:", tuple(src_res.matrix_world.to_euler()))
+for f in sorted(set([inicio, (inicio+fim)//2, fim])):
+    scene.frame_set(f)
+    bpy.context.view_layer.update()
+    root = src_res.pose.bones["B-root"]
+    hips = src_res.pose.bones["B-hips"]
+    print("QUADRO:", f)
+    print("ROOT LOCAL:", tuple(root.location))
+    print("ROOT GLOBAL:", tuple(src_res.matrix_world @ root.head))
+    print("ESCALA ROOT:", tuple(root.scale))
+    print("ROTACAO ROOT:", tuple(root.rotation_quaternion))
+    print("HIPS:", tuple(src_res.matrix_world @ hips.head))
+scene.frame_set(inicio)
+print("DIAGNOSTICO RESIDUAL CONCLUIDO")
+""")
+exec("""
+from mathutils import Matrix
+import math
+import uuid
+assert "Piloto-V2" in bpy.data.filepath
+assert len(mapping) == 52
+scene = bpy.context.scene
+start = math.floor(acao_res.frame_range[0])
+end = math.ceil(acao_res.frame_range[1])
+targets = [
+    bpy.data.objects["Armature"],
+    bpy.data.objects["Armature.001"]
+]
+test_id = uuid.uuid4().hex[:8]
+prev_quats = {}
+for dst in targets:
+    action = bpy.data.actions.new(
+        "BV3_TEST_WalkFemale_" + test_id + "_" + dst.name
+    )
+    action.use_fake_user = True
+    ad = dst.animation_data_create()
+    ad.use_nla = False
+    ad.action = action
+for frame in range(start, end + 1):
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    root = src_res.pose.bones["B-root"]
+    root_original = src_res.matrix_world @ root.head
+    root_corrigido = root_original / 100.0
+    src_res.rotation_mode = "XYZ"
+    src_res.rotation_euler = (0, 0, 0)
+    root.rotation_mode = "QUATERNION"
+    root.rotation_quaternion = (1, 0, 0, 0)
+    root.scale = (1, 1, 1)
+    root.location = (0, 0, 0)
+    bpy.context.view_layer.update()
+    mat_root = root.matrix.copy()
+    mat_root.translation = (
+        src_res.matrix_world.inverted() @ root_corrigido
+    )
+    root.matrix = mat_root
+    bpy.context.view_layer.update()
+    for dst in targets:
+        for b in dst.pose.bones:
+            b.rotation_mode = "QUATERNION"
+            b.matrix_basis = Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        for dst_name, src_name in mapping.items():
+            sb = src_res.pose.bones[src_name]
+            tb = dst.pose.bones[dst_name]
+            sr = (
+                src_res.matrix_world @ sb.bone.matrix_local
+            ).to_quaternion()
+            sp = (
+                src_res.matrix_world @ sb.matrix
+            ).to_quaternion()
+            tr = (
+                dst.matrix_world @ tb.bone.matrix_local
+            ).to_quaternion()
+            desired = sp @ sr.inverted() @ tr
+            local = (
+                dst.matrix_world.to_quaternion().inverted()
+                @ desired
+            )
+            mat = local.to_matrix().to_4x4()
+            mat.translation = tb.head.copy()
+            if dst_name in ["root", "pelvis"]:
+                delta = src_res.matrix_world.to_3x3() @ (
+                    sb.head - sb.bone.head_local
+                )
+                mat.translation = tb.bone.head_local + (
+                    dst.matrix_world.to_3x3().inverted() @ delta
+                )
+            tb.matrix = mat
+            tb.scale = (1, 1, 1)
+            q = tb.rotation_quaternion.copy()
+            key = (dst.name, dst_name)
+            if key in prev_quats and q.dot(prev_quats[key]) < 0:
+                q.negate()
+            tb.rotation_quaternion = q
+            prev_quats[key] = q.copy()
+            tb.keyframe_insert(
+                data_path="rotation_quaternion",
+                frame=frame
+            )
+            if dst_name in ["root", "pelvis"]:
+                tb.keyframe_insert(
+                    data_path="location",
+                    frame=frame
+                )
+            bpy.context.view_layer.update()
+    if frame in [start, (start + end) // 2, end]:
+        print("QUADRO:", frame)
+        print("ROOT ESPERADO:", tuple(root_corrigido))
+        for dst in targets:
+            rb = dst.pose.bones["root"]
+            print(
+                dst.name,
+                "ROOT FINAL:",
+                tuple(dst.matrix_world @ rb.head)
+            )
+scene.frame_start = start
+scene.frame_end = end
+scene.frame_set(start)
+bpy.context.view_layer.update()
+print("TOTAL DE QUADROS:", end - start + 1)
+print("CONVERSAO V3 WALK FEMALE CONCLUIDA")
+""")
+exec("""
+from pathlib import Path
+from datetime import datetime
+import subprocess
+assert "Piloto-V2" in bpy.data.filepath
+pasta = Path(bpy.data.filepath).parent
+lab = pasta.parent
+data = datetime.now().strftime("%Y%m%d-%H%M%S")
+script = lab / "scripts" / "retarget_universal_v3.py"
+assert script.is_file(), "Conversor V3 nao encontrado"
+acoes = [
+    a for a in bpy.data.actions
+    if a.name.startswith("BV3_TEST_")
+]
+assert len(acoes) == 22
+for a in acoes:
+    a.use_fake_user = True
+historicos = lab / "historicos"
+historicos.mkdir(exist_ok=True)
+historico = historicos / f"console-retarget-v3-{data}.txt"
+historico.write_text(
+    chr(10).join(
+        h.body for h in bpy.context.space_data.history
+    ),
+    encoding="utf-8"
+)
+checkpoint = pasta / f"Bloodvelt-Retarget-V3-Validado-{data}.blend"
+assert not checkpoint.exists()
+bpy.ops.wm.save_as_mainfile(
+    filepath=str(checkpoint),
+    copy=True
+)
+assert checkpoint.is_file()
+print("ACOES PRESERVADAS:", len(acoes))
+print("HISTORICO:", historico)
+print("CHECKPOINT:", checkpoint)
+processo_v3 = subprocess.Popen([
+    bpy.app.binary_path,
+    "--background",
+    str(checkpoint),
+    "--python-exit-code", "1",
+    "--python", str(script),
+    "--",
+    "--pilot"
+], creationflags=subprocess.CREATE_NEW_CONSOLE)
+print("CONVERSOR UNIVERSAL V3 INICIADO")
+print("PROCESSO:", processo_v3.pid)
+print("TOTAL DE ACOES:", len(bpy.data.actions)); print("ACOES UNIVERSAIS V3:", sum(a.name.startswith("BV3__") for a in bpy.data.actions)); print("ACOES V3 PROTEGIDAS:", sum(a.name.startswith("BV3__") and a.use_fake_user for a in bpy.data.actions))
+exec("""
+assert "BV3-Checkpoint-520" in bpy.data.filepath
+prefixo = "BV3__d9214c38a8de94ba7199832ca024e5adda5bcb7f"
+corpo = bpy.data.objects["Armature"]
+roupas = bpy.data.objects["Armature.001"]
+for obj, sufixo in [(corpo, "__T1"), (roupas, "__T2")]:
+    acao = bpy.data.actions[prefixo + sufixo]
+    ad = obj.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+    print(obj.name, "|", acao.name)
+scene = bpy.context.scene
+scene.render.fps = 30
+scene.render.fps_base = 1.0
+scene.frame_start = int(acao.frame_range[0])
+scene.frame_end = int(acao.frame_range[1])
+scene.frame_set(scene.frame_start)
+bpy.context.view_layer.update()
+print("QUADROS:", scene.frame_start, scene.frame_end)
+print("ANIMACAO: ATAQUE COM DUAS MAOS")
+print("PRONTA PARA VALIDACAO VISUAL")
+""")
+ exec("""
+prefixo = "BV3__e068198e7adfabfb58f958e82f52a51d482405ab"
+for nome, sufixo in [
+    ("Armature", "__T1"),
+    ("Armature.001", "__T2")
+]:
+    obj = bpy.data.objects[nome]
+    acao = bpy.data.actions[prefixo + sufixo]
+    ad = obj.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+scene = bpy.context.scene
+scene.render.fps = 25
+scene.render.fps_base = 1.0
+scene.frame_start = int(acao.frame_range[0])
+scene.frame_end = int(acao.frame_range[1])
+scene.frame_set(scene.frame_start)
+bpy.context.view_layer.update()
+print("ANIMACAO: DISPARO DE ARCO")
+print("QUADROS:", scene.frame_start, scene.frame_end)
+print("PRONTA PARA VALIDACAO VISUAL")
+exec("""
+prefixo = "BV3__76196177df14e905ba70b5f6aac62f3910186af7"
+for nome, sufixo in [
+    ("Armature", "__T1"),
+    ("Armature.001", "__T2")
+]:
+    obj = bpy.data.objects[nome]
+    acao = bpy.data.actions[prefixo + sufixo]
+    ad = obj.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+scene = bpy.context.scene
+scene.render.fps = 30
+scene.render.fps_base = 1.0
+scene.frame_start = int(acao.frame_range[0])
+scene.frame_end = int(acao.frame_range[1])
+scene.frame_set(scene.frame_start)
+bpy.context.view_layer.update()
+print("ANIMACAO: CORRIDA")
+print("QUADROS:", scene.frame_start, scene.frame_end)
+print("PRONTA PARA VALIDACAO VISUAL")
+""")
+exec("""
+prefixo = "BV3__e35146d6929c9ac7015156bf57a8772e2014a89c"
+for nome, sufixo in [
+    ("Armature", "__T1"),
+    ("Armature.001", "__T2")
+]:
+    obj = bpy.data.objects[nome]
+    acao = bpy.data.actions[prefixo + sufixo]
+    ad = obj.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+scene = bpy.context.scene
+scene.render.fps = 25
+scene.render.fps_base = 1.0
+scene.frame_start = int(acao.frame_range[0])
+scene.frame_end = int(acao.frame_range[1])
+scene.frame_set(scene.frame_start)
+bpy.context.view_layer.update()
+print("ANIMACAO: CONJURACAO DE MAGIA")
+print("QUADROS:", scene.frame_start, scene.frame_end)
+print("PRONTA PARA VALIDACAO VISUAL")
+""")
+exec("""
+prefixo = "BV3__c3b3873deeb60bbe52648edf9fa1d0bbf9e5e1e8"
+for nome, sufixo in [
+    ("Armature", "__T1"),
+    ("Armature.001", "__T2")
+]:
+    obj = bpy.data.objects[nome]
+    acao = bpy.data.actions[prefixo + sufixo]
+    ad = obj.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+scene = bpy.context.scene
+scene.render.fps = 25
+scene.render.fps_base = 1.0
+scene.frame_start = int(acao.frame_range[0])
+scene.frame_end = int(acao.frame_range[1])
+scene.frame_set(scene.frame_start)
+bpy.context.view_layer.update()
+print("ANIMACAO: ARREMESSO DE LANCA")
+print("QUADROS:", scene.frame_start, scene.frame_end)
+print("PRONTA PARA VALIDACAO VISUAL")
+""")
+exec("""
+prefixo = "BV3__d0f82adfe9c151248a632192e48bf6fcfa6eacdb"
+for nome, sufixo in [
+    ("Armature", "__T1"),
+    ("Armature.001", "__T2")
+]:
+    obj = bpy.data.objects[nome]
+    acao = bpy.data.actions[prefixo + sufixo]
+    ad = obj.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+scene = bpy.context.scene
+scene.render.fps = 30
+scene.render.fps_base = 1.0
+scene.frame_start = int(acao.frame_range[0])
+scene.frame_end = int(acao.frame_range[1])
+scene.frame_set(scene.frame_start)
+bpy.context.view_layer.update()
+print("ANIMACAO: MINERACAO")
+print("QUADROS:", scene.frame_start, scene.frame_end)
+print("PRONTA PARA VALIDACAO VISUAL")
+""")
+exec("""
+prefixo = "BV3__a3ccf3a7996b9cc214153be98ab2774dd8ccf237"
+for nome, sufixo in [
+    ("Armature", "__T1"),
+    ("Armature.001", "__T2")
+]:
+    obj = bpy.data.objects[nome]
+    acao = bpy.data.actions[prefixo + sufixo]
+    ad = obj.animation_data_create()
+    ad.use_nla = False
+    ad.action = acao
+    ad.action_slot = acao.slots[0]
+scene = bpy.context.scene
+scene.render.fps = 60
+scene.render.fps_base = 1.0
+scene.frame_start = int(acao.frame_range[0])
+scene.frame_end = int(acao.frame_range[1])
+scene.frame_set(scene.frame_start)
+bpy.context.view_layer.update()
+print("ANIMACAO: DANCA")
+print("QUADROS:", scene.frame_start, scene.frame_end)
+print("PRONTA PARA VALIDACAO VISUAL")
+""")
+exec("""
+from pathlib import Path
+import os
+lab = Path(r"E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D")
+scripts = lab / "scripts"
+print("SCRIPTS EXISTENTES:")
+for arquivo in sorted(scripts.glob("*.py")):
+    print(arquivo.name, "|", arquivo.stat().st_size, "bytes")
+os.startfile(str(scripts))
+""")
+exec("""
+scene = bpy.context.scene
+print("=== DIAGNOSTICO DO EXPORTADOR ===")
+print("ARQUIVO:", bpy.data.filepath)
+print("MOTOR:", scene.render.engine)
+print("CAMERA:", scene.camera.name if scene.camera else "AUSENTE")
+if scene.camera:
+    print("TIPO:", scene.camera.data.type)
+    print("ESCALA:", scene.camera.data.ortho_scale)
+print("=== MALHAS RENDERIZAVEIS ===")
+for obj in scene.objects:
+    if obj.type == "MESH" and not obj.hide_render:
+        print(obj.name)
+print("=== ILUMINACAO ===")
+for obj in scene.objects:
+    if obj.type == "LIGHT":
+        print(obj.name, obj.data.type, obj.data.energy, "Oculta:", obj.hide_render)
+print("=== BIBLIOTECA ===")
+print("ACOES V3:", sum(a.name.startswith("BV3__") for a in bpy.data.actions))
+print("DIAGNOSTICO CONCLUIDO")
+""")
+exec("""
+from pathlib import Path
+from datetime import datetime
+import subprocess
+lab = Path(r"E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D")
+script = lab / "scripts" / "exportar_biblioteca_universal.py"
+biblioteca = Path(bpy.data.filepath)
+assert script.is_file()
+assert "BV3-Checkpoint-520" in biblioteca.name
+historicos = lab / "historicos"
+historicos.mkdir(exist_ok=True)
+data = datetime.now().strftime("%Y%m%d-%H%M%S")
+log_exportacao = historicos / f"exportacao-universal-piloto-{data}.log"
+with log_exportacao.open("w", encoding="utf-8") as saida:
+    processo_exportacao = subprocess.Popen(
+        [
+            bpy.app.binary_path,
+            "--background",
+            str(biblioteca),
+            "--python-exit-code", "1",
+            "--python", str(script),
+            "--", "--pilot"
+        ],
+        stdout=saida,
+        stderr=subprocess.STDOUT,
+        creationflags=subprocess.CREATE_NEW_CONSOLE
+    )
+print("EXPORTACAO PILOTO INICIADA")
+print("PROCESSO:", processo_exportacao.pid)
+print("ANIMACOES: 3")
+print("FOLHAS PREVISTAS: 24")
+print("LOG:", log_exportacao)
+""")
+print("STATUS:", processo_exportacao.poll()); print(log_exportacao.read_text(encoding="utf-8", errors="replace")[-3000:])
+exec("""
+from pathlib import Path
+from datetime import datetime
+import subprocess
+biblioteca = Path(bpy.data.filepath)
+lab = biblioteca.parent.parent.parent
+script = lab / "scripts" / "exportar_biblioteca_universal_v02.py"
+saida = lab / "sprites" / "universal_v3_piloto_20261205-152514-538420"
+assert script.is_file()
+assert (saida / "manifest.json").is_file()
+assert "BV3-Checkpoint-520" in biblioteca.name
+historicos = lab / "historicos"
+historicos.mkdir(exist_ok=True)
+data = datetime.now().strftime("%Y%m%d-%H%M%S")
+log_full = historicos / f"exportacao-universal-full-{data}.log"
+with log_full.open("w", encoding="utf-8") as log:
+    processo_full = subprocess.Popen(
+        [
+            bpy.app.binary_path,
+            "--background",
+            str(biblioteca),
+            "--python-exit-code", "1",
+            "--python", str(script),
+            "--", "--full",
+            "--output", str(saida)
+        ],
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        creationflags=subprocess.CREATE_NEW_CONSOLE
+    )
+print("EXPORTACAO INTEGRAL INICIADA")
+print("PROCESSO:", processo_full.pid)
+print("RECURSOS:", 520)
+print("FOLHAS PREVISTAS:", 4160)
+print("LOG:", log_full)
+""")
+import json; m=json.loads((saida/"manifest.json").read_text(encoding="utf-8")); print("FOLHAS:",m.get("totalSheets",0),"/4160"); print("RECURSOS COMPLETOS:",m.get("completeResources",0),"/520"); print("PENDENCIAS:",len(m.get("pendingReview",[])))
+>>> import json; m=json.loads((saida/"manifest.json").read_text(encoding="utf-8")); print("FOLHAS:",m.get("totalSheets",0),"/4160"); print("RECURSOS COMPLETOS:",m.get("completeResources",0),"/520"); print("PENDENCIAS:",len(m.get("pendingReview",[])))
+import json; m=json.loads((saida/"manifest.json").read_text(encoding="utf-8")); print("FOLHAS:",m.get("totalSheets",0),"/4160"); print("RECURSOS COMPLETOS:",m.get("completeResources",0),"/520"); print("PENDENCIAS:",len(m.get("pendingReview",[])))
+print("STATUS:", processo_full.poll()); print(log_full.read_text(encoding="utf-8", errors="replace")[-5000:])
+from datetime import datetime; print("ULTIMA ATUALIZACAO DO LOG:", datetime.fromtimestamp(log_full.stat().st_mtime)); print("HORARIO ATUAL:", datetime.now())
+exec("""
+import shutil
+from pathlib import Path
+total, usado, livre = shutil.disk_usage(str(saida))
+print("=== DIAGNOSTICO DE ARMAZENAMENTO ===")
+print("CAPACIDADE GB:", round(total / 1024**3, 2))
+print("UTILIZADO GB:", round(usado / 1024**3, 2))
+print("LIVRE GB:", round(livre / 1024**3, 2))
+print("PNG EXISTENTES:", len(list(saida.rglob("bv3_*.png"))))
+teste = saida / "_teste_gravacao.txt"
+try:
+    teste.write_text("Bloodvelt - teste de gravacao", encoding="utf-8")
+    teste.unlink()
+    print("TESTE DE GRAVACAO: OK")
+except Exception as e:
+    print("TESTE DE GRAVACAO: FALHOU", str(e))
+temp = saida / "_frame.png"
+print("ARQUIVO TEMPORARIO EXISTE:", temp.exists())
+if temp.exists():
+    print("TAMANHO TEMPORARIO:", temp.stat().st_size)
+print("DIAGNOSTICO CONCLUIDO")
+""")
+temp = saida / "_frame.png"; temp.unlink(missing_ok=True); print("ARQUIVO TEMPORARIO REMOVIDO")
+exec("""
+from datetime import datetime
+import subprocess
+data = datetime.now().strftime("%Y%m%d-%H%M%S")
+log_full = historicos / f"exportacao-universal-retomada-{data}.log"
+assert processo_full.poll() is not None
+assert script.is_file()
+assert (saida / "manifest.json").is_file()
+with log_full.open("w", encoding="utf-8") as log:
+    processo_full = subprocess.Popen(
+        [
+            bpy.app.binary_path,
+            "--background",
+            str(biblioteca),
+            "--python-exit-code", "1",
+            "--python", str(script),
+            "--", "--full",
+            "--output", str(saida)
+        ],
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        creationflags=subprocess.CREATE_NEW_CONSOLE
+    )
+print("EXPORTACAO RETOMADA")
+print("PROCESSO:", processo_full.pid)
+print("LOG:", log_full)
+""")
+import json; m=json.loads((saida/"manifest.json").read_text(encoding="utf-8")); print("FOLHAS:",m.get("totalSheets",0),"/4160"); print("RECURSOS COMPLETOS:",m.get("completeResources",0),"/520"); print("PENDENCIAS:",len(m.get("pendingReview",[]))); print("PROGRESSO:",round(m.get("totalSheets",0)/4160*100,2),"%"); print("STATUS:",processo_full.poll())
+exec("""
+from pathlib import Path
+from datetime import datetime
+lab = Path(r'E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D')
+pasta = lab / "historicos"
+pasta.mkdir(exist_ok=True)
+arquivo = pasta / (
+    "console-blender-" +
+    datetime.now().strftime("%Y%m%d-%H%M%S-%f") +
+    ".txt"
+)
+linhas = [h.body for h in bpy.context.space_data.history]
+with arquivo.open("x", encoding="utf-8") as f:
+    f.write(chr(10).join(linhas))
+print("HISTORICO SALVO:", arquivo)
+print("COMANDOS:", len(linhas))
+print("BYTES:", arquivo.stat().st_size)
+""")

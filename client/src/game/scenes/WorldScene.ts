@@ -1,5 +1,5 @@
 import { setPlayerAppearance } from '../playerAppearance'
-import { rangerClips, rangerKey, rangerUrl } from '../rangerCatalog'
+import { rangerClips, rangerKey, rangerUrl, allRangerClips, rangerV3Name } from '../rangerCatalog'
 import { publishWorldLocation, resetWorldLocation } from '../rpg/worldLocation'
 import { publishPlayerStatus, resetPlayerStatus } from '../playerStatus'
 import { bodyPresets, heightPresets, normalizeAppearance, type NpcAppearance } from '../NpcAppearance'
@@ -112,7 +112,9 @@ private selectedNpcId: number | null = null
 private movingNpc?: { id: number; direction: number; ghost: Phaser.GameObjects.Image }
 private npcModels = new Map<number, string>()
 private playerModel = 'human'
-private rangerRequested = new Set<string>()
+  private v3PreviewGeneration = 0
+  private v3Preview?: { actor: Phaser.GameObjects.Image; clip: (typeof allRangerClips)[number]; started: number; speed: number; loop: boolean }
+  private rangerRequested = new Set<string>()
 private rangerPrepared = new Set<string>()
 private cameraFollowMs = 110
 private npcDirections = new Map<number, number>()
@@ -1021,12 +1023,17 @@ if (
       this.seatTransition = undefined
       this.seatPhase = 0
 
+      this.stopV3Preview()
       this.playerModel = model
       setPlayerAppearance(model === 'ranger' ? 'ranger' : 'human')
       this.previewV2 = false
       this.showHumanFrame('idle',0)
       window.dispatchEvent(new CustomEvent('bloodvelt:player-model-state',{detail:model}))
     }
+    const previewV3 = (event: Event) => this.startV3Preview((event as CustomEvent).detail)
+    const stopPreviewV3 = () => this.stopV3Preview()
+    window.addEventListener('bloodvelt:v3-preview', previewV3)
+    window.addEventListener('bloodvelt:v3-preview-stop', stopPreviewV3)
     const toggleMount = () => this.togglePlayerMount()
     window.addEventListener('bloodvelt:toggle-mount', toggleMount)
     window.addEventListener('bloodvelt:player-model',changeModel)
@@ -1137,6 +1144,9 @@ if (
       resetWorldLocation()
       this.setEditorTeleport(false)
       this.editorSpeed = 1
+      window.removeEventListener('bloodvelt:v3-preview', previewV3)
+      window.removeEventListener('bloodvelt:v3-preview-stop', stopPreviewV3)
+      this.stopV3Preview()
       window.removeEventListener('bloodvelt:toggle-mount', toggleMount)
       window.removeEventListener('bloodvelt:player-model',changeModel)
       window.removeEventListener('bloodvelt:editor-player-stamina', changePlayerStamina)
@@ -1200,6 +1210,7 @@ this.npcEditorEnabled = false
 
   update(_time: number, delta: number) {
     if (!this.player) return
+    this.updateV3Preview()
     if (this.previewV2Key && Phaser.Input.Keyboard.JustDown(this.previewV2Key)) this.previewV2 = !this.previewV2
     const x = this.player.x
     const y = this.player.y
@@ -1373,8 +1384,68 @@ this.npcEditorEnabled = false
     }
   }
 
+  private canPreviewV3() {
+    return import.meta.env.DEV && this.npcEditorEnabled && this.playerModel === 'ranger' &&
+      !this.isMounted && !this.isSeated && !this.seatTransition && !this.isCrouched &&
+      !this.crouchTransition && this.jumpMs < 0 && !this.destination && !this.hasDirectionInput()
+  }
+
+  private previewV3Message(message: string) {
+    window.dispatchEvent(new CustomEvent('bloodvelt:v3-preview-result', { detail: message }))
+  }
+
+  private stopV3Preview() {
+    this.v3PreviewGeneration++
+    if (!this.v3Preview) return
+    this.v3Preview.actor.destroy()
+    this.v3Preview = undefined
+    this.player?.setVisible(true)
+    if (this.textures.exists('ranger-v3-temporary-preview')) this.textures.remove('ranger-v3-temporary-preview')
+  }
+
+  private startV3Preview(data: {id?:string;direction?:string;speed?:number;loop?:boolean} | undefined) {
+    this.stopV3Preview()
+    if (!this.canPreviewV3()) { this.previewV3Message('Assuma o Patrulheiro e permaneça parado em pé para testar no mapa.'); return }
+    const clip = allRangerClips.find(c=>c.name===`V3:${data?.id}`)
+    const file = clip?.directions[data?.direction ?? '']
+    if (!clip || !file) return
+    const generation = this.v3PreviewGeneration
+    const img = new Image()
+    const key = 'ranger-v3-temporary-preview'
+    this.previewV3Message('Carregando prévia no mapa…')
+    img.onload = () => {
+      if (generation !== this.v3PreviewGeneration || !this.canPreviewV3()) return
+      if (img.naturalWidth !== clip.columns*clip.width || img.naturalHeight !== Math.ceil(clip.frames/clip.columns)*clip.height) {
+        this.previewV3Message('Dimensões da prévia incompatíveis.'); return
+      }
+      const texture = this.textures.addImage(key,img)
+      if (!texture) { this.previewV3Message('Não foi possível preparar a textura.'); return }
+      texture.setFilter(Phaser.Textures.FilterMode.NEAREST)
+      const actor = this.add.image(this.player.x,this.player.y,key).setOrigin(clip.originX,clip.originY).setScale(.4).setDepth(this.player.depth)
+      this.v3Preview = {actor,clip,started:this.time.now,speed:Math.max(.25,Math.min(2,Number(data?.speed)||1)),loop:!!data?.loop}
+      this.updateV3Preview()
+      this.previewV3Message('Prévia ativa no mapa. Mova o personagem ou interrompa para sair.')
+    }
+    img.onerror = () => { if (generation===this.v3PreviewGeneration) this.previewV3Message('Falha ao carregar a folha local.') }
+    img.src = rangerUrl(file)
+  }
+
+  private updateV3Preview() {
+    const p = this.v3Preview
+    if (!p) return
+    if (!this.canPreviewV3()) { this.stopV3Preview(); this.previewV3Message('Prévia encerrada: controle normal restaurado.'); return }
+    const n = Math.floor(Math.max(0,this.time.now-p.started)*p.clip.fps*p.speed/1000)
+    if (!p.loop && n>=p.clip.frames) { this.stopV3Preview(); this.previewV3Message('Prévia concluída.'); return }
+    const frame = n%p.clip.frames, name = `frame-${frame}`
+    const key = 'ranger-v3-temporary-preview'
+    const texture = this.textures.get(key)
+    if (!texture.has(name)) texture.add(name,0,frame%p.clip.columns*p.clip.width,Math.floor(frame/p.clip.columns)*p.clip.height,p.clip.width,p.clip.height)
+    p.actor.setTexture(key,name).setPosition(this.player.x,this.player.y).setDepth(this.player.depth)
+    this.player.setVisible(false)
+  }
+
   private showRanger(actor: Phaser.GameObjects.Image, name: string, direction: string, index: number, lift = 0): boolean {
-    const clip = rangerClips.find(c => c.name === name)
+    const clip = allRangerClips.find(c => c.name === name)
     const file = clip?.directions[direction]
     if (!clip || !file) return false
     const key = rangerKey(name,direction)
@@ -1403,21 +1474,26 @@ this.npcEditorEnabled = false
   }
 
   private showHumanFrame(mode: string, frame: number, lift = 0) {
+    if (mode !== 'idle' && this.v3Preview) this.stopV3Preview()
     if (this.playerModel === 'ranger' && !this.isMounted) {
       const base = mode.startsWith('sit') ? this.seatDirection : this.facingDirection
       const flip = mode.startsWith('sit') ? this.seatFlip : this.directionFlip
       const direction = flip ? ({east:'west',northeast:'northwest',southeast:'southwest'} as Record<string,string>)[base] ?? base : base
       const names: Record<string,string> = {idle:'Idle_Loop',walk:'Walk_Loop',run:'Sprint_Loop','crouch-idle':'Crouch_Idle_Loop','crouch-walk':'Crouch_Fwd_Loop','crouch-run':'Crouch_Fwd_Loop',jump:'Jump_Start',sit:'Ground_Sit_Loop','sit-transition':this.seatTransition === 'up' ? 'Ground_Sit_Exit' : 'Ground_Sit_Enter'}
-      const name = names[mode] ?? 'Idle_Loop'
-      const clip = rangerClips.find(c=>c.name===name)
+      const legacyName = names[mode] ?? 'Idle_Loop'
+      const name = import.meta.env.DEV ? rangerV3Name(legacyName) : legacyName
+      const clip = allRangerClips.find(c=>c.name===name)
       if (clip) {
         const count = this.humanFrameCount(this.directionalMode(mode))
         const index = mode === 'sit-transition'
           ? Math.min(clip.frames - 1, Math.floor((this.seatTransition === 'up' ? 1 - this.seatPhase : this.seatPhase) * clip.frames))
           : mode === 'sit' ? Math.floor(this.seatedMs * clip.fps / 1000) % clip.frames
           : mode === 'idle' || mode === 'crouch-idle' ? Math.floor(this.time.now * clip.fps / 1000) % clip.frames
+          : name.startsWith('V3:') && (mode === 'walk' || mode === 'run') ? Math.floor(this.walkDistance / (mode === 'run' ? 86 : 68) * clip.frames) % clip.frames
           : Math.floor(frame * clip.frames / Math.max(1, count))
         if (this.showRanger(this.player, name, direction, index, lift)) return
+        const legacy = rangerClips.find(c=>c.name===legacyName)
+        if (legacy && this.showRanger(this.player, legacyName, direction, Math.floor(index * legacy.frames / clip.frames), lift)) return
       }
       if (this.showRanger(this.player, 'Idle_Loop', direction, 0, lift)) return
     }
@@ -1475,8 +1551,11 @@ this.player.setScale(
           this.exhausted = true
           this.destinationRun = false
         }
-      } else if (this.isSeated && !this.seatTransition && !document.hidden) {
-        this.stamina = Math.min(100, this.stamina + 6 * seconds)
+      } else if (!this.seatTransition && !this.crouchTransition && !document.hidden &&
+                 (this.isSeated || (!this.hasDirectionInput() && !this.destination))) {
+        // Repouso em pé/agachado recupera estamina; sentar continua mais eficiente.
+        const recovery = this.isSeated ? 6 : 3
+        this.stamina = Math.min(100, this.stamina + recovery * seconds)
       }
       // Evita alternar corrida/repouso a cada quadro quando chega a zero.
       if (this.exhausted && this.stamina >= 10) this.exhausted = false
@@ -2026,6 +2105,7 @@ private updatePlacementGhost(pointer: Phaser.Input.Pointer) {
 
 public setNpcEditorEnabled(enabled: boolean) {
   this.npcEditorEnabled = enabled && import.meta.env.DEV
+  if (!this.npcEditorEnabled) this.stopV3Preview()
   if (this.npcEditorEnabled) this.publishEditorNav()
 
   if (!this.npcEditorEnabled) {

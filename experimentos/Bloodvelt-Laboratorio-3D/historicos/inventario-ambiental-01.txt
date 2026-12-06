@@ -1,0 +1,168 @@
+﻿=== BLOODVELT - INVENTARIO AMBIENTAL ===
+05/12/2026 19:16:45
+
+=== Bibliotecas complementares ===
+
+PACOTE: 08 — Medieval Village MegaKit
+TOTAL DE ARQUIVOS: 936
+TAMANHO MB: 166.27
+.obj: 176
+.gltf: 176
+.mtl: 176
+.bin: 176
+.fbx: 176
+.png: 54
+.txt: 1
+.jpg: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\08 — Medieval Village MegaKit\License_Standard.txt
+
+PACOTE: 09 — Fantasy Props MegaKit
+TOTAL DE ARQUIVOS: 517
+TAMANHO MB: 155.33
+.obj: 94
+.gltf: 94
+.mtl: 94
+.bin: 94
+.fbx: 94
+.png: 43
+.jpg: 3
+.txt: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\09 — Fantasy Props MegaKit\License_Standard.txt
+
+PACOTE: 10 — Ultimate Modular Ruins Pack
+TOTAL DE ARQUIVOS: 372
+TAMANHO MB: 100.4
+.fbx: 92
+.obj: 92
+.mtl: 92
+.blend: 92
+.txt: 2
+.png: 1
+.jpg: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\10 — Ultimate Modular Ruins Pack\License.txt
+
+PACOTE: 11 — Modular Dungeons Pack
+TOTAL DE ARQUIVOS: 194
+TAMANHO MB: 33.22
+.fbx: 48
+.mtl: 48
+.obj: 48
+.blend: 48
+.txt: 1
+.png: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\11 — Modular Dungeons Pack\License.txt
+
+PACOTE: 12 — Ultimate Crops Pack
+TOTAL DE ARQUIVOS: 410
+TAMANHO MB: 59.31
+.fbx: 102
+.mtl: 102
+.obj: 102
+.blend: 102
+.txt: 1
+.png: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas complementares\12 — Ultimate Crops Pack\License.txt
+
+=== Bibliotecas de suporte ===
+
+PACOTE: 04 — KayKit Forest Nature Pack
+TOTAL DE ARQUIVOS: 641
+TAMANHO MB: 11.18
+.fbx: 210
+.bin: 105
+.gltf: 105
+.mtl: 105
+.obj: 105
+.png: 7
+.url: 3
+.txt: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas de suporte\04 — KayKit Forest Nature Pack\License.txt
+
+PACOTE: 05 — Kenney Nature Kit
+TOTAL DE ARQUIVOS: 3618
+TAMANHO MB: 28.08
+.png: 1640
+.glb: 329
+.obj: 329
+.mtl: 329
+.stl: 329
+.fbx: 329
+.dae: 329
+.url: 3
+.txt: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas de suporte\05 — Kenney Nature Kit\License.txt
+
+PACOTE: 06 — Kenney Survival Kit
+TOTAL DE ARQUIVOS: 412
+TAMANHO MB: 5.04
+.png: 87
+.glb: 80
+.fbx: 80
+.mtl: 80
+.obj: 80
+.url: 3
+.txt: 1
+.html: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas de suporte\06 — Kenney Survival Kit\License.txt
+
+PACOTE: 07 — Avramania Nature & Terrain
+TOTAL DE ARQUIVOS: 86
+TAMANHO MB: 5.78
+.glb: 41
+.fbx: 41
+.txt: 2
+.png: 1
+.csv: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas de suporte\07 — Avramania Nature & Terrain\License.txt
+
+=== Bibliotecas principais ===
+
+PACOTE: 01 — Stylized Nature MegaKit
+TOTAL DE ARQUIVOS: 453
+TAMANHO MB: 116.46
+.fbx: 136
+.gltf: 68
+.bin: 68
+.mtl: 68
+.obj: 68
+.png: 40
+.jpg: 4
+.txt: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas principais\01 — Stylized Nature MegaKit\License_Standard.txt
+
+PACOTE: 02 — Ultimate Stylized Nature Pack
+TOTAL DE ARQUIVOS: 369
+TAMANHO MB: 449.32
+.blend: 64
+.obj: 63
+.mtl: 63
+.fbx: 63
+.bin: 36
+.gltf: 36
+.png: 36
+.jpg: 7
+.txt: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas principais\02 — Ultimate Stylized Nature Pack\License.txt
+
+PACOTE: 03 — Ultimate Nature Pack
+TOTAL DE ARQUIVOS: 602
+TAMANHO MB: 95
+.fbx: 150
+.mtl: 150
+.obj: 150
+.blend: 150
+.txt: 1
+.jpg: 1
+LICENCAS:
+E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\Biblioteca-Ambiental\Bibliotecas principais\03 — Ultimate Nature Pack\License.txt

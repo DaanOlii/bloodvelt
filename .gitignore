@@ -38,3 +38,29 @@ logs/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Bloodvelt - Bibliotecas 3D originais
+/experimentos/Bloodvelt-Laboratorio-3D/Biblioteca-Ambiental/
+/experimentos/Bloodvelt-Laboratorio-3D/Kevin-Iglesias/
+/experimentos/Bloodvelt-Laboratorio-3D/Universal Base Characters\[Standard\]/
+/experimentos/Bloodvelt-Laboratorio-3D/Universal Animation Library\[Standard\]/
+/experimentos/Bloodvelt-Laboratorio-3D/Universal Animation Library 2\[Standard\]/
+/experimentos/Bloodvelt-Laboratorio-3D/Modular Character Outfits - Fantasy\[Standard\]/
+
+# Bloodvelt - Exportacoes experimentais
+/experimentos/Bloodvelt-Laboratorio-3D/sprites/
+/experimentos/Bloodvelt-Laboratorio-3D/renders/
+
+# Bloodvelt - Projetos Blender e backups locais
+/experimentos/Bloodvelt-Laboratorio-3D/**/*.blend
+/experimentos/Bloodvelt-Laboratorio-3D/**/*.blend[0-9]*
+
+# Bloodvelt - Backups auxiliares do laboratorio
+/experimentos/Bloodvelt-Laboratorio-3D/**/*.bak
+
+# Bloodvelt - Pacote local de auditoria
+/Bloodvelt-Auditoria.zip
+
+# Bloodvelt - Pacotes temporarios de manutencao
+/Correcao-Lint/
+/Bloodvelt-Correcao-Lint.zip

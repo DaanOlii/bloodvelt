@@ -13,3 +13,39 @@
 .velt-studio-host .creator-library { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:8px; }
 .velt-studio-host .creator-categories { display:flex; flex-wrap:wrap; gap:5px; }
 .velt-studio-host .creator-footer { flex:none; padding:5px 10px; }
+
+/* Painel flutuante interno: o mapa e o restante da página continuam acessíveis. */
+.bv-studio-inline-mount, .bv-studio-portal-mount { display:contents; }
+.bv-studio-detach {
+  position:absolute; right:84px; top:12px; z-index:6;
+  background:#24291f; color:#c5ae7d; border:1px solid #756344;
+  border-radius:3px; padding:3px 7px; cursor:pointer; font-size:11px;
+}
+.bv-studio-floating-host {
+  position:fixed; inset:8px; z-index:1500; pointer-events:none;
+}
+.bv-studio-floating-host[hidden] { display:none; }
+.bv-layout-522.bv-studio-floating-host .bv-studio-frame {
+  position:absolute; top:0; left:0; right:auto;
+  width:min(730px,100%); height:min(380px,100%);
+  min-width:min(340px,100%); min-height:min(220px,100%);
+  max-width:100%; max-height:100%; pointer-events:auto;
+}
+.bv-layout-522.bv-studio-floating-host .bv-studio-frame.unlocked {
+  resize:both; overflow:auto;
+}
+.bv-layout-522.bv-studio-floating-host .bv-studio-frame.locked { resize:none; }
+.bv-studio-floating-host .creator-studio.velt-studio {
+  width:100%; height:100%; max-width:100%; max-height:100%;
+}
+@media(max-width:480px) {
+  .bv-studio-detach { top:38px; right:8px; }
+  .bv-studio-floating-host .creator-header { min-height:64px; }
+}
+
+/* Workspace VeltStudio — prefer a useful editing area, still resizable. */
+.bv-layout-522.bv-studio-floating-host .bv-studio-frame {
+ width:min(760px,100%); height:min(620px,100%);
+}
+.velt-studio-host .creator-studio.velt-studio .creator-header {padding:8px 12px;min-height:48px}
+.velt-studio-host .creator-studio.velt-studio .creator-content {padding:10px}

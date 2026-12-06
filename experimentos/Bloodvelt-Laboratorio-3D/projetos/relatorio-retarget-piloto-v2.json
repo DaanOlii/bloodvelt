@@ -1,0 +1,68 @@
+{
+  "status": "piloto_gerado_pendente_validacao_visual",
+  "acoes_anteriores_preservadas": 1408,
+  "novas_acoes": [
+    {
+      "action": "BV2__028548346482d96d79edadc8__T1",
+      "source": "Kevin-Iglesias\\Human Archer Animations\\Animations\\Male\\Idles\\HumanM@Idle01.fbx",
+      "sha256": "028548346482d96d79edadc895b1385a355494b99b273bd012868eaf78890bce",
+      "target": "Armature",
+      "frames": [
+        1,
+        69
+      ]
+    },
+    {
+      "action": "BV2__028548346482d96d79edadc8__T2",
+      "source": "Kevin-Iglesias\\Human Archer Animations\\Animations\\Male\\Idles\\HumanM@Idle01.fbx",
+      "sha256": "028548346482d96d79edadc895b1385a355494b99b273bd012868eaf78890bce",
+      "target": "Armature.001",
+      "frames": [
+        1,
+        69
+      ]
+    },
+    {
+      "action": "BV2__39ccd21d52c157ea2c75096c__T1",
+      "source": "Kevin-Iglesias\\Human Basic Motions\\Animations\\Male\\Idles\\HumanM@Idle01.fbx",
+      "sha256": "39ccd21d52c157ea2c75096ce9b717271880f0300da4e7d010a272d9f731b9be",
+      "target": "Armature",
+      "frames": [
+        1,
+        82
+      ]
+    },
+    {
+      "action": "BV2__39ccd21d52c157ea2c75096c__T2",
+      "source": "Kevin-Iglesias\\Human Basic Motions\\Animations\\Male\\Idles\\HumanM@Idle01.fbx",
+      "sha256": "39ccd21d52c157ea2c75096ce9b717271880f0300da4e7d010a272d9f731b9be",
+      "target": "Armature.001",
+      "frames": [
+        1,
+        82
+      ]
+    },
+    {
+      "action": "BV2__d05c240d3504dc4c36754955__T1",
+      "source": "Kevin-Iglesias\\Human Basic Motions\\Animations\\Male\\Movement\\Run\\RootMotion\\HumanM@Run01_Forward [RM].fbx",
+      "sha256": "d05c240d3504dc4c36754955c06b909dba0b0ae4e5ed9ad1d410cad3654914a9",
+      "target": "Armature",
+      "frames": [
+        1,
+        19
+      ]
+    },
+    {
+      "action": "BV2__d05c240d3504dc4c36754955__T2",
+      "source": "Kevin-Iglesias\\Human Basic Motions\\Animations\\Male\\Movement\\Run\\RootMotion\\HumanM@Run01_Forward [RM].fbx",
+      "sha256": "d05c240d3504dc4c36754955c06b909dba0b0ae4e5ed9ad1d410cad3654914a9",
+      "target": "Armature.001",
+      "frames": [
+        1,
+        19
+      ]
+    }
+  ],
+  "total_acoes": 1417,
+  "arquivo": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\projetos\\Bloodvelt-Biblioteca-Universal-Piloto-V2.blend"
+}

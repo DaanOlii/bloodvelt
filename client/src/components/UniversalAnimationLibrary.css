@@ -1,0 +1,14 @@
+ .bv-universal{margin:10px 0;color:#d4c4a2}
+.bv-universal-body{display:grid;gap:8px;padding:10px;border:1px solid #62563d;background:#171a15;min-width:0}
+.bv-universal-body label{display:grid;gap:4px;min-width:0}
+.bv-universal-body select,.bv-universal-body input:not([type=range]),.bv-universal-body button{max-width:100%;min-width:0;color:#d4c4a2;background:#23261e;border:1px solid #62563d;padding:5px}
+.bv-universal-body canvas{width:100%;max-width:320px;height:auto;justify-self:center;background:repeating-conic-gradient(#22251e 0% 25%,#292d23 0% 50%) 0 0/20px 20px}
+.bv-universal-controls{display:flex;gap:8px}
+.bv-universal-body small{overflow-wrap:anywhere}
+
+.vs-workspace .bv-universal {margin:0}
+.vs-workspace .bv-universal-body {padding:8px;gap:7px;border-color:#373c30}
+.vs-workspace .bv-universal-controls {flex-wrap:wrap}
+.vs-workspace .bv-universal-body label {font-size:11px}
+.vs-workspace .bv-universal-body canvas {max-height:270px;object-fit:contain}
+.vs-workspace .bv-universal-body .vs-stats {grid-template-columns:repeat(3,minmax(0,1fr))}

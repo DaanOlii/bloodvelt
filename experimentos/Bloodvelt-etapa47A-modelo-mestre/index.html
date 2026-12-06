@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloodvelt · Calibração do modelo mestre</title>
+  <link rel="stylesheet" href="calibracao.css">
+  <script defer src="../Bloodvelt-etapa43-laboratorio/biomecanica.js"></script>
+  <script defer src="anatomia.js"></script>
+  <script defer src="calibracao.js"></script>
+  <script defer src="articulacao.js"></script>
+  <script defer src="render-modular.js"></script>
+  <script defer src="navegacao.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="project">Bloodvelt · Etapa 47A.4E</p>
+      <h1>Calibração do modelo mestre</h1>
+      <p>Repouso V2 · 22 controles projetados em pixels. Leste, Sul e Sudeste têm calibração anatômica preliminar.</p>
+    </header>
+    <nav class="lab-modes" aria-label="Modo do laboratório">
+      <button id="abrir-calibrador" type="button" aria-pressed="true" aria-controls="calibrador">Calibração</button>
+      <button id="abrir-articulacao" type="button" aria-pressed="false" aria-controls="articulacao">Articulação experimental</button>
+      </nav>
+    <div id="calibrador">
+    <div class="viewbar">
+      <nav id="direcoes" aria-label="Vistas de repouso"></nav>
+      <label>Exibição
+        <select id="modo">
+          <option value="art">Arte original</option>
+          <option value="overlay" selected>Arte com estrutura</option>
+          <option value="rig">Estrutura isolada</option>
+          <option value="compare">Original × calibrada</option>
+        </select>
+      </label>
+      <label>Outra direção <select id="outra"><option value="">Nenhuma</option></select></label>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="vista">
+        <div class="heading">
+          <h2 id="vista">Leste</h2>
+          <label>Zoom <input id="zoom" type="range" min="1" max="4" step="0.25" value="1.25">
+            <output id="zoom-valor">1,25×</output></label>
+        </div>
+        <div class="comparison">
+          <figure class="editor">
+            <figcaption id="ativa-legenda">Vista ativa · 256 × 256 px</figcaption>
+            <div class="viewport">
+              <canvas id="original" width="320" height="320" tabindex="0" aria-describedby="atalhos" aria-label="Vista ativa com pontos ajustáveis">
+                Use os campos X e Y para ajustar o ponto selecionado.
+              </canvas>
+            </div>
+          </figure>
+          <figure class="editor" id="comparacao" hidden>
+            <figcaption id="comparacao-legenda"></figcaption>
+            <div class="viewport"><canvas id="comparado" aria-label="Vista de comparação"></canvas></div>
+          </figure>
+        </div>
+        <div class="reference">
+          <figure>
+            <figcaption>Escala de jogo · 0,48×</figcaption>
+            <canvas id="jogo" width="123" height="123" aria-label="Prévia na escala de jogo"></canvas>
+          </figure>
+          <div>
+            <p class="legend"><span class="left">E · Esquerdo anatômico</span><span class="right">D · Direito anatômico</span>
+              <span class="center">Central</span><span class="anchor">Âncora (128, 240)</span></p>
+            <p id="limites-info" class="note"></p>
+            <p class="note">Círculo vazio indica ponto oculto na arte.</p>
+          </div>
+        </div>
+      </section>
+      <aside class="panel">
+        <h2>Sobreposição</h2>
+        <label class="slider">Arte <input id="arte" type="range" min="0" max="100" value="100"></label>
+        <label class="slider">Biomecânica <input id="rig" type="range" min="0" max="100" value="90"></label>
+        <div class="checks">
+          <label><input id="grade" type="checkbox" checked> Grade de 16 px</label>
+          <label><input id="conexoes" type="checkbox" checked> Conexões</label>
+          <label><input id="identificadores" type="checkbox"> Identificadores</label>
+          <label><input id="limites" type="checkbox" checked> Limites da silhueta</label>
+        </div>
+        <form id="ajuste">
+          <h2>Posição projetada</h2>
+          <p class="note" id="atalhos">Na tela de edição, setas movem 1 px. Shift + seta move 0,1 px.</p>
+          <label>Filtro
+            <select id="filtro">
+              <option value="all">Todos</option><option value="center">Centrais</option>
+              <option value="L">Lado esquerdo</option><option value="R">Lado direito</option>
+            </select>
+          </label>
+          <label>Controle <select id="controle"></select></label>
+          <p id="evidencia" class="note"></p>
+          <label class="symmetry"><input id="simetria" type="checkbox"> Simetria</label>
+          <p id="simetria-info" class="note"></p>
+          <div class="coordinates">
+            <label>X <input id="x" type="number" min="0" max="256" step="0.1" required></label>
+            <label>Y <input id="y" type="number" min="0" max="256" step="0.1" required></label>
+          </div>
+          <div class="actions">
+            <button type="submit">Aplicar posição</button>
+            <button id="desfazer" type="button">Desfazer</button>
+            <button id="refazer" type="button">Refazer</button>
+          </div>
+        </form>
+        <section class="files" aria-labelledby="arquivo">
+          <h2 id="arquivo">Calibração JSON</h2>
+          <p id="persistencia" class="note"></p>
+          <div class="actions">
+            <button id="exportar" type="button">Exportar</button>
+            <button id="importar" type="button">Importar</button>
+            <input id="json" type="file" accept=".json,application/json" hidden>
+            <button id="restaurar" type="button">Restaurar esta vista</button>
+          </div>
+          <p id="status" role="status"></p>
+        </section>
+      </aside>
+    </div>
+    </div>
+    <section id="articulacao" class="workspace" aria-labelledby="articulacao-titulo" hidden>
+      <div class="panel">
+        <h2 id="articulacao-titulo">Articulação experimental · Leste</h2>
+        <div class="pose-comparison">
+          <figure>
+            <figcaption>Arte original · 256 × 256 px</figcaption>
+            <canvas id="pose-original" width="256" height="256" aria-label="Arte original Leste"></canvas>
+          </figure>
+          <figure>
+            <figcaption id="pose-legenda">Cobertura 47A.4E · 256 × 256 px</figcaption>
+            <canvas id="pose-articulada" width="256" height="256" aria-label="Personagem V2 articulado em Leste"></canvas>
+          </figure>
+        </div>
+        <div class="pose-comparison">
+          <figure>
+            <figcaption>Original · 0,48×</figcaption>
+            <canvas id="pose-original-jogo" width="123" height="123" aria-label="Arte original na escala do jogo"></canvas>
+          </figure>
+          <figure>
+            <figcaption>Articulado · 0,48×</figcaption>
+            <canvas id="pose-articulada-jogo" width="123" height="123" aria-label="Personagem articulado na escala do jogo"></canvas>
+          </figure>
+        </div>
+        <figure id="pose-diagnostico-painel" hidden>
+          <figcaption>Limites aproximados e pivôs · antes da oclusão</figcaption>
+          <label>Camada
+            <select id="pose-camada">
+              <option value="all">Todas</option>
+              <option value="upperArmL">Ombro e manga</option>
+              <option value="elbowL">Junção do cotovelo</option>
+              <option value="lowerArmL">Antebraço e braçadeira</option>
+              <option value="handL">Mão</option>
+            </select>
+          </label>
+          <canvas id="pose-diagnostico-canvas" width="256" height="256" aria-label="Recortes do braço esquerdo, limites e pivôs"></canvas>
+        </figure>
+        <p id="pose-status" class="note" role="status"></p>
+      </div>
+      <aside class="panel">
+        <h2>Amplitude por articulação</h2>
+        <label class="pose-option"><input id="pose-cobertura" type="checkbox" checked> Cobertura complementar 47A.4E</label>
+        <div id="amplitudes"></div>
+        <div class="actions">
+          <button id="pose-demo" type="button" aria-pressed="false">Demonstrar movimentos</button>
+          <button id="pose-flexao-lenta" type="button" aria-pressed="false">Flexão lenta do cotovelo</button>
+          <button id="pose-reset" type="button">Restaurar pose original</button>
+        </div>
+        <div id="pose-inspecoes" class="actions" role="group" aria-label="Poses de inspeção do braço esquerdo">
+          <button type="button" data-pose="rest">Repouso</button>
+          <button type="button" data-pose="raised">Elevação parcial</button>
+          <button type="button" data-pose="extended">Extensão máxima</button>
+          <button type="button" data-pose="flexed">Cotovelo flexionado</button>
+          <button id="pose-inspecao" type="button" data-pose="compare">Comparar braços e mãos</button>
+        </div>
+        <label class="pose-option"><input id="pose-controles" type="checkbox"> Mostrar os 22 controles</label>
+        <label class="pose-option"><input id="pose-diagnostico" type="checkbox"> Diagnóstico do braço esquerdo</label>
+        <label class="pose-option"><input id="pose-solo" type="checkbox" checked> Mostrar solo e âncora (128, 240)</label>
+        <p class="note">Desmarque a cobertura para comparar com a 47A.3 na mesma pose. A restauração atua nas amplitudes e preserva os pivôs calibrados.</p>
+      </aside>
+    </section>
+    </main>
+</body>
+</html>

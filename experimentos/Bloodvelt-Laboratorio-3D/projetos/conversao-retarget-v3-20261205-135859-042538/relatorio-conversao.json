@@ -1,0 +1,102 @@
+{
+  "status": "piloto_pendente_validacao_visual",
+  "versao": "3.0.0",
+  "modo": "--pilot",
+  "entrada": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\projetos\\Bloodvelt-Retarget-V3-Validado-20261205-135838.blend",
+  "auditoria": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\projetos\\auditoria-retarget-v3-20261205-134241\\relatorio.json",
+  "manifesto_sha256": "503dd1c8c01610c5af897d252309f8f64e821fc96e8a638e1ac4589b5f8f5dfa",
+  "total": 520,
+  "acoes_anteriores": 1451,
+  "resultados": [
+    {
+      "id": "028548346482d96d79edadc895b1385a355494b99b273bd012868eaf78890bce",
+      "movimento": "HumanM@Idle01",
+      "perfil": "A",
+      "acoes": [
+        "BV3__028548346482d96d79edadc895b1385a355494b9__T1",
+        "BV3__028548346482d96d79edadc895b1385a355494b9__T2"
+      ],
+      "quadros": 69,
+      "fps": 25.0,
+      "root_error_max": 0.0,
+      "hip_error_max": 7.028863677424642e-08,
+      "status": "convertido_validacao_numerica"
+    },
+    {
+      "id": "1c2a3b83900af27ee69ddc60f1188f88e3a724c2445c1622e131004d3a327a8d",
+      "movimento": "HumanM@Jump01 [RM]",
+      "perfil": "B",
+      "acoes": [
+        "BV3__1c2a3b83900af27ee69ddc60f1188f88e3a724c2__T1",
+        "BV3__1c2a3b83900af27ee69ddc60f1188f88e3a724c2__T2"
+      ],
+      "quadros": 47,
+      "fps": 30.0,
+      "root_error_max": 0.0,
+      "hip_error_max": 1.3328003749250113e-07,
+      "status": "convertido_validacao_numerica"
+    },
+    {
+      "id": "c9ebcd4af91d83c24ad31ad324b61ec3fbe7716b5798a04f0b3f27339afb9b1c",
+      "movimento": "HumanM@Run01_Forward [RM]",
+      "perfil": "A-RM",
+      "acoes": [
+        "BV3__c9ebcd4af91d83c24ad31ad324b61ec3fbe7716b__T1",
+        "BV3__c9ebcd4af91d83c24ad31ad324b61ec3fbe7716b__T2"
+      ],
+      "quadros": 16,
+      "fps": 25.0,
+      "root_error_max": 0.0,
+      "hip_error_max": 2.665600765738241e-07,
+      "status": "convertido_validacao_numerica"
+    },
+    {
+      "id": "d989a33fcac0d2b3bc77612fcb70339a0e20f7cdd046efbdb46d03bc34b92246",
+      "movimento": "HumanF@Walk01_Forward",
+      "perfil": "A-RM",
+      "acoes": [
+        "BV3__d989a33fcac0d2b3bc77612fcb70339a0e20f7cd__T1",
+        "BV3__d989a33fcac0d2b3bc77612fcb70339a0e20f7cd__T2"
+      ],
+      "quadros": 21,
+      "fps": 25.0,
+      "root_error_max": 0.0,
+      "hip_error_max": 7.129333618657529e-08,
+      "status": "convertido_validacao_numerica"
+    },
+    {
+      "id": "bd7a80db491fd14482abc4f0598a6ee16514d317b2618f91db03bddbcbd7fc38",
+      "movimento": "HumanF@BowIdle02",
+      "perfil": "A",
+      "acoes": [
+        "BV3__bd7a80db491fd14482abc4f0598a6ee16514d317__T1",
+        "BV3__bd7a80db491fd14482abc4f0598a6ee16514d317__T2"
+      ],
+      "quadros": 59,
+      "fps": 25.0,
+      "root_error_max": 0.0,
+      "hip_error_max": 6.583469149869279e-08,
+      "status": "convertido_validacao_numerica"
+    },
+    {
+      "id": "a3ccf3a7996b9cc214153be98ab2774dd8ccf237a56cae7738467434841664f4",
+      "movimento": "HumanM@Dance01",
+      "perfil": "B",
+      "acoes": [
+        "BV3__a3ccf3a7996b9cc214153be98ab2774dd8ccf237__T1",
+        "BV3__a3ccf3a7996b9cc214153be98ab2774dd8ccf237__T2"
+      ],
+      "quadros": 121,
+      "fps": 60.0,
+      "root_error_max": 0.0,
+      "hip_error_max": 6.999185021242475e-08,
+      "status": "convertido_validacao_numerica"
+    }
+  ],
+  "ja_convertidos": [],
+  "ultimo_checkpoint": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\projetos\\conversao-retarget-v3-20261205-135859-042538\\BV3-Checkpoint-006-135959-906603.blend",
+  "recursos_convertidos_memoria": 6,
+  "falhas": 0,
+  "recursos_salvos": 6,
+  "acoes_v3_salvas": 12
+}

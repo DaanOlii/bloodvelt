@@ -1,0 +1,256 @@
+... 
+...             if fim > len(dados):
+...                 raise ValueError("Bloco truncado")
+... 
+...             conteudo = dados[pos+8:pos+8+tamanho]
+...             crc = struct.unpack_from(">I", dados, pos+8+tamanho)[0]
+... 
+...             if zlib.crc32(tipo + conteudo) & 0xffffffff != crc:
+...                 raise ValueError("CRC invalido")
+... 
+...             if tipo == b"IHDR":
+...                 if tamanho != 13:
+...                     raise ValueError("IHDR invalido")
+...                 ihdr = True
+...                 alpha = conteudo[9] in (4, 6)
+... 
+...             elif tipo == b"tRNS":
+...                 alpha = True
+... 
+...             elif tipo == b"IDAT":
+...                 idat.append(conteudo)
+... 
+...             elif tipo == b"IEND":
+...                 iend = True
+...                 break
+... 
+...             pos = fim
+... 
+...         if not ihdr or not idat or not iend:
+...             raise ValueError("Estrutura PNG incompleta")
+... 
+...         descompressor = zlib.decompressobj()
+...         pixels = descompressor.decompress(b"".join(idat))
+...         pixels += descompressor.flush()
+... 
+...         if not pixels or not descompressor.eof:
+...             raise ValueError("Dados de imagem incompletos")
+... 
+...         if not alpha:
+...             sem_alpha.append(arquivo.name)
+... 
+...         sha = hashlib.sha256(dados).hexdigest()
+...         assinaturas[sha].append(arquivo.name)
+... 
+...     except Exception as erro:
+...         falhas.append({
+...             "arquivo": arquivo.name,
+...             "erro": str(erro)
+...         })
+... 
+...     if i % 250 == 0:
+...         print("AUDITADOS:", i, "/", len(arquivos))
+... 
+... duplicados = [
+...     nomes for nomes in assinaturas.values()
+...     if len(nomes) > 1
+... ]
+... 
+... relatorio = {
+...     "total": len(arquivos),
+...     "validos": len(arquivos) - len(falhas),
+...     "falhas": falhas,
+...     "semCanalAlpha": sem_alpha,
+...     "assinaturasUnicas": len(assinaturas),
+...     "gruposIdenticos": duplicados,
+...     "totalGruposIdenticos": len(duplicados)
+... }
+... 
+... destino = saida / "auditoria-integridade-v3.json"
+... 
+... destino.write_text(
+...     json.dumps(relatorio, indent=4),
+...     encoding="utf-8"
+... )
+... 
+... print("=== AUDITORIA CONCLUIDA ===")
+... print("TOTAL:", len(arquivos))
+... print("VALIDOS:", relatorio["validos"])
+... print("FALHAS:", len(falhas))
+... print("SEM ALPHA:", len(sem_alpha))
+... print("ASSINATURAS UNICAS:", len(assinaturas))
+... print("GRUPOS IDENTICOS:", len(duplicados))
+... print("RELATORIO:", destino)
+... """)exec("""
+  File "<blender_console>", line 141
+    """)exec("""
+             ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 141)
+
+>>> import json
+>>> import struct
+>>> import zlib
+>>> import hashlib
+>>> from collections import defaultdict
+>>> 
+>>> arquivos = sorted(
+...     p for p in saida.rglob("*.png")
+...     if p.name.startswith("bv3_")
+... )
+>>> 
+>>> falhas = []
+>>> sem_alpha = []
+>>> assinaturas = defaultdict(list)
+>>> 
+>>> for i, arquivo in enumerate(arquivos, 1):
+...     try:
+...         dados = arquivo.read_bytes()
+...         if dados[:8] != bytes.fromhex("89504e470d0a1a0a"):
+...             raise ValueError("Assinatura PNG invalida")
+... 
+...         pos = 8
+...         idat = []
+...         alpha = False
+...         iend = False
+...         ihdr = False
+... 
+...         while pos + 12 <= len(dados):
+...             tamanho = struct.unpack_from(">I", dados, pos)[0]
+...             tipo = dados[pos+4:pos+8]
+...             fim = pos + 12 + tamanho
+... 
+...             if fim > len(dados):
+...                 raise ValueError("Bloco truncado")
+... 
+...             conteudo = dados[pos+8:pos+8+tamanho]
+...             crc = struct.unpack_from(">I", dados, pos+8+tamanho)[0]
+... 
+...             if zlib.crc32(tipo + conteudo) & 0xffffffff != crc:
+...                 raise ValueError("CRC invalido")
+... 
+...             if tipo == b"IHDR":
+...                 if tamanho != 13:
+...                     raise ValueError("IHDR invalido")
+...                 ihdr = True
+...                 alpha = conteudo[9] in (4, 6)
+... 
+...             elif tipo == b"tRNS":
+...                 alpha = True
+... 
+...             elif tipo == b"IDAT":
+...                 idat.append(conteudo)
+... 
+...             elif tipo == b"IEND":
+...                 iend = True
+...                 break
+... 
+...             pos = fim
+... 
+...         if not ihdr or not idat or not iend:
+...             raise ValueError("Estrutura PNG incompleta")
+... 
+...         descompressor = zlib.decompressobj()
+...         pixels = descompressor.decompress(b"".join(idat))
+...         pixels += descompressor.flush()
+... 
+...         if not pixels or not descompressor.eof:
+...             raise ValueError("Dados de imagem incompletos")
+... 
+...         if not alpha:
+...             sem_alpha.append(arquivo.name)
+... 
+...         sha = hashlib.sha256(dados).hexdigest()
+...         assinaturas[sha].append(arquivo.name)
+... 
+...     except Exception as erro:
+...         falhas.append({
+...             "arquivo": arquivo.name,
+...             "erro": str(erro)
+...         })
+... 
+>>>     if i % 250 == 0:
+  File "<blender_console>", line 1
+    if i % 250 == 0:
+IndentationError: unexpected indent
+
+>>>         print("AUDITADOS:", i, "/", len(arquivos))
+  File "<blender_console>", line 1
+    print("AUDITADOS:", i, "/", len(arquivos))
+IndentationError: unexpected indent
+
+>>> 
+>>> duplicados = [
+...     nomes for nomes in assinaturas.values()
+...     if len(nomes) > 1
+... ]
+>>> 
+>>> relatorio = {
+...     "total": len(arquivos),
+...     "validos": len(arquivos) - len(falhas),
+...     "falhas": falhas,
+...     "semCanalAlpha": sem_alpha,
+...     "assinaturasUnicas": len(assinaturas),
+...     "gruposIdenticos": duplicados,
+...     "totalGruposIdenticos": len(duplicados)
+... }
+>>> 
+>>> destino = saida / "auditoria-integridade-v3.json"
+>>> 
+>>> destino.write_text(
+...     json.dumps(relatorio, indent=4),
+...     encoding="utf-8"
+... )
+174
+
+>>> 
+>>> print("=== AUDITORIA CONCLUIDA ===")
+=== AUDITORIA CONCLUIDA ===
+
+>>> print("TOTAL:", len(arquivos))
+TOTAL: 4160
+
+>>> print("VALIDOS:", relatorio["validos"])
+VALIDOS: 4160
+
+>>> print("FALHAS:", len(falhas))
+FALHAS: 0
+
+>>> print("SEM ALPHA:", len(sem_alpha))
+SEM ALPHA: 0
+
+>>> print("ASSINATURAS UNICAS:", len(assinaturas))
+ASSINATURAS UNICAS: 4160
+
+>>> print("GRUPOS IDENTICOS:", len(duplicados))
+GRUPOS IDENTICOS: 0
+
+>>> print("RELATORIO:", destino)
+RELATORIO: E:\PROJETO\002 BloodVelt\experimentos\Bloodvelt-Laboratorio-3D\sprites\universal_v3_piloto_20261205-152514-538420\auditoria-integridade-v3.json
+
+>>> import os; os.startfile(str(saida))
+>>> import os; os.startfile(str(saida.parent))
+>>> exec("""
+... import bpy
+... from pathlib import Path
+... from datetime import datetime
+... 
+... pasta = Path(r"E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\historicos")
+... pasta.mkdir(parents=True, exist_ok=True)
+... 
+... espaco = bpy.context.space_data
+... 
+... assert espaco.type == "CONSOLE", "Execute no console Python"
+... 
+... linhas = [linha.body for linha in espaco.scrollback]
+... 
+... data = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+... arquivo = pasta / f"console-blender-encerramento-{data}.txt"
+... 
+... arquivo.write_text(
+...     chr(10).join(linhas),
+...     encoding="utf-8"
+... )
+... 
+... print("HISTORICO SALVO:", arquivo)
+... print("LINHAS:", len(linhas))
+... print("BYTES:", arquivo.stat().st_size)

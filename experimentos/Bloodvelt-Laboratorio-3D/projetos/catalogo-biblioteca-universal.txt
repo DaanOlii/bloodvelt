@@ -1,0 +1,1409 @@
+NOME | QUADRO INICIAL | QUADRO FINAL | USUARIOS | FAKE USER
+A_TPose | 0.00 | 60.00 | 2 | False
+Armature.003|HumanM@MiningOneHand01_R - Wall|Base Layer | 1.00 | 30.00 | 2 | True
+Armature.004|Human@HandsClosed01|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|Human@HandsClosed01|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|Human@HandsClosed01|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|Human@HandsClosed01|Base Layer.003 | 1.00 | 11.00 | 1 | True
+Armature.004|Human@ObjectGripHands01|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|Human@ObjectGripHands01|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|Human@ObjectGripHands01|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|Human@ObjectGripHands01|Base Layer.003 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@Attack1H01_L|Base Layer | 1.00 | 34.00 | 1 | True
+Armature.004|HumanF@Attack1H01_R|Base Layer | 1.00 | 34.00 | 1 | True
+Armature.004|HumanF@Attack2H01|Base Layer | 1.00 | 49.00 | 1 | True
+Armature.004|HumanF@AttackPolearm01|Base Layer | 1.00 | 42.00 | 1 | True
+Armature.004|HumanF@AttackShield01|Base Layer | 1.00 | 28.00 | 1 | True
+Armature.004|HumanF@CombatDamage01|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@CombatIdle01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanF@CombatIdle1H01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanF@CombatIdle2H01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanF@CombatIdlePolearm01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanF@Dance01|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanF@Dance02|Base Layer | 1.00 | 61.00 | 1 | True
+Armature.004|HumanF@Dance03|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanF@Dance04|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanF@Dance05|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanF@Dance06|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanF@DancePose01 - Begin|Base Layer | 1.00 | 52.00 | 1 | True
+Armature.004|HumanF@DancePose01 - Loop|Base Layer | 1.00 | 61.00 | 1 | True
+Armature.004|HumanF@DancePose01 - Stop|Base Layer | 1.00 | 40.00 | 1 | True
+Armature.004|HumanF@DancePose02 - Begin|Base Layer | 1.00 | 71.00 | 1 | True
+Armature.004|HumanF@DancePose02 - Loop|Base Layer | 1.00 | 40.00 | 1 | True
+Armature.004|HumanF@DancePose02 - Stop|Base Layer | 1.00 | 37.00 | 1 | True
+Armature.004|HumanF@Death01|Base Layer | 1.00 | 23.00 | 1 | True
+Armature.004|HumanF@Fall01|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@FarmingWithPlow01_R - Begin|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanF@FarmingWithPlow01_R - Loop|Base Layer | 1.00 | 48.00 | 1 | True
+Armature.004|HumanF@FarmingWithPlow01_R - Stop|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanF@Fishing01 - Begin|Base Layer | 1.00 | 16.00 | 1 | True
+Armature.004|HumanF@Fishing01 - Loop|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanF@Fishing01 - Stop|Base Layer | 1.00 | 16.00 | 1 | True
+Armature.004|HumanF@FishingFighting01|Base Layer | 1.00 | 63.00 | 1 | True
+Armature.004|HumanF@FishingPullOut01|Base Layer | 1.00 | 48.00 | 1 | True
+Armature.004|HumanF@FishingPullOut02 - Begin|Base Layer | 1.00 | 48.00 | 1 | True
+Armature.004|HumanF@FishingPullOut02 - Loop|Base Layer | 1.00 | 61.00 | 1 | True
+Armature.004|HumanF@FishingPullOut02 - Stop|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@FishingThrow01|Base Layer | 1.00 | 40.00 | 1 | True
+Armature.004|HumanF@Gathering01|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@Gathering02|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@Gathering03|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@HammeringGround01_L - Begin|Base Layer | 1.00 | 33.00 | 1 | True
+Armature.004|HumanF@HammeringGround01_L - Loop|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@HammeringGround01_L - Stop|Base Layer | 1.00 | 35.00 | 1 | True
+Armature.004|HumanF@HammeringGround01_R - Begin|Base Layer | 1.00 | 33.00 | 1 | True
+Armature.004|HumanF@HammeringGround01_R - Loop|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@HammeringGround01_R - Stop|Base Layer | 1.00 | 35.00 | 1 | True
+Armature.004|HumanF@Idle01-Idle02|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanF@Idle01|Base Layer | 1.00 | 82.00 | 1 | True
+Armature.004|HumanF@Idle01|Base Layer.001 | 1.00 | 82.00 | 1 | True
+Armature.004|HumanF@Idle01|Base Layer.002 | 1.00 | 82.00 | 1 | True
+Armature.004|HumanF@Idle01|Base Layer.003 | 1.00 | 82.00 | 1 | True
+Armature.004|HumanF@Idle02-Idle01|Base Layer | 1.00 | 24.00 | 1 | True
+Armature.004|HumanF@Idle02|Base Layer | 1.00 | 82.00 | 1 | True
+Armature.004|HumanF@Jump01 - Begin|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanF@Jump01 - Land|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanF@Jump01 [RM] - Begin|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanF@Jump01 [RM] - Land|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanF@Jump01 [RM]|Base Layer | 1.00 | 47.00 | 1 | True
+Armature.004|HumanF@Jump01|Base Layer | 1.00 | 47.00 | 1 | True
+Armature.004|HumanF@MiningOneHand01_L - Ground|Base Layer | 1.00 | 30.00 | 1 | True
+Armature.004|HumanF@MiningOneHand01_L - Wall|Base Layer | 1.00 | 30.00 | 1 | True
+Armature.004|HumanF@MiningOneHand01_R - Ground|Base Layer | 1.00 | 30.00 | 1 | True
+Armature.004|HumanF@MiningOneHand01_R - Wall|Base Layer | 1.00 | 30.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder01_L|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder01_L|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder01_L|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder01_R|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder01_R|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder01_R|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder02_L|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder02_L|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder02_L|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder02_R|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder02_R|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@ObjectGripShoulder02_R|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@Run01_Backward [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Backward [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardLeft [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardLeft|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardRight [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_BackwardRight|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Backward|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Backward|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Forward [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Forward [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardLeft [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardLeft|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardRight [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_ForwardRight|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Forward|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Forward|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Left [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Left [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Left|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Left|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Right [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Right [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Right|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Run01_Right|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Sprint01_Forward [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_ForwardLeft [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_ForwardLeft|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_ForwardRight [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_ForwardRight|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_Forward|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_Left [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_Left|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_Right [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@Sprint01_Right|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_BackwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_BackwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_BackwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_BackwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_ForwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_ForwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_ForwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_ForwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_Left [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_Left|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_Right [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@StrafeRun01_Right|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanF@Talk01|Base Layer | 1.00 | 69.00 | 1 | True
+Armature.004|HumanF@Turn01_Left [RM]|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@Turn01_Left|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@Turn01_Right [RM]|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@Turn01_Right|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanF@Walk01_Backward [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_BackwardLeft [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_BackwardLeft|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_BackwardRight [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_BackwardRight|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_Backward|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_Forward [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_ForwardLeft [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_ForwardLeft|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_ForwardRight [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_ForwardRight|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_Forward|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_Left [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_Left|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_Right [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@Walk01_Right|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanF@WeaponHold2H01|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanF@WeaponHoldPolearm01|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@Attack1H01_L|Base Layer | 1.00 | 34.00 | 1 | True
+Armature.004|HumanM@Attack1H01_R|Base Layer | 1.00 | 34.00 | 1 | True
+Armature.004|HumanM@Attack2H01|Base Layer | 1.00 | 49.00 | 1 | True
+Armature.004|HumanM@AttackPolearm01|Base Layer | 1.00 | 42.00 | 1 | True
+Armature.004|HumanM@AttackShield01|Base Layer | 1.00 | 28.00 | 1 | True
+Armature.004|HumanM@CombatDamage01|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@CombatIdle01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanM@CombatIdle1H01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanM@CombatIdle2H01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanM@CombatIdlePolearm01|Base Layer | 1.00 | 41.00 | 1 | True
+Armature.004|HumanM@Dance01|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanM@Dance02|Base Layer | 1.00 | 61.00 | 1 | True
+Armature.004|HumanM@Dance03|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanM@Dance04|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanM@Dance05|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanM@Dance06|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanM@DancePose01 - Begin|Base Layer | 1.00 | 52.00 | 1 | True
+Armature.004|HumanM@DancePose01 - Loop|Base Layer | 1.00 | 61.00 | 1 | True
+Armature.004|HumanM@DancePose01 - Stop|Base Layer | 1.00 | 40.00 | 1 | True
+Armature.004|HumanM@DancePose02 - Begin|Base Layer | 1.00 | 71.00 | 1 | True
+Armature.004|HumanM@DancePose02 - Loop|Base Layer | 1.00 | 40.00 | 1 | True
+Armature.004|HumanM@DancePose02 - Stop|Base Layer | 1.00 | 37.00 | 1 | True
+Armature.004|HumanM@Death01|Base Layer | 1.00 | 23.00 | 1 | True
+Armature.004|HumanM@Fall01|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@FarmingWithPlow01_R - Begin|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanM@FarmingWithPlow01_R - Loop|Base Layer | 1.00 | 48.00 | 1 | True
+Armature.004|HumanM@FarmingWithPlow01_R - Stop|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanM@Fishing01 - Begin|Base Layer | 1.00 | 16.00 | 1 | True
+Armature.004|HumanM@Fishing01 - Loop|Base Layer | 1.00 | 121.00 | 1 | True
+Armature.004|HumanM@Fishing01 - Stop|Base Layer | 1.00 | 16.00 | 1 | True
+Armature.004|HumanM@FishingFighting01|Base Layer | 1.00 | 63.00 | 1 | True
+Armature.004|HumanM@FishingPullOut01|Base Layer | 1.00 | 48.00 | 1 | True
+Armature.004|HumanM@FishingPullOut02 - Begin|Base Layer | 1.00 | 48.00 | 1 | True
+Armature.004|HumanM@FishingPullOut02 - Loop|Base Layer | 1.00 | 61.00 | 1 | True
+Armature.004|HumanM@FishingPullOut02 - Stop|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@FishingThrow01|Base Layer | 1.00 | 40.00 | 1 | True
+Armature.004|HumanM@Gathering01|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@Gathering02|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@Gathering03|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@HammeringGround01_L - Begin|Base Layer | 1.00 | 33.00 | 1 | True
+Armature.004|HumanM@HammeringGround01_L - Loop|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@HammeringGround01_L - Stop|Base Layer | 1.00 | 35.00 | 1 | True
+Armature.004|HumanM@HammeringGround01_R - Begin|Base Layer | 1.00 | 33.00 | 1 | True
+Armature.004|HumanM@HammeringGround01_R - Loop|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@HammeringGround01_R - Stop|Base Layer | 1.00 | 35.00 | 1 | True
+Armature.004|HumanM@Idle01-Idle02|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanM@Idle01|Base Layer | 1.00 | 82.00 | 1 | True
+Armature.004|HumanM@Idle01|Base Layer.001 | 1.00 | 82.00 | 1 | True
+Armature.004|HumanM@Idle01|Base Layer.002 | 1.00 | 82.00 | 1 | True
+Armature.004|HumanM@Idle01|Base Layer.003 | 1.00 | 82.00 | 1 | True
+Armature.004|HumanM@Idle02-Idle01|Base Layer | 1.00 | 24.00 | 1 | True
+Armature.004|HumanM@Idle02|Base Layer | 1.00 | 82.00 | 1 | True
+Armature.004|HumanM@Jump01 - Begin|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanM@Jump01 - Land|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanM@Jump01 [RM] - Begin|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanM@Jump01 [RM] - Land|Base Layer | 1.00 | 21.00 | 1 | True
+Armature.004|HumanM@Jump01 [RM]|Base Layer | 1.00 | 47.00 | 1 | True
+Armature.004|HumanM@Jump01|Base Layer | 1.00 | 47.00 | 1 | True
+Armature.004|HumanM@MiningOneHand01_L - Ground|Base Layer | 1.00 | 30.00 | 1 | True
+Armature.004|HumanM@MiningOneHand01_L - Wall|Base Layer | 1.00 | 30.00 | 1 | True
+Armature.004|HumanM@MiningOneHand01_R - Ground|Base Layer | 1.00 | 30.00 | 2 | True
+Armature.004|HumanM@MiningOneHand01_R - Ground|Base Layer.001 | 1.00 | 30.00 | 1 | True
+Armature.004|HumanM@MiningOneHand01_R - Wall|Base Layer | 1.00 | 30.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder01_L|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder01_L|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder01_L|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder01_R|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder01_R|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder01_R|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder02_L|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder02_L|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder02_L|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder02_R|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder02_R|Base Layer.001 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@ObjectGripShoulder02_R|Base Layer.002 | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@Run01_Backward [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Backward [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardLeft [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardLeft|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardRight [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_BackwardRight|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Backward|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Backward|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Forward [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Forward [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardLeft [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardLeft|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardRight [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_ForwardRight|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Forward|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Forward|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Left [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Left [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Left|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Left|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Right [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Right [RM]|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Right|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Run01_Right|Base Layer.001 | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Sprint01_Forward [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_ForwardLeft [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_ForwardLeft|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_ForwardRight [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_ForwardRight|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_Forward|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_Left [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_Left|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_Right [RM]|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@Sprint01_Right|Base Layer | 1.00 | 17.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_BackwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_BackwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_BackwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_BackwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_ForwardLeft [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_ForwardLeft|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_ForwardRight [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_ForwardRight|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_Left [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_Left|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_Right [RM]|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@StrafeRun01_Right|Base Layer | 1.00 | 19.00 | 1 | True
+Armature.004|HumanM@Talk01|Base Layer | 1.00 | 69.00 | 1 | True
+Armature.004|HumanM@Turn01_Left [RM]|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@Turn01_Left|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@Turn01_Right [RM]|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@Turn01_Right|Base Layer | 1.00 | 31.00 | 1 | True
+Armature.004|HumanM@Walk01_Backward [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_BackwardLeft [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_BackwardLeft|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_BackwardRight [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_BackwardRight|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_Backward|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_Forward [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_ForwardLeft [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_ForwardLeft|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_ForwardRight [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_ForwardRight|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_Forward|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_Left [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_Left|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_Right [RM]|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@Walk01_Right|Base Layer | 1.00 | 25.00 | 1 | True
+Armature.004|HumanM@WeaponHold2H01|Base Layer | 1.00 | 11.00 | 1 | True
+Armature.004|HumanM@WeaponHoldPolearm01|Base Layer | 1.00 | 11.00 | 1 | True
+BV_Mining_Ground_Armature | 1.00 | 30.00 | 2 | True
+BV_Mining_Ground_Armature.001 | 1.00 | 30.00 | 2 | True
+BV_Test_Mining_Armature | 1.00 | 30.00 | 1 | True
+BV_Test_Mining_Armature.001 | 1.00 | 30.00 | 1 | True
+BV__1H__HumanF_Attack1H01_L__Armature | 1.00 | 34.00 | 1 | True
+BV__1H__HumanF_Attack1H01_L__Armature_001 | 1.00 | 34.00 | 1 | True
+BV__1H__HumanF_Attack1H01_R__Armature | 1.00 | 34.00 | 1 | True
+BV__1H__HumanF_Attack1H01_R__Armature_001 | 1.00 | 34.00 | 1 | True
+BV__1H__HumanF_CombatIdle1H01__Armature | 1.00 | 41.00 | 1 | True
+BV__1H__HumanF_CombatIdle1H01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__1H__HumanM_Attack1H01_L__Armature | 1.00 | 34.00 | 1 | True
+BV__1H__HumanM_Attack1H01_L__Armature_001 | 1.00 | 34.00 | 1 | True
+BV__1H__HumanM_Attack1H01_R__Armature | 1.00 | 34.00 | 1 | True
+BV__1H__HumanM_Attack1H01_R__Armature_001 | 1.00 | 34.00 | 1 | True
+BV__1H__HumanM_CombatIdle1H01__Armature | 1.00 | 41.00 | 1 | True
+BV__1H__HumanM_CombatIdle1H01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__2H__HumanF_Attack2H01__Armature | 1.00 | 49.00 | 1 | True
+BV__2H__HumanF_Attack2H01__Armature_001 | 1.00 | 49.00 | 1 | True
+BV__2H__HumanF_CombatIdle2H01__Armature | 1.00 | 41.00 | 1 | True
+BV__2H__HumanF_CombatIdle2H01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__2H__HumanM_Attack2H01__Armature | 1.00 | 49.00 | 1 | True
+BV__2H__HumanM_Attack2H01__Armature_001 | 1.00 | 49.00 | 1 | True
+BV__2H__HumanM_CombatIdle2H01__Armature | 1.00 | 41.00 | 1 | True
+BV__2H__HumanM_CombatIdle2H01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Ball__HumanF_ThrowBall01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Ball__HumanF_ThrowBall01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Ball__HumanF_ThrowBall01_R__Armature | 1.00 | 39.00 | 1 | True
+BV__Ball__HumanF_ThrowBall01_R__Armature_001 | 1.00 | 39.00 | 1 | True
+BV__Ball__HumanM_ThrowBall01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Ball__HumanM_ThrowBall01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Ball__HumanM_ThrowBall01_R__Armature | 1.00 | 39.00 | 1 | True
+BV__Ball__HumanM_ThrowBall01_R__Armature_001 | 1.00 | 39.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R_Catch__Armature | 1.00 | 22.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R_Catch__Armature_001 | 1.00 | 22.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R_Wait__Armature | 1.00 | 52.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R_Wait__Armature_001 | 1.00 | 52.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R__Armature | 1.00 | 72.00 | 1 | True
+BV__Boomerang__HumanF_ThrowBoomerang01_R__Armature_001 | 1.00 | 72.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R_Catch__Armature | 1.00 | 22.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R_Catch__Armature_001 | 1.00 | 22.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R_Wait__Armature | 1.00 | 52.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R_Wait__Armature_001 | 1.00 | 52.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R__Armature | 1.00 | 72.00 | 1 | True
+BV__Boomerang__HumanM_ThrowBoomerang01_R__Armature_001 | 1.00 | 72.00 | 1 | True
+BV__Bow__HumanF_BowIdle01__Armature | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanF_BowIdle01__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanF_BowIdle02__Armature | -15.00 | 43.00 | 1 | True
+BV__Bow__HumanF_BowIdle02__Armature_001 | -15.00 | 43.00 | 1 | True
+BV__Bow__HumanF_BowShot01_Hold__Armature | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanF_BowShot01_Hold__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanF_BowShot01_Load__Armature | 1.00 | 22.00 | 1 | True
+BV__Bow__HumanF_BowShot01_Load__Armature_001 | 1.00 | 22.00 | 1 | True
+BV__Bow__HumanF_BowShot01_Release__Armature | 1.00 | 21.00 | 1 | True
+BV__Bow__HumanF_BowShot01_Release__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Bow__HumanM_BowIdle01__Armature | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanM_BowIdle01__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanM_BowIdle02__Armature | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanM_BowIdle02__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanM_BowShot01_Hold__Armature | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanM_BowShot01_Hold__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Bow__HumanM_BowShot01_Load__Armature | 1.00 | 22.00 | 1 | True
+BV__Bow__HumanM_BowShot01_Load__Armature_001 | 1.00 | 22.00 | 1 | True
+BV__Bow__HumanM_BowShot01_Release__Armature | 1.00 | 21.00 | 1 | True
+BV__Bow__HumanM_BowShot01_Release__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Call__HumanF_MagicAttackCall1H01_L_Cast__Armature | 1.00 | 24.00 | 1 | True
+BV__Call__HumanF_MagicAttackCall1H01_L_Cast__Armature_001 | 1.00 | 24.00 | 1 | True
+BV__Call__HumanF_MagicAttackCall1H01_L_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Call__HumanF_MagicAttackCall1H01_L_Load__Armature_001 | 1.00 | 43.00 | 1 | True
+BV__Call__HumanF_MagicAttackCall1H01_L__Armature | 1.00 | 36.00 | 1 | True
+BV__Call__HumanF_MagicAttackCall1H01_L__Armature_001 | 1.00 | 36.00 | 1 | True
+BV__Call__HumanM_MagicAttackCall1H01_L_Cast__Armature | 1.00 | 24.00 | 1 | True
+BV__Call__HumanM_MagicAttackCall1H01_L_Cast__Armature_001 | 1.00 | 24.00 | 1 | True
+BV__Call__HumanM_MagicAttackCall1H01_L_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Call__HumanM_MagicAttackCall1H01_L_Load__Armature_001 | 1.00 | 43.00 | 1 | True
+BV__Call__HumanM_MagicAttackCall1H01_L__Armature | 1.00 | 36.00 | 1 | True
+BV__Call__HumanM_MagicAttackCall1H01_L__Armature_001 | 1.00 | 36.00 | 1 | True
+BV__Combat__HumanF_CombatDamage01__Armature | 1.00 | 26.00 | 1 | True
+BV__Combat__HumanF_CombatDamage01__Armature_001 | 1.00 | 26.00 | 1 | True
+BV__Combat__HumanF_CombatDeath01__Armature | 1.00 | 39.00 | 1 | True
+BV__Combat__HumanF_CombatDeath01__Armature_001 | 1.00 | 39.00 | 1 | True
+BV__Combat__HumanF_CombatIdle01__Armature | 1.00 | 35.00 | 1 | True
+BV__Combat__HumanF_CombatIdle01__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Combat__HumanF_Death01__Armature | 1.00 | 23.00 | 1 | True
+BV__Combat__HumanF_Death01__Armature_001 | 1.00 | 23.00 | 1 | True
+BV__Combat__HumanM_CombatDamage01__Armature | 1.00 | 26.00 | 1 | True
+BV__Combat__HumanM_CombatDamage01__Armature_001 | 1.00 | 26.00 | 1 | True
+BV__Combat__HumanM_CombatDeath01__Armature | 1.00 | 39.00 | 1 | True
+BV__Combat__HumanM_CombatDeath01__Armature_001 | 1.00 | 39.00 | 1 | True
+BV__Combat__HumanM_CombatIdle01__Armature | 1.00 | 35.00 | 1 | True
+BV__Combat__HumanM_CombatIdle01__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Combat__HumanM_Death01__Armature | 1.00 | 23.00 | 1 | True
+BV__Combat__HumanM_Death01__Armature_001 | 1.00 | 23.00 | 1 | True
+BV__Conversation__HumanF_Talk01__Armature | 1.00 | 69.00 | 1 | True
+BV__Conversation__HumanF_Talk01__Armature_001 | 1.00 | 69.00 | 1 | True
+BV__Conversation__HumanM_Talk01__Armature | 1.00 | 69.00 | 1 | True
+BV__Conversation__HumanM_Talk01__Armature_001 | 1.00 | 69.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_L_Cast__Armature | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_L_Cast__Armature_ | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_L_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_L_Load__Armature_ | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_L__Armature | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_L__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_R_Cast__Armature | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_R_Cast__Armature_ | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_R_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_R_Load__Armature_ | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_R__Armature | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect1H01_R__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect2H01_Cast__Armature | 1.00 | 26.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect2H01_Cast__Armature_00 | 1.00 | 26.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect2H01_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect2H01_Load__Armature_00 | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect2H01__Armature | 1.00 | 41.00 | 1 | True
+BV__Directional__HumanF_MagicAttackDirect2H01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_L_Cast__Armature | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_L_Cast__Armature_ | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_L_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_L_Load__Armature_ | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_L__Armature | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_L__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_R_Cast__Armature | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_R_Cast__Armature_ | 1.00 | 25.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_R_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_R_Load__Armature_ | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_R__Armature | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect1H01_R__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect2H01_Cast__Armature | 1.00 | 26.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect2H01_Cast__Armature_00 | 1.00 | 26.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect2H01_Load__Armature | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect2H01_Load__Armature_00 | 1.00 | 43.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect2H01__Armature | 1.00 | 41.00 | 1 | True
+BV__Directional__HumanM_MagicAttackDirect2H01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Farming__HumanF_FarmingWithPlow01_R_Begin__Armature | 1.00 | 21.00 | 1 | True
+BV__Farming__HumanF_FarmingWithPlow01_R_Begin__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Farming__HumanF_FarmingWithPlow01_R_Loop__Armature | 1.00 | 48.00 | 1 | True
+BV__Farming__HumanF_FarmingWithPlow01_R_Loop__Armature_001 | 1.00 | 48.00 | 1 | True
+BV__Farming__HumanF_FarmingWithPlow01_R_Stop__Armature | 1.00 | 21.00 | 1 | True
+BV__Farming__HumanF_FarmingWithPlow01_R_Stop__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Farming__HumanM_FarmingWithPlow01_R_Begin__Armature | 1.00 | 21.00 | 1 | True
+BV__Farming__HumanM_FarmingWithPlow01_R_Begin__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Farming__HumanM_FarmingWithPlow01_R_Loop__Armature | 1.00 | 48.00 | 1 | True
+BV__Farming__HumanM_FarmingWithPlow01_R_Loop__Armature_001 | 1.00 | 48.00 | 1 | True
+BV__Farming__HumanM_FarmingWithPlow01_R_Stop__Armature | 1.00 | 21.00 | 1 | True
+BV__Farming__HumanM_FarmingWithPlow01_R_Stop__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Fishing__HumanF_Fishing01_Begin__Armature | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanF_Fishing01_Begin__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanF_Fishing01_Loop__Armature | 1.00 | 121.00 | 1 | True
+BV__Fishing__HumanF_Fishing01_Loop__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Fishing__HumanF_Fishing01_Stop__Armature | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanF_Fishing01_Stop__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanF_FishingFighting01__Armature | 1.00 | 63.00 | 1 | True
+BV__Fishing__HumanF_FishingFighting01__Armature_001 | 1.00 | 63.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut01__Armature | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut01__Armature_001 | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut02_Begin__Armature | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut02_Begin__Armature_001 | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut02_Loop__Armature | 1.00 | 61.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut02_Loop__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut02_Stop__Armature | 1.00 | 19.00 | 1 | True
+BV__Fishing__HumanF_FishingPullOut02_Stop__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__Fishing__HumanF_FishingThrow01__Armature | 1.00 | 40.00 | 1 | True
+BV__Fishing__HumanF_FishingThrow01__Armature_001 | 1.00 | 40.00 | 1 | True
+BV__Fishing__HumanM_Fishing01_Begin__Armature | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanM_Fishing01_Begin__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanM_Fishing01_Loop__Armature | 1.00 | 121.00 | 1 | True
+BV__Fishing__HumanM_Fishing01_Loop__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Fishing__HumanM_Fishing01_Stop__Armature | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanM_Fishing01_Stop__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Fishing__HumanM_FishingFighting01__Armature | 1.00 | 63.00 | 1 | True
+BV__Fishing__HumanM_FishingFighting01__Armature_001 | 1.00 | 63.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut01__Armature | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut01__Armature_001 | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut02_Begin__Armature | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut02_Begin__Armature_001 | 1.00 | 48.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut02_Loop__Armature | 1.00 | 61.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut02_Loop__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut02_Stop__Armature | 1.00 | 19.00 | 1 | True
+BV__Fishing__HumanM_FishingPullOut02_Stop__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__Fishing__HumanM_FishingThrow01__Armature | 1.00 | 40.00 | 1 | True
+BV__Fishing__HumanM_FishingThrow01__Armature_001 | 1.00 | 40.00 | 1 | True
+BV__Gathering__HumanF_Gathering01__Armature | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanF_Gathering01__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanF_Gathering02__Armature | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanF_Gathering02__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanF_Gathering03__Armature | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanF_Gathering03__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanM_Gathering01__Armature | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanM_Gathering01__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanM_Gathering02__Armature | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanM_Gathering02__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanM_Gathering03__Armature | 1.00 | 31.00 | 1 | True
+BV__Gathering__HumanM_Gathering03__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_L_Begin__Armature | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_L_Begin__Armature_001 | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_L_Loop__Armature | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_L_Loop__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_L_Stop__Armature | 1.00 | 35.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_L_Stop__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_R_Begin__Armature | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_R_Begin__Armature_001 | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_R_Loop__Armature | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_R_Loop__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_R_Stop__Armature | 1.00 | 35.00 | 1 | True
+BV__Hammering__HumanF_HammeringGround01_R_Stop__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_L_Begin__Armature | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_L_Begin__Armature_001 | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_L_Loop__Armature | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_L_Loop__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_L_Stop__Armature | 1.00 | 35.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_L_Stop__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_R_Begin__Armature | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_R_Begin__Armature_001 | 1.00 | 33.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_R_Loop__Armature | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_R_Loop__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_R_Stop__Armature | 1.00 | 35.00 | 1 | True
+BV__Hammering__HumanM_HammeringGround01_R_Stop__Armature_001 | 1.00 | 35.00 | 1 | True
+BV__Idles__HumanF_Idle01_Idle02__Armature | 1.00 | 18.00 | 1 | True
+BV__Idles__HumanF_Idle01_Idle02__Armature_001 | 1.00 | 18.00 | 1 | True
+BV__Idles__HumanF_Idle01_Idle03__Armature | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanF_Idle01_Idle03__Armature_001 | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanF_Idle01_Idle04__Armature | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanF_Idle01_Idle04__Armature_001 | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanF_Idle01__Armature | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanF_Idle01__Armature_001 | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanF_Idle02_Idle01__Armature | 1.00 | 21.00 | 1 | True
+BV__Idles__HumanF_Idle02_Idle01__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Idles__HumanF_Idle02__Armature | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanF_Idle02__Armature_001 | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanF_Idle03_Idle01__Armature | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanF_Idle03_Idle01__Armature_001 | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanF_Idle03__Armature | 1.00 | 68.00 | 1 | True
+BV__Idles__HumanF_Idle03__Armature_001 | 1.00 | 68.00 | 1 | True
+BV__Idles__HumanF_Idle04_Idle01__Armature | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanF_Idle04_Idle01__Armature_001 | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanF_Idle04__Armature | 1.00 | 85.00 | 1 | True
+BV__Idles__HumanF_Idle04__Armature_001 | 1.00 | 85.00 | 1 | True
+BV__Idles__HumanM_Idle01_Idle02__Armature | 1.00 | 18.00 | 1 | True
+BV__Idles__HumanM_Idle01_Idle02__Armature_001 | 1.00 | 18.00 | 1 | True
+BV__Idles__HumanM_Idle01_Idle03__Armature | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanM_Idle01_Idle03__Armature_001 | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanM_Idle01_Idle04__Armature | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanM_Idle01_Idle04__Armature_001 | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanM_Idle01__Armature | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanM_Idle01__Armature_001 | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanM_Idle02_Idle01__Armature | 1.00 | 21.00 | 1 | True
+BV__Idles__HumanM_Idle02_Idle01__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Idles__HumanM_Idle02__Armature | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanM_Idle02__Armature_001 | 1.00 | 69.00 | 1 | True
+BV__Idles__HumanM_Idle03_Idle01__Armature | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanM_Idle03_Idle01__Armature_001 | 1.00 | 26.00 | 1 | True
+BV__Idles__HumanM_Idle03__Armature | 1.00 | 68.00 | 1 | True
+BV__Idles__HumanM_Idle03__Armature_001 | 1.00 | 68.00 | 1 | True
+BV__Idles__HumanM_Idle04_Idle01__Armature | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanM_Idle04_Idle01__Armature_001 | 1.00 | 23.00 | 1 | True
+BV__Idles__HumanM_Idle04__Armature | 1.00 | 85.00 | 1 | True
+BV__Idles__HumanM_Idle04__Armature_001 | 1.00 | 85.00 | 1 | True
+BV__Jump__HumanF_Fall01__Armature | 1.00 | 31.00 | 1 | True
+BV__Jump__HumanF_Fall01__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Jump__HumanF_Jump01_Begin__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_Begin__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_Land__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_Land__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_RM_Begin__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_RM_Begin__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_RM_Land__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_RM_Land__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanF_Jump01_RM__Armature | 1.00 | 47.00 | 1 | True
+BV__Jump__HumanF_Jump01_RM__Armature_001 | 1.00 | 47.00 | 1 | True
+BV__Jump__HumanF_Jump01__Armature | 1.00 | 47.00 | 1 | True
+BV__Jump__HumanF_Jump01__Armature_001 | 1.00 | 47.00 | 1 | True
+BV__Jump__HumanM_Fall01__Armature | 1.00 | 31.00 | 1 | True
+BV__Jump__HumanM_Fall01__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Jump__HumanM_Jump01_Begin__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_Begin__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_Land__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_Land__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_RM_Begin__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_RM_Begin__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_RM_Land__Armature | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_RM_Land__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Jump__HumanM_Jump01_RM__Armature | 1.00 | 47.00 | 1 | True
+BV__Jump__HumanM_Jump01_RM__Armature_001 | 1.00 | 47.00 | 1 | True
+BV__Jump__HumanM_Jump01__Armature | 1.00 | 47.00 | 1 | True
+BV__Jump__HumanM_Jump01__Armature_001 | 1.00 | 47.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectBook01_L__Armature | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectBook01_L__Armature_001 | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectBook01_R__Armature | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectBook01_R__Armature_001 | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder01_L__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder01_L__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder01_R__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder01_R__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder02_L__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder02_L__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder02_R__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_ObjectGripShoulder02_R__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_WeaponHold2H01__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_WeaponHold2H01__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_WeaponHoldPolearm01__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanF_WeaponHoldPolearm01__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectBook01_L__Armature | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectBook01_L__Armature_001 | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectBook01_R__Armature | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectBook01_R__Armature_001 | 1.00 | 9.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder01_L__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder01_L__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder01_R__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder01_R__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder02_L__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder02_L__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder02_R__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_ObjectGripShoulder02_R__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_WeaponHold2H01__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_WeaponHold2H01__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_WeaponHoldPolearm01__Armature | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__HumanM_WeaponHoldPolearm01__Armature_001 | 1.00 | 11.00 | 1 | True
+BV__Masked_Poses__Human_HandsClosed01__Armature | 1.00 | 10.00 | 1 | True
+BV__Masked_Poses__Human_HandsClosed01__Armature_001 | 1.00 | 10.00 | 1 | True
+BV__Masked_Poses__Human_ObjectGripHands01__Armature | 1.00 | 10.00 | 1 | True
+BV__Masked_Poses__Human_ObjectGripHands01__Armature_001 | 1.00 | 10.00 | 1 | True
+BV__Masked_Poses__Human_ObjectGripHands02__Armature | 1.00 | 10.00 | 1 | True
+BV__Masked_Poses__Human_ObjectGripHands02__Armature_001 | 1.00 | 10.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_L_Ground__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_L_Ground__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_L_Wall__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_L_Wall__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_R_Ground__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_R_Ground__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_R_Wall__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanF_MiningOneHand01_R_Wall__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_L_Ground__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_L_Ground__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_L_Wall__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_L_Wall__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_R_Ground__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_R_Ground__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_R_Wall__Armature | 1.00 | 30.00 | 1 | True
+BV__Mining__HumanM_MiningOneHand01_R_Wall__Armature_001 | 1.00 | 30.00 | 1 | True
+BV__Omnidirectional__HumanF_MagicAttackOmni01_Cast__Armature | 1.00 | 34.00 | 1 | True
+BV__Omnidirectional__HumanF_MagicAttackOmni01_Cast__Armature_00 | 1.00 | 34.00 | 1 | True
+BV__Omnidirectional__HumanF_MagicAttackOmni01_Load__Armature | 1.00 | 42.00 | 1 | True
+BV__Omnidirectional__HumanF_MagicAttackOmni01_Load__Armature_00 | 1.00 | 42.00 | 1 | True
+BV__Omnidirectional__HumanF_MagicAttackOmni01__Armature | 1.00 | 41.00 | 1 | True
+BV__Omnidirectional__HumanF_MagicAttackOmni01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Omnidirectional__HumanM_MagicAttackOmni01_Cast__Armature | 1.00 | 34.00 | 1 | True
+BV__Omnidirectional__HumanM_MagicAttackOmni01_Cast__Armature_00 | 1.00 | 34.00 | 1 | True
+BV__Omnidirectional__HumanM_MagicAttackOmni01_Load__Armature | 1.00 | 42.00 | 1 | True
+BV__Omnidirectional__HumanM_MagicAttackOmni01_Load__Armature_00 | 1.00 | 42.00 | 1 | True
+BV__Omnidirectional__HumanM_MagicAttackOmni01__Armature | 1.00 | 41.00 | 1 | True
+BV__Omnidirectional__HumanM_MagicAttackOmni01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Polearm__HumanF_AttackPolearm01__Armature | 1.00 | 42.00 | 1 | True
+BV__Polearm__HumanF_AttackPolearm01__Armature_001 | 1.00 | 42.00 | 1 | True
+BV__Polearm__HumanF_CombatIdlePolearm01__Armature | 1.00 | 41.00 | 1 | True
+BV__Polearm__HumanF_CombatIdlePolearm01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Polearm__HumanM_AttackPolearm01__Armature | 1.00 | 42.00 | 1 | True
+BV__Polearm__HumanM_AttackPolearm01__Armature_001 | 1.00 | 42.00 | 1 | True
+BV__Polearm__HumanM_CombatIdlePolearm01__Armature | 1.00 | 41.00 | 1 | True
+BV__Polearm__HumanM_CombatIdlePolearm01__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Poses__HumanF_DancePose01_Begin__Armature | 1.00 | 52.00 | 1 | True
+BV__Poses__HumanF_DancePose01_Begin__Armature_001 | 1.00 | 52.00 | 1 | True
+BV__Poses__HumanF_DancePose01_Loop__Armature | 1.00 | 61.00 | 1 | True
+BV__Poses__HumanF_DancePose01_Loop__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Poses__HumanF_DancePose01_Stop__Armature | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanF_DancePose01_Stop__Armature_001 | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanF_DancePose02_Begin__Armature | 1.00 | 71.00 | 1 | True
+BV__Poses__HumanF_DancePose02_Begin__Armature_001 | 1.00 | 71.00 | 1 | True
+BV__Poses__HumanF_DancePose02_Loop__Armature | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanF_DancePose02_Loop__Armature_001 | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanF_DancePose02_Stop__Armature | 1.00 | 37.00 | 1 | True
+BV__Poses__HumanF_DancePose02_Stop__Armature_001 | 1.00 | 37.00 | 1 | True
+BV__Poses__HumanM_DancePose01_Begin__Armature | 1.00 | 52.00 | 1 | True
+BV__Poses__HumanM_DancePose01_Begin__Armature_001 | 1.00 | 52.00 | 1 | True
+BV__Poses__HumanM_DancePose01_Loop__Armature | 1.00 | 61.00 | 1 | True
+BV__Poses__HumanM_DancePose01_Loop__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Poses__HumanM_DancePose01_Stop__Armature | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanM_DancePose01_Stop__Armature_001 | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanM_DancePose02_Begin__Armature | 1.00 | 71.00 | 1 | True
+BV__Poses__HumanM_DancePose02_Begin__Armature_001 | 1.00 | 71.00 | 1 | True
+BV__Poses__HumanM_DancePose02_Loop__Armature | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanM_DancePose02_Loop__Armature_001 | 1.00 | 40.00 | 1 | True
+BV__Poses__HumanM_DancePose02_Stop__Armature | 1.00 | 37.00 | 1 | True
+BV__Poses__HumanM_DancePose02_Stop__Armature_001 | 1.00 | 37.00 | 1 | True
+BV__RootMotion__HumanF_Run01_BackwardLeft_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_BackwardLeft_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_BackwardRight_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_BackwardRight_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Backward_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Backward_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_ForwardLeft_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_ForwardLeft_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_ForwardRight_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_ForwardRight_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Forward_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Forward_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Left_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Left_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Right_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Run01_Right_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_ForwardLeft_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_ForwardLeft_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_ForwardRight_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_ForwardRight_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_Forward_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_Forward_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_Left_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_Left_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_Right_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_Sprint01_Right_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_BackwardLeft_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_BackwardLeft_RM__Armature_00 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_BackwardRight_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_BackwardRight_RM__Armature_0 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_ForwardLeft_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_ForwardLeft_RM__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_ForwardRight_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_ForwardRight_RM__Armature_00 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_Left_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_Left_RM__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_Right_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_StrafeRun01_Right_RM__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_BackwardLeft_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_BackwardLeft_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_BackwardRight_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_BackwardRight_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Backward_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Backward_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_ForwardLeft_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_ForwardLeft_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_ForwardRight_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_ForwardRight_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Forward_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Forward_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Left_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Left_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Right_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanF_Walk01_Right_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Run01_BackwardLeft_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_BackwardLeft_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_BackwardRight_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_BackwardRight_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Backward_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Backward_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_ForwardLeft_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_ForwardLeft_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_ForwardRight_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_ForwardRight_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Forward_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Forward_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Left_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Left_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Right_RM__Armature | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Run01_Right_RM__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_ForwardLeft_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_ForwardLeft_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_ForwardRight_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_ForwardRight_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_Forward_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_Forward_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_Left_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_Left_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_Right_RM__Armature | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_Sprint01_Right_RM__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_BackwardLeft_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_BackwardLeft_RM__Armature_00 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_BackwardRight_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_BackwardRight_RM__Armature_0 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_ForwardLeft_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_ForwardLeft_RM__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_ForwardRight_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_ForwardRight_RM__Armature_00 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_Left_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_Left_RM__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_Right_RM__Armature | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_StrafeRun01_Right_RM__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_BackwardLeft_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_BackwardLeft_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_BackwardRight_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_BackwardRight_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Backward_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Backward_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_ForwardLeft_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_ForwardLeft_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_ForwardRight_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_ForwardRight_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Forward_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Forward_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Left_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Left_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Right_RM__Armature | 1.00 | 21.00 | 1 | True
+BV__RootMotion__HumanM_Walk01_Right_RM__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Run__HumanF_Run01_BackwardLeft__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_BackwardLeft__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_BackwardRight__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_BackwardRight__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Backward__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Backward__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_ForwardLeft__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_ForwardLeft__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_ForwardRight__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_ForwardRight__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Forward__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Forward__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Left__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Left__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Right__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanF_Run01_Right__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_BackwardLeft__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_BackwardLeft__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_BackwardRight__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_BackwardRight__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Backward__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Backward__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_ForwardLeft__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_ForwardLeft__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_ForwardRight__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_ForwardRight__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Forward__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Forward__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Left__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Left__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Right__Armature | 1.00 | 16.00 | 1 | True
+BV__Run__HumanM_Run01_Right__Armature_001 | 1.00 | 16.00 | 1 | True
+BV__Shield__HumanF_AttackShield01__Armature | 1.00 | 28.00 | 1 | True
+BV__Shield__HumanF_AttackShield01__Armature_001 | 1.00 | 28.00 | 1 | True
+BV__Shield__HumanM_AttackShield01__Armature | 1.00 | 28.00 | 1 | True
+BV__Shield__HumanM_AttackShield01__Armature_001 | 1.00 | 28.00 | 1 | True
+BV__Spear__HumanF_ThrowSpear01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Spear__HumanF_ThrowSpear01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Spear__HumanF_ThrowSpear01_R__Armature | 1.00 | 61.00 | 1 | True
+BV__Spear__HumanF_ThrowSpear01_R__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Spear__HumanM_ThrowSpear01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Spear__HumanM_ThrowSpear01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Spear__HumanM_ThrowSpear01_R__Armature | 1.00 | 61.00 | 1 | True
+BV__Spear__HumanM_ThrowSpear01_R__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Spellcasting__HumanF_CastingDamage01__Armature | 1.00 | 29.00 | 1 | True
+BV__Spellcasting__HumanF_CastingDamage01__Armature_001 | 1.00 | 29.00 | 1 | True
+BV__Spellcasting__HumanF_CastingEnter01__Armature | 1.00 | 19.00 | 1 | True
+BV__Spellcasting__HumanF_CastingEnter01__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__Spellcasting__HumanF_CastingExit01__Armature | 1.00 | 31.00 | 1 | True
+BV__Spellcasting__HumanF_CastingExit01__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Spellcasting__HumanF_CastingIdle01__Armature | 1.00 | 43.00 | 1 | True
+BV__Spellcasting__HumanF_CastingIdle01__Armature_001 | 1.00 | 43.00 | 1 | True
+BV__Spellcasting__HumanM_CastingDamage01__Armature | 1.00 | 29.00 | 1 | True
+BV__Spellcasting__HumanM_CastingDamage01__Armature_001 | 1.00 | 29.00 | 1 | True
+BV__Spellcasting__HumanM_CastingEnter01__Armature | 1.00 | 19.00 | 1 | True
+BV__Spellcasting__HumanM_CastingEnter01__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__Spellcasting__HumanM_CastingExit01__Armature | 1.00 | 31.00 | 1 | True
+BV__Spellcasting__HumanM_CastingExit01__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Spellcasting__HumanM_CastingIdle01__Armature | 1.00 | 43.00 | 1 | True
+BV__Spellcasting__HumanM_CastingIdle01__Armature_001 | 1.00 | 43.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_ForwardLeft__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_ForwardLeft__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_ForwardRight__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_ForwardRight__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_Forward__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_Forward__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_Left__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_Left__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_Right__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanF_Sprint01_Right__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_ForwardLeft__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_ForwardLeft__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_ForwardRight__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_ForwardRight__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_Forward__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_Forward__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_Left__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_Left__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_Right__Armature | 1.00 | 17.00 | 1 | True
+BV__Sprint__HumanM_Sprint01_Right__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Steps__HumanF_Dance01__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance01__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance02__Armature | 1.00 | 61.00 | 1 | True
+BV__Steps__HumanF_Dance02__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Steps__HumanF_Dance03__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance03__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance04__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance04__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance05__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance05__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance06__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanF_Dance06__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance01__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance01__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance02__Armature | 1.00 | 61.00 | 1 | True
+BV__Steps__HumanM_Dance02__Armature_001 | 1.00 | 61.00 | 1 | True
+BV__Steps__HumanM_Dance03__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance03__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance04__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance04__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance05__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance05__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance06__Armature | 1.00 | 121.00 | 1 | True
+BV__Steps__HumanM_Dance06__Armature_001 | 1.00 | 121.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_BackwardLeft__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_BackwardLeft__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_BackwardRight__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_BackwardRight__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_ForwardLeft__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_ForwardLeft__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_ForwardRight__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_ForwardRight__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_Left__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_Left__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_Right__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanF_StrafeRun01_Right__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_BackwardLeft__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_BackwardLeft__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_BackwardRight__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_BackwardRight__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_ForwardLeft__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_ForwardLeft__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_ForwardRight__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_ForwardRight__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_Left__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_Left__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_Right__Armature | 1.00 | 19.00 | 1 | True
+BV__StrafeRun__HumanM_StrafeRun01_Right__Armature_001 | 1.00 | 19.00 | 1 | True
+BV__Turn__HumanF_Turn01_Left_RM__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanF_Turn01_Left_RM__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanF_Turn01_Left__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanF_Turn01_Left__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanF_Turn01_Right_RM__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanF_Turn01_Right_RM__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanF_Turn01_Right__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanF_Turn01_Right__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Left_RM__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Left_RM__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Left__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Left__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Right_RM__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Right_RM__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Right__Armature | 1.00 | 31.00 | 1 | True
+BV__Turn__HumanM_Turn01_Right__Armature_001 | 1.00 | 31.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack01_L__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack01_L__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack02_L__Armature | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack02_L__Armature_001 | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack02_R__Armature | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheBack02_R__Armature_001 | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheHips01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_SheatheHips01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack01_L__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack01_L__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack02_L__Armature | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack02_L__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack02_R__Armature | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheBack02_R__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheHips01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanF_UnsheatheHips01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack01_L__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack01_L__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack02_L__Armature | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack02_L__Armature_001 | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack02_R__Armature | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheBack02_R__Armature_001 | 1.00 | 29.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheHips01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_SheatheHips01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack01_L__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack01_L__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack02_L__Armature | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack02_L__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack02_R__Armature | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheBack02_R__Armature_001 | 1.00 | 17.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheHips01_R__Armature | 1.00 | 20.00 | 1 | True
+BV__Unsheathe__HumanM_UnsheatheHips01_R__Armature_001 | 1.00 | 20.00 | 1 | True
+BV__Walk__HumanF_Walk01_BackwardLeft__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_BackwardLeft__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_BackwardRight__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_BackwardRight__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Backward__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Backward__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_ForwardLeft__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_ForwardLeft__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_ForwardRight__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_ForwardRight__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Forward__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Forward__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Left__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Left__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Right__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanF_Walk01_Right__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_BackwardLeft__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_BackwardLeft__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_BackwardRight__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_BackwardRight__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Backward__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Backward__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_ForwardLeft__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_ForwardLeft__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_ForwardRight__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_ForwardRight__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Forward__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Forward__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Left__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Left__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Right__Armature | 1.00 | 21.00 | 1 | True
+BV__Walk__HumanM_Walk01_Right__Armature_001 | 1.00 | 21.00 | 1 | True
+BV__Weapon__HumanF_ThrowWeapon01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Weapon__HumanF_ThrowWeapon01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Weapon__HumanF_ThrowWeapon01_R__Armature | 1.00 | 41.00 | 1 | True
+BV__Weapon__HumanF_ThrowWeapon01_R__Armature_001 | 1.00 | 41.00 | 1 | True
+BV__Weapon__HumanM_ThrowWeapon01_R_Hold__Armature | 1.00 | 51.00 | 1 | True
+BV__Weapon__HumanM_ThrowWeapon01_R_Hold__Armature_001 | 1.00 | 51.00 | 1 | True
+BV__Weapon__HumanM_ThrowWeapon01_R__Armature | 1.00 | 41.00 | 1 | True
+BV__Weapon__HumanM_ThrowWeapon01_R__Armature_001 | 1.00 | 41.00 | 1 | True
+Crouch_Fwd_Loop | 0.00 | 48.00 | 1 | False
+Crouch_Idle_Loop | 0.00 | 70.40 | 1 | False
+Dance_Loop | 0.00 | 24.00 | 1 | False
+Death01 | 0.00 | 57.60 | 1 | False
+Driving_Loop | 0.00 | 40.00 | 1 | False
+Fixing_Kneeling | 0.00 | 124.80 | 1 | False
+Ground_Sit_Enter | 1.00 | 18.00 | 1 | True
+Ground_Sit_Enter_backup | 0.00 | 0.00 | 1 | True
+Ground_Sit_Exit | 1.00 | 18.00 | 1 | True
+Ground_Sit_Exit_backup | 0.00 | 0.00 | 1 | True
+Ground_Sit_Loop | 1.00 | 37.00 | 1 | True
+Ground_Sit_Loop_backup | 1.00 | 37.00 | 1 | True
+Hit_Chest | 0.00 | 8.00 | 1 | False
+Hit_Head | 0.00 | 10.40 | 1 | False
+Idle_Loop | 0.00 | 60.00 | 1 | False
+Idle_Talking_Loop | 0.00 | 70.40 | 1 | False
+Idle_Torch_Loop | 0.00 | 30.40 | 1 | False
+Interact | 0.00 | 48.00 | 1 | False
+Jog_Fwd_Loop | 0.00 | 22.40 | 1 | False
+Jump_Land | 0.00 | 30.40 | 1 | False
+Jump_Loop | 0.00 | 60.00 | 1 | False
+Jump_Start | 0.00 | 32.00 | 1 | False
+PickUp_Table | 0.00 | 20.00 | 1 | False
+Pistol_Aim_Down | 0.00 | 4.00 | 1 | False
+Pistol_Aim_Neutral | 0.00 | 4.00 | 1 | False
+Pistol_Aim_Up | 0.00 | 4.00 | 1 | False
+Pistol_Idle_Loop | 0.00 | 40.00 | 1 | False
+Pistol_Reload | 0.00 | 40.00 | 1 | False
+Pistol_Shoot | 0.00 | 15.20 | 1 | False
+Punch_Cross | 0.00 | 24.00 | 1 | False
+Punch_Jab | 0.00 | 20.80 | 1 | False
+Push_Loop | 0.00 | 64.00 | 1 | False
+Rig|Human@HandsClosed01|Base Layer | 1.00 | 9.33 | 1 | True
+Rig|Human@HandsClosed01|Base Layer.001 | 1.00 | 9.33 | 1 | True
+Rig|Human@HandsClosed01|Base Layer.002 | 1.00 | 9.33 | 1 | True
+Rig|Human@HandsHoldObject01|Base Layer | 1.00 | 9.33 | 1 | True
+Rig|Human@HandsHoldObject01|Base Layer.001 | 1.00 | 9.33 | 1 | True
+Rig|Human@HandsHoldObject01|Base Layer.002 | 1.00 | 9.33 | 1 | True
+Rig|Human@ObjectGripHands02|Base Layer | 1.00 | 9.33 | 1 | True
+Rig|HumanF@BowIdle01|Base Layer | 1.00 | 34.33 | 1 | True
+Rig|HumanF@BowIdle02|Base Layer | -14.83 | 42.67 | 1 | True
+Rig|HumanF@BowShot01 - Hold|Base Layer | 1.00 | 34.33 | 1 | True
+Rig|HumanF@BowShot01 - Load|Base Layer | 1.00 | 21.83 | 1 | True
+Rig|HumanF@BowShot01 - Release|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@CastingDamage01|Base Layer | 1.00 | 28.50 | 1 | True
+Rig|HumanF@CastingEnter01|Base Layer | 1.00 | 18.50 | 1 | True
+Rig|HumanF@CastingExit01|Base Layer | 1.00 | 31.00 | 1 | True
+Rig|HumanF@CastingIdle01|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanF@Combat_Idle01|Base Layer | 1.00 | 34.33 | 1 | True
+Rig|HumanF@Combat_TakeDamage01|Base Layer | 1.00 | 26.00 | 1 | True
+Rig|HumanF@Death01|Base Layer | 1.00 | 38.50 | 1 | True
+Rig|HumanF@Idle01-Idle02|Base Layer | 1.00 | 17.67 | 1 | True
+Rig|HumanF@Idle01-Idle02|Base Layer.001 | 1.00 | 17.67 | 1 | True
+Rig|HumanF@Idle01-Idle03|Base Layer | 1.00 | 26.00 | 1 | True
+Rig|HumanF@Idle01-Idle03|Base Layer.001 | 1.00 | 26.00 | 1 | True
+Rig|HumanF@Idle01-Idle04|Base Layer | 1.00 | 22.67 | 1 | True
+Rig|HumanF@Idle01|Base Layer | 1.00 | 68.50 | 1 | True
+Rig|HumanF@Idle01|Base Layer.001 | 1.00 | 68.50 | 1 | True
+Rig|HumanF@Idle01|Base Layer.002 | 1.00 | 68.50 | 1 | True
+Rig|HumanF@Idle02-Idle01|Base Layer | 1.00 | 20.17 | 1 | True
+Rig|HumanF@Idle02-Idle01|Base Layer.001 | 1.00 | 20.17 | 1 | True
+Rig|HumanF@Idle02|Base Layer | 1.00 | 68.50 | 1 | True
+Rig|HumanF@Idle02|Base Layer.001 | 1.00 | 68.50 | 1 | True
+Rig|HumanF@Idle03-Idle01|Base Layer | 1.00 | 26.00 | 1 | True
+Rig|HumanF@Idle03-Idle01|Base Layer.001 | 1.00 | 26.00 | 1 | True
+Rig|HumanF@Idle03|Base Layer | 1.00 | 67.67 | 1 | True
+Rig|HumanF@Idle03|Base Layer.001 | 1.00 | 67.67 | 1 | True
+Rig|HumanF@Idle04-Idle01|Base Layer | 1.00 | 22.67 | 1 | True
+Rig|HumanF@Idle04|Base Layer | 1.00 | 84.33 | 1 | True
+Rig|HumanF@MagicAttackCall1H01_L - Cast|Base Layer | 1.00 | 23.50 | 1 | True
+Rig|HumanF@MagicAttackCall1H01_L - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanF@MagicAttackCall1H01_L|Base Layer | 1.00 | 35.17 | 1 | True
+Rig|HumanF@MagicAttackDirect1H01_L - Cast|Base Layer | 1.00 | 24.33 | 1 | True
+Rig|HumanF@MagicAttackDirect1H01_L - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanF@MagicAttackDirect1H01_L|Base Layer | 1.00 | 31.00 | 1 | True
+Rig|HumanF@MagicAttackDirect1H01_R - Cast|Base Layer | 1.00 | 24.33 | 1 | True
+Rig|HumanF@MagicAttackDirect1H01_R - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanF@MagicAttackDirect1H01_R|Base Layer | 1.00 | 31.00 | 1 | True
+Rig|HumanF@MagicAttackDirect2H01 - Cast|Base Layer | 1.00 | 25.17 | 1 | True
+Rig|HumanF@MagicAttackDirect2H01 - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanF@MagicAttackDirect2H01|Base Layer | 1.00 | 41.00 | 1 | True
+Rig|HumanF@MagicAttackOmni01 - Cast|Base Layer | 1.00 | 33.50 | 1 | True
+Rig|HumanF@MagicAttackOmni01 - Load|Base Layer | 1.00 | 41.83 | 1 | True
+Rig|HumanF@MagicAttackOmni01|Base Layer | 1.00 | 40.17 | 1 | True
+Rig|HumanF@ObjectBook01_L|Base Layer | 1.00 | 8.50 | 1 | True
+Rig|HumanF@ObjectBook01_R|Base Layer | 1.00 | 8.50 | 1 | True
+Rig|HumanF@Run01_Backward [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Backward [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Backward [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardLeft [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardLeft [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardLeft|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardLeft|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardRight [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardRight [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardRight|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_BackwardRight|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Backward|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Backward|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Backward|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Forward [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Forward [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Forward [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardLeft [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardLeft [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardLeft|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardLeft|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardRight [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardRight [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardRight|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_ForwardRight|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Forward|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Forward|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Forward|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Left [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Left [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Left [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Left|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Left|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Left|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Right [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Right [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Right [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Right|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Right|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@Run01_Right|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanF@SheatheBack01_L|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanF@SheatheBack01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanF@SheatheBack01_R|Base Layer.001 | 1.00 | 19.33 | 1 | True
+Rig|HumanF@SheatheBack02_L|Base Layer | 1.00 | 28.50 | 1 | True
+Rig|HumanF@SheatheBack02_R|Base Layer | 1.00 | 28.50 | 1 | True
+Rig|HumanF@SheatheHips01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanF@StrafeRun01_BackwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_BackwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_BackwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_BackwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_ForwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_ForwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_ForwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_ForwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_Left [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_Left|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_Right [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@StrafeRun01_Right|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanF@ThrowBall01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanF@ThrowBall01_R|Base Layer | 1.00 | 38.50 | 1 | True
+Rig|HumanF@ThrowBoomerang01_R - Catch|Base Layer | 1.00 | 21.83 | 1 | True
+Rig|HumanF@ThrowBoomerang01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanF@ThrowBoomerang01_R - Wait|Base Layer | 1.00 | 51.83 | 1 | True
+Rig|HumanF@ThrowBoomerang01_R|Base Layer | 1.00 | 71.83 | 1 | True
+Rig|HumanF@ThrowSpear01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanF@ThrowSpear01_R|Base Layer | 1.00 | 61.00 | 1 | True
+Rig|HumanF@ThrowWeapon01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanF@ThrowWeapon01_R|Base Layer | 1.00 | 40.17 | 1 | True
+Rig|HumanF@UnsheatheBack01_L|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanF@UnsheatheBack01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanF@UnsheatheBack01_R|Base Layer.001 | 1.00 | 19.33 | 1 | True
+Rig|HumanF@UnsheatheBack02_L|Base Layer | 1.00 | 16.83 | 1 | True
+Rig|HumanF@UnsheatheBack02_R|Base Layer | 1.00 | 16.83 | 1 | True
+Rig|HumanF@UnsheatheHips01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanF@Walk01_Backward [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Backward [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardLeft [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardLeft [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardLeft|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardLeft|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardRight [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardRight [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardRight|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_BackwardRight|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Backward|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Backward|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Forward [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Forward [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardLeft [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardLeft [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardLeft|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardLeft|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardRight [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardRight [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardRight|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_ForwardRight|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Forward|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Forward|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Left [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Left [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Left|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Left|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Right [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Right [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Right|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanF@Walk01_Right|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@BowIdle01|Base Layer | 1.00 | 34.33 | 1 | True
+Rig|HumanM@BowIdle02|Base Layer | 1.00 | 34.33 | 1 | True
+Rig|HumanM@BowShot01 - Hold|Base Layer | 1.00 | 34.33 | 1 | True
+Rig|HumanM@BowShot01 - Load|Base Layer | 1.00 | 21.83 | 1 | True
+Rig|HumanM@BowShot01 - Release|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@CastingDamage01|Base Layer | 1.00 | 28.50 | 1 | True
+Rig|HumanM@CastingEnter01|Base Layer | 1.00 | 18.50 | 1 | True
+Rig|HumanM@CastingExit01|Base Layer | 1.00 | 31.00 | 1 | True
+Rig|HumanM@CastingIdle01|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanM@Combat_Idle01|Base Layer | 1.00 | 34.33 | 1 | True
+Rig|HumanM@Combat_TakeDamage01|Base Layer | 1.00 | 26.00 | 1 | True
+Rig|HumanM@Death01|Base Layer | 1.00 | 38.50 | 1 | True
+Rig|HumanM@Idle01-Idle02|Base Layer | 1.00 | 17.67 | 1 | True
+Rig|HumanM@Idle01-Idle02|Base Layer.001 | 1.00 | 17.67 | 1 | True
+Rig|HumanM@Idle01-Idle03|Base Layer | 1.00 | 26.00 | 1 | True
+Rig|HumanM@Idle01-Idle03|Base Layer.001 | 1.00 | 26.00 | 1 | True
+Rig|HumanM@Idle01-Idle04|Base Layer | 1.00 | 22.67 | 1 | True
+Rig|HumanM@Idle01|Base Layer | 1.00 | 68.50 | 1 | True
+Rig|HumanM@Idle01|Base Layer.001 | 1.00 | 68.50 | 1 | True
+Rig|HumanM@Idle01|Base Layer.002 | 1.00 | 68.50 | 1 | True
+Rig|HumanM@Idle02-Idle01|Base Layer | 1.00 | 20.17 | 1 | True
+Rig|HumanM@Idle02-Idle01|Base Layer.001 | 1.00 | 20.17 | 1 | True
+Rig|HumanM@Idle02|Base Layer | 1.00 | 68.50 | 1 | True
+Rig|HumanM@Idle02|Base Layer.001 | 1.00 | 68.50 | 1 | True
+Rig|HumanM@Idle03-Idle01|Base Layer | 1.00 | 26.00 | 1 | True
+Rig|HumanM@Idle03-Idle01|Base Layer.001 | 1.00 | 26.00 | 1 | True
+Rig|HumanM@Idle03|Base Layer | 1.00 | 67.67 | 1 | True
+Rig|HumanM@Idle03|Base Layer.001 | 1.00 | 67.67 | 1 | True
+Rig|HumanM@Idle04-Idle01|Base Layer | 1.00 | 22.67 | 1 | True
+Rig|HumanM@Idle04|Base Layer | 1.00 | 84.33 | 1 | True
+Rig|HumanM@MagicAttackCall1H01_L - Cast|Base Layer | 1.00 | 23.50 | 1 | True
+Rig|HumanM@MagicAttackCall1H01_L - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanM@MagicAttackCall1H01_L|Base Layer | 1.00 | 35.17 | 1 | True
+Rig|HumanM@MagicAttackDirect1H01_L - Cast|Base Layer | 1.00 | 24.33 | 1 | True
+Rig|HumanM@MagicAttackDirect1H01_L - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanM@MagicAttackDirect1H01_L|Base Layer | 1.00 | 31.00 | 1 | True
+Rig|HumanM@MagicAttackDirect1H01_R - Cast|Base Layer | 1.00 | 24.33 | 1 | True
+Rig|HumanM@MagicAttackDirect1H01_R - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanM@MagicAttackDirect1H01_R|Base Layer | 1.00 | 31.00 | 1 | True
+Rig|HumanM@MagicAttackDirect2H01 - Cast|Base Layer | 1.00 | 25.17 | 1 | True
+Rig|HumanM@MagicAttackDirect2H01 - Load|Base Layer | 1.00 | 42.67 | 1 | True
+Rig|HumanM@MagicAttackDirect2H01|Base Layer | 1.00 | 41.00 | 1 | True
+Rig|HumanM@MagicAttackOmni01 - Cast|Base Layer | 1.00 | 33.50 | 1 | True
+Rig|HumanM@MagicAttackOmni01 - Load|Base Layer | 1.00 | 41.83 | 1 | True
+Rig|HumanM@MagicAttackOmni01|Base Layer | 1.00 | 40.17 | 1 | True
+Rig|HumanM@ObjectBook01_L|Base Layer | 1.00 | 8.50 | 1 | True
+Rig|HumanM@ObjectBook01_R|Base Layer | 1.00 | 8.50 | 1 | True
+Rig|HumanM@Run01_Backward [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Backward [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Backward [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardLeft [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardLeft [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardLeft|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardLeft|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardRight [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardRight [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardRight|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_BackwardRight|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Backward|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Backward|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Backward|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Forward [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Forward [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Forward [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardLeft [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardLeft [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardLeft|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardLeft|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardRight [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardRight [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardRight|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_ForwardRight|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Forward|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Forward|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Forward|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Left [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Left [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Left [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Left|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Left|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Left|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Right [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Right [RM]|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Right [RM]|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Right|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Right|Base Layer.001 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@Run01_Right|Base Layer.002 | 1.00 | 16.00 | 1 | True
+Rig|HumanM@SheatheBack01_L|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanM@SheatheBack01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanM@SheatheBack01_R|Base Layer.001 | 1.00 | 19.33 | 1 | True
+Rig|HumanM@SheatheBack02_L|Base Layer | 1.00 | 28.50 | 1 | True
+Rig|HumanM@SheatheBack02_R|Base Layer | 1.00 | 28.50 | 1 | True
+Rig|HumanM@SheatheHips01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanM@StrafeRun01_BackwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_BackwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_BackwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_BackwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_ForwardLeft [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_ForwardLeft|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_ForwardRight [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_ForwardRight|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_Left [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_Left|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_Right [RM]|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@StrafeRun01_Right|Base Layer | 1.00 | 16.00 | 1 | True
+Rig|HumanM@ThrowBall01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanM@ThrowBall01_R|Base Layer | 1.00 | 38.50 | 1 | True
+Rig|HumanM@ThrowBoomerang01_R - Catch|Base Layer | 1.00 | 21.83 | 1 | True
+Rig|HumanM@ThrowBoomerang01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanM@ThrowBoomerang01_R - Wait|Base Layer | 1.00 | 51.83 | 1 | True
+Rig|HumanM@ThrowBoomerang01_R|Base Layer | 1.00 | 71.83 | 1 | True
+Rig|HumanM@ThrowSpear01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanM@ThrowSpear01_R|Base Layer | 1.00 | 61.00 | 1 | True
+Rig|HumanM@ThrowWeapon01_R - Hold|Base Layer | 1.00 | 51.00 | 1 | True
+Rig|HumanM@ThrowWeapon01_R|Base Layer | 1.00 | 40.17 | 1 | True
+Rig|HumanM@UnsheatheBack01_L|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanM@UnsheatheBack01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanM@UnsheatheBack01_R|Base Layer.001 | 1.00 | 19.33 | 1 | True
+Rig|HumanM@UnsheatheBack02_L|Base Layer | 1.00 | 16.83 | 1 | True
+Rig|HumanM@UnsheatheBack02_R|Base Layer | 1.00 | 16.83 | 1 | True
+Rig|HumanM@UnsheatheHips01_R|Base Layer | 1.00 | 19.33 | 1 | True
+Rig|HumanM@Walk01_Backward [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Backward [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardLeft [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardLeft [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardLeft|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardLeft|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardRight [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardRight [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardRight|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_BackwardRight|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Backward|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Backward|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Forward [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Forward [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardLeft [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardLeft [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardLeft|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardLeft|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardRight [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardRight [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardRight|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_ForwardRight|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Forward|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Forward|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Left [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Left [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Left|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Left|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Right [RM]|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Right [RM]|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Right|Base Layer | 1.00 | 21.00 | 1 | True
+Rig|HumanM@Walk01_Right|Base Layer.001 | 1.00 | 21.00 | 1 | True
+Roll | 0.00 | 35.20 | 1 | False
+Sitting_Enter | 0.00 | 31.20 | 1 | False
+Sitting_Exit | 0.00 | 24.80 | 1 | False
+Sitting_Idle_Loop | 0.00 | 40.00 | 1 | False
+Sitting_Talking_Loop | 0.00 | 70.40 | 1 | False
+Spell_Simple_Enter | 0.00 | 12.80 | 1 | False
+Spell_Simple_Exit | 0.00 | 10.40 | 1 | False
+Spell_Simple_Idle_Loop | 0.00 | 50.40 | 1 | False
+Spell_Simple_Shoot | 0.00 | 12.00 | 1 | False
+Sprint_Loop | 0.00 | 16.00 | 1 | False
+Swim_Fwd_Loop | 0.00 | 32.00 | 1 | False
+Swim_Idle_Loop | 0.00 | 80.00 | 1 | False
+Sword_Attack | 0.00 | 36.80 | 1 | False
+Sword_Idle | 0.00 | 40.00 | 1 | False
+Walk_Formal_Loop | 0.00 | 32.00 | 1 | False
+Walk_Loop | 0.00 | 32.00 | 1 | False

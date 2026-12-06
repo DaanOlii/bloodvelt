@@ -2,7 +2,7 @@ import EconomyAdministration from './EconomyAdministration'
 import QuestAdministration from './QuestAdministration'
 import type { AdminQuest } from '../game/rpg/adminQuests'
 import CharacterPortrait from './CharacterPortrait'
-import AnimationLab from './AnimationLab'
+import UniversalAnimationLibrary from './UniversalAnimationLibrary'
 import EntityConfiguration from './EntityConfiguration'
 import { rangerUrl } from '../game/rangerCatalog'
 import { normalizeAppearance, type NpcAppearance } from '../game/NpcAppearance'
@@ -31,6 +31,18 @@ const categories = ['Personagens', 'Ambiente', 'Montarias', 'Objetos']
 const modelGroup = (category: string) => category === 'Personagens' ? 'Personagens' : 'Ambiente'
 const normalizeSearch = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
+type StudioTab = 'home'|'character'|'npc'|'dev'|'quests'|'economy'|'animations'|'world'|'environment'|'items'|'combat'|'debug'|'settings'
+const studioGroups: {title:string; items: [StudioTab,string,string][]}[] = [
+ {title:'GERAL',items:[['home','◈','Visão geral']]},
+ {title:'CRIAÇÃO',items:[['world','▧','Mundo e mapas'],['environment','♧','Ambientes'],['npc','♙','Entidades'],['character','♙','Personagens'],['animations','▷','Animações'],['items','◇','Itens e recursos']]},
+ {title:'SISTEMAS',items:[['quests','☷','Missões e eventos'],['combat','⚔','Combate'],['economy','◉','Economia']]},
+ {title:'ADMINISTRAÇÃO',items:[['dev','♜','Game Master'],['debug','⌘','Diagnóstico'],['settings','⚙','Configurações']]}
+]
+const pendingSections: Partial<Record<StudioTab,string>> = {
+ items:'Catálogo de itens e equipamentos ainda não implementado.',
+ combat:'Editor de combate e efeitos ainda não implementado.',
+ settings:'Preferências avançadas ainda não implementadas.'
+}
 type CreatorStudioProps = { onClose: () => void; onPlace: () => void; visible: boolean; adminQuests: AdminQuest[]; onAdminQuests: (next: AdminQuest[]) => void; draggable?: boolean; onHeaderPointerDown?: (event: ReactPointerEvent<HTMLElement>) => void }
 type Npc = { id: number; name: string }
 
@@ -38,7 +50,8 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
   const playerStatus = useSyncExternalStore(subscribePlayerStatus, getPlayerStatus)
   const [staminaInput, setStaminaInput] = useState('100')
   const setPlayerStamina = (value: number) => window.dispatchEvent(new CustomEvent('bloodvelt:editor-player-stamina', { detail: value }))
-  const [activeTab, setActiveTab] = useState<'character' | 'npc' | 'dev' | 'quests' | 'economy'>('npc')
+  const [activeTab, setActiveTab] = useState<StudioTab>('home')
+  const [navCompact,setNavCompact] = useState(false)
   const [npcs, setNpcs] = useState<Npc[]>([])
   const [selectedNpc, setSelectedNpc] = useState<number | null>(null)
   const [message, setMessage] = useState('')
@@ -126,14 +139,19 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
         <div><h2>VeltStudio</h2><small>Painel administrativo · desenvolvimento local</small></div>
         <button type="button" className="creator-close" onClick={onClose} aria-label="Recolher VeltStudio">×</button>
       </header>
-      <nav className="creator-tabs">
-        <button type="button" className={activeTab === 'character' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('character') }}>Personagens</button>
-        <button type="button" className={activeTab === 'npc' ? 'active' : ''} onClick={() => setActiveTab('npc')}>Entidades</button>
-        <button type="button" className={activeTab === 'dev' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('dev') }}>Dev</button>
-        <button type="button" className={activeTab === 'quests' ? 'active' : ''} onClick={() => { chooseModel(null); setActiveTab('quests') }}>Missões</button>
-        <button type="button" className={activeTab==='economy'?'active':''} onClick={()=>{chooseModel(null);setActiveTab('economy')}}>Economia</button>
+      <div className={`vs-workspace${navCompact?' vs-nav-compact':''}`}>
+      <nav className="vs-sidebar" aria-label="Ferramentas VeltStudio">
+        <button type="button" className="vs-collapse" onClick={()=>setNavCompact(v=>!v)} title="Recolher navegação">{navCompact?'»':'« Recolher'}</button>
+        {studioGroups.map(group=><div key={group.title}><div className="vs-group">{group.title}</div>{group.items.map(([id,icon,label])=><button key={id} type="button" title={label} aria-label={label} aria-pressed={activeTab===id} className={activeTab===id?'active':''} onClick={()=>{chooseModel(null);if(id==='environment')setCategory('Ambiente');if(id==='npc')setCategory('Personagens');setActiveTab(id)}}><span aria-hidden="true">{icon}</span><span className="vs-nav-label">{label}</span></button>)}</div>)}
       </nav>
       <div className="creator-content">
+        <div className="vs-breadcrumb">VELTSTUDIO / {studioGroups.flatMap(g=>g.items).find(i=>i[0]===activeTab)?.[2]}</div>
+        {activeTab==='home' && <section className="vs-overview"><h3>Visão geral</h3><div className="vs-stats"><div><small>Biblioteca V3</small><strong>520</strong> animações</div><div><small>Folhas exportadas</small><strong>4.160</strong> · 8 direções</div><div><small>Pacotes ambientais</small><strong>12</strong> · preparação</div><div><small>NPCs no mapa</small><strong>{npcs.length}</strong> · sessão atual</div></div><h3>Acesso rápido</h3><div className="vs-stats">{([['animations','Biblioteca de animações'],['npc','Gerenciar entidades'],['environment','Posicionar ambiente'],['dev','Game Master']] as const).map(([id,label])=><button key={id} type="button" onClick={()=>{chooseModel(null);if(id==='environment')setCategory('Ambiente');if(id==='npc')setCategory('Personagens');setActiveTab(id)}}>{label} ›</button>)}</div></section>}
+        {activeTab==='animations' && <UniversalAnimationLibrary visible={visible}/>}
+        {activeTab==='world' && <section><h3>Mundo e mapas</h3><p>Posição atual: X {coords.x} · Y {coords.y}</p><button className="creator-action" type="button" onClick={()=>setActiveTab('dev')}>Abrir controles de câmera e teleporte</button><p>Editor de terreno, colisões e regiões: planejados.</p></section>}
+        {activeTab==='debug' && <section><h3>Diagnóstico local</h3><p>Posição: X {coords.x} · Y {coords.y}</p><p>Zoom: {zoom}% · câmera: {followMs} ms</p><p>Estamina: {playerStatus?.stamina ?? '—'} / {playerStatus?.maxStamina ?? '—'}</p><p>NPCs registrados: {npcs.length}</p></section>}
+        {pendingSections[activeTab] && <section><h3>Em desenvolvimento</h3><p>{pendingSections[activeTab]}</p></section>}
+
         {activeTab==='economy' && <EconomyAdministration/>}
         {activeTab==='quests' && <QuestAdministration records={adminQuests} onChange={onAdminQuests}/>}
         {activeTab === 'dev' && <section className="creator-npc creator-appearance">
@@ -163,7 +181,6 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
           <h3>Personagem controlado</h3>
           <small>Desmonte antes de trocar a aparência.</small>
           {['human','ranger'].map(model => <button key={model} type="button" className="creator-action" onClick={()=>window.dispatchEvent(new CustomEvent('bloodvelt:player-model',{detail:model}))}>Assumir {model==='human'?'Aventureiro':'Patrulheiro'}</button>)}
-          {visible && <AnimationLab />}
           <EntityConfiguration />
           <div className="creator-divider" />
           <label>Estamina atual: {playerStatus ? `${playerStatus.stamina} / ${playerStatus.maxStamina}` : 'Carregando…'}</label>
@@ -182,7 +199,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
           <h3>Atributos</h3>
           {['Vida', 'Mana', 'Força', 'Inteligência', 'Destreza', 'Constituição', 'Espírito'].map(label => <label key={label}>{label}<input type="number" disabled placeholder="Etapa 51" /></label>)}
         </section>}
-        {activeTab === 'npc' && (
+        {(activeTab === 'npc' || activeTab === 'environment') && (
           <section className="creator-npc">
             <h3>Gerenciador de entidades</h3>
             <p>Explore os modelos disponíveis e gerencie as entidades do mapa.</p>
@@ -257,6 +274,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
             {message && <p className="creator-message" role="status">{message}</p>}
           </section>
         )}
+      </div>
       </div>
       <footer className="creator-footer">Bloodvelt · Modo administrativo · tecla ' para desativar</footer>
     </aside>
