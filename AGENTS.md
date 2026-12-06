@@ -170,3 +170,10 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 ### Orientação específica deste documento
 
 Regras desta consolidação: tentar métodos alternativos e validar dados quando houver falha de leitura; informar bloqueios reais. Não repetir mecanicamente tentativas inúteis. Preservar HUD, painel e movimentos validados; distinguir recursos locais de produção. Não iniciar nova etapa enquanto fechamento e backup estiverem pendentes.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Prioridade vigente: ambiental antes de Patrulheiro; solicitar arquivos úteis diretamente; conferir estrutura interna de ZIPs e destino; não repetir auditorias aprovadas. Encerramento sem novos testes autorizado pelo usuário em 06/12; retomar testes na sessão seguinte. Git não protege bibliotecas ignoradas nem localStorage.
+
+Consulte SESSION_2026-12-06.md.

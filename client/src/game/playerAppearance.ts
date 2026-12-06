@@ -1,5 +1,5 @@
 export type CharacterModel = 'human' | 'ranger'
-let current: CharacterModel = 'human'
+let current: CharacterModel = 'ranger'
 const listeners = new Set<() => void>()
 export const getPlayerAppearance = () => current
 export function subscribePlayerAppearance(listener: () => void) {

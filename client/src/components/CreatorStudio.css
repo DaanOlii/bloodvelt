@@ -75,3 +75,64 @@
 .vs-stats small {display:block;font-size:10px;color:#a0a693}
 .vs-stats button {cursor:pointer}
 @media(max-width:500px){.vs-sidebar {width:112px;flex-basis:112px}.vs-sidebar button{font-size:10px;padding:6px 3px}.vs-stats{grid-template-columns:1fr}}
+
+/* Biblioteca de entidades: miniaturas padronizadas, sem alterar sprites no mapa. */
+.velt-studio .creator-library {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 112px), 1fr));
+  grid-auto-rows: 124px;
+  align-items: stretch;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-width: 0;
+}
+.velt-studio .creator-library > .creator-model {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 124px;
+  overflow: hidden;
+  padding: 6px 4px;
+  gap: 3px;
+  justify-content: flex-start;
+}
+.velt-studio .creator-library .creator-model-object,
+.velt-studio .creator-library .creator-model-sprite,
+.velt-studio .creator-library .creator-model > span {
+  display: block;
+  box-sizing: border-box;
+  width: 72px !important;
+  height: 72px !important;
+  max-width: 100%;
+  flex: 0 0 72px;
+  margin: 0 auto;
+  overflow: hidden;
+  object-fit: contain;
+  object-position: center;
+}
+.velt-studio .creator-library .creator-model > strong {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  line-height: 14px;
+  max-height: 28px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.velt-studio .creator-library .creator-model > small {
+  line-height: 12px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.velt-studio .creator-library .creator-model:has(.creator-model-pending) {
+  position: relative;
+}
+.velt-studio .creator-library .creator-model-pending {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  background: #292d22;
+  padding: 2px 3px;
+}

@@ -104,3 +104,10 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 ### Orientação específica deste documento
 
 Decisões explícitas: painel aprovado com navegação por áreas; unificar animações por função; mapa máximo proporcional; chat fixo; mercado físico; montaria sem painel animado por ora; Ultimate RPG Pack adiado até conceito de equipamentos. Decisões de implementação provisórias: taxas de estamina e acesso local Vite.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Usuário decidiu priorizar biblioteca ambiental, aprovou lote piloto, pediu substituição efetiva do chão (não filtros), correção de miniaturas e foco de teclado. Aprovou evolução visual do terreno 52.3. Adiou três frentes finais e testes repetidos para amanhã. Decisões técnicas provisórias: paginação 48, rota Vite local, escala/colisões por categoria, extras preservados.
+
+Consulte SESSION_2026-12-06.md.

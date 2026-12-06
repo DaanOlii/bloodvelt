@@ -310,3 +310,10 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 - [ ] Refinamentos de animação e VeltStudio; validar transições e loops.
 - [ ] Definir padrões ambientais e exportador, depois integrar ao editor.
 - [ ] Distribuição de recursos em produção, mobile e demais sistemas conforme planejamento anterior.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Etapa 52.1 piloto integrado; 52.2 foco/produção; 52.3 catálogo completo e terreno V1 entregues. Exportação e integridade concluídas. Próximas frentes: refinamento artístico; sombras e iluminação; editor avançado de terrenos. Verificação curta de build/lint e objeto não piloto pendente. Patrulheiro adiado.
+
+Consulte SESSION_2026-12-06.md.

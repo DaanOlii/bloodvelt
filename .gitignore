@@ -64,3 +64,14 @@ Desktop.ini
 # Bloodvelt - Pacotes temporarios de manutencao
 /Correcao-Lint/
 /Bloodvelt-Correcao-Lint.zip
+# Bloodvelt - Backups e historicos ambientais locais
+/experimentos/Backup-Pre-Sombras-*/
+/experimentos/Bloodvelt-Laboratorio-3D/historico_ambiental/
+
+# Bloodvelt - Diagnosticos temporarios
+/diagnostico-*.txt
+/WorldScene.txt
+
+# Python - Cache de execucao
+__pycache__/
+*.pyc

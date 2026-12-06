@@ -152,3 +152,10 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 ### Orientação específica deste documento
 
 Estado atual: protótipo local validado pelo proprietário em teste geral; exportação V3 concluída, VeltStudio reorganizado. Para iniciar dev: `npm.cmd --prefix client run dev` (LAN opcional `-- --host 0.0.0.0`). Biblioteca local exige pasta original do laboratório. Produção V3 pendente.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Estado atual: 52.3, ambiente completo catalogado; rodar `cd client` e `npm.cmd run dev`. Rota ambiental local depende de `../experimentos/Bloodvelt-Laboratorio-3D/sprites/ambiental_v1/producao_v1`. Não é distribuição de produção. Ver SESSION_2026-12-06.md; build/lint atual pendente. Último Git confirmado v0.51.0/0207c9c; fechamento 52 proposto.
+
+Consulte SESSION_2026-12-06.md.

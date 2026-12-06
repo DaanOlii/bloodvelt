@@ -47,9 +47,31 @@ export default function GameCanvas() {
       if (!gameplayFocused) keyboard.resetKeys()
       keyboard.enabled = gameplayFocused
     }
+    const isEditable = (target: EventTarget | null) =>
+      target instanceof Element && !!target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')
+    const isStudio = (target: EventTarget | null) =>
+      target instanceof Element && !!target.closest('.creator-studio, .bv-studio-portal-mount')
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target
-      gameplayFocused = target instanceof Node && container.contains(target)
+      gameplayFocused = !isEditable(target) &&
+        (target instanceof Node && container.contains(target) || isStudio(target))
+      syncKeyboard()
+    }
+    const onFocusIn = (event: FocusEvent) => {
+      if (isEditable(event.target)) {
+        gameplayFocused = false
+        syncKeyboard()
+      } else if (isStudio(event.target)) {
+        gameplayFocused = true
+        syncKeyboard()
+      }
+    }
+    const onPlacementState = (event: Event) => {
+      if (!(event as CustomEvent<string | null>).detail) return
+      // O botão da miniatura não deve capturar as setas nem manter foco de digitação.
+      const active = document.activeElement
+      if (active instanceof HTMLElement && isStudio(active) && !isEditable(active)) active.blur()
+      gameplayFocused = !isEditable(document.activeElement)
       syncKeyboard()
     }
     const onBlur = () => {
@@ -59,6 +81,8 @@ export default function GameCanvas() {
       }
     }
     document.addEventListener('pointerdown', onPointerDown, true)
+    document.addEventListener('focusin', onFocusIn)
+    window.addEventListener('bloodvelt:placement-state', onPlacementState)
     window.addEventListener('blur', onBlur)
 
     const addNpc = () => {
@@ -129,6 +153,8 @@ window.addEventListener('bloodvelt:select-npc', selectNpc)
       window.removeEventListener('bloodvelt:npc-editor', editorState)
       window.removeEventListener('bloodvelt:select-npc', selectNpc)
       document.removeEventListener('pointerdown', onPointerDown, true)
+      document.removeEventListener('focusin', onFocusIn)
+      window.removeEventListener('bloodvelt:placement-state', onPlacementState)
       window.removeEventListener('blur', onBlur)
       game.destroy(true)
     }

@@ -145,17 +145,31 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 
 Ponto de retomada: proprietário aprovou testes gerais da última atualização. Próxima ação é fechar documentação, histórico Blender, backup e Git. Depois refinar Patrulheiro/VeltStudio e iniciar padrões ambientais; não começar produção ambiental automaticamente.
 
-## Validacao tecnica de encerramento - 05/12/2026
 
-- ESLint: aprovado, status 0, zero erros.
-- Oito erros anteriores corrigidos sem desativar regras.
-- Build: aprovado em 1,45 segundos.
-- JavaScript: 2.179,62 kB (gzip: 507,81 kB).
-- CSS: 59,18 kB.
-- Aviso de tamanho do bundle permanece como melhoria futura.
-- VeltStudio e Patrulheiro V3 testados e aprovados pelo desenvolvedor.
-- Refinamentos visuais e funcionais adiados para a proxima sessao.
-- Nenhum arquivo novo acima de 10 MiB identificado no diagnostico.
-- Protecao do diretorio de sprites pelo .gitignore confirmada.
-- Backup independente e versionamento final pendentes de confirmacao.
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Ponto vigente: etapa 52.3 instalada e evolução visual aprovada. Leia SESSION_2026-12-06.md e RECOVERY.md. Não reexportar humanoides ou ambientais. Amanhã: validação curta, refinamento artístico, sombras/iluminação, editor avançado de terrenos. Git novo ainda depende de confirmação.
+
+Consulte SESSION_2026-12-06.md.
+
+## 06/12/2026 - Consolidacao ambiental e terreno
+
+- Terreno continuo com texturas de grama e terra V3.
+- Pincel de terreno integrado ao VeltStudio.
+- Chunks logicos de 16x16 celulas.
+- Blocos graficos de terreno de 512x512 pixels.
+- Biblioteca ambiental centralizada em ambiental-ativo.
+- 1348 recursos ambientais, 1348 IDs unicos e nenhum PNG ausente.
+- Biblioteca ativa com aproximadamente 99,26 MB.
+- Auditoria ambiental integral concluida.
+- Exportador ambiental V2 e refinamentos V2.1 e V2.2.
+- 39 recursos graficos corrigidos e integrados.
+- Correcoes de compatibilidade TypeScript.
+- Backup local criado antes do sistema de sombras.
+- Recursos antigos preservados ate a desvinculacao definitiva.
+- PNGs ambientais protegidos localmente e fora do Git neste marco.
+- 63 recursos com procedencia de licenca pendente.
+- Avaliacao artistica complementar permanece pendente.
+- Proxima etapa: 52.7A - Motor de sombras.
+- Iluminacao dinamica, montarias e gerador procedural de NPCs permanecem planejados.
 

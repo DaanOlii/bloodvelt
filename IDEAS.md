@@ -116,3 +116,10 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 ### Orientação específica deste documento
 
 Refinamentos a retomar: política de loops por função, vinculação de ações a sistemas, editor ambiental, iluminação e sombras, distribuição produtiva da biblioteca. Equipamentos: definir identidade visual, raridade e representação no personagem antes de adquirir Ultimate RPG Pack. Não gastar créditos Tripo sem lacuna identificada.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Próximas ideias ambientais: variações de solo menos repetitivas, transições, pintura de terreno, sombras graduadas, iluminação e oclusão, biomas e construção de Veltúria. Não misturar com equipamentos, montarias ou combate agora.
+
+Consulte SESSION_2026-12-06.md.

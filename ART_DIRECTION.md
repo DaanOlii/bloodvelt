@@ -151,3 +151,10 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 ### Orientação específica deste documento
 
 Refinamento visual futuro: validar ancoragem, escala, continuidade dos loops, direção e transições do Patrulheiro. Não reexportar por política de loop; ajustar metadados. Biblioteca ambiental: escala, âncora de chão, colisão, profundidade, oclusão, sombras, bioma e coleta antes de renderização em massa.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Terreno estilizado V1 aprovado como evolução visual, não acabamento final. Usar grama suave, pedra estilizada, terra batida e transições naturais; reduzir repetição visível, harmonizar props e preservar atlas antigo. Câmera ambiental ortográfica 25°, escala nominal 120 px/unidade. Refinamento artístico, sombras/iluminação e editor avançado de terrenos são próximas frentes.
+
+Consulte SESSION_2026-12-06.md.

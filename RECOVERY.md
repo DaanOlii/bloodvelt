@@ -1,3 +1,71 @@
+# RETOMADA PRIORITÁRIA — Bloodvelt, etapa 52.3, 06/12/2026
+
+Copie o texto abaixo para uma conversa nova dentro do projeto Bloodvelt e anexe SESSION_2026-12-06.md, se necessário. Este registro tem precedência sobre instruções antigas de retomada.
+
+---
+
+D, vamos continuar o Bloodvelt a partir do encerramento da madrugada de 06/12/2026. Leia os documentos atualizados (AGENTS, ART_DIRECTION, CHANGELOG, CONTINUITY, DECISIONS, GDD, IDEAS, README, ROADMAP, TECHNICAL_AUDIT, RECOVERY e SESSION_2026-12-06). O histórico detalhado está no registro da sessão. Não me faça repetir dados que já estão disponíveis. Não volte à preparação das bibliotecas nem à renderização. A prioridade é a evolução ambiental do mundo, não o Patrulheiro. O checkpoint anterior confirmado é v0.51.0 / 0207c9c; o novo fechamento foi proposto como v0.52.0, confirme pelo Git local somente se necessário, sem assumir sucesso. Na etapa 52.3 o novo terreno estilizado e catálogo completo foram instalados; gostei do resultado visual. A auditoria de 1348 sprites passou com zero problemas e 19 extras não catalogados. Não temos aprovação artística individual dos 1336 não piloto, nem build/lint final desta etapa. Hoje vamos retomar as três frentes: refinamento artístico, sombras/iluminação e editor avançado de terrenos, uma de cada vez. Antes de alterar código, faça uma verificação curta (build/lint, teste de objeto não piloto e persistência), sem repetir auditorias já aprovadas. Use os caminhos e soluções abaixo. Peça arquivos diretamente se forem úteis; prefiro ZIPs de alterações com estrutura interna verificada e instruções exatas de extração. Preserve arquivos validados, IDs, coordenadas, colisões e dados locais; não faça commit/push/tag sem minha autorização. Se precisar de código atual, peça um ZIP atualizado de client/src e configs, não reconstrua por memória. Diferencie aprovado, implementado, testado e planejado. Não prometa trabalho futuro em segundo plano.
+
+---
+
+# Bloodvelt — Sessão 06/12/2026 (madrugada, Fortaleza)
+
+## Estado de encerramento
+A sessão começou após o checkpoint Git `0207c9c`, branch `main`, tag `v0.51.0`, enviado ao GitHub com sucesso às 00:07. O trabalho posterior corresponde à etapa 52 (ambiental), até a entrega 52.3. O usuário aprovou a evolução visual na captura de 02:50 e solicitou dormir, sem novas baterias de verificações. A versão de encerramento sugerida é v0.52.0, somente se o commit/push/tag forem executados com sucesso. Não confundir entrega com validação completa. Build e ESLint da etapa 52 ainda não foram executados/confirmados; os resultados anteriores (lint 0, build 1,45 s, JS 2179,62 kB, gzip 507,81 kB) pertencem ao checkpoint 51.
+
+## Ambiente e caminhos
+- Windows, VS Code, React/TypeScript/Phaser/Vite; Blender 5.3.0. Raiz `E:/PROJETO/002 BloodVelt`; cliente `client`; laboratório `experimentos/Bloodvelt-Laboratorio-3D`.
+- Biblioteca humanoide preservada: 520 recursos distintos entre 639 FBX, 1040 ações V3 (dois rigs corpo/roupa), 4160 folhas em oito direções, 12 fps, auditadas. Checkpoint Blender `projetos/conversao-retarget-v3-20261205-140411-711756/BV3-Checkpoint-520-150028-705050.blend`. Sprites em `sprites/universal_v3_piloto_20261205-152514-538420`. Catálogo humanoide unificado 575 entradas. Não reexportar nem modificar esse checkpoint para tarefas ambientais.
+- Biblioteca original ambiental `Biblioteca-Ambiental` com 12 pacotes; manifesto `projetos/manifesto-biblioteca-ambiental-v1.json`. 1521 FBX (349 principais, 660 suporte, 512 complementares); 1348 recursos agrupados. 8610 arquivos no inventário anterior.
+- Pacotes: 01 Stylized Nature MegaKit; 02 Ultimate Stylized Nature Pack; 03 Ultimate Nature Pack; 04 KayKit Forest Nature Pack; 05 Kenney Nature Kit; 06 Kenney Survival Kit; 07 Avramania Nature & Terrain; 08 Medieval Village MegaKit; 09 Fantasy Props MegaKit; 10 Ultimate Modular Ruins Pack; 11 Modular Dungeons Pack; 12 Ultimate Crops Pack.
+- Saída `sprites/ambiental_v1/producao_v1`, manifesto `manifest.json`, `auditoria-recuperacao.json`, `auditoria-final-corrigida.json`. Originais e sprites do laboratório ignorados pelo Git. O Git não é backup desses arquivos. Não há backup externo confirmado.
+
+## Cronologia, erros e soluções
+1. Usuário mudou prioridade: biblioteca ambiental antes dos refinamentos de personagem. Criadas 13 pastas (terrenos, arvores, vegetacao, rochas, madeiras, construcoes, ruinas, objetos, agricultura, profissoes, fungos, especiais, nao_classificados). Não repetir diagnóstico ou aquisição.
+2. Piloto V1 (`exportar_ambiental_piloto.py`): 11/12, status 1, WoodLog alpha vazio; árvores e pedras magenta, parede/cerca com referências absolutas do computador do autor. PNG gerado não equivale a imagem válida.
+3. Busca local confirmou texturas do Medieval Village MegaKit nas pastas Textures e glTF (normais específicas Godot-Unity também presentes). Usar pacote de origem e preferir textura apropriada, não misturar por nome global. V2 (`exportar_ambiental_piloto_v2.py`) reconectou texturas; WoodLog recuperado via `.blend`; rejeição magenta/alpha vazio; resultado 12/12, status 0. Pasta piloto `sprites/ambiental_v1/piloto_v2_20261206-011242-488388`. Piloto: CommonTree_1, Pine_1, DeadTree_1, Rock_Medium_1/2, Pebble_Round_1, Bush_Common, Fern_1, Grass_Common_Short, WoodLog, Wall_Plaster_Straight, Prop_WoodenFence_Single. Usuário aprovou visual no jogo.
+4. Integração piloto reutilizou sistema existente de objetos, profundidade, colisão e persistência local. `CreatorStudio.tsx`, `WorldScene.ts`, `ambientPilot.ts`; PNGs piloto em `client/public/game/sprites/ambiental-v1`. Miniaturas inicialmente enormes/rolagem horizontal: correção CSS `CreatorStudio.css`, 72×72 px, cartões 124 px e proporções preservadas. Seleção de objetos bloqueava WASD/setas por foco fora do mapa: atualização de foco mantém movimento durante seleção e bloqueia digitação nos campos de texto. Usuário marcou teste de movimento como aprovado no checklist final.
+5. Mistura estética de chão fotográfico e props estilizados: primeira troca de props antigos e suavização de terreno insuficiente. Usuário solicitou novo cenário, não apenas filtros. Entrega 52.3 criou atlas de grama/terra/pedra estilizados mantendo índices, coordenadas e layout. A captura final mostra grama mais suave, pavimento estilizado, árvores e props compatíveis em maior grau. Usuário gostou da evolução; acabamento definitivo ainda pendente.
+6. Produção `exportar_ambiental_producao_v1.py`: 1329/1348 em ~15min10s, 19 falhas, status 1, zero pendentes. FBX ASCII do Kenney não suportado, fallback GLB funcionou; vários FBX com alpha vazio recuperados via .blend. Console ficou preso em `...` por bloco exec incompleto; fechar com `""")` recuperou `>>>` (pode causar SyntaxError, sem afetar processo independente). Não reiniciar renderização só por consulta falha.
+7. Recuperação `recuperar_ambiental_19.py`: inicialmente AssertionError script não encontrado (extração em caminho incorreto; conferir estrutura ZIP e pasta scripts antes de indicar destino). Depois processo PID 31092 iniciou. Resultado 1348/1348, zero falhas/pendências; auditoria própria informou 0 válidos e 1348 problemas de cabeçalho, enquanto a conferência independente encontrou 1367 PNGs com assinatura válida. O diagnóstico anterior atribuiu o erro à comparação escapada de bytes da assinatura; solução validada foi usar `raw[:8].hex() == "89504e470d0a1a0a"`.
+8. Auditoria final corrigida percorreu somente os caminhos do manifesto, conferiu SHA256, dimensões, RGBA 8 bits, CRC dos chunks, IEND, descompressão IDAT e tamanho esperado dos dados. Resultado confirmado pelo usuário: REGISTRADOS 1348, VALIDOS 1348, PROBLEMAS 0, PNG EXTRAS 19, ERROS Counter(). Total bruto 102,13 MiB, 1367 PNGs. Extras preservados fora do catálogo (prováveis rejeitados; não excluir). Auditoria não equivale a inspeção artística de todos os pixels. Não repetir renderização.
+
+## Catálogo e metadados
+- arvores: 254
+- rochas: 245
+- vegetacao: 146
+- madeiras: 17
+- construcoes: 246
+- fungos: 9
+- nao_classificados: 185
+- objetos: 87
+- terrenos: 36
+- profissoes: 20
+- agricultura: 102
+- especiais: 1
+- 1348 IDs exclusivos; 1347 hashes PNG distintos registrados (dois Flower Clump idênticos, preservar IDs); nenhum missingTextures registrado. 12 pilot_approved, 1336 visualStatus pending; renderStatus continua pending em todos (campo legado, não contradiz auditoria dos PNGs). 1285 licenças declaradas localmente, 63 pending_provenance; não liberar comercialmente sem comprovação. Câmera ortográfica 25°, azimute 0, densidade nominal 120 px/unidade; escala/categoria/colisão provisórias.
+- Entrega `Bloodvelt-52.3-Biblioteca-Ambiental-e-Terreno.zip` contém sete arquivos:
+- `client/src/game/ambientProduction.ts`
+- `client/src/game/ambientPilot.ts`
+- `client/vite.config.ts`
+- `client/src/components/CreatorStudio.tsx`
+- `client/src/game/scenes/WorldScene.ts`
+- `client/public/game/tilesets/bloodvelt-terrain-stylized-v1-hd.png`
+- `client/public/game/tilesets/bloodvelt-terrain-stylized-v1-iso.png`
+- Catálogo de produção complementa o piloto, não duplica seus IDs. VeltStudio: 48 por página, pesquisa, filtro por categoria/pacote, miniaturas sob demanda. Rota Vite `/game/sprites/ambiental-producao` aponta para a saída local do laboratório. Reiniciar Vite após mudar configuração. Não copiar cegamente 102 MiB para client nem carregar tudo em VRAM na inicialização. Distribuição de produção permanece pendente.
+- Checklist da última entrega: usuário marcou grama, caminhos, abertura de Ambientes, filtros, movimento e persistência como testados; adicionar objetos fora do piloto não foi marcado. Captura mostra novas árvores/vegetação e novo chão, mas não comprova todos os casos. Não declarar todos os 1348 testados.
+
+## Próxima sessão — três frentes adiadas
+1. Refinamento artístico: melhorar grama (reduzir repetição/grade visível), caminhos e transições naturais; revisar escala/ancoragem/rotação dos objetos, coerência de paleta e transparências/oclusão. Preservar atlas antigos, mapa e IDs. Água ainda usa padrão anterior.
+2. Sombras e iluminação ambiental: desenvolver após definir padrão; baixo = sombra circular; médio = projetada/animada; alto = dinâmica se desempenho permitir. Integrar futuramente dia/noite e clima. Não afirmar implementação atual.
+3. Editor avançado de terrenos: pintura e variações de solo, transições, construção do mundo, colisões/profundidade; reaproveitar VeltStudio atual. Testar catálogo completo sob demanda, inclusive objetos não piloto, sem reexportar. Fazer uma rodada curta de build/lint e testes amanhã. Essas três frentes correspondem às três pendências finais da entrega 52.3; ordem sugerida, não autorização para alteração irrestrita.
+
+## Pendências e decisões preservadas
+- Patrulheiro e animações por função/transições/persistência, refinamento VeltStudio e HUD ficam adiados enquanto o ambiente é prioridade. Não refazer os 12 pilotos aprovados nem os 4160 sprites humanoides.
+- Água rasa reduz velocidade, funda nado automático e desmontagem segura, futura pesca/barcos/mergulho; clima regional e movimentos secundários; clãs I–V 6/10/15/20/25 membros e sede permanente; mobile responsivo/fullscreen e eventual app; equipamentos visuais, combate, multiplayer e infraestrutura futura. Ultimate RPG Pack adiado até conceito de equipamento; créditos Tripo preservados. Não implementar tudo junto.
+- Testes/build/lint de hoje deliberadamente adiados pelo proprietário. Git anterior confirmado 0207c9c; novo commit/tag/push dependem do resultado do terminal. Arquivos locais ignorados e armazenamento local do navegador não estão protegidos pelo Git; não limpar localStorage. Histórico Blender final desta sessão será salvo pelo instalador, se executado no console.
+
+---
 # RECOVERY — Bloodvelt
 
 Prompt de retomada copiável para nova conversa; checkpoint intermediário de 05/12/2026 às 17h33. Atualizar ao fim da sessão.
@@ -90,17 +158,24 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 
 PROMPT ATUAL DE RETOMADA (prevalece sobre o anterior): Estou continuando o Bloodvelt. Leia AGENTS, CONTINUITY, ROADMAP, DECISIONS, TECHNICAL_AUDIT e SESSION_2026-12-05. A exportação V3 terminou e o novo VeltStudio/catálogo unificado foi testado pelo proprietário. Não refaça a exportação, não substitua recursos validados. Primeiro confirme fechamento: backup independente, histórico Blender, build/lint, Git e documentação. Se concluído, retome refinamentos do Patrulheiro e VeltStudio, depois padrões ambientais. Não inicie nova etapa ou commit/push/tag sem autorização. Consulte o adendo abaixo para caminhos, números e limites.
 
-## Validacao tecnica de encerramento - 05/12/2026
+## 06/12/2026 - Consolidacao ambiental e terreno
 
-- ESLint: aprovado, status 0, zero erros.
-- Oito erros anteriores corrigidos sem desativar regras.
-- Build: aprovado em 1,45 segundos.
-- JavaScript: 2.179,62 kB (gzip: 507,81 kB).
-- CSS: 59,18 kB.
-- Aviso de tamanho do bundle permanece como melhoria futura.
-- VeltStudio e Patrulheiro V3 testados e aprovados pelo desenvolvedor.
-- Refinamentos visuais e funcionais adiados para a proxima sessao.
-- Nenhum arquivo novo acima de 10 MiB identificado no diagnostico.
-- Protecao do diretorio de sprites pelo .gitignore confirmada.
-- Backup independente e versionamento final pendentes de confirmacao.
+- Terreno continuo com texturas de grama e terra V3.
+- Pincel de terreno integrado ao VeltStudio.
+- Chunks logicos de 16x16 celulas.
+- Blocos graficos de terreno de 512x512 pixels.
+- Biblioteca ambiental centralizada em ambiental-ativo.
+- 1348 recursos ambientais, 1348 IDs unicos e nenhum PNG ausente.
+- Biblioteca ativa com aproximadamente 99,26 MB.
+- Auditoria ambiental integral concluida.
+- Exportador ambiental V2 e refinamentos V2.1 e V2.2.
+- 39 recursos graficos corrigidos e integrados.
+- Correcoes de compatibilidade TypeScript.
+- Backup local criado antes do sistema de sombras.
+- Recursos antigos preservados ate a desvinculacao definitiva.
+- PNGs ambientais protegidos localmente e fora do Git neste marco.
+- 63 recursos com procedencia de licenca pendente.
+- Avaliacao artistica complementar permanece pendente.
+- Proxima etapa: 52.7A - Motor de sombras.
+- Iluminacao dinamica, montarias e gerador procedural de NPCs permanecem planejados.
 

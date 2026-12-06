@@ -1,22 +1,11 @@
+import { buildChunks, locateChunk, classifyChunks, type ChunkSnapshot, type ChunkSector } from '../worldChunks'
+import { ContinuousTerrain, type TerrainBrush } from '../continuousTerrain'
+import { ambientPilot, ambientCatalog, ambientVisual, ambientVisualUrl } from '../ambientPilot'
 import { setPlayerAppearance } from '../playerAppearance'
 import { rangerClips, rangerKey, rangerUrl, allRangerClips, rangerV3Name } from '../rangerCatalog'
 import { publishWorldLocation, resetWorldLocation } from '../rpg/worldLocation'
 import { publishPlayerStatus, resetPlayerStatus } from '../playerStatus'
 import { bodyPresets, heightPresets, normalizeAppearance, type NpcAppearance } from '../NpcAppearance'
-import v2runsouth from '../../assets/entities/player/base_v2/human_v2_run_south.png'
-import v2runnorth from '../../assets/entities/player/base_v2/human_v2_run_north.png'
-import v2walksouth from '../../assets/entities/player/base_v2/human_v2_walk_south.png'
-import v2walknorth from '../../assets/entities/player/base_v2/human_v2_walk_north.png'
-import v2east from '../../assets/entities/player/base_v2/human_master_east.png'
-import v2west from '../../assets/entities/player/base_v2/human_master_west.png'
-import v2north from '../../assets/entities/player/base_v2/human_master_north.png'
-import v2south from '../../assets/entities/player/base_v2/human_master_south.png'
-import v2northeast from '../../assets/entities/player/base_v2/human_master_northeast.png'
-import v2northwest from '../../assets/entities/player/base_v2/human_master_northwest.png'
-import v2southeast from '../../assets/entities/player/base_v2/human_master_southeast.png'
-import v2southwest from '../../assets/entities/player/base_v2/human_master_southwest.png'
-import v2walk from '../../assets/entities/player/base_v2/human_v2_walk_east.png'
-import v2run from '../../assets/entities/player/base_v2/human_v2_run_east.png'
 import seatsittransitionnortheast from '../../assets/entities/player/animations/human_sit_transition_northeast.png'
 import seatsitnortheast from '../../assets/entities/player/animations/human_sit_northeast.png'
 import seatsittransitionsoutheast from '../../assets/entities/player/animations/human_sit_transition_southeast.png'
@@ -77,7 +66,7 @@ type WorldSector = {
   layers: Phaser.GameObjects.GameObject[]
 }
 
-const environmentAssets = [
+const originalEnvironmentAssets = [
       { key: 'oak-adult', height: 210, radius: 58, rx: 24, ry: 14, foot: 0.88 },
       { key: 'oak-young', height: 135, radius: 38, rx: 14, ry: 9, foot: 0.82 },
       { key: 'pine', height: 230, radius: 48, rx: 18, ry: 12, foot: 0.91 },
@@ -87,6 +76,7 @@ const environmentAssets = [
       { key: 'fallen-log', height: 85, radius: 55, rx: 43, ry: 16, foot: 0.64 },
       { key: 'ground-plants', height: 40, radius: 14, rx: 0, ry: 0, foot: 0.73 }
     ]
+const environmentAssets = [...originalEnvironmentAssets, ...ambientCatalog]
 type EnvironmentAsset = typeof environmentAssets[number]
 type EnvironmentCollider = { x: number; y: number; rx: number; ry: number; jumpable: boolean }
 type EnvironmentObject = { id: number; asset: EnvironmentAsset; x: number; y: number; variation: number; flip: boolean; sprites: Phaser.GameObjects.Image[]; collider?: EnvironmentCollider }
@@ -111,7 +101,7 @@ export class WorldScene extends Phaser.Scene {
 private selectedNpcId: number | null = null
 private movingNpc?: { id: number; direction: number; ghost: Phaser.GameObjects.Image }
 private npcModels = new Map<number, string>()
-private playerModel = 'human'
+private playerModel = 'ranger'
   private v3PreviewGeneration = 0
   private v3Preview?: { actor: Phaser.GameObjects.Image; clip: (typeof allRangerClips)[number]; started: number; speed: number; loop: boolean }
   private rangerRequested = new Set<string>()
@@ -121,9 +111,6 @@ private npcDirections = new Map<number, number>()
 private npcAppearances = new Map<number, NpcAppearance>()
 private npcSelection?: Phaser.GameObjects.Ellipse
 private npcWheelTime = -Infinity
-  private readonly humanV2Scale = 0.48
-  private previewV2 = false
-  private previewV2Key?: Phaser.Input.Keyboard.Key
   private walkDistance = 0
   private walkIdleMs = 0
   private jumpMs = -1
@@ -157,13 +144,25 @@ private npcWheelTime = -Infinity
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys
   private movementKeys?: Record<string, Phaser.Input.Keyboard.Key>
 
+  private continuousTerrain?: ContinuousTerrain
+  private terrainBrush?: TerrainBrush
+  private terrainCursor?: Phaser.GameObjects.Graphics
+  private terrainLastPoint?: { x: number; y: number }
+  private terrainPainting = false
   private map!: Phaser.Tilemaps.Tilemap
   private sectors: WorldSector[] = []
   private objectColliders = new Map<string, { x: number; y: number; rx: number; ry: number; jumpable: boolean }[]>()
 
   private environmentObjects = new Map<number, EnvironmentObject>()
   private nextEnvironmentId = 1
-  private readonly environmentStorageKey = 'bloodvelt:world:velturia:environment:v1'
+  // 52.4A: snapshot independente; o cenário anterior permanece intacto.
+  private readonly legacyEnvironmentStorageKey = 'bloodvelt:world:velturia:environment:v1'
+  private readonly environmentStorageKey = 'bloodvelt:world:velturia:environment:forest-v1'
+  private forestSnapshotRestored = false
+
+  private readEnvironmentSnapshot() {
+    return localStorage.getItem(this.environmentStorageKey) ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
+  }
   private readonly playerStorageKey = 'bloodvelt:world:velturia:player:v1'
   private playerSaveAt = 0
   private lastPlayerSave = ''
@@ -173,7 +172,6 @@ private npcWheelTime = -Infinity
   private selectedObjectId: number | null = null
   private objectSelection?: Phaser.GameObjects.Ellipse
   private objectFlip = false
-  private fadingPlants: Phaser.GameObjects.Image[] = []
 
   private minimap!: Phaser.Cameras.Scene2D.Camera
   private hudCamera!: Phaser.Cameras.Scene2D.Camera
@@ -200,20 +198,6 @@ private npcWheelTime = -Infinity
     for (const clip of rangerClips.filter(c => c.name.startsWith('Ground_Sit_'))) {
       for (const [direction, file] of Object.entries(clip.directions)) this.load.image(rangerKey(clip.name, direction), rangerUrl(file))
     }
-    this.load.image('v2-idle-east', v2east)
-    this.load.image('v2-idle-west', v2west)
-    this.load.image('v2-idle-north', v2north)
-    this.load.image('v2-idle-south', v2south)
-    this.load.image('v2-idle-northeast', v2northeast)
-    this.load.image('v2-idle-northwest', v2northwest)
-    this.load.image('v2-idle-southeast', v2southeast)
-    this.load.image('v2-idle-southwest', v2southwest)
-    this.load.image('v2-walk', v2walk)
-    this.load.image('v2-walk-south', v2walksouth)
-    this.load.image('v2-walk-north', v2walknorth)
-    this.load.image('v2-run', v2run)
-    this.load.image('v2-run-south', v2runsouth)
-    this.load.image('v2-run-north', v2runnorth)
 
     this.load.image('human-crouch-idle-northeast', humancrouchidlenortheast)
     this.load.image('human-crouch-walk-northeast', humancrouchwalknortheast)
@@ -275,6 +259,12 @@ private npcWheelTime = -Infinity
     this.load.image('rock-large', environmentPath + 'rock-large.png')
     this.load.image('fallen-log', environmentPath + 'fallen-log.png')
     this.load.image('ground-plants', environmentPath + 'ground-plants.png')
+    for (const asset of ambientPilot) this.load.image(asset.key, asset.url)
+    try {
+      const saved = JSON.parse(this.readEnvironmentSnapshot() ?? 'null')
+      const keys = new Set<string>(Array.isArray(saved?.objects) ? saved.objects.map((o: {model: string}) => o.model) : [])
+      for (const asset of ambientCatalog) if (keys.has(asset.key) && !ambientPilot.some(p=>p.key===asset.key)) this.load.image(asset.key, asset.url)
+    } catch { /* restoreEnvironment handles invalid data */ }
 
     this.load.tilemapTiledJSON(
       'velturia',
@@ -286,11 +276,13 @@ private npcWheelTime = -Infinity
       '/game/maps/forest-transition-01.json'
     )
 
-    this.load.image('terrain-hd', '/game/tilesets/bloodvelt-terrain-hd.png')
+    this.load.image('continuous-grass', '/game/tilesets/bloodvelt-terrain-grass-continuous-v3.png')
+    this.load.image('continuous-dirt', '/game/tilesets/bloodvelt-terrain-dirt-continuous-v3.png')
+    this.load.image('terrain-hd', '/game/tilesets/bloodvelt-terrain-stylized-v4-hd.png')
 
     this.load.image(
       'terrain',
-      '/game/tilesets/bloodvelt-terrain-iso.png'
+      '/game/tilesets/bloodvelt-terrain-stylized-v1-iso.png'
     )
   }
 
@@ -335,17 +327,6 @@ private npcWheelTime = -Infinity
     this.vault = undefined
     this.animationMode = ''
     this.prepareHumanFrames()
-    for (const mode of ['walk', 'run', 'walk-north', 'walk-south', 'run-north', 'run-south']) {
-      const texture = this.textures.get(`v2-${mode}`)
-      texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
-      for (let i = 0; i < 8; i++) {
-        const name = `frame-${i}`
-        if (!texture.has(name)) texture.add(name, 0, (i % 4) * 256, Math.floor(i / 4) * 256, 256, 256)
-      }
-    }
-    for (const direction of ['east', 'west', 'north', 'south', 'northeast', 'northwest', 'southeast', 'southwest']) {
-      this.textures.get(`v2-idle-${direction}`).setFilter(Phaser.Textures.FilterMode.LINEAR)
-    }
     this.prepareActorTexture('player-base-source', 'player-base')
     this.prepareActorTexture('player-mounted-source', 'player-mounted')
     this.prepareActorTexture('horse-mount-source', 'horse-mount')
@@ -410,41 +391,7 @@ private npcWheelTime = -Infinity
 
     terrainBackground.setDepth(-1)
     // Extensão ambiental do cenário
-    const environmentKey = 'environment-grass'
-
-    if (!this.textures.exists(environmentKey)) {
-      const texture = this.textures.createCanvas(
-        environmentKey,
-        128,
-        128
-      )
-
-      if (!texture) {
-        throw new Error('Erro ao criar textura ambiental.')
-      }
-
-      const context = texture.getContext()
-
-      const source = this.textures
-        .get('terrain')
-        .getSourceImage() as HTMLImageElement
-
-      context.fillStyle = '#52653f'
-      context.fillRect(0, 0, 128, 128)
-
-      // Reaproveita a textura da grama
-      for (let y = 0; y < 128; y += 32) {
-        for (let x = 0; x < 128; x += 64) {
-          context.drawImage(
-            source,
-            32, 16, 64, 32,
-            x, y, 64, 32
-          )
-        }
-      }
-
-      texture.refresh()
-    }
+    const environmentKey = 'continuous-grass'
 
     const environment = this.add.tileSprite(
       worldWidth / 2,
@@ -454,7 +401,9 @@ private npcWheelTime = -Infinity
       environmentKey
     )
 
-    environment.setTint(0xe0e5d7)
+    // Alinha a repetição do fundo decorativo ao mundo.
+    environment.tilePositionX = worldWidth / 2 - (worldWidth + 6000) / 2
+    environment.tilePositionY = worldHeight / 2 - (worldHeight + 6000) / 2
     environment.setDepth(-3)
 
     // Camadas dos setores, na mesma cena e sistema de coordenadas.
@@ -462,7 +411,12 @@ private npcWheelTime = -Infinity
     this.sectors.push(this.createSector(forest, this.map.width, 0))
 
     // Personagem
-    const spawn = this.tileCenter(24, 19)
+    // Ponto inicial oficial: cruzamento de Veltúria (52.4H).
+    // A posição de jogadores existentes continua sendo restaurada normalmente.
+    const requestedSpawn = new Phaser.Math.Vector2(2812, 1336)
+    const spawnGrid = this.worldToGrid(requestedSpawn.x, requestedSpawn.y)
+    const spawn = this.sectorAt(spawnGrid.x, spawnGrid.y) === this.sectors[0] && this.isWalkable(requestedSpawn.x, requestedSpawn.y)
+      ? requestedSpawn : this.tileCenter(24, 19)
 
     this.playerShadow = this.add.ellipse(spawn.x, spawn.y, 22, 9, 0x15160e, 0.32)
     this.playerShadow.setDepth(3.4)
@@ -499,7 +453,6 @@ private npcWheelTime = -Infinity
         Record<string, Phaser.Input.Keyboard.Key>
       this.crouchKey = this.input.keyboard.addKey('C')
       this.jumpKey = this.input.keyboard.addKey('SPACE')
-      this.previewV2Key = this.input.keyboard.addKey('F8')
     }
 
     // Câmera principal
@@ -601,6 +554,70 @@ private npcWheelTime = -Infinity
     }
 
     this.renderTerrainBorders()
+    const terrainCells: { x: number; y: number; road: boolean; sector: number }[] = []
+    for (const [sectorIndex, sector] of this.sectors.entries()) {
+      for (let y = 0; y < sector.map.height; y++) for (let x = 0; x < sector.map.width; x++) {
+        const ground = sector.map.getLayer('Ground')?.data[y]?.[x]?.index ?? -1
+        const road = sector.map.getLayer('Road')?.data[y]?.[x]?.index ?? -1
+        if (ground < 1 || (ground > 4 && !(road >= 5 && road <= 12))) continue
+        const center = this.tileCenter(sector.gridX + x, sector.gridY + y)
+        terrainCells.push({ x: center.x, y: center.y, road: road >= 5 && road <= 12, sector: sectorIndex })
+      }
+    }
+    this.continuousTerrain = new ContinuousTerrain(this, terrainCells, this.map.tileWidth, this.map.tileHeight, image => { this.hudCamera.ignore(image); this.minimap.ignore(image) })
+    this.terrainCursor = this.add.graphics().setDepth(100).setVisible(false)
+    this.hudCamera.ignore(this.terrainCursor); this.minimap.ignore(this.terrainCursor)
+    const refreshTerrain = () => this.continuousTerrain?.update(main.worldView)
+    this.events.on('postupdate', refreshTerrain)
+    // Chunks lógicos independentes das páginas gráficas de 512 px.
+    const chunkSectors: ChunkSector[] = this.sectors.map((sector, i) => ({id: i===0?'velturia':i===1?'forest-transition-01':`sector-${i}`,x:sector.gridX,y:sector.gridY,width:sector.map.width,height:sector.map.height}))
+    const logicalChunks = buildChunks(chunkSectors)
+    let activeRadius = 1, prepareRadius = 2, showChunks = false, lastReport = -Infinity
+    const chunkOverlay = this.add.graphics().setDepth(99).setVisible(false)
+    this.hudCamera.ignore(chunkOverlay); this.minimap.ignore(chunkOverlay)
+    const commandChunks = (event: Event) => {
+      if (!import.meta.env.DEV) return
+      const d = (event as CustomEvent<{overlay?:boolean;activeRadius?:number;prepareRadius?:number}>).detail
+      if (!d) return
+      if (typeof d.overlay==='boolean') showChunks=d.overlay
+      if (Number.isInteger(d.activeRadius)) activeRadius=Math.max(1,Math.min(3,d.activeRadius!))
+      if (Number.isInteger(d.prepareRadius)) prepareRadius=Math.max(2,Math.min(4,d.prepareRadius!))
+      prepareRadius=Math.max(activeRadius,prepareRadius); lastReport=-Infinity
+    }
+    const refreshChunks = () => {
+      const grid = this.worldToGrid(this.player.x,this.player.y)
+      const current = locateChunk(logicalChunks,grid.x,grid.y)
+      classifyChunks(logicalChunks,current,activeRadius,prepareRadius)
+      // Culling conservador: mantém colisões, IDs, texturas e seleção intactos.
+      const view=main.worldView
+      let visibleObjects=0
+      for(const object of this.environmentObjects.values()) {
+        const g=this.worldToGrid(object.x,object.y), c=locateChunk(logicalChunks,g.x,g.y)
+        let visible=this.npcEditorEnabled || !c || c.state!=='distant'
+        if(!visible) visible=object.sprites.some(sprite=>{const b=sprite.getBounds();return b.right>=view.x-256 && b.x<=view.right+256 && b.bottom>=view.y-256 && b.y<=view.bottom+256})
+        for(const sprite of object.sprites) if(sprite.visible!==visible) sprite.setVisible(visible)
+        if(visible) visibleObjects++
+      }
+      chunkOverlay.setVisible(import.meta.env.DEV && showChunks)
+      if(this.time.now-lastReport<250) return
+      lastReport=this.time.now
+      if(import.meta.env.DEV && showChunks){
+        chunkOverlay.clear()
+        const hw=this.map.tileWidth/2, hh=this.map.tileHeight/2
+        const point=(x:number,y:number)=>new Phaser.Math.Vector2(this.originX+(x-y)*hw+hw,this.originY+(x+y)*hh)
+        for(const c of logicalChunks){
+          const corners=[point(c.x,c.y),point(c.x+c.width,c.y),point(c.x+c.width,c.y+c.height),point(c.x,c.y+c.height)]
+          chunkOverlay.lineStyle(2/main.zoom,c.id===current?.id?0xffe39b:c.state==='active'?0x79d78b:c.state==='prepare'?0xe0b865:0x9a9a9a,0.85)
+          chunkOverlay.strokePoints(corners,true)
+        }
+      }
+      if(import.meta.env.DEV){const snapshot:ChunkSnapshot={sectors:chunkSectors,chunks:logicalChunks.map(c=>({...c})),current:current?.id??null,activeRadius,prepareRadius,overlay:showChunks,fps:Math.round(this.game.loop.actualFps),objects:this.environmentObjects.size,visibleObjects};window.dispatchEvent(new CustomEvent('bloodvelt:chunk-state',{detail:snapshot}))}
+    }
+    window.addEventListener('bloodvelt:chunk-command',commandChunks)
+    this.events.on('postupdate',refreshChunks)
+    this.events.once('shutdown',()=>{window.removeEventListener('bloodvelt:chunk-command',commandChunks);this.events.off('postupdate',refreshChunks);chunkOverlay.destroy()})
+
+
 
     const worldObjects = [
       environment,
@@ -636,7 +653,7 @@ private npcWheelTime = -Infinity
             const tile = layer.data[y]?.[x]
             if (!tile || tile.index < 1 || tile.index > 16) continue
             const center = this.tileCenter(sector.gridX + x, sector.gridY + y)
-            const index = tile.index - 1
+            const index = this.forestTerrainFrame(name, tile.index, sector.gridX + x, sector.gridY + y) - 1
             const w = sector.map.tileWidth, h = sector.map.tileHeight
             atlasCtx.save()
             atlasCtx.translate(center.x, center.y)
@@ -723,6 +740,11 @@ private npcWheelTime = -Infinity
     const handlePointer = (
       pointer: Phaser.Input.Pointer
     ) => {
+      if (this.terrainBrush && !overMinimap(pointer)) {
+        if (pointer.button === 0) { this.terrainPainting = true; this.terrainLastPoint = undefined; this.paintTerrainPointer(pointer) }
+        else if (pointer.button === 2) this.stopTerrainBrush()
+        return
+      }
       // Apenas cliques válidos no terreno participam da sequência de corrida.
       const previousGroundClickAt = this.lastGroundClickAt
       this.lastGroundClickAt = undefined
@@ -757,7 +779,7 @@ private npcWheelTime = -Infinity
       if (this.placementModel && this.npcEditorEnabled) {
         if (!['human','ranger'].includes(this.placementModel)) {
           const asset = environmentAssets.find(item => item.key === this.placementModel)
-          if (asset && this.canPlaceObject(asset, point.x, point.y, 1)) {
+          if (asset && this.textures.exists(this.environmentVisual(asset).key) && this.canPlaceObject(asset, point.x, point.y, 1)) {
             this.spawnEnvironmentObject(asset, point.x, point.y, 1, this.objectFlip)
             this.saveEnvironment()
           }
@@ -850,17 +872,29 @@ private npcWheelTime = -Infinity
     }
 
     const movePlacement = (pointer: Phaser.Input.Pointer) => {
+      if (this.terrainBrush) {
+        if (overMinimap(pointer)) { this.terrainCursor?.setVisible(false); this.terrainLastPoint = undefined; return }
+        this.paintTerrainPointer(pointer); return
+      }
       this.updatePlacementGhost(pointer)
       this.updateNpcMoveGhost(pointer)
       this.updateTeleportGhost(pointer)
     }
     const hidePlacement = () => {
+      this.terrainCursor?.setVisible(false); this.finishTerrainStroke()
       this.placementGhost?.setVisible(false)
       this.movingNpc?.ghost.setVisible(false)
       this.teleportGhost?.setVisible(false)
     }
     this.input.on('pointermove', movePlacement)
     this.input.on('gameout', hidePlacement)
+    const finishStroke = () => this.finishTerrainStroke()
+    const terrainCommand = (event: Event) => this.setTerrainBrush((event as CustomEvent<TerrainBrush | null>).detail)
+    this.input.on('pointerup', finishStroke)
+    window.addEventListener('pointerup', finishStroke)
+    window.addEventListener('blur', finishStroke)
+    window.addEventListener('pagehide', finishStroke)
+    window.addEventListener('bloodvelt:terrain-brush', terrainCommand)
 
     // Zoom independente por scroll
     const handleWheel = (
@@ -958,7 +992,6 @@ if (
       }
       this.updateTargetRing()
       this.player.setDepth(this.actorDepth(this.player.y))
-      this.updatePlantOpacity(this.game.loop.delta)
       playerMarker.setPosition(
         this.player.x,
         this.player.y
@@ -988,9 +1021,21 @@ if (
     this.createEnvironment()
     this.restoreNpcs()
     this.restorePlayer(spawn.x, spawn.y)
+    // NPCs e jogador já estão restaurados: a nova vegetação não ocupa seus pés.
+    if (!this.forestSnapshotRestored) {
+      this.populateInitialForest()
+      this.saveEnvironment()
+    }
     this.persistenceReady = true
     this.capturePlayer()
     main.centerOn(this.player.x, this.player.y)
+    // Monta o terreno definitivo antes do primeiro quadro da câmera.
+    const initialWidth = main.width / main.zoom
+    const initialHeight = main.height / main.zoom
+    this.continuousTerrain.update(new Phaser.Geom.Rectangle(
+      this.player.x - initialWidth / 2, this.player.y - initialHeight / 2,
+      initialWidth, initialHeight
+    ))
     updateMarker()
     this.drawStamina()
     const choosePlacement = (event: Event) => {
@@ -1018,7 +1063,7 @@ if (
     }
     const changeModel = (event: Event) => {
       const model = (event as CustomEvent<string>).detail
-      if (!this.npcEditorEnabled || !['human','ranger'].includes(model) || this.isMounted) return
+      if (!this.npcEditorEnabled || model !== 'ranger' || this.isMounted) return
       this.isSeated = false
       this.seatTransition = undefined
       this.seatPhase = 0
@@ -1026,7 +1071,6 @@ if (
       this.stopV3Preview()
       this.playerModel = model
       setPlayerAppearance(model === 'ranger' ? 'ranger' : 'human')
-      this.previewV2 = false
       this.showHumanFrame('idle',0)
       window.dispatchEvent(new CustomEvent('bloodvelt:player-model-state',{detail:model}))
     }
@@ -1063,6 +1107,19 @@ if (
     window.addEventListener('bloodvelt:editor-teleport', changeTeleport)
     const removeObject = (event: Event) => this.removeEnvironmentObject((event as CustomEvent<number>).detail)
     window.addEventListener('bloodvelt:remove-object', removeObject)
+    const resizeObject = (event: Event) => {
+      const { id, variation } = (event as CustomEvent<{ id: number; variation: number }>).detail
+      const object = this.environmentObjects.get(id)
+      if (!this.npcEditorEnabled || !object || object.id !== this.selectedObjectId || !Number.isFinite(variation) || variation < 0.25 || variation > 4) return
+      if (!this.canPlaceObject(object.asset, object.x, object.y, variation, id)) return
+      this.detachEnvironmentCollider(object)
+      object.variation = variation
+      for (const sprite of object.sprites) sprite.setScale(this.environmentVisual(object.asset).height / sprite.height * variation)
+      this.attachEnvironmentCollider(object)
+      this.saveEnvironment()
+      this.selectEnvironmentObject(id)
+    }
+    window.addEventListener('bloodvelt:resize-object', resizeObject)
     window.addEventListener('bloodvelt:npc-appearance', changeAppearance)
     window.addEventListener('bloodvelt:placement-model', choosePlacement)
     const flushNpcStorage = () => { this.saveNpcs(); this.savePlayer() }
@@ -1095,6 +1152,7 @@ if (
     // Limpeza dos eventos
     const escapeMenu = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
+    if (this.terrainBrush) { this.stopTerrainBrush(); return }
     if (this.movingObject) { this.cancelObjectMove(); return }
     if (this.movingNpc) { this.cancelNpcMove(); return }
     if (this.placementModel) { this.setPlacementModel(null); return }
@@ -1135,6 +1193,15 @@ if (
     document.addEventListener('focusin', resetTypingKeys)
     window.addEventListener('keydown', escapeMenu)
     this.events.once('shutdown', () => {
+      this.stopTerrainBrush()
+      this.events.off('postupdate', refreshTerrain)
+      this.continuousTerrain?.destroy(); this.continuousTerrain = undefined
+      this.terrainCursor?.destroy(); this.terrainCursor = undefined
+      this.input.off('pointerup', finishStroke)
+      window.removeEventListener('pointerup', finishStroke)
+      window.removeEventListener('blur', finishStroke)
+      window.removeEventListener('pagehide', finishStroke)
+      window.removeEventListener('bloodvelt:terrain-brush', terrainCommand)
       miniSurface.remove()
       atlas.width = atlas.height = 0
       document.removeEventListener('focusin', resetTypingKeys)
@@ -1163,6 +1230,7 @@ if (
       this.saveNpcs()
       this.setPlacementModel(null)
       window.removeEventListener('bloodvelt:remove-object', removeObject)
+      window.removeEventListener('bloodvelt:resize-object', resizeObject)
       window.removeEventListener('bloodvelt:npc-appearance', changeAppearance)
       window.removeEventListener('bloodvelt:placement-model', choosePlacement)
       this.input.off('pointermove', movePlacement)
@@ -1211,7 +1279,6 @@ this.npcEditorEnabled = false
   update(_time: number, delta: number) {
     if (!this.player) return
     this.updateV3Preview()
-    if (this.previewV2Key && Phaser.Input.Keyboard.JustDown(this.previewV2Key)) this.previewV2 = !this.previewV2
     const x = this.player.x
     const y = this.player.y
     const elapsed = Math.max(0, Math.min(delta, 50))
@@ -1346,7 +1413,7 @@ this.npcEditorEnabled = false
     if (this.walkIdleMs >= 100 || (distance <= 0.01 && this.animationMode !== mode)) {
       this.showHumanFrame(this.isCrouched ? 'crouch-idle' : 'idle', 0)
     } else {
-      const count = this.previewV2 && (mode === 'walk' || mode === 'run') && ['east', 'north', 'south'].includes(this.facingDirection) ? 8 : this.humanFrameCount(this.directionalMode(mode))
+      const count = this.humanFrameCount(this.directionalMode(mode))
       this.showHumanFrame(mode, Math.floor(this.walkDistance / (cycle / count)) % count)
     }
   }
@@ -1496,22 +1563,6 @@ this.npcEditorEnabled = false
         if (legacy && this.showRanger(this.player, legacyName, direction, Math.floor(index * legacy.frames / clip.frames), lift)) return
       }
       if (this.showRanger(this.player, 'Idle_Loop', direction, 0, lift)) return
-    }
-    // Prévia gráfica: estados ainda não convertidos continuam com a arte v1.
-    if (this.previewV2 && mode === 'idle') {
-      const direction = this.directionFlip
-        ? this.facingDirection === 'east' ? 'west' : this.facingDirection === 'northeast' ? 'northwest' : this.facingDirection === 'southeast' ? 'southwest' : this.facingDirection
-        : this.facingDirection
-      this.player.setTexture(`v2-idle-${direction}`)
-      // Escala corporal única do modelo V2; preserva o apoio dos pés.
-      this.player.setScale(this.humanV2Scale).setOrigin(0.5, 240 / 256).setFlipX(false)
-      return
-    }
-    if (this.previewV2 && ['east', 'north', 'south'].includes(this.facingDirection) && (mode === 'walk' || mode === 'run')) {
-      const suffix = this.facingDirection === 'east' ? '' : `-${this.facingDirection}`
-      this.player.setTexture(`v2-${mode}${suffix}`, `frame-${frame % 8}`)
-      this.player.setScale(this.humanV2Scale).setOrigin(0.5, 240 / 256).setFlipX(this.directionFlip)
-      return
     }
     const selectedMode = this.directionalMode(mode)
     const textureKey = `human-${selectedMode}`
@@ -1934,9 +1985,10 @@ private publishTarget() {
     rock: ['Pedra pequena', 'Rochas'], 'rock-large': ['Pedra grande', 'Rochas'], 'fallen-log': ['Tronco caído', 'Objetos naturais'],
   }
   if (object && this.npcEditorEnabled) {
-    const [name, category] = objectNames[object.asset.key] ?? [object.asset.key, 'Objeto']
+    const pilot = ambientCatalog.find(asset => asset.key === object.asset.key)
+    const [name, category] = pilot ? [pilot.name, pilot.category] : (objectNames[object.asset.key] ?? [object.asset.key, 'Objeto'])
     window.dispatchEvent(new CustomEvent('bloodvelt:target-changed', { detail: {
-      id: object.id, name, category, kind: 'Objeto', image: `/game/sprites/environment/${object.asset.key}.png`,
+      id: object.id, name, category, kind: 'Objeto', image: ambientVisualUrl(object.asset.key) ?? `/game/sprites/environment/${object.asset.key}.png`,
       collision: !!object.collider, x: Math.round(object.x), y: Math.round(object.y),
     } }))
     return
@@ -1978,6 +2030,7 @@ private updateTargetRing() {
 }
 
 private setEditorTeleport(enabled: boolean) {
+  if (enabled) this.stopTerrainBrush()
   this.teleportEnabled = enabled && this.npcEditorEnabled && import.meta.env.DEV
   this.teleportGhost?.destroy()
   this.teleportGhost = undefined
@@ -2054,6 +2107,7 @@ private teleportPlayer(x: number, y: number, direct = false) {
 }
 
 private setPlacementModel(model: string | null) {
+  if (model !== null) this.stopTerrainBrush()
   if (model !== null && this.teleportEnabled) this.setEditorTeleport(false)
   this.cancelObjectMove()
   this.cancelNpcMove()
@@ -2066,12 +2120,32 @@ private setPlacementModel(model: string | null) {
     this.clearDestination()
     this.placementDirection = 0
     this.objectFlip = false
-    const ghost = ['human','ranger'].includes(this.placementModel) ? this.add.image(0, 0, 'human-idle', 'frame-0') : this.add.image(0, 0, this.placementModel)
-    ghost
-      .setAlpha(0.55).setVisible(false)
-    this.minimap.ignore(ghost)
-    this.hudCamera.ignore(ghost)
-    this.placementGhost = ghost
+    const modelKey = this.placementModel
+    const makeGhost = () => {
+      if (this.placementModel !== modelKey || !this.npcEditorEnabled || !this.sys.isActive() || this.placementGhost) return
+      const asset = environmentAssets.find(a => a.key === modelKey)
+      const ghost = asset ? this.add.image(0, 0, this.environmentVisual(asset).key) : this.add.image(0, 0, 'human-idle', 'frame-0')
+      ghost.setAlpha(0.55).setVisible(false)
+      this.minimap.ignore(ghost)
+      this.hudCamera.ignore(ghost)
+      this.placementGhost = ghost
+    }
+    const resource = ambientCatalog.find(a => a.key === modelKey)
+    if (resource && !this.textures.exists(resource.key)) {
+      const image = new Image()
+      image.onload = () => {
+        if (!this.sys.isActive()) return
+        if (!this.textures.exists(resource.key)) this.textures.addImage(resource.key, image)
+        makeGhost()
+      }
+      image.onerror = () => {
+        if (this.placementModel === modelKey && this.sys.isActive()) {
+          this.setPlacementModel(null)
+          window.dispatchEvent(new CustomEvent('bloodvelt:editor-nav-result', {detail: 'Não foi possível carregar o recurso ambiental.'}))
+        }
+      }
+      image.src = resource.url
+    } else makeGhost()
   }
   window.dispatchEvent(new CustomEvent('bloodvelt:placement-state', {
     detail: this.placementModel,
@@ -2092,7 +2166,8 @@ private updatePlacementGhost(pointer: Phaser.Input.Pointer) {
   const asset = this.movingObject?.asset ?? environmentAssets.find(item => item.key === this.placementModel)
   if (asset) {
     const variation = this.movingObject?.variation ?? 1
-    ghost.setOrigin(0.5, asset.foot).setScale(asset.height / ghost.height * variation).setFlipX(this.objectFlip)
+    const visual = this.environmentVisual(asset)
+    ghost.setOrigin(0.5, visual.foot).setScale(visual.height / ghost.height * variation).setFlipX(this.objectFlip)
       .setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
       .setTint(this.canPlaceObject(asset, point.x, point.y, variation, this.movingObject?.id) ? 0x92ef9a : 0xff6666).setVisible(true)
     return
@@ -2105,7 +2180,7 @@ private updatePlacementGhost(pointer: Phaser.Input.Pointer) {
 
 public setNpcEditorEnabled(enabled: boolean) {
   this.npcEditorEnabled = enabled && import.meta.env.DEV
-  if (!this.npcEditorEnabled) this.stopV3Preview()
+  if (!this.npcEditorEnabled) { this.stopV3Preview(); this.stopTerrainBrush() }
   if (this.npcEditorEnabled) this.publishEditorNav()
 
   if (!this.npcEditorEnabled) {
@@ -2376,7 +2451,54 @@ public removeNpc(id: number): boolean {
     this.player.setDepth(this.actorDepth(this.player.y))
   }
 
-  // A resolução do atlas não modifica as coordenadas do mapa Tiled.
+  private finishTerrainStroke() {
+    this.terrainPainting = false; this.terrainLastPoint = undefined; this.continuousTerrain?.save()
+  }
+
+  private stopTerrainBrush() {
+    this.finishTerrainStroke(); this.terrainBrush = undefined; this.terrainCursor?.setVisible(false)
+    window.dispatchEvent(new CustomEvent('bloodvelt:terrain-state', { detail: null }))
+  }
+
+  private setTerrainBrush(brush: TerrainBrush | null) {
+    if (!brush) { this.stopTerrainBrush(); return }
+    if (!import.meta.env.DEV || !this.npcEditorEnabled || !this.continuousTerrain || !['grass','dirt'].includes(brush.material) || !Number.isFinite(brush.radius)) return
+    this.finishTerrainStroke(); this.setPlacementModel(null); this.setEditorTeleport(false); this.clearDestination(); this.closeContextMenu()
+    this.terrainBrush = { material: brush.material, radius: Phaser.Math.Clamp(brush.radius, 12, 160) }
+    window.dispatchEvent(new CustomEvent('bloodvelt:terrain-state', { detail: this.terrainBrush }))
+  }
+
+  private paintTerrainPointer(pointer: Phaser.Input.Pointer) {
+    const brush = this.terrainBrush, cursor = this.terrainCursor
+    if (!brush || !cursor) return
+    const point = this.cameras.main.getWorldPoint(pointer.x, pointer.y)
+    const valid = (x: number, y: number) => {
+      const g = this.worldToGrid(x,y), sector = this.sectorAt(g.x,g.y)
+      if (!sector) return false
+      const ix = g.x-sector.gridX, iy = g.y-sector.gridY
+      const ground = sector.map.getLayer('Ground')?.data[iy]?.[ix]?.index ?? -1
+      const road = sector.map.getLayer('Road')?.data[iy]?.[ix]?.index ?? -1
+      const water = sector.map.getLayer('Water')?.data[iy]?.[ix]?.index ?? -1
+      return water < 1 && ground > 0 && (ground <= 4 || (road >= 5 && road <= 12))
+    }
+    const allowed = valid(point.x,point.y)
+    cursor.clear().lineStyle(2 / this.cameras.main.zoom, allowed ? 0xffe6a3 : 0xff6666, 0.95).strokeCircle(point.x,point.y,brush.radius).setVisible(true)
+    if (!pointer.isDown) { this.finishTerrainStroke(); return }
+    if (!this.terrainPainting || !allowed) { this.terrainLastPoint = undefined; return }
+    const previous = this.terrainLastPoint ?? point
+    const distance = Math.hypot(point.x-previous.x,point.y-previous.y)
+    const step = Math.max(4,brush.radius*0.35)
+    if (this.terrainLastPoint && distance < step) return
+    const count = Math.max(1,Math.min(100,Math.ceil(distance/step)))
+    for (let i=1;i<=count;i++) {
+      const x=previous.x+(point.x-previous.x)*i/count, y=previous.y+(point.y-previous.y)*i/count
+      if (valid(x,y) && !this.continuousTerrain?.paint(x,y,brush)) {
+        this.finishTerrainStroke(); window.dispatchEvent(new CustomEvent('bloodvelt:terrain-message',{detail:'Limite de pintura desta versão atingido.'})); break
+      }
+    }
+    if (this.terrainPainting) this.terrainLastPoint = {x:point.x,y:point.y}
+  }
+
   private prepareHDTerrain() {
     const texture = this.textures.get('terrain-hd')
     const source = texture.getSourceImage()
@@ -2401,8 +2523,14 @@ public removeNpc(id: number): boolean {
         for (let x = 0; x < sector.map.width; x++) {
           const tile = layer.data[y]?.[x]
           if (!tile || tile.index < 1 || tile.index > 16) continue
+          // Grama e terra pertencem exclusivamente à camada contínua.
+          const groundIndex = sector.map.getLayer('Ground')?.data[y]?.[x]?.index ?? -1
+          const roadIndex = sector.map.getLayer('Road')?.data[y]?.[x]?.index ?? -1
+          const continuous = groundIndex >= 1 && (groundIndex <= 4 || (roadIndex >= 5 && roadIndex <= 12))
+          if (continuous && (names[depth] === 'Ground' || (names[depth] === 'Road' && roadIndex >= 5 && roadIndex <= 12))) continue
           const center = this.tileCenter(sector.gridX + x, sector.gridY + y)
-          const sprite = this.add.image(center.x, center.y, 'terrain-hd', `tile-${tile.index}`)
+          const frame = this.forestTerrainFrame(names[depth], tile.index, sector.gridX + x, sector.gridY + y)
+          const sprite = this.add.image(center.x, center.y, 'terrain-hd', `tile-${frame}`)
           sprite.setDisplaySize(sector.map.tileWidth, sector.map.tileHeight)
           sprite.setDepth(depth)
           sprite.setAlpha(tile.alpha)
@@ -2427,7 +2555,7 @@ public removeNpc(id: number): boolean {
     }
     // Sobreposições dos dois lados da margem, com largura e opacidade variáveis.
     const edgeTexture = (kind: string, mask: number, variant: number) => {
-      const key = `terrain-border-v3-${kind}-${mask}-${variant}`
+      const key = `terrain-border-v6-${kind}-${mask}-${variant}`
       if (this.textures.exists(key)) return key
       const texture = this.textures.createCanvas(key, w, h)
       if (!texture) throw new Error('Não foi possível criar margem.')
@@ -2450,10 +2578,10 @@ public removeNpc(id: number): boolean {
             if (!(mask & (1 << side))) continue
             const t = side < 2 ? v : u
             const wave = Math.sin(t * Math.PI * 2) * 0.065 + Math.sin(t * Math.PI * 6) * 0.034 + Math.sin(t * Math.PI * 14) * 0.013
-            const base = kind === 'water-inside' ? 0.12 : kind === 'water-outside' ? 0.23 : kind === 'road-inside' ? 0.16 : 0.10
+            const base = kind === 'water-inside' ? 0.12 : kind === 'water-outside' ? 0.23 : kind === 'road-inside' ? 0.25 : 0.17
             const grain = Math.sin(u * 187 + v * 91) * Math.sin(v * 153 - u * 57) * 0.014
             const width = Math.max(0.035, base + wave + grain)
-            const fade = kind === 'water-inside' ? 0.055 : 0.12
+            const fade = kind === 'water-inside' ? 0.055 : 0.17
             const a = Math.max(0, Math.min(1, (width - distances[side]) / fade))
             opacity = Math.max(opacity, a * a * (3 - 2 * a))
           }
@@ -2476,19 +2604,16 @@ public removeNpc(id: number): boolean {
           const gx = sector.gridX + x, gy = sector.gridY + y
           if (tileAt('Ground', gx, gy) < 1) continue
           const water = tileAt('Water', gx, gy) > 0
-          const road = !water && tileAt('Road', gx, gy) > 0
-          let waterMask = 0, roadMask = 0
+          let waterMask = 0
           directions.forEach(([dx, dy], i) => {
             const nx = gx + dx, ny = gy + dy
             if (tileAt('Ground', nx, ny) < 1) return
             const nw = tileAt('Water', nx, ny) > 0
-            const nr = !nw && tileAt('Road', nx, ny) > 0
             if (water !== nw) waterMask |= 1 << i
-            if (!water && !nw && road !== nr) roadMask |= 1 << i
           })
           const center = this.tileCenter(gx, gy)
           const variant = ((gx * 17 + gy * 31) % 4 + 4) % 4
-          for (const [kind, mask] of [[road ? 'road-inside' : 'road-outside', roadMask], [water ? 'water-inside' : 'water-outside', waterMask]] as const) {
+          for (const [kind, mask] of [[water ? 'water-inside' : 'water-outside', waterMask]] as const) {
             if (!mask) continue
             const sprite = this.add.image(center.x, center.y, edgeTexture(kind, mask, variant))
             sprite.setDisplaySize(this.map.tileWidth, this.map.tileHeight)
@@ -2550,15 +2675,11 @@ public removeNpc(id: number): boolean {
     this.objectColliders.clear()
     this.environmentObjects.clear()
     this.nextEnvironmentId = 1
-    this.fadingPlants = []
-    for (const key of ['oak-adult', 'oak-young', 'pine']) {
-      this.prepareTreeLayers(key)
-    }
     const random = new Phaser.Math.RandomDataGenerator([
       'bloodvelt-environment-v2'
     ])
 
-    const assets = environmentAssets
+    const assets = originalEnvironmentAssets
 
     const margin = 24
     const occupied: { x: number; y: number; radius: number }[] = []
@@ -2603,7 +2724,7 @@ public removeNpc(id: number): boolean {
       const position = this.tileCenter(tileX, tileY)
 
       const roadSprite = this.add.image(
-        position.x, position.y, 'terrain-hd', `tile-${index}`
+        position.x, position.y, 'terrain-hd', `tile-${this.forestTerrainFrame('Road', index, tileX, tileY)}`
       ).setDisplaySize(this.map.tileWidth, this.map.tileHeight)
 
       roadSprite.setDepth(-1.5)
@@ -2616,6 +2737,7 @@ public removeNpc(id: number): boolean {
       })
     }
 
+    this.forestSnapshotRestored = false
     if (this.restoreEnvironment()) return
 
     // Distribuição dos elementos naturais
@@ -2703,6 +2825,80 @@ public removeNpc(id: number): boolean {
     }
   }
 
+  // Variação visual determinística, sem alterar índices do mapa lógico.
+  private forestTerrainFrame(layer: string, index: number, x: number, y: number) {
+    if (index < 1 || index > 16) return index
+    const variant = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663)) >>> 0
+    if (layer === 'Ground' && index <= 4) return 1 + variant % 4
+    if (layer === 'Road' && index >= 5 && index <= 12) return 5 + variant % 4
+    return index
+  }
+
+  // Floresta inicial: clareiras e bosques contínuos nas coordenadas globais.
+  // Somente objetos piloto já carregados; os recursos de produção ficam sob demanda.
+  private populateInitialForest() {
+    const random = new Phaser.Math.RandomDataGenerator(['bloodvelt-forest-52.4a'])
+    const asset = (name: string) => ambientPilot.find(a => a.name === name)
+    const trees = ['Árvore comum V3', 'Árvore comum V3', 'Pinheiro V3', 'Árvore morta V3']
+    const plants = ['Arbusto V3', 'Samambaia V3', 'Grama V3', 'Grama V3']
+    const accents = ['Rocha média V3 A', 'Rocha média V3 B', 'Seixo V3', 'Tronco V3']
+    const tileAt = (layer: string, x: number, y: number) => {
+      const sector = this.sectorAt(x, y)
+      return sector?.map.getLayer(layer)?.data[y - sector.gridY]?.[x - sector.gridX]?.index ?? -1
+    }
+    const isRoad = (x: number, y: number) => tileAt('Road', x, y) > 0
+    const isWater = (x: number, y: number) => tileAt('Water', x, y) > 0
+    const isGrass = (x: number, y: number) => {
+      const ground = tileAt('Ground', x, y)
+      return ground >= 1 && ground <= 4 && !isRoad(x, y) && !isWater(x, y) && tileAt('Collision', x, y) < 0
+    }
+    const neighbors = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]
+    // Alternância suave de densidade, sem uma grade regular de árvores.
+    const density = (x: number, y: number) => 0.5 + 0.22 * Math.sin(x * 0.21 + y * 0.13) + 0.18 * Math.cos(y * 0.29 - x * 0.17)
+    for (const sector of this.sectors) {
+      const candidates: { x: number; y: number }[] = []
+      for (let y = sector.gridY; y < sector.gridY + sector.map.height; y++) {
+        for (let x = sector.gridX; x < sector.gridX + sector.map.width; x++) {
+          if (isGrass(x, y)) candidates.push({ x, y })
+        }
+      }
+      // Embaralhamento local determinístico: evita preencher só um lado se atingir o limite.
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = random.between(0, i)
+        ;[candidates[i], candidates[j]] = [candidates[j], candidates[i]]
+      }
+      let added = 0
+      const limit = Math.min(650, Math.ceil(candidates.length * 0.60))
+      for (const { x, y } of candidates) {
+        if (added >= limit) break
+        const nearRoad = neighbors.some(([dx, dy]) => isRoad(x + dx, y + dy))
+        const nearWater = neighbors.some(([dx, dy]) => isWater(x + dx, y + dy))
+        const d = density(x, y)
+        const roll = random.frac()
+        const treeChance = !nearRoad && !nearWater && d > 0.34 ? d * 0.48 : 0
+        const plantChance = nearWater ? 0.63 : nearRoad ? 0.28 : 0.20 + d * 0.18
+        let name: string
+        if (roll < treeChance) name = random.pick(trees)
+        else if (roll < treeChance + plantChance) name = random.pick(plants)
+        else if (!nearRoad && !nearWater && roll < treeChance + plantChance + 0.07) name = random.pick(accents)
+        else continue
+        const model = asset(name)
+        if (!model || !this.textures.exists(model.key)) continue
+        const center = this.tileCenter(x, y)
+        const px = center.x + random.realInRange(-0.15, 0.15) * this.map.tileWidth
+        const py = center.y + random.realInRange(-0.15, 0.15) * this.map.tileHeight
+        const variation = random.realInRange(0.75, 1.15)
+        if (Math.hypot((px - this.player.x) / 2, py - this.player.y) < 38) continue
+        if (!this.canPlaceObject(model, px, py, variation)) continue
+        // Margem extra para circulação e separação visual entre copas.
+        if (model.rx > 0 && [...this.environmentObjects.values()].some(o => o.asset.rx > 0 &&
+          Math.hypot((px - o.x) / 2, py - o.y) < Math.max(25, model.radius * variation + o.asset.radius * o.variation) + 12)) continue
+        this.spawnEnvironmentObject(model, px, py, variation, random.frac() > 0.5)
+        added++
+      }
+    }
+  }
+
   // Snapshot independente: inclui objetos originais, novos e exclusões.
   private saveEnvironment() {
     if (!import.meta.env.DEV) return
@@ -2714,7 +2910,8 @@ public removeNpc(id: number): boolean {
 
   private restoreEnvironment(): boolean {
     try {
-      const raw = localStorage.getItem(this.environmentStorageKey)
+      const current = localStorage.getItem(this.environmentStorageKey)
+      const raw = current ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
       if (raw === null) return false
       const data = JSON.parse(raw)
       if (data?.version !== 1 || !Array.isArray(data.objects) || data.objects.length > 50000) throw new Error('Formato inválido')
@@ -2731,11 +2928,12 @@ public removeNpc(id: number): boolean {
       for (const o of records) this.spawnEnvironmentObject(o.asset, o.x, o.y, o.variation, o.flip, o.id)
       this.nextEnvironmentId = records.reduce((next, o) => Math.max(next, o.id + 1), 1)
       if (Number.isSafeInteger(data.nextId) && data.nextId >= this.nextEnvironmentId && data.nextId < Number.MAX_SAFE_INTEGER - 1) this.nextEnvironmentId = data.nextId
+      this.forestSnapshotRestored = current !== null
       return true
     } catch (error) {
       console.warn('Bloodvelt: cenário salvo indisponível; usando cenário original.', error)
       for (const o of this.environmentObjects.values()) for (const sprite of o.sprites) sprite.destroy()
-      this.environmentObjects.clear(); this.objectColliders.clear(); this.fadingPlants = []; this.nextEnvironmentId = 1
+      this.environmentObjects.clear(); this.objectColliders.clear(); this.nextEnvironmentId = 1
       return false
     }
   }
@@ -2804,14 +3002,19 @@ public removeNpc(id: number): boolean {
     } catch (error) { console.warn('Bloodvelt: não foi possível salvar o jogador.', error) }
   }
 
+  private environmentVisual(asset: EnvironmentAsset) {
+    const visual = ambientVisual(asset)
+    return this.textures.exists(visual.key) ? visual : asset
+  }
+
   private spawnEnvironmentObject(asset: EnvironmentAsset, x: number, y: number, variation: number, flip: boolean, id = this.nextEnvironmentId++) {
-    const parts = ['oak-adult', 'oak-young', 'pine'].includes(asset.key)
-      ? ['base', 'trunk', 'leaves'].map(part => `${asset.key}-${part}`) : [asset.key]
+    const visual = this.environmentVisual(asset)
+    const tree = ['oak-adult', 'oak-young', 'pine'].includes(asset.key) || ambientCatalog.some(a => a.key === visual.key && a.category === 'Árvores')
+    const parts = [tree ? this.prepareNaturalTree(visual.key) : visual.key]
     const object: EnvironmentObject = { id, asset, x, y, variation, flip, sprites: [] }
     for (const part of parts) {
-      const sprite = this.add.image(x, y, part).setOrigin(0.5, asset.foot).setTint(0xe0e5d7)
-      sprite.setScale(asset.height / sprite.height * variation)
-      if (part.endsWith('-leaves') || part === 'bush') this.fadingPlants.push(sprite)
+      const sprite = this.add.image(x, y, part).setOrigin(0.5, visual.foot).setTint(visual.key.startsWith('bva-') ? 0xffffff : 0xe0e5d7)
+      sprite.setScale(visual.height / sprite.height * variation)
       this.hudCamera.ignore(sprite)
       this.minimap.ignore(sprite)
       object.sprites.push(sprite)
@@ -2824,9 +3027,8 @@ public removeNpc(id: number): boolean {
 
   private positionEnvironmentObject(object: EnvironmentObject) {
     for (const sprite of object.sprites) {
-      const part = sprite.texture.key
       sprite.setPosition(object.x, object.y).setFlipX(object.flip)
-      sprite.setDepth(part.endsWith('-base') || part === 'ground-plants' ? 3.1 : this.actorDepth(object.y) + (part.endsWith('-leaves') ? 0.0000001 : 0))
+      sprite.setDepth(object.asset.key === 'ground-plants' ? 3.1 : this.actorDepth(object.y))
     }
   }
 
@@ -2899,14 +3101,14 @@ public removeNpc(id: number): boolean {
       this.targetObjectId = null
       this.publishTarget()
     }
-    window.dispatchEvent(new CustomEvent('bloodvelt:object-state' , { detail: object ? { id: object.id, model: object.asset.key, moving: this.movingObject?.id === object.id } : null }))
+    window.dispatchEvent(new CustomEvent('bloodvelt:object-state' , { detail: object ? { id: object.id, model: object.asset.key, moving: this.movingObject?.id === object.id, variation: object.variation } : null }))
   }
 
   private beginObjectMove(object: EnvironmentObject) {
     this.setPlacementModel(null)
     this.movingObject = object
     this.objectFlip = object.flip
-    this.placementGhost = this.add.image(object.x, object.y, object.asset.key).setAlpha(0.65)
+    this.placementGhost = this.add.image(object.x, object.y, this.environmentVisual(object.asset).key).setAlpha(0.65)
     this.minimap.ignore(this.placementGhost)
     this.hudCamera.ignore(this.placementGhost)
     for (const sprite of object.sprites) sprite.setAlpha(0.25)
@@ -2928,67 +3130,84 @@ public removeNpc(id: number): boolean {
     if (!object || !this.npcEditorEnabled) return
     if (this.movingObject?.id === id) this.cancelObjectMove()
     this.detachEnvironmentCollider(object)
-    this.fadingPlants = this.fadingPlants.filter(sprite => !object.sprites.includes(sprite))
     for (const sprite of object.sprites) sprite.destroy()
     this.environmentObjects.delete(id)
     this.saveEnvironment()
     this.selectEnvironmentObject(null)
   }
 
-  // Máscaras dos sprites atuais: cada pixel pertence a apenas uma camada.
-  // A separação é aproximada porque a arte original não possui camadas.
-  private prepareTreeLayers(key: string) {
-    if (this.textures.exists(`${key}-leaves`)) return
+  // Preserva a árvore inteira; limpa halos escuros/quadrados das bordas
+  // e evita transparência excessiva em copas delicadas.
+  private prepareNaturalTree(key: string) {
+    if (['bva-01-62a25563d140206a2a9e', 'bva-01-6dd986124bfc21248319', 'bva-01-83c27d56558fbf3f54ad', 'bva-01-46f131e3d909f73e318b', 'bva-01-22556dd2da3446fecdd0', 'bva-01-efa496f8340fe14e380b', 'bva-01-4e8329e6726ad18a34f1', 'bva-01-c5855c461ca97b8aa023', 'bva-01-b9c6b25078b59fd92634', 'bva-01-4618c15956ed9331acd6', 'bva-01-4bb7f0d795efc5f1399c', 'bva-01-9885ed9d1efd05ed903a', 'bva-01-e16b0087689c5cdda70c', 'bva-01-40248cd892a34859e985', 'bva-01-bf3b28056da432815730', 'bva-01-0b9fa15d5bfce1a2b2d7', 'bva-01-33b5ec183ab459455983', 'bva-01-db7e4458e0de91b561f9', 'bva-01-0d5e2414fb1c0b0316ed', 'bva-01-0d9fcc5ddb887d8aaf8d', 'bva-01-4e2a39da3bcf2ac58a65', 'bva-01-92c9afe47f0444309f29', 'bva-01-937a65f6fa3e2bc43791', 'bva-01-a4ad8f39028d45dd142b', 'bva-01-d8e6061c5f7172a1ab3a', 'bva-01-fbee0fa9daa8d9d667f2', 'bva-01-acaa0838d086e22ea703', 'bva-01-f0d3536b82e0770f6003', 'bva-01-ccd6b91b2a01c3380462', 'bva-01-443a17ce01a4ce1b70be', 'bva-01-7451ea2d13a27cd649ca', 'bva-01-9a85140b9f811de8d4c8', 'bva-01-a01a2ebba9a3e477beed', 'bva-08-913ca9a5f79768baa8d3', 'bva-08-ab56cdb5be79a311cef2', 'bva-08-fea549876e121167e33b', 'bva-08-85a12421f73479ff9f89', 'bva-08-f91e051be1dd31a41b75', 'bva-08-0fc9dfe0c86b09c5f6fa'].includes(key)) return key
+    const cleanedKey = `${key}-natural-52.4c`
+    if (this.textures.exists(cleanedKey)) return cleanedKey
     const source = this.textures.get(key).getSourceImage() as HTMLImageElement
-    const w = source.width
-    const h = source.height
-    const canvas = document.createElement('canvas')
-    canvas.width = w
-    canvas.height = h
-    const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Não foi possível separar a árvore.')
+    const w = source.width, h = source.height
+    if (!w || !h) return key
+    const texture = this.textures.createCanvas(cleanedKey, w, h)
+    if (!texture) return key
+    const ctx = texture.getContext()
     ctx.drawImage(source, 0, 0)
-    const original = ctx.getImageData(0, 0, w, h)
-    const parts = ['base', 'trunk', 'leaves']
-    const masks = parts.map(() => ctx.createImageData(w, h))
-    const baseStart = key === 'oak-young' ? 0.74 : key === 'pine' ? 0.83 : 0.77
-    const trunkStart = key === 'oak-young' ? 0.46 : key === 'pine' ? 0.60 : 0.40
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const i = (y * w + x) * 4
-        const [r, g, b, a] = original.data.subarray(i, i + 4)
-        if (!a) continue
-        const nx = x / w
-        const ny = y / h
-        const wood = r > g * 1.055 && r > b * 1.13
-        const central = Math.abs(nx - 0.5) < (ny >= baseStart ? 0.38 : 0.27)
-        const trunk = ny >= trunkStart && central && wood
-        const part = trunk ? 1 : ny >= baseStart ? 0 : 2
-        masks[part].data.set(original.data.subarray(i, i + 4), i)
+    const image = ctx.getImageData(0, 0, w, h)
+    const original = new Uint8ClampedArray(image.data)
+    const indexAt = (x: number, y: number) => (y * w + x) * 4
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const i = indexAt(x, y)
+        const a = original[i + 3]
+        if (a === 0) continue
+        const r = original[i], g = original[i + 1], b = original[i + 2]
+        const light = r * 0.21 + g * 0.72 + b * 0.07
+        let transparent = 0
+        let sumR = 0, sumG = 0, sumB = 0, sumA = 0, donors = 0
+        for (let oy = -1; oy <= 1; oy++) {
+          for (let ox = -1; ox <= 1; ox++) {
+            if (ox === 0 && oy === 0) continue
+            const j = indexAt(x + ox, y + oy)
+            const na = original[j + 3]
+            if (na < 20) {
+              transparent++
+              continue
+            }
+            if (na > 72) {
+              sumR += original[j]
+              sumG += original[j + 1]
+              sumB += original[j + 2]
+              sumA += na
+              donors++
+            }
+          }
+        }
+        const edgePixel = transparent >= 2
+        if (!edgePixel) continue
+        // Remove cantos quadrados quase isolados sem afetar galhos internos.
+        if (transparent >= 5 && a < 168) {
+          image.data[i + 3] = Math.round(a * 0.18)
+          continue
+        }
+        // Corrige halos pretos/cinza-escuros nas bordas recolorindo com vizinhos reais.
+        const veryDark = light < 52
+        if (veryDark && donors >= 3) {
+          image.data[i] = Math.round(sumR / donors)
+          image.data[i + 1] = Math.round(sumG / donors)
+          image.data[i + 2] = Math.round(sumB / donors)
+          image.data[i + 3] = Math.max(a, Math.round(sumA / donors * 0.82))
+          continue
+        }
+        // Borda delicada de folhagem: manter cor/volume, sem transparência excessiva.
+        if (a < 144 && donors >= 3) {
+          image.data[i] = Math.round(r * 0.35 + (sumR / donors) * 0.65)
+          image.data[i + 1] = Math.round(g * 0.35 + (sumG / donors) * 0.65)
+          image.data[i + 2] = Math.round(b * 0.35 + (sumB / donors) * 0.65)
+          image.data[i + 3] = Math.max(a, Math.round(sumA / donors * 0.74))
+        }
       }
     }
-    for (let i = 0; i < parts.length; i++) {
-      const texture = this.textures.createCanvas(`${key}-${parts[i]}`, w, h)
-      if (!texture) throw new Error('Erro ao criar camada da árvore.')
-      texture.getContext().putImageData(masks[i], 0, 0)
-      texture.refresh()
-    }
-  }
-
-  private updatePlantOpacity(delta: number) {
-    const playerBounds = this.player.getBounds()
-    const blend = 1 - Math.exp(-Math.min(delta, 50) / 100)
-    for (const sprite of this.fadingPlants) {
-      if (this.movingObject?.sprites.includes(sprite)) continue
-      // Apenas a vegetação situada à frente do personagem pode ocultá-lo.
-      const overlaps = sprite.y > this.player.y &&
-        Math.abs(sprite.x - this.player.x) < sprite.displayWidth / 2 + this.player.displayWidth / 2 &&
-        sprite.y - this.player.y < sprite.displayHeight + this.player.displayHeight &&
-        Phaser.Geom.Intersects.RectangleToRectangle(sprite.getBounds(), playerBounds)
-      const target = overlaps ? 0.70 : 1
-      const next = sprite.alpha + (target - sprite.alpha) * blend
-      sprite.setAlpha(Math.abs(next - target) < 0.003 ? target : next)
-    }
+    ctx.putImageData(image, 0, 0)
+    texture.refresh()
+    texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+    return cleanedKey
   }
 
   private tileCenter(

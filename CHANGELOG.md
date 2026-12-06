@@ -145,3 +145,32 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 ### Orientação específica deste documento
 
 Unreleased — conclusão de sessão: exportação integral V3, auditorias PNG, catálogo unificado, painel VeltStudio reorganizado, integração local dos movimentos básicos, recuperação de estamina, Grimório, HUD compacta, chat fixo e proteção Git. Nenhuma versão/tag atribuída nesta entrega.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Etapa 51: v0.51.0, commit 0207c9c, push/tag confirmados. Etapa 52 (Unreleased até confirmação Git): piloto V1/V2, correção de texturas, recuperação WoodLog, miniaturas 72px, foco WASD/setas, produção 1348, recuperação 19, auditoria corrigida 1348/1348, catálogo completo e novos atlas. v0.52.0 proposta para fechamento; build/lint adiado.
+
+Consulte SESSION_2026-12-06.md.
+
+## 06/12/2026 - Consolidacao ambiental e terreno
+
+- Terreno continuo com texturas de grama e terra V3.
+- Pincel de terreno integrado ao VeltStudio.
+- Chunks logicos de 16x16 celulas.
+- Blocos graficos de terreno de 512x512 pixels.
+- Biblioteca ambiental centralizada em ambiental-ativo.
+- 1348 recursos ambientais, 1348 IDs unicos e nenhum PNG ausente.
+- Biblioteca ativa com aproximadamente 99,26 MB.
+- Auditoria ambiental integral concluida.
+- Exportador ambiental V2 e refinamentos V2.1 e V2.2.
+- 39 recursos graficos corrigidos e integrados.
+- Correcoes de compatibilidade TypeScript.
+- Backup local criado antes do sistema de sombras.
+- Recursos antigos preservados ate a desvinculacao definitiva.
+- PNGs ambientais protegidos localmente e fora do Git neste marco.
+- 63 recursos com procedencia de licenca pendente.
+- Avaliacao artistica complementar permanece pendente.
+- Proxima etapa: 52.7A - Motor de sombras.
+- Iluminacao dinamica, montarias e gerador procedural de NPCs permanecem planejados.
+

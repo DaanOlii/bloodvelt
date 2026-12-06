@@ -318,3 +318,10 @@ Este adendo prevalece sobre checkpoints anteriores quanto ao estado atual. Não 
 ### Orientação específica deste documento
 
 Estado de implementação: protótipo local de exploração; catálogo e prévia não equivalem a combate, habilidades funcionais, economia online ou administração com permissões. Mercado físico e sistemas de equipamentos são planejamento. Preservar decisões anteriores de água, clima, clãs, mobile e sombras.
+
+
+## Adendo vigente — 06/12/2026 — etapa 52.3
+
+Ambiente: catálogo de 1348 recursos estáticos de 12 pacotes, seleção por categoria/pacote e posicionamento no VeltStudio. Implementação local, não multiplayer ou persistência no servidor. Novo kit de chão estilizado preserva layout. Futuro: editor de terreno, sombras, iluminação, água e clima; sem declarar funcionalidades futuras implementadas.
+
+Consulte SESSION_2026-12-06.md.
