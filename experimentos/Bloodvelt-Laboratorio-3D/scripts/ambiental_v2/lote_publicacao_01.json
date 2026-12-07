@@ -1,0 +1,560 @@
+{
+  "mode": "pilot_no_publication",
+  "assets": [
+    {
+      "id": "bva-01-6dd986124bfc21248319",
+      "name": "CommonTree_1",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_NormalTree"
+      ],
+      "anchor": {
+        "x": 376.0,
+        "y": 647.892
+      },
+      "width": 752,
+      "height": 752,
+      "before": {
+        "interior_parcial_pct": 19.38,
+        "pixels_visiveis": 103530,
+        "toca_borda": false,
+        "bounds": [
+          207,
+          84,
+          546,
+          667
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 1.36,
+        "pixels_visiveis": 91569,
+        "toca_borda": false,
+        "bounds": [
+          222,
+          91,
+          531,
+          667
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-6dd986124bfc21248319.png",
+      "sha256": "ebf68f10bc448a38fad3339bd4636e57e7398eab6652229f65436f2b1f008397",
+      "activeBeforeSha256": "4476ffb499e9b510ccd2be442c944f2ecfd52d4b501aa390d4fa8fc3cc041e03"
+    },
+    {
+      "id": "bva-01-62a25563d140206a2a9e",
+      "name": "Pine_1",
+      "status": "preserved_approved"
+    },
+    {
+      "id": "bva-01-83c27d56558fbf3f54ad",
+      "name": "CommonTree_2",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_NormalTree"
+      ],
+      "anchor": {
+        "x": 504.0,
+        "y": 884.649
+      },
+      "width": 1008,
+      "height": 1008,
+      "before": {
+        "interior_parcial_pct": 21.53,
+        "pixels_visiveis": 184777,
+        "toca_borda": false,
+        "bounds": [
+          272,
+          103,
+          732,
+          900
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 1.66,
+        "pixels_visiveis": 163660,
+        "toca_borda": false,
+        "bounds": [
+          282,
+          115,
+          720,
+          900
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-83c27d56558fbf3f54ad.png",
+      "sha256": "8fd913eb3775ed737d3ba317a8f3c8e83041f38d8adfe36495f8a3e8b7d21b6b",
+      "activeBeforeSha256": "56319071773d614f6bb9fd8e6e157200d95cce3ad81e46de102f1b25279b4aea"
+    },
+    {
+      "id": "bva-01-46f131e3d909f73e318b",
+      "name": "CommonTree_3",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_NormalTree"
+      ],
+      "anchor": {
+        "x": 488.0,
+        "y": 868.649
+      },
+      "width": 976,
+      "height": 976,
+      "before": {
+        "interior_parcial_pct": 27.28,
+        "pixels_visiveis": 152627,
+        "toca_borda": false,
+        "bounds": [
+          318,
+          85,
+          658,
+          890
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 2.13,
+        "pixels_visiveis": 132203,
+        "toca_borda": false,
+        "bounds": [
+          328,
+          89,
+          649,
+          889
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-46f131e3d909f73e318b.png",
+      "sha256": "c9c4a880c3668bfbf87282d4e5868b9e1ba7c67be999eec5724827f3e2cbf44d",
+      "activeBeforeSha256": "4d5e2ffabbb6bc24c97b7f34f645221bf37897107652c0a9c489f65cef52a993"
+    },
+    {
+      "id": "bva-01-22556dd2da3446fecdd0",
+      "name": "CommonTree_4",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_NormalTree"
+      ],
+      "anchor": {
+        "x": 480.0,
+        "y": 860.649
+      },
+      "width": 960,
+      "height": 960,
+      "before": {
+        "interior_parcial_pct": 26.19,
+        "pixels_visiveis": 100454,
+        "toca_borda": false,
+        "bounds": [
+          320,
+          84,
+          639,
+          891
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 2.24,
+        "pixels_visiveis": 88401,
+        "toca_borda": false,
+        "bounds": [
+          328,
+          87,
+          631,
+          891
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-22556dd2da3446fecdd0.png",
+      "sha256": "61222fbcbde9962fa5ff300a11eb1264ded25854bd0b55dea7c7962fae97c885",
+      "activeBeforeSha256": "4c8e2da4f872bb5cde125464d4f67a3ab835a1d4063805237244590571f9850e"
+    },
+    {
+      "id": "bva-01-efa496f8340fe14e380b",
+      "name": "CommonTree_5",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_NormalTree"
+      ],
+      "anchor": {
+        "x": 512.0,
+        "y": 892.649
+      },
+      "width": 1024,
+      "height": 1024,
+      "before": {
+        "interior_parcial_pct": 24.17,
+        "pixels_visiveis": 173786,
+        "toca_borda": false,
+        "bounds": [
+          303,
+          91,
+          721,
+          926
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 1.85,
+        "pixels_visiveis": 151094,
+        "toca_borda": false,
+        "bounds": [
+          320,
+          106,
+          705,
+          926
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-efa496f8340fe14e380b.png",
+      "sha256": "0d2ab85cd32f15109e97393c4a06cdee78fe73e2e2ceb222fd704c008113cf06",
+      "activeBeforeSha256": "5c1009125f8b2b90424b51d8cbce062aa1764d515fca2feb78eb5dfae6a23731"
+    },
+    {
+      "id": "bva-01-4e8329e6726ad18a34f1",
+      "name": "Pine_2",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_Pine"
+      ],
+      "anchor": {
+        "x": 536.0,
+        "y": 916.649
+      },
+      "width": 1072,
+      "height": 1072,
+      "before": {
+        "interior_parcial_pct": 88.51,
+        "pixels_visiveis": 203138,
+        "toca_borda": false,
+        "bounds": [
+          219,
+          145,
+          851,
+          932
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 0.59,
+        "pixels_visiveis": 186263,
+        "toca_borda": false,
+        "bounds": [
+          220,
+          145,
+          850,
+          931
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-4e8329e6726ad18a34f1.png",
+      "sha256": "2c756813922b91eaad27c6494c7cb6942e2068d7d9015a51ff7c6eb58dd985c0",
+      "activeBeforeSha256": "82a95791ae0470e7d31234812c1e2047770812d167b79c44abd3501620f701db"
+    },
+    {
+      "id": "bva-01-c5855c461ca97b8aa023",
+      "name": "Pine_3",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_Pine"
+      ],
+      "anchor": {
+        "x": 504.0,
+        "y": 884.649
+      },
+      "width": 1008,
+      "height": 1008,
+      "before": {
+        "interior_parcial_pct": 79.21,
+        "pixels_visiveis": 111093,
+        "toca_borda": false,
+        "bounds": [
+          305,
+          119,
+          704,
+          910
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 0.6,
+        "pixels_visiveis": 102541,
+        "toca_borda": false,
+        "bounds": [
+          306,
+          120,
+          703,
+          910
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-c5855c461ca97b8aa023.png",
+      "sha256": "42864c0448e51db5527049128c59d62bfbae0822cfcf0a94e462dcd1c7a019a2",
+      "activeBeforeSha256": "e3aec9cd826cb1ad2cf3633d6187cc34f2ee6c5acaea649c49b1388f71faf220"
+    },
+    {
+      "id": "bva-01-b9c6b25078b59fd92634",
+      "name": "Pine_4",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_Pine"
+      ],
+      "anchor": {
+        "x": 504.0,
+        "y": 884.649
+      },
+      "width": 1008,
+      "height": 1008,
+      "before": {
+        "interior_parcial_pct": 84.48,
+        "pixels_visiveis": 147555,
+        "toca_borda": false,
+        "bounds": [
+          272,
+          116,
+          734,
+          910
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 0.82,
+        "pixels_visiveis": 137231,
+        "toca_borda": false,
+        "bounds": [
+          273,
+          117,
+          733,
+          910
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-b9c6b25078b59fd92634.png",
+      "sha256": "f537c2471f0a578444c8f06b8d3e4e5712e13ba0e03b39f509388f16ebb346f5",
+      "activeBeforeSha256": "6ec088a7422079b7707e15cc4fef2ff954cda35cf0f0bf0bfdc2828e7d01cd13"
+    },
+    {
+      "id": "bva-01-4618c15956ed9331acd6",
+      "name": "Pine_5",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_Pine"
+      ],
+      "anchor": {
+        "x": 536.0,
+        "y": 916.649
+      },
+      "width": 1072,
+      "height": 1072,
+      "before": {
+        "interior_parcial_pct": 88.35,
+        "pixels_visiveis": 212607,
+        "toca_borda": false,
+        "bounds": [
+          236,
+          136,
+          835,
+          963
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 0.54,
+        "pixels_visiveis": 196941,
+        "toca_borda": false,
+        "bounds": [
+          237,
+          137,
+          834,
+          963
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-4618c15956ed9331acd6.png",
+      "sha256": "c643dc50b5bf81fccf66281960c075d894ff0db39929e0d699ba2241606d78ff",
+      "activeBeforeSha256": "134d195f36b649d6f279f60e3511f15aeea70a950898fe3e983f62c72072732b"
+    },
+    {
+      "id": "bva-01-4bb7f0d795efc5f1399c",
+      "name": "TwistedTree_1",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_TwistedTree"
+      ],
+      "anchor": {
+        "x": 528.0,
+        "y": 908.649
+      },
+      "width": 1056,
+      "height": 1056,
+      "before": {
+        "interior_parcial_pct": 65.7,
+        "pixels_visiveis": 318256,
+        "toca_borda": false,
+        "bounds": [
+          199,
+          127,
+          864,
+          957
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 4.0,
+        "pixels_visiveis": 296348,
+        "toca_borda": false,
+        "bounds": [
+          206,
+          134,
+          855,
+          957
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-4bb7f0d795efc5f1399c.png",
+      "sha256": "65c2a25a09348a12a179a98a2d8d356204221d54240b8e79a5eda9fe064dd421",
+      "activeBeforeSha256": "53882afe51341940bd92dd0a04a3b04b622cef3628133e6120ad5782ce8f1cd8"
+    },
+    {
+      "id": "bva-01-9885ed9d1efd05ed903a",
+      "name": "TwistedTree_2",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_TwistedTree"
+      ],
+      "anchor": {
+        "x": 496.0,
+        "y": 876.649
+      },
+      "width": 992,
+      "height": 992,
+      "before": {
+        "interior_parcial_pct": 61.52,
+        "pixels_visiveis": 208171,
+        "toca_borda": false,
+        "bounds": [
+          265,
+          106,
+          724,
+          915
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 6.81,
+        "pixels_visiveis": 195083,
+        "toca_borda": false,
+        "bounds": [
+          265,
+          111,
+          723,
+          915
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-9885ed9d1efd05ed903a.png",
+      "sha256": "e60e622a1d02ea9b531e3d0503526a8a7f7a10b9f090e8d5c914584649117174",
+      "activeBeforeSha256": "d457fe1a314ac2f6f3df75cffb0eabd9808702e4a3e4ccb3d3c39bc8df81d8ae"
+    },
+    {
+      "id": "bva-01-e16b0087689c5cdda70c",
+      "name": "TwistedTree_3",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_TwistedTree"
+      ],
+      "anchor": {
+        "x": 536.0,
+        "y": 916.65
+      },
+      "width": 1072,
+      "height": 1072,
+      "before": {
+        "interior_parcial_pct": 59.09,
+        "pixels_visiveis": 251012,
+        "toca_borda": false,
+        "bounds": [
+          247,
+          130,
+          825,
+          959
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 3.16,
+        "pixels_visiveis": 235112,
+        "toca_borda": false,
+        "bounds": [
+          255,
+          133,
+          818,
+          958
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-e16b0087689c5cdda70c.png",
+      "sha256": "0f751876db3dd735b8d00118eaef9d8625c7e3c1993a030de0df0962f027c5e2",
+      "activeBeforeSha256": "dfb05bc5bacd3e284435773419665d36ff06118111fd5aeaddeda6c5f9b33a60"
+    },
+    {
+      "id": "bva-01-40248cd892a34859e985",
+      "name": "TwistedTree_4",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_TwistedTree"
+      ],
+      "anchor": {
+        "x": 512.0,
+        "y": 892.65
+      },
+      "width": 1024,
+      "height": 1024,
+      "before": {
+        "interior_parcial_pct": 65.0,
+        "pixels_visiveis": 199440,
+        "toca_borda": false,
+        "bounds": [
+          288,
+          126,
+          739,
+          942
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 4.72,
+        "pixels_visiveis": 185957,
+        "toca_borda": false,
+        "bounds": [
+          292,
+          131,
+          734,
+          942
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-40248cd892a34859e985.png",
+      "sha256": "4eb6ec658a5c7161a348dde8bf3d6521ab81a440db313db0f41ff256cb82fc14",
+      "activeBeforeSha256": "6416dc7dd69f04568e0f925fb21cf2e2bfa31acca74aeff8226e9fa58d9bb2e3"
+    },
+    {
+      "id": "bva-01-bf3b28056da432815730",
+      "name": "TwistedTree_5",
+      "status": "pending_visual_review",
+      "materials": [
+        "Leaves_TwistedTree"
+      ],
+      "anchor": {
+        "x": 512.0,
+        "y": 892.649
+      },
+      "width": 1024,
+      "height": 1024,
+      "before": {
+        "interior_parcial_pct": 45.5,
+        "pixels_visiveis": 198284,
+        "toca_borda": false,
+        "bounds": [
+          262,
+          96,
+          758,
+          956
+        ]
+      },
+      "after": {
+        "interior_parcial_pct": 2.04,
+        "pixels_visiveis": 186102,
+        "toca_borda": false,
+        "bounds": [
+          271,
+          102,
+          751,
+          955
+        ]
+      },
+      "png": "candidatos/arvores/bva-01-bf3b28056da432815730.png",
+      "sha256": "89b40b8ae711b56c1ec64a759f5378bd475f1975422c7bb8e8d00b62b299ac74",
+      "activeBeforeSha256": "70a81d9886f854ce250d1ef409a1ab04d43f0193ea3bbb2822e95d968c3b4439"
+    }
+  ],
+  "summary": {
+    "pending_visual_review": 14,
+    "preserved_approved": 1
+  }
+}

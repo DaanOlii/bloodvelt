@@ -1,3 +1,6 @@
+import { planVelturiaForest, velturiaForestKeys, type ForestCell } from '../forestLayout'
+import { CharacterShadows } from '../characterShadows'
+import { readShadowQuality, shadowQualityEvent, type ShadowQuality } from '../shadowSettings'
 import { buildChunks, locateChunk, classifyChunks, type ChunkSnapshot, type ChunkSector } from '../worldChunks'
 import { ContinuousTerrain, type TerrainBrush } from '../continuousTerrain'
 import { ambientPilot, ambientCatalog, ambientVisual, ambientVisualUrl } from '../ambientPilot'
@@ -79,7 +82,7 @@ const originalEnvironmentAssets = [
 const environmentAssets = [...originalEnvironmentAssets, ...ambientCatalog]
 type EnvironmentAsset = typeof environmentAssets[number]
 type EnvironmentCollider = { x: number; y: number; rx: number; ry: number; jumpable: boolean }
-type EnvironmentObject = { id: number; asset: EnvironmentAsset; x: number; y: number; variation: number; flip: boolean; sprites: Phaser.GameObjects.Image[]; collider?: EnvironmentCollider }
+type EnvironmentObject = { id: number; asset: EnvironmentAsset; x: number; y: number; variation: number; flip: boolean; sprites: Phaser.GameObjects.Image[]; grounding: Phaser.GameObjects.Image[]; collider?: EnvironmentCollider }
 
 export class WorldScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Image
@@ -154,14 +157,17 @@ private npcWheelTime = -Infinity
   private objectColliders = new Map<string, { x: number; y: number; rx: number; ry: number; jumpable: boolean }[]>()
 
   private environmentObjects = new Map<number, EnvironmentObject>()
+  private environmentShadowQuality: ShadowQuality = 'high'
   private nextEnvironmentId = 1
   // 52.4A: snapshot independente; o cenário anterior permanece intacto.
   private readonly legacyEnvironmentStorageKey = 'bloodvelt:world:velturia:environment:v1'
-  private readonly environmentStorageKey = 'bloodvelt:world:velturia:environment:forest-v1'
+  private readonly previousEnvironmentStorageKey = 'bloodvelt:world:velturia:environment:forest-v1'
+  private readonly environmentStorageKey = 'bloodvelt:world:velturia:environment:forest-v2'
+  private previousForestRestored = false
   private forestSnapshotRestored = false
 
   private readEnvironmentSnapshot() {
-    return localStorage.getItem(this.environmentStorageKey) ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
+    return localStorage.getItem(this.environmentStorageKey) ?? localStorage.getItem(this.previousEnvironmentStorageKey) ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
   }
   private readonly playerStorageKey = 'bloodvelt:world:velturia:player:v1'
   private playerSaveAt = 0
@@ -260,10 +266,12 @@ private npcWheelTime = -Infinity
     this.load.image('fallen-log', environmentPath + 'fallen-log.png')
     this.load.image('ground-plants', environmentPath + 'ground-plants.png')
     for (const asset of ambientPilot) this.load.image(asset.key, asset.url)
+    // Pré-carrega apenas a paleta da floresta e os modelos do cenário salvo.
+    for (const asset of ambientCatalog) if (velturiaForestKeys.has(asset.key) && !ambientPilot.some(p => p.key === asset.key)) this.load.image(asset.key, asset.url)
     try {
       const saved = JSON.parse(this.readEnvironmentSnapshot() ?? 'null')
       const keys = new Set<string>(Array.isArray(saved?.objects) ? saved.objects.map((o: {model: string}) => o.model) : [])
-      for (const asset of ambientCatalog) if (keys.has(asset.key) && !ambientPilot.some(p=>p.key===asset.key)) this.load.image(asset.key, asset.url)
+      for (const asset of ambientCatalog) if (keys.has(asset.key) && !velturiaForestKeys.has(asset.key) && !ambientPilot.some(p=>p.key===asset.key)) this.load.image(asset.key, asset.url)
     } catch { /* restoreEnvironment handles invalid data */ }
 
     this.load.tilemapTiledJSON(
@@ -276,7 +284,7 @@ private npcWheelTime = -Infinity
       '/game/maps/forest-transition-01.json'
     )
 
-    this.load.image('continuous-grass', '/game/tilesets/bloodvelt-terrain-grass-continuous-v3.png')
+    this.load.image('continuous-grass', '/game/tilesets/bloodvelt-terrain-grass-continuous-v6.png')
     this.load.image('continuous-dirt', '/game/tilesets/bloodvelt-terrain-dirt-continuous-v3.png')
     this.load.image('terrain-hd', '/game/tilesets/bloodvelt-terrain-stylized-v4-hd.png')
 
@@ -544,6 +552,27 @@ private npcWheelTime = -Infinity
     )
 
     this.hudCamera.setName('hud')
+    this.hudCamera.ignore(this.playerShadow)
+    const characterShadows = new CharacterShadows(this, image => { this.hudCamera.ignore(image); this.minimap.ignore(image) })
+    let shadowQuality: ShadowQuality = readShadowQuality()
+    this.environmentShadowQuality = shadowQuality
+    const changeShadowQuality = (event: Event) => {
+      const value = (event as CustomEvent<unknown>).detail
+      if (value === 'off' || value === 'low' || value === 'medium' || value === 'high') {
+        shadowQuality = value
+        this.environmentShadowQuality = value
+        for (const object of this.environmentObjects.values()) this.updateEnvironmentGrounding(object)
+      }
+    }
+    const refreshCharacterShadows = () => characterShadows.update(this.v3Preview?.actor ?? this.player, this.playerShadow, this.npcs.values(), shadowQuality)
+    window.addEventListener(shadowQualityEvent, changeShadowQuality)
+    this.events.on('postupdate', refreshCharacterShadows)
+    this.events.once('shutdown', () => {
+      window.removeEventListener(shadowQualityEvent, changeShadowQuality)
+      this.events.off('postupdate', refreshCharacterShadows)
+      characterShadows.destroy()
+    })
+
 
     // HUD será publicado somente após a restauração do jogador.
 
@@ -596,6 +625,7 @@ private npcWheelTime = -Infinity
         let visible=this.npcEditorEnabled || !c || c.state!=='distant'
         if(!visible) visible=object.sprites.some(sprite=>{const b=sprite.getBounds();return b.right>=view.x-256 && b.x<=view.right+256 && b.bottom>=view.y-256 && b.y<=view.bottom+256})
         for(const sprite of object.sprites) if(sprite.visible!==visible) sprite.setVisible(visible)
+        for (const shadow of object.grounding) shadow.setVisible(visible && this.environmentShadowQuality !== 'off')
         if(visible) visibleObjects++
       }
       chunkOverlay.setVisible(import.meta.env.DEV && showChunks)
@@ -736,11 +766,21 @@ private npcWheelTime = -Infinity
       )
     }
 
+    // Two consecutive clicks on the same editor entity, not a ground-run double click.
+    let editorClick: { key: string; at: number; x: number; y: number } | undefined
+    const confirmEditorClick = (key: string, pointer: Phaser.Input.Pointer) => {
+      const at = performance.now()
+      const confirmed = editorClick?.key === key && at - editorClick.at <= 400 &&
+        Math.hypot(pointer.x - editorClick.x, pointer.y - editorClick.y) <= 12
+      editorClick = confirmed ? undefined : { key, at, x: pointer.x, y: pointer.y }
+      return confirmed
+    }
     // Movimentação por clique
     const handlePointer = (
       pointer: Phaser.Input.Pointer
     ) => {
       if (this.terrainBrush && !overMinimap(pointer)) {
+        editorClick = undefined
         if (pointer.button === 0) { this.terrainPainting = true; this.terrainLastPoint = undefined; this.paintTerrainPointer(pointer) }
         else if (pointer.button === 2) this.stopTerrainBrush()
         return
@@ -749,11 +789,28 @@ private npcWheelTime = -Infinity
       const previousGroundClickAt = this.lastGroundClickAt
       this.lastGroundClickAt = undefined
       if (pointer.button === 2) {
+        editorClick = undefined
         if (this.npcEditorEnabled && this.teleportEnabled) {
           if (!overMinimap(pointer)) {
             const point = main.getWorldPoint(pointer.x, pointer.y)
             this.teleportPlayer(point.x, point.y)
           }
+          return
+        }
+        if (this.npcEditorEnabled && (
+          this.selectedObjectId !== null ||
+          this.selectedNpcId !== null ||
+          this.targetObjectId !== null ||
+          this.targetNpcId !== null ||
+          !!this.movingObject ||
+          !!this.movingNpc
+        )) {
+          this.closeContextMenu()
+          this.cancelObjectMove()
+          this.cancelNpcMove()
+          this.selectNpc(null)
+          this.selectEnvironmentObject(null)
+          this.setTargetNpc(null)
           return
         }
         if (!overMinimap(pointer)) this.openContextMenu(pointer, main.getWorldPoint(pointer.x, pointer.y))
@@ -763,6 +820,7 @@ private npcWheelTime = -Infinity
       if (pointer.button !== 0) return
 
       if (overMinimap(pointer)) {
+        editorClick = undefined
         if (Math.abs(pointer.x-zoomX)<=buttonW/2) {
           if (Math.abs(pointer.y-zoomInY)<=buttonW/2) this.changeMinimapZoom(5)
           else if (Math.abs(pointer.y-zoomOutY)<=buttonW/2) this.changeMinimapZoom(-5)
@@ -777,6 +835,7 @@ private npcWheelTime = -Infinity
       )
 
       if (this.placementModel && this.npcEditorEnabled) {
+        editorClick = undefined
         if (!['human','ranger'].includes(this.placementModel)) {
           const asset = environmentAssets.find(item => item.key === this.placementModel)
           if (asset && this.textures.exists(this.environmentVisual(asset).key) && this.canPlaceObject(asset, point.x, point.y, 1)) {
@@ -793,11 +852,13 @@ private npcWheelTime = -Infinity
         return
       }
       if (this.npcEditorEnabled && this.movingNpc) {
+        editorClick = undefined
         this.confirmNpcMove(point.x, point.y)
         this.updateNpcMoveGhost(pointer)
         return
       }
       if (this.npcEditorEnabled && this.movingObject) {
+        editorClick = undefined
         const object = this.movingObject
         if (this.canPlaceObject(object.asset, point.x, point.y, object.variation, object.id)) {
           this.detachEnvironmentCollider(object)
@@ -814,37 +875,40 @@ private npcWheelTime = -Infinity
         return
       }
       const npcId = this.findNpcAt(point.x, point.y)
-      if (npcId !== null) {
+      if (this.npcEditorEnabled) {
+        if (npcId !== null) {
+          if (!confirmEditorClick(`npc:${npcId}`, pointer)) return
+          this.setTargetNpc(npcId)
+          this.selectEnvironmentObject(null)
+          this.selectNpc(npcId)
+          if (this.teleportEnabled) this.setEditorTeleport(false)
+          this.beginNpcMove(npcId)
+          this.updateNpcMoveGhost(pointer)
+          this.clearDestination()
+          return
+        }
+        const object = this.findEnvironmentObject(point.x, point.y)
+        if (object) {
+          if (!confirmEditorClick(`object:${object.id}`, pointer)) return
+          this.selectNpc(null)
+          if (this.teleportEnabled) this.setEditorTeleport(false)
+          this.beginObjectMove(object)
+          this.updatePlacementGhost(pointer)
+          this.clearDestination()
+          return
+        }
+        this.selectNpc(null)
+        this.selectEnvironmentObject(null)
+      } else if (npcId !== null) {
+        editorClick = undefined
         this.setTargetNpc(npcId)
         this.clearDestination()
-        if (!this.npcEditorEnabled) return
+        return
       }
-
-      if (this.npcEditorEnabled) {
-
-  if (npcId !== null) {
-    this.selectEnvironmentObject(null)
-    this.selectNpc(npcId)
-
-    if (this.teleportEnabled) this.setEditorTeleport(false)
-    this.beginNpcMove(npcId)
-    this.updateNpcMoveGhost(pointer)
-    this.clearDestination()
-
-    return
-  }
-
-  this.selectNpc(null)
-  const object = this.findEnvironmentObject(point.x, point.y)
-  if (object) {
-    if (this.teleportEnabled) this.setEditorTeleport(false)
-    this.beginObjectMove(object)
-    this.updatePlacementGhost(pointer)
-    this.clearDestination()
-    return
-  }
-  this.selectEnvironmentObject(null)
-}
+      editorClick = undefined
+      this.setTargetNpc(null)
+      this.selectEnvironmentObject(null)
+      window.dispatchEvent(new Event('bloodvelt:map-move-request'))
 
       if (!this.canMoveTo(point.x, point.y)) {
         this.clearDestination()
@@ -1023,7 +1087,8 @@ if (
     this.restorePlayer(spawn.x, spawn.y)
     // NPCs e jogador já estão restaurados: a nova vegetação não ocupa seus pés.
     if (!this.forestSnapshotRestored) {
-      this.populateInitialForest()
+      if (!this.previousForestRestored) this.populateInitialForest()
+      this.populateVelturiaForest()
       this.saveEnvironment()
     }
     this.persistenceReady = true
@@ -1115,6 +1180,7 @@ if (
       this.detachEnvironmentCollider(object)
       object.variation = variation
       for (const sprite of object.sprites) sprite.setScale(this.environmentVisual(object.asset).height / sprite.height * variation)
+      this.updateEnvironmentGrounding(object)
       this.attachEnvironmentCollider(object)
       this.saveEnvironment()
       this.selectEnvironmentObject(id)
@@ -2189,6 +2255,9 @@ public setNpcEditorEnabled(enabled: boolean) {
     this.setEditorTeleport(false)
     this.setPlacementModel(null)
     this.selectNpc(null)
+    this.selectEnvironmentObject(null)
+    this.setTargetNpc(null)
+    this.closeContextMenu()
   }
 
   this.publishNpcState()
@@ -2738,6 +2807,7 @@ public removeNpc(id: number): boolean {
     }
 
     this.forestSnapshotRestored = false
+    this.previousForestRestored = false
     if (this.restoreEnvironment()) return
 
     // Distribuição dos elementos naturais
@@ -2855,7 +2925,8 @@ public removeNpc(id: number): boolean {
     const neighbors = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]
     // Alternância suave de densidade, sem uma grade regular de árvores.
     const density = (x: number, y: number) => 0.5 + 0.22 * Math.sin(x * 0.21 + y * 0.13) + 0.18 * Math.cos(y * 0.29 - x * 0.17)
-    for (const sector of this.sectors) {
+    // Mantém o gerador anterior apenas para setores fora de Veltúria.
+    for (const sector of this.sectors.slice(1)) {
       const candidates: { x: number; y: number }[] = []
       for (let y = sector.gridY; y < sector.gridY + sector.map.height; y++) {
         for (let x = sector.gridX; x < sector.gridX + sector.map.width; x++) {
@@ -2899,6 +2970,41 @@ public removeNpc(id: number): boolean {
     }
   }
 
+  // Recompõe somente o primeiro setor; estradas, lagos, lotes e mapa Tiled permanecem intactos.
+  private populateVelturiaForest() {
+    const sector = this.sectors[0]
+    if (!sector) return
+    const cell = (x: number, y: number): ForestCell => {
+      const mapSector = this.sectorAt(x + sector.gridX, y + sector.gridY)
+      const at = (name: string) => mapSector?.map.getLayer(name)?.data[y + sector.gridY - mapSector.gridY]?.[x + sector.gridX - mapSector.gridX]?.index ?? -1
+      const ground = at('Ground'), road = at('Road') > 0, water = at('Water') > 0
+      return {grass: ground >= 1 && ground <= 4 && at('Collision') < 0, road, water}
+    }
+    const planned = planVelturiaForest(sector.map.width, sector.map.height, cell)
+    const catalog = new Map(environmentAssets.map(a => [a.key, a]))
+    let added = 0
+    for (const p of planned) {
+      const asset = catalog.get(p.key)
+      if (!asset || !this.textures.exists(asset.key)) continue
+      const center = this.tileCenter(sector.gridX + p.x, sector.gridY + p.y)
+      const x = center.x + p.offsetX * this.map.tileWidth
+      const y = center.y + p.offsetY * this.map.tileHeight
+      const grid = this.worldToGrid(x, y)
+      const here = cell(grid.x - sector.gridX, grid.y - sector.gridY)
+      if (!here.grass || here.road || here.water || !this.isWalkable(x,y)) continue
+      if (p.kind === 'tree' || p.kind === 'rock') {
+        // Não bloquear o jogador, os NPCs ou a entrada dos lotes.
+        if (Math.hypot((x - this.player.x) / 2, y - this.player.y) < 50) continue
+        if (!this.canPlaceObject(asset, x, y, p.variation)) continue
+      } else if (this.hitsObject(x,y)) continue
+      // Gramíneas e vegetação sem colisão podem cobrir visualmente os pés;
+      // a posição Y determina a ordem em relação ao jogador, como nas árvores.
+      this.spawnEnvironmentObject(asset,x,y,p.variation,p.flip)
+      added++
+    }
+    if (import.meta.env.DEV) console.info(`Bloodvelt: floresta Veltúria V2 — ${added}/${planned.length} elementos posicionados.`)
+  }
+
   // Snapshot independente: inclui objetos originais, novos e exclusões.
   private saveEnvironment() {
     if (!import.meta.env.DEV) return
@@ -2911,7 +3017,8 @@ public removeNpc(id: number): boolean {
   private restoreEnvironment(): boolean {
     try {
       const current = localStorage.getItem(this.environmentStorageKey)
-      const raw = current ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
+      const previous = localStorage.getItem(this.previousEnvironmentStorageKey)
+      const raw = current ?? previous ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
       if (raw === null) return false
       const data = JSON.parse(raw)
       if (data?.version !== 1 || !Array.isArray(data.objects) || data.objects.length > 50000) throw new Error('Formato inválido')
@@ -2925,15 +3032,23 @@ public removeNpc(id: number): boolean {
         ids.add(entry.id)
         records.push({ ...entry, asset })
       }
-      for (const o of records) this.spawnEnvironmentObject(o.asset, o.x, o.y, o.variation, o.flip, o.id)
+      // Migração não destrutiva: mantém os IDs e posições fora do primeiro setor.
+      // O snapshot forest-v1 (ou legado) não é modificado nem apagado.
+      for (const o of records) {
+        const g = this.worldToGrid(o.x, o.y)
+        if (current === null && this.sectorAt(g.x, g.y) === this.sectors[0]) continue
+        this.spawnEnvironmentObject(o.asset, o.x, o.y, o.variation, o.flip, o.id)
+      }
+      this.previousForestRestored = current === null
       this.nextEnvironmentId = records.reduce((next, o) => Math.max(next, o.id + 1), 1)
       if (Number.isSafeInteger(data.nextId) && data.nextId >= this.nextEnvironmentId && data.nextId < Number.MAX_SAFE_INTEGER - 1) this.nextEnvironmentId = data.nextId
       this.forestSnapshotRestored = current !== null
       return true
     } catch (error) {
       console.warn('Bloodvelt: cenário salvo indisponível; usando cenário original.', error)
-      for (const o of this.environmentObjects.values()) for (const sprite of o.sprites) sprite.destroy()
+      for (const o of this.environmentObjects.values()) for (const sprite of [...o.sprites, ...o.grounding]) sprite.destroy()
       this.environmentObjects.clear(); this.objectColliders.clear(); this.nextEnvironmentId = 1
+      this.previousForestRestored = false
       return false
     }
   }
@@ -3011,7 +3126,7 @@ public removeNpc(id: number): boolean {
     const visual = this.environmentVisual(asset)
     const tree = ['oak-adult', 'oak-young', 'pine'].includes(asset.key) || ambientCatalog.some(a => a.key === visual.key && a.category === 'Árvores')
     const parts = [tree ? this.prepareNaturalTree(visual.key) : visual.key]
-    const object: EnvironmentObject = { id, asset, x, y, variation, flip, sprites: [] }
+    const object: EnvironmentObject = { id, asset, x, y, variation, flip, sprites: [], grounding: [] }
     for (const part of parts) {
       const sprite = this.add.image(x, y, part).setOrigin(0.5, visual.foot).setTint(visual.key.startsWith('bva-') ? 0xffffff : 0xe0e5d7)
       sprite.setScale(visual.height / sprite.height * variation)
@@ -3019,6 +3134,7 @@ public removeNpc(id: number): boolean {
       this.minimap.ignore(sprite)
       object.sprites.push(sprite)
     }
+    this.createEnvironmentGrounding(object, tree)
     this.positionEnvironmentObject(object)
     this.attachEnvironmentCollider(object)
     this.environmentObjects.set(object.id, object)
@@ -3030,6 +3146,56 @@ public removeNpc(id: number): boolean {
       sprite.setPosition(object.x, object.y).setFlipX(object.flip)
       sprite.setDepth(object.asset.key === 'ground-plants' ? 3.1 : this.actorDepth(object.y))
     }
+    this.updateEnvironmentGrounding(object)
+  }
+
+  // Shared soft contact mask: no per-object canvas, no changes to sprite pixels or hit tests.
+  private createEnvironmentGrounding(object: EnvironmentObject, tree: boolean) {
+    const key = 'bv-environment-grounding-v1'
+    if (!this.textures.exists(key)) {
+      const texture = this.textures.createCanvas(key, 128, 128)
+      if (!texture) return
+      const ctx = texture.getContext()
+      const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 63)
+      gradient.addColorStop(0, 'rgba(255,255,255,0.95)')
+      gradient.addColorStop(0.20, 'rgba(255,255,255,0.76)')
+      gradient.addColorStop(0.48, 'rgba(255,255,255,0.32)')
+      gradient.addColorStop(0.78, 'rgba(255,255,255,0.07)')
+      gradient.addColorStop(1, 'rgba(255,255,255,0)')
+      ctx.fillStyle = gradient
+      ctx.fillRect(0, 0, 128, 128)
+      texture.refresh()
+      texture.setFilter(Phaser.Textures.FilterMode.LINEAR)
+    }
+    // Trees get a diffuse canopy footprint in addition to a root contact shadow.
+    for (let i = 0; i < (tree ? 2 : 1); i++) {
+      const shade = this.add.image(object.x, object.y, key).setDepth(i === 0 ? 3.23 : 3.21).setTint(0x202919)
+      this.hudCamera.ignore(shade)
+      this.minimap.ignore(shade)
+      object.grounding.push(shade)
+    }
+  }
+
+  private updateEnvironmentGrounding(object: EnvironmentObject) {
+    const contact = object.grounding[0]
+    if (!contact) return
+    const visual = this.environmentVisual(object.asset)
+    const h = visual.height * object.variation
+    const rx = object.asset.rx * object.variation
+    const ry = object.asset.ry * object.variation
+    const tree = object.grounding.length > 1
+    const strength = { off: 0, low: 0.42, medium: 0.72, high: 1 }[this.environmentShadowQuality]
+    const moving = this.movingObject === object ? 0.25 : 1
+    const visible = !!object.sprites[0]?.visible && strength > 0
+    // Size is based on footprint, not the transparent sprite rectangle.
+    const width = tree ? Math.max(18, rx * 3.2, h * 0.20) : Math.max(7, rx * 2.9, h * 0.34)
+    const height = tree ? Math.max(9, ry * 3.0, h * 0.085) : Math.max(4, ry * 2.7, h * 0.15)
+    contact.setPosition(object.x, object.y).setDisplaySize(width, height)
+      .setAlpha((tree || rx > 0 ? 0.66 : 0.48) * strength * moving).setVisible(visible)
+    const canopy = object.grounding[1]
+    if (canopy) canopy.setPosition(object.x + h * 0.16, object.y - h * 0.08)
+      .setDisplaySize(h * 0.82, h * 0.42).setRotation(-0.34)
+      .setAlpha(0.27 * strength * moving).setVisible(visible)
   }
 
   private attachEnvironmentCollider(object: EnvironmentObject) {
@@ -3112,6 +3278,7 @@ public removeNpc(id: number): boolean {
     this.minimap.ignore(this.placementGhost)
     this.hudCamera.ignore(this.placementGhost)
     for (const sprite of object.sprites) sprite.setAlpha(0.25)
+    this.updateEnvironmentGrounding(object)
     this.selectEnvironmentObject(object.id)
   }
 
@@ -3120,6 +3287,7 @@ public removeNpc(id: number): boolean {
     if (!object) return
     this.movingObject = undefined
     for (const sprite of object.sprites) sprite.setAlpha(1)
+    this.updateEnvironmentGrounding(object)
     this.placementGhost?.destroy()
     this.placementGhost = undefined
     this.selectEnvironmentObject(object.id)
@@ -3130,7 +3298,7 @@ public removeNpc(id: number): boolean {
     if (!object || !this.npcEditorEnabled) return
     if (this.movingObject?.id === id) this.cancelObjectMove()
     this.detachEnvironmentCollider(object)
-    for (const sprite of object.sprites) sprite.destroy()
+    for (const sprite of [...object.sprites, ...object.grounding]) sprite.destroy()
     this.environmentObjects.delete(id)
     this.saveEnvironment()
     this.selectEnvironmentObject(null)
@@ -3139,7 +3307,7 @@ public removeNpc(id: number): boolean {
   // Preserva a árvore inteira; limpa halos escuros/quadrados das bordas
   // e evita transparência excessiva em copas delicadas.
   private prepareNaturalTree(key: string) {
-    if (['bva-01-62a25563d140206a2a9e', 'bva-01-6dd986124bfc21248319', 'bva-01-83c27d56558fbf3f54ad', 'bva-01-46f131e3d909f73e318b', 'bva-01-22556dd2da3446fecdd0', 'bva-01-efa496f8340fe14e380b', 'bva-01-4e8329e6726ad18a34f1', 'bva-01-c5855c461ca97b8aa023', 'bva-01-b9c6b25078b59fd92634', 'bva-01-4618c15956ed9331acd6', 'bva-01-4bb7f0d795efc5f1399c', 'bva-01-9885ed9d1efd05ed903a', 'bva-01-e16b0087689c5cdda70c', 'bva-01-40248cd892a34859e985', 'bva-01-bf3b28056da432815730', 'bva-01-0b9fa15d5bfce1a2b2d7', 'bva-01-33b5ec183ab459455983', 'bva-01-db7e4458e0de91b561f9', 'bva-01-0d5e2414fb1c0b0316ed', 'bva-01-0d9fcc5ddb887d8aaf8d', 'bva-01-4e2a39da3bcf2ac58a65', 'bva-01-92c9afe47f0444309f29', 'bva-01-937a65f6fa3e2bc43791', 'bva-01-a4ad8f39028d45dd142b', 'bva-01-d8e6061c5f7172a1ab3a', 'bva-01-fbee0fa9daa8d9d667f2', 'bva-01-acaa0838d086e22ea703', 'bva-01-f0d3536b82e0770f6003', 'bva-01-ccd6b91b2a01c3380462', 'bva-01-443a17ce01a4ce1b70be', 'bva-01-7451ea2d13a27cd649ca', 'bva-01-9a85140b9f811de8d4c8', 'bva-01-a01a2ebba9a3e477beed', 'bva-08-913ca9a5f79768baa8d3', 'bva-08-ab56cdb5be79a311cef2', 'bva-08-fea549876e121167e33b', 'bva-08-85a12421f73479ff9f89', 'bva-08-f91e051be1dd31a41b75', 'bva-08-0fc9dfe0c86b09c5f6fa'].includes(key)) return key
+    if (['bva-01-62a25563d140206a2a9e', 'bva-01-6dd986124bfc21248319', 'bva-01-83c27d56558fbf3f54ad', 'bva-01-46f131e3d909f73e318b', 'bva-01-22556dd2da3446fecdd0', 'bva-01-efa496f8340fe14e380b', 'bva-01-4e8329e6726ad18a34f1', 'bva-01-c5855c461ca97b8aa023', 'bva-01-b9c6b25078b59fd92634', 'bva-01-4618c15956ed9331acd6', 'bva-01-4bb7f0d795efc5f1399c', 'bva-01-9885ed9d1efd05ed903a', 'bva-01-e16b0087689c5cdda70c', 'bva-01-40248cd892a34859e985', 'bva-01-bf3b28056da432815730', 'bva-01-0b9fa15d5bfce1a2b2d7', 'bva-01-33b5ec183ab459455983', 'bva-01-db7e4458e0de91b561f9', 'bva-01-0d5e2414fb1c0b0316ed', 'bva-01-0d9fcc5ddb887d8aaf8d', 'bva-01-4e2a39da3bcf2ac58a65', 'bva-01-92c9afe47f0444309f29', 'bva-01-937a65f6fa3e2bc43791', 'bva-01-a4ad8f39028d45dd142b', 'bva-01-d8e6061c5f7172a1ab3a', 'bva-01-fbee0fa9daa8d9d667f2', 'bva-01-acaa0838d086e22ea703', 'bva-01-f0d3536b82e0770f6003', 'bva-01-ccd6b91b2a01c3380462', 'bva-01-443a17ce01a4ce1b70be', 'bva-01-7451ea2d13a27cd649ca', 'bva-01-9a85140b9f811de8d4c8', 'bva-01-a01a2ebba9a3e477beed', 'bva-08-913ca9a5f79768baa8d3', 'bva-08-ab56cdb5be79a311cef2', 'bva-08-fea549876e121167e33b', 'bva-08-85a12421f73479ff9f89', 'bva-08-f91e051be1dd31a41b75', 'bva-08-0fc9dfe0c86b09c5f6fa', 'bva-02-6cac4b8052578db8495a', 'bva-02-59b71ec03376cb8b06be', 'bva-02-327c2d63e7df4105f3b5', 'bva-02-d367f8eefeee564ae1af', 'bva-02-98c4f2f64bf5de8ba543', 'bva-02-76dc606aa8617e3960f3', 'bva-02-1c769db384b91be3fa9c', 'bva-02-1e172df59167e8f9dfd8', 'bva-02-86d6147e8a5420e092bf', 'bva-02-78df51795060fe432d8a', 'bva-02-61ba55e9918f1219710a', 'bva-02-5595c02f485817f03f9f', 'bva-02-02a328e1ede50c44298b', 'bva-02-2692ef2f453f257febd2', 'bva-02-3aa4d54313957a82ca69', 'bva-02-7d600b2e16324e51c9ce', 'bva-02-04406ad78f557c8f1a27', 'bva-02-96d9f412ea49c3dd06d9', 'bva-02-b9205a2f7c9da1b7acb1', 'bva-02-4324a3e43673f8eaa6bb', 'bva-02-8f8eadaf1516d6e330ed', 'bva-02-ee13abd85cf0d7fa892b', 'bva-02-5b515b73aa5ad6f78376', 'bva-02-f8cefa53e62463b3cc40', 'bva-02-b9a79871df54e8d7afc8', 'bva-02-cb30bf9da31d8b0c411b', 'bva-02-18faab3da7c3f91c008a', 'bva-02-7f4ae508b219a0dc7bb5', 'bva-02-6f194335335a51f66502', 'bva-02-f6de829c666a44ecf378', 'bva-02-4eb0e15e635f65b03f94', 'bva-02-972d6858f30df78afaf6', 'bva-02-8202703ff7170299f124', 'bva-02-2d3a10c525b0c3c49955', 'bva-02-f35c73ce11085c94a993', 'bva-02-23a5531133d07a86fa72', 'bva-02-9ac985f18fe7fec1d2e2', 'bva-02-4ff38f03ac8631ec64fb', 'bva-02-1fcfaaa03a3795f34745', 'bva-02-6723a57628b6af9a3d64', 'bva-02-3c2f44985ebc2e68dbe7', 'bva-02-d7270aab746ff6375cb6', 'bva-02-deaf05ca231caa915b98', 'bva-02-dda346b2a5238c182dfb', 'bva-02-68c8718d27d2055f5e7d', 'bva-02-7477d57fd6d8819f6ca1', 'bva-02-f5b6797128437d15661f', 'bva-02-a3e53fed08a0707622f9', 'bva-02-23a9a1e55322db9ad3bd', 'bva-02-fba8965087265a25581b', 'bva-02-6869f14c1e4814b0fe09', 'bva-02-32021b7ee78ebb2e4e51', 'bva-02-1e44d39af27777efac0b', 'bva-02-d7310b596b374d91dd3d', 'bva-02-999c9e4e50f5958ebc1f', 'bva-02-ef778215f0b7772ba100', 'bva-02-d4aafe3a50e1fdde7dc2', 'bva-02-e0d3595cc627d17690b5', 'bva-02-f5d1d604b24293b5e219', 'bva-02-d13ab74fad2b910677ae', 'bva-02-8ac159bebbd51967f10b', 'bva-02-14c284094a2adf2fb804', 'bva-02-6cdfbcec419fb9a82531', 'bva-10-e7edaac004e06d450c2f', 'bva-10-3e62487558aa1c8f3ca8', 'bva-10-d52402f7780c95d05b8b', 'bva-10-3db70347a336f73e0c2e', 'bva-10-35391f3a91451936a708', 'bva-10-ec84fc994233dc718cc0', 'bva-10-818d37c7c319e3766126', 'bva-10-f8131806da32d02ac846', 'bva-10-5d9d0e2c6e01cd962f4d', 'bva-10-5751995740301c5e400b', 'bva-10-f2d0a5c10678f01e666e'].includes(key)) return key
     const cleanedKey = `${key}-natural-52.4c`
     if (this.textures.exists(cleanedKey)) return cleanedKey
     const source = this.textures.get(key).getSourceImage() as HTMLImageElement

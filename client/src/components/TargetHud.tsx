@@ -71,7 +71,13 @@ export default function TargetHud() {
       </div>
       <button type="button" className="target-hud-close" title="Desmarcar alvo"
         aria-label="Desmarcar alvo"
-        onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:clear-target'))}>×</button>
+        onPointerDown={event => { event.preventDefault(); event.stopPropagation() }}
+        onClick={event => {
+          event.stopPropagation()
+          event.currentTarget.blur()
+          window.dispatchEvent(new Event('bloodvelt:resume-gameplay-input'))
+          window.dispatchEvent(new CustomEvent('bloodvelt:clear-target'))
+        }}>×</button>
     </section>
   )
 }

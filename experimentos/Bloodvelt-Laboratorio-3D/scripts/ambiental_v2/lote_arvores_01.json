@@ -1,0 +1,1488 @@
+[
+  {
+    "id": "bva-01-6dd986124bfc21248319",
+    "name": "CommonTree_1",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_1.fbx",
+    "sha256": "FDDDC50C46EB286A68CEDACECEF5CCF937837D2BD9326FF9B4AB2B030C7D842B",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_1.fbx",
+        "sha256": "FDDDC50C46EB286A68CEDACECEF5CCF937837D2BD9326FF9B4AB2B030C7D842B"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_1.fbx",
+        "sha256": "270B8BE7DBDE95980A308212319D99580A433821CA8DAA7D115F3D289EDE9608"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_1.fbx",
+        "format": ".fbx",
+        "bytes": 365068
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_1.fbx",
+        "format": ".fbx",
+        "bytes": 374492
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\CommonTree_1.gltf",
+        "format": ".gltf",
+        "bytes": 3869
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\CommonTree_1.obj",
+        "format": ".obj",
+        "bytes": 645385
+      }
+    ],
+    "visualStatus": "pilot_approved",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 5,
+    "png": "arvores/bva-01-6dd986124bfc21248319.png",
+    "width": 752,
+    "height": 752,
+    "anchor": {
+      "x": 376.0,
+      "y": 647.892
+    },
+    "originalDimensions": [
+      4.311422824859619,
+      4.577714920043945,
+      7.264786243438721
+    ],
+    "worldDimensions": [
+      2.967343330383301,
+      3.1506192684173584,
+      4.999999523162842
+    ],
+    "scaleFactor": 0.6882514959770234,
+    "alphaBounds": {
+      "left": 207,
+      "top": 84,
+      "right": 546,
+      "bottom": 667
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "4476ffb499e9b510ccd2be442c944f2ecfd52d4b501aa390d4fa8fc3cc041e03",
+    "scaleStatus": "pilot_provisional"
+  },
+  {
+    "id": "bva-01-62a25563d140206a2a9e",
+    "name": "Pine_1",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_1.fbx",
+    "sha256": "298CE6F57D0C8F5419A5F3D1011762937392061FE73F2C05C6956DA6C50A97F8",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_1.fbx",
+        "sha256": "298CE6F57D0C8F5419A5F3D1011762937392061FE73F2C05C6956DA6C50A97F8"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_1.fbx",
+        "sha256": "F1E352910CB4F7BE686212A5F1D6441861202D237575F7DF4852B24CF1CAE7EB"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_1.fbx",
+        "format": ".fbx",
+        "bytes": 222204
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_1.fbx",
+        "format": ".fbx",
+        "bytes": 225404
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\Pine_1.gltf",
+        "format": ".gltf",
+        "bytes": 3832
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\Pine_1.obj",
+        "format": ".obj",
+        "bytes": 353176
+      }
+    ],
+    "visualStatus": "v2_pending_game_review",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 6,
+    "png": "arvores/bva-01-62a25563d140206a2a9e.png",
+    "width": 896,
+    "height": 896,
+    "anchor": {
+      "x": 448.0,
+      "y": 774.271
+    },
+    "originalDimensions": [
+      4.944698333740234,
+      4.53840446472168,
+      7.31691837310791
+    ],
+    "worldDimensions": [
+      4.0547380447387695,
+      3.7215704917907715,
+      6.0
+    ],
+    "scaleFactor": 0.8200173480207159,
+    "alphaBounds": {
+      "left": 211,
+      "top": 117,
+      "right": 683,
+      "bottom": 793
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "f0ae2f34ee87881b0c8bd8620b7a618e5a549d55a867f32e8d718e91209c48d6",
+    "scaleStatus": "pilot_provisional",
+    "previousPngSha256": "5798fcc799bc9deca80bf96daceccebce3fb11b0acfb93f4d870a34ae3e77fc1",
+    "alphaBoundsStatus": "pending_recalculation",
+    "renderRevision": "alpha_supersampling_2x"
+  },
+  {
+    "id": "bva-01-83c27d56558fbf3f54ad",
+    "name": "CommonTree_2",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_2.fbx",
+    "sha256": "11983D30FB993755983EC0F653AF6DC743679AF7116BF428C752DD6B56B9605D",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_2.fbx",
+        "sha256": "11983D30FB993755983EC0F653AF6DC743679AF7116BF428C752DD6B56B9605D"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_2.fbx",
+        "sha256": "8A2274F2A86DED8F3F6E3D2FCEBB7D2E0449C9D3D3733F86C11E09DD8E4E6804"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_2.fbx",
+        "format": ".fbx",
+        "bytes": 323340
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_2.fbx",
+        "format": ".fbx",
+        "bytes": 330636
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\CommonTree_2.gltf",
+        "format": ".gltf",
+        "bytes": 3866
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\CommonTree_2.obj",
+        "format": ".obj",
+        "bytes": 556765
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-83c27d56558fbf3f54ad.png",
+    "width": 1008,
+    "height": 1008,
+    "anchor": {
+      "x": 504.0,
+      "y": 884.649
+    },
+    "originalDimensions": [
+      4.464301586151123,
+      4.275853633880615,
+      7.642996311187744
+    ],
+    "worldDimensions": [
+      4.0887250900268555,
+      3.9161312580108643,
+      7.000000476837158
+    ],
+    "scaleFactor": 0.9158711734236307,
+    "alphaBounds": {
+      "left": 272,
+      "top": 103,
+      "right": 732,
+      "bottom": 900
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "56319071773d614f6bb9fd8e6e157200d95cce3ad81e46de102f1b25279b4aea",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-46f131e3d909f73e318b",
+    "name": "CommonTree_3",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_3.fbx",
+    "sha256": "FCE1C6EC64DACC5887C98DD6CED4B08737381C14927717CE7A49403D0D23A86E",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_3.fbx",
+        "sha256": "FCE1C6EC64DACC5887C98DD6CED4B08737381C14927717CE7A49403D0D23A86E"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_3.fbx",
+        "sha256": "9246334082D5ABE40FF4307F138163AA88BBE40BC6EC1124038458FFE8353506"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_3.fbx",
+        "format": ".fbx",
+        "bytes": 232284
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_3.fbx",
+        "format": ".fbx",
+        "bytes": 238860
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\CommonTree_3.gltf",
+        "format": ".gltf",
+        "bytes": 3864
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\CommonTree_3.obj",
+        "format": ".obj",
+        "bytes": 405829
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-46f131e3d909f73e318b.png",
+    "width": 976,
+    "height": 976,
+    "anchor": {
+      "x": 488.0,
+      "y": 868.649
+    },
+    "originalDimensions": [
+      4.0628461837768555,
+      4.2410783767700195,
+      9.425189971923828
+    ],
+    "worldDimensions": [
+      3.017437696456909,
+      3.1498093605041504,
+      7.000000476837158
+    ],
+    "scaleFactor": 0.7426906004920759,
+    "alphaBounds": {
+      "left": 318,
+      "top": 85,
+      "right": 658,
+      "bottom": 890
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "4d5e2ffabbb6bc24c97b7f34f645221bf37897107652c0a9c489f65cef52a993",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-22556dd2da3446fecdd0",
+    "name": "CommonTree_4",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_4.fbx",
+    "sha256": "6BABFE6F1C8A7532BD49040B0676312B18AEB9E6B97134E9C5035ABFA70B4143",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_4.fbx",
+        "sha256": "6BABFE6F1C8A7532BD49040B0676312B18AEB9E6B97134E9C5035ABFA70B4143"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_4.fbx",
+        "sha256": "2E7526829FD7ADBB3383F927F0E692F16CF4C5CD6063E48C7497CCD231A3488F"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_4.fbx",
+        "format": ".fbx",
+        "bytes": 236428
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_4.fbx",
+        "format": ".fbx",
+        "bytes": 240748
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\CommonTree_4.gltf",
+        "format": ".gltf",
+        "bytes": 3865
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\CommonTree_4.obj",
+        "format": ".obj",
+        "bytes": 397026
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-22556dd2da3446fecdd0.png",
+    "width": 960,
+    "height": 960,
+    "anchor": {
+      "x": 480.0,
+      "y": 860.649
+    },
+    "originalDimensions": [
+      3.8255257606506348,
+      3.7553749084472656,
+      9.43838119506836
+    ],
+    "worldDimensions": [
+      2.8372111320495605,
+      2.7851836681365967,
+      7.0
+    ],
+    "scaleFactor": 0.7416526049676362,
+    "alphaBounds": {
+      "left": 320,
+      "top": 84,
+      "right": 639,
+      "bottom": 891
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "4c8e2da4f872bb5cde125464d4f67a3ab835a1d4063805237244590571f9850e",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-efa496f8340fe14e380b",
+    "name": "CommonTree_5",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_5.fbx",
+    "sha256": "DDF7696F72EFEB18B4BFD8A3E86C36ABD3E4D1F654CEB6BB54FDA39CD4239A42",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_5.fbx",
+        "sha256": "DDF7696F72EFEB18B4BFD8A3E86C36ABD3E4D1F654CEB6BB54FDA39CD4239A42"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_5.fbx",
+        "sha256": "4F77AD8BE1FF819365448AE7B0515C84BE64936D9F62C173489F59AC9C0B71E1"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_5.fbx",
+        "format": ".fbx",
+        "bytes": 206108
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\CommonTree_5.fbx",
+        "format": ".fbx",
+        "bytes": 211404
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\CommonTree_5.gltf",
+        "format": ".gltf",
+        "bytes": 3860
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\CommonTree_5.obj",
+        "format": ".obj",
+        "bytes": 342703
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-efa496f8340fe14e380b.png",
+    "width": 1024,
+    "height": 1024,
+    "anchor": {
+      "x": 512.0,
+      "y": 892.649
+    },
+    "originalDimensions": [
+      3.6711654663085938,
+      4.219651222229004,
+      7.0062408447265625
+    ],
+    "worldDimensions": [
+      3.6678953170776367,
+      4.215892791748047,
+      7.0
+    ],
+    "scaleFactor": 0.9991092449053818,
+    "alphaBounds": {
+      "left": 303,
+      "top": 91,
+      "right": 721,
+      "bottom": 926
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "5c1009125f8b2b90424b51d8cbce062aa1764d515fca2feb78eb5dfae6a23731",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-4e8329e6726ad18a34f1",
+    "name": "Pine_2",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_2.fbx",
+    "sha256": "1EC8EE0339965D4249AA30CCBA497356C10BCABD73D3E92163E32C3110F8025A",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_2.fbx",
+        "sha256": "1EC8EE0339965D4249AA30CCBA497356C10BCABD73D3E92163E32C3110F8025A"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_2.fbx",
+        "sha256": "8471D5F4B8B9E60D3D18A6DD70065B09C6507872319D895573467940EF3CB423"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_2.fbx",
+        "format": ".fbx",
+        "bytes": 205036
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_2.fbx",
+        "format": ".fbx",
+        "bytes": 208028
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\Pine_2.gltf",
+        "format": ".gltf",
+        "bytes": 3833
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\Pine_2.obj",
+        "format": ".obj",
+        "bytes": 328166
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-4e8329e6726ad18a34f1.png",
+    "width": 1072,
+    "height": 1072,
+    "anchor": {
+      "x": 536.0,
+      "y": 916.649
+    },
+    "originalDimensions": [
+      5.728084564208984,
+      5.221208095550537,
+      7.376238822937012
+    ],
+    "worldDimensions": [
+      5.4359130859375,
+      4.954890727996826,
+      7.0
+    ],
+    "scaleFactor": 0.9489931343102576,
+    "alphaBounds": {
+      "left": 219,
+      "top": 145,
+      "right": 851,
+      "bottom": 932
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "82a95791ae0470e7d31234812c1e2047770812d167b79c44abd3501620f701db",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-c5855c461ca97b8aa023",
+    "name": "Pine_3",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_3.fbx",
+    "sha256": "434578608BA1F2EE8AB35EDA27C941E5F4B133BBE83633BC83657F6AFBA7896D",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_3.fbx",
+        "sha256": "434578608BA1F2EE8AB35EDA27C941E5F4B133BBE83633BC83657F6AFBA7896D"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_3.fbx",
+        "sha256": "82A243D96972221DC4F2B4F5CC6EFFF80827E1BD93D305C32CCB1E3BBF75B34F"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_3.fbx",
+        "format": ".fbx",
+        "bytes": 263724
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_3.fbx",
+        "format": ".fbx",
+        "bytes": 267548
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\Pine_3.gltf",
+        "format": ".gltf",
+        "bytes": 3827
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\Pine_3.obj",
+        "format": ".obj",
+        "bytes": 442248
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-c5855c461ca97b8aa023.png",
+    "width": 1008,
+    "height": 1008,
+    "anchor": {
+      "x": 504.0,
+      "y": 884.649
+    },
+    "originalDimensions": [
+      3.6113946437835693,
+      3.995804786682129,
+      7.392199516296387
+    ],
+    "worldDimensions": [
+      3.4197888374328613,
+      3.783803939819336,
+      6.999999523162842
+    ],
+    "scaleFactor": 0.9469441381510648,
+    "alphaBounds": {
+      "left": 305,
+      "top": 119,
+      "right": 704,
+      "bottom": 910
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "e3aec9cd826cb1ad2cf3633d6187cc34f2ee6c5acaea649c49b1388f71faf220",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-b9c6b25078b59fd92634",
+    "name": "Pine_4",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_4.fbx",
+    "sha256": "043B01028CF17065A1916FC7F4D673679360EC93F3AE42692B27A03B866EB0E9",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_4.fbx",
+        "sha256": "043B01028CF17065A1916FC7F4D673679360EC93F3AE42692B27A03B866EB0E9"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_4.fbx",
+        "sha256": "4FAA05BE7F3C8D0D5D875A998E640AB75AECFAB66C8DEA98F67F28AA1ADBE49C"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_4.fbx",
+        "format": ".fbx",
+        "bytes": 198108
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_4.fbx",
+        "format": ".fbx",
+        "bytes": 200924
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\Pine_4.gltf",
+        "format": ".gltf",
+        "bytes": 3831
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\Pine_4.obj",
+        "format": ".obj",
+        "bytes": 317996
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-b9c6b25078b59fd92634.png",
+    "width": 1008,
+    "height": 1008,
+    "anchor": {
+      "x": 504.0,
+      "y": 884.649
+    },
+    "originalDimensions": [
+      5.8020243644714355,
+      5.370847225189209,
+      10.236432075500488
+    ],
+    "worldDimensions": [
+      3.9676098823547363,
+      3.672757148742676,
+      7.0
+    ],
+    "scaleFactor": 0.6838320176767011,
+    "alphaBounds": {
+      "left": 272,
+      "top": 116,
+      "right": 734,
+      "bottom": 910
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "6ec088a7422079b7707e15cc4fef2ff954cda35cf0f0bf0bfdc2828e7d01cd13",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-4618c15956ed9331acd6",
+    "name": "Pine_5",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_5.fbx",
+    "sha256": "97F238589A028768757F9864C7DF76F6B9B3B6508408A0F6B70F8E61D8B9CE4B",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_5.fbx",
+        "sha256": "97F238589A028768757F9864C7DF76F6B9B3B6508408A0F6B70F8E61D8B9CE4B"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_5.fbx",
+        "sha256": "CD74741395ADBE51F8A1271F764C53E0B73930F4982BF9B0C9106FCF1BA2A023"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Pine_5.fbx",
+        "format": ".fbx",
+        "bytes": 112124
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\Pine_5.fbx",
+        "format": ".fbx",
+        "bytes": 113868
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\Pine_5.gltf",
+        "format": ".gltf",
+        "bytes": 3815
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\Pine_5.obj",
+        "format": ".obj",
+        "bytes": 151121
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-4618c15956ed9331acd6.png",
+    "width": 1072,
+    "height": 1072,
+    "anchor": {
+      "x": 536.0,
+      "y": 916.649
+    },
+    "originalDimensions": [
+      6.420140743255615,
+      6.222002983093262,
+      8.723808288574219
+    ],
+    "worldDimensions": [
+      5.151533126831055,
+      4.992546558380127,
+      7.0
+    ],
+    "scaleFactor": 0.8024018603398321,
+    "alphaBounds": {
+      "left": 236,
+      "top": 136,
+      "right": 835,
+      "bottom": 963
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "134d195f36b649d6f279f60e3511f15aeea70a950898fe3e983f62c72072732b",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-4bb7f0d795efc5f1399c",
+    "name": "TwistedTree_1",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_1.fbx",
+    "sha256": "825FA484DFB7802755310B98EE74C666411CF6B58A7646ABA6C73E341E9C6B49",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_1.fbx",
+        "sha256": "825FA484DFB7802755310B98EE74C666411CF6B58A7646ABA6C73E341E9C6B49"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_1.fbx",
+        "sha256": "A6E0BD30A752DDF99A08002DADA8A1E3E02451B005FDEC41CE246CBDD10F8428"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_1.fbx",
+        "format": ".fbx",
+        "bytes": 526716
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_1.fbx",
+        "format": ".fbx",
+        "bytes": 539292
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\TwistedTree_1.gltf",
+        "format": ".gltf",
+        "bytes": 3819
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\TwistedTree_1.obj",
+        "format": ".obj",
+        "bytes": 959489
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-4bb7f0d795efc5f1399c.png",
+    "width": 1056,
+    "height": 1056,
+    "anchor": {
+      "x": 528.0,
+      "y": 908.649
+    },
+    "originalDimensions": [
+      13.515754699707031,
+      11.549367904663086,
+      16.725496292114258
+    ],
+    "worldDimensions": [
+      5.656650543212891,
+      4.833672523498535,
+      7.000000476837158
+    ],
+    "scaleFactor": 0.4185227079509959,
+    "alphaBounds": {
+      "left": 199,
+      "top": 127,
+      "right": 864,
+      "bottom": 957
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "53882afe51341940bd92dd0a04a3b04b622cef3628133e6120ad5782ce8f1cd8",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-9885ed9d1efd05ed903a",
+    "name": "TwistedTree_2",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_2.fbx",
+    "sha256": "C93320B20BFD5FF1A23374EE18EE07E98E323686B956E46249AEC7A2E652F174",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_2.fbx",
+        "sha256": "C93320B20BFD5FF1A23374EE18EE07E98E323686B956E46249AEC7A2E652F174"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_2.fbx",
+        "sha256": "36EA40F4D40E1CBAFC3A659A7A5E2232FF92A3699ED025EF4E85CF4DBAB3912E"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_2.fbx",
+        "format": ".fbx",
+        "bytes": 506828
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_2.fbx",
+        "format": ".fbx",
+        "bytes": 517228
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\TwistedTree_2.gltf",
+        "format": ".gltf",
+        "bytes": 3815
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\TwistedTree_2.obj",
+        "format": ".obj",
+        "bytes": 928477
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-9885ed9d1efd05ed903a.png",
+    "width": 992,
+    "height": 992,
+    "anchor": {
+      "x": 496.0,
+      "y": 876.649
+    },
+    "originalDimensions": [
+      10.562871932983398,
+      9.202590942382812,
+      18.949203491210938
+    ],
+    "worldDimensions": [
+      3.9020166397094727,
+      3.3995165824890137,
+      7.000000476837158
+    ],
+    "scaleFactor": 0.3694086668733467,
+    "alphaBounds": {
+      "left": 265,
+      "top": 106,
+      "right": 724,
+      "bottom": 915
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "d457fe1a314ac2f6f3df75cffb0eabd9808702e4a3e4ccb3d3c39bc8df81d8ae",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-e16b0087689c5cdda70c",
+    "name": "TwistedTree_3",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_3.fbx",
+    "sha256": "CAE16D569806CD431BB7614121AE431F3C98E7EA5518CF396425A9B55977EC65",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_3.fbx",
+        "sha256": "CAE16D569806CD431BB7614121AE431F3C98E7EA5518CF396425A9B55977EC65"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_3.fbx",
+        "sha256": "0EBA018DC87DD68D63E93AB051BF4D5544CF6476FE7464D9BC537EE5E2FD18E6"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_3.fbx",
+        "format": ".fbx",
+        "bytes": 560220
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_3.fbx",
+        "format": ".fbx",
+        "bytes": 573196
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\TwistedTree_3.gltf",
+        "format": ".gltf",
+        "bytes": 3817
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\TwistedTree_3.obj",
+        "format": ".obj",
+        "bytes": 1030379
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-e16b0087689c5cdda70c.png",
+    "width": 1072,
+    "height": 1072,
+    "anchor": {
+      "x": 536.0,
+      "y": 916.65
+    },
+    "originalDimensions": [
+      11.35749626159668,
+      11.505620956420898,
+      16.072542190551758
+    ],
+    "worldDimensions": [
+      4.946477890014648,
+      5.010990142822266,
+      7.000000476837158
+    ],
+    "scaleFactor": 0.4355253771935935,
+    "alphaBounds": {
+      "left": 247,
+      "top": 130,
+      "right": 825,
+      "bottom": 959
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "dfb05bc5bacd3e284435773419665d36ff06118111fd5aeaddeda6c5f9b33a60",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-40248cd892a34859e985",
+    "name": "TwistedTree_4",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_4.fbx",
+    "sha256": "6FE555327470E5CBB9552B1FAAE1E7ED76879C19C390E177293DB3DD09D04865",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_4.fbx",
+        "sha256": "6FE555327470E5CBB9552B1FAAE1E7ED76879C19C390E177293DB3DD09D04865"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_4.fbx",
+        "sha256": "61CF2CCC03A47EE6E88B7A4C658E2797AB954A5F585EFD3FC7F0F9BADE027584"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_4.fbx",
+        "format": ".fbx",
+        "bytes": 537884
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_4.fbx",
+        "format": ".fbx",
+        "bytes": 551052
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\TwistedTree_4.gltf",
+        "format": ".gltf",
+        "bytes": 3817
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\TwistedTree_4.obj",
+        "format": ".obj",
+        "bytes": 994717
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-40248cd892a34859e985.png",
+    "width": 1024,
+    "height": 1024,
+    "anchor": {
+      "x": 512.0,
+      "y": 892.65
+    },
+    "originalDimensions": [
+      10.38081169128418,
+      11.293088912963867,
+      18.738235473632812
+    ],
+    "worldDimensions": [
+      3.8779361248016357,
+      4.218733787536621,
+      7.000000476837158
+    ],
+    "scaleFactor": 0.37356772519215753,
+    "alphaBounds": {
+      "left": 288,
+      "top": 126,
+      "right": 739,
+      "bottom": 942
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "6416dc7dd69f04568e0f925fb21cf2e2bfa31acca74aeff8226e9fa58d9bb2e3",
+    "reviewRequired": true
+  },
+  {
+    "id": "bva-01-bf3b28056da432815730",
+    "name": "TwistedTree_5",
+    "pack": "01 — Stylized Nature MegaKit",
+    "group": "Bibliotecas principais",
+    "category": "arvores",
+    "classificationStatus": "provisional_name_only",
+    "license": "CC0-1.0",
+    "licenseStatus": "declared_in_local_license",
+    "author": "Quaternius",
+    "source": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_5.fbx",
+    "sha256": "A291A6BE467983AF0D78F34909CD38457EC33CC16D04F111712F15E467912E08",
+    "sourceVariants": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_5.fbx",
+        "sha256": "A291A6BE467983AF0D78F34909CD38457EC33CC16D04F111712F15E467912E08"
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_5.fbx",
+        "sha256": "FE5224A5D01547C655C799FB7744FBFD6117DEC2469F6B2CA67D1FE8A0EB0D2A"
+      }
+    ],
+    "formats": [
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\TwistedTree_5.fbx",
+        "format": ".fbx",
+        "bytes": 568684
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX (Unity)\\TwistedTree_5.fbx",
+        "format": ".fbx",
+        "bytes": 582284
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\glTF\\TwistedTree_5.gltf",
+        "format": ".gltf",
+        "bytes": 3822
+      },
+      {
+        "path": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\OBJ\\TwistedTree_5.obj",
+        "format": ".obj",
+        "bytes": 1046733
+      }
+    ],
+    "visualStatus": "pending",
+    "renderStatus": "pending",
+    "veltStudioStatus": "pending",
+    "originalCategory": "vegetacao_arvores",
+    "targetHeight": 7.0,
+    "scaleStatus": "provisional_category",
+    "png": "arvores/bva-01-bf3b28056da432815730.png",
+    "width": 1024,
+    "height": 1024,
+    "anchor": {
+      "x": 512.0,
+      "y": 892.649
+    },
+    "originalDimensions": [
+      9.494711875915527,
+      9.387030601501465,
+      15.662178039550781
+    ],
+    "worldDimensions": [
+      4.243534088134766,
+      4.195406913757324,
+      6.999999046325684
+    ],
+    "scaleFactor": 0.44693656158953815,
+    "alphaBounds": {
+      "left": 262,
+      "top": 96,
+      "right": 758,
+      "bottom": 956
+    },
+    "missingTextures": [],
+    "repairedTextures": [
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      },
+      {
+        "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+        "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+      }
+    ],
+    "sourceUsed": "fbx",
+    "touchesEdge": false,
+    "collisionStatus": "pending",
+    "pngSha256": "70a81d9886f854ce250d1ef409a1ab04d43f0193ea3bbb2822e95d968c3b4439",
+    "reviewRequired": true
+  }
+]

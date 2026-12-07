@@ -1,3 +1,4 @@
+import { readShadowQuality, saveShadowQuality, type ShadowQuality } from './game/shadowSettings'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import GameCanvas from './game/GameCanvas'
@@ -32,6 +33,8 @@ const menuItems = [
 function App() {
   const [journalOpen,setJournalOpen]=useState(false)
   const [settingsOpen,setSettingsOpen]=useState(false)
+  const [shadowQuality,setShadowQuality] = useState(readShadowQuality)
+  const changeShadowQuality = (value: ShadowQuality) => { setShadowQuality(value); saveShadowQuality(value) }
   const [studioLocked,setStudioLocked]=useState(false)
   const [activeMenu, setActiveMenu] = useState('Personagem')
   const [demoEnabled, setDemoEnabled] = useState(false)
@@ -80,21 +83,39 @@ function App() {
       if (event.key !== "'" && event.code !== 'Quote' && event.code !== 'Backquote') return
       event.preventDefault()
       event.stopPropagation()
-      setAdminMode(!adminMode)
-      setCreatorOpen(!adminMode)
-      setStudioStarted(!adminMode)
-      setStudioOffset({x:0,y:0})
-      setStudioLocked(false)
+      if (!adminMode) {
+        setAdminMode(true)
+        setStudioStarted(true)
+        setCreatorOpen(true)
+        setStudioOffset({x:0,y:0})
+        setStudioLocked(false)
+      } else {
+        studioDragRef.current = null
+        setStudioStarted(true)
+        setCreatorOpen(open => !open)
+      }
+      window.dispatchEvent(new Event('bloodvelt:resume-gameplay-input'))
     }
     window.addEventListener('keydown', toggleAdmin, true)
     return () => window.removeEventListener('keydown', toggleAdmin, true)
   }, [adminMode])
   useEffect(() => {
     if (!creatorOpen) return
-    const close = (e: KeyboardEvent) => { if(e.key === 'Escape' && (studioHostRef.current?.contains(studioFrameRef.current) || studioFrameRef.current?.contains(document.activeElement))) { e.preventDefault(); e.stopImmediatePropagation(); setCreatorOpen(false) } }
-    window.addEventListener('keydown',close,true)
-    return () => window.removeEventListener('keydown',close,true)
-  },[creatorOpen])
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      const target = event.target
+      if (target instanceof HTMLElement && target.closest('input, textarea, select') && !target.closest('.creator-studio, .bv-studio-portal-mount')) return
+      event.preventDefault()
+      event.stopPropagation()
+      event.stopImmediatePropagation()
+      studioDragRef.current = null
+      setCreatorOpen(false)
+      setStudioLocked(false)
+      window.dispatchEvent(new Event('bloodvelt:resume-gameplay-input'))
+    }
+    window.addEventListener('keydown', close, true)
+    return () => window.removeEventListener('keydown', close, true)
+  }, [creatorOpen])
   useEffect(()=>{
     const handle=(e:KeyboardEvent)=>{
       const target=document.activeElement;
@@ -106,6 +127,35 @@ function App() {
       if(e.code==='KeyJ'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.isComposing&&!(target instanceof HTMLElement&&(target.isContentEditable||target.closest('input,textarea,select')))){e.preventDefault();setSettingsOpen(false);setJournalOpen(v=>!v)}
     };window.addEventListener('keydown',handle,true);return()=>window.removeEventListener('keydown',handle,true)
   },[journalOpen,settingsOpen])
+  useEffect(() => {
+    if (!settingsOpen) return
+    const closeForMovement = () => setSettingsOpen(false)
+    const handleDirection = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
+          !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(event.code)) return
+      const target = event.target
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input,textarea,select')) && !target.closest('.bv-settings-dialog')) return
+      if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.bv-settings-dialog')) document.activeElement.blur()
+      window.dispatchEvent(new Event('bloodvelt:resume-gameplay-input'))
+      closeForMovement()
+    }
+    window.addEventListener('keydown', handleDirection, true)
+    window.addEventListener('bloodvelt:map-move-request', closeForMovement)
+    return () => {
+      window.removeEventListener('keydown', handleDirection, true)
+      window.removeEventListener('bloodvelt:map-move-request', closeForMovement)
+    }
+  }, [settingsOpen])
+  const exitAdminMode = () => {
+    studioDragRef.current = null
+    setCreatorOpen(false)
+    setStudioStarted(false)
+    setAdminMode(false)
+    setStudioLocked(false)
+    setStudioOffset({x:0,y:0})
+    window.dispatchEvent(new CustomEvent('bloodvelt:npc-editor', { detail: false }))
+    window.dispatchEvent(new Event('bloodvelt:resume-gameplay-input'))
+  }
   const [communicationTab, setCommunicationTab] = useState<'chat' | 'combat' | 'group' | 'clan' | 'private'>('chat')
 
   const [chatDraft, setChatDraft] = useState('')
@@ -214,13 +264,17 @@ function App() {
             <MapStorage view={rpgView} onChange={setRpgView} onAssign={assignSkill} />
             <MapDetails view={rpgView} onSettings={()=>{setJournalOpen(false);setSettingsOpen(v=>!v)}} />
             {journalOpen&&<section className="bv-local-dialog bv-rpg" onPointerDown={e=>e.stopPropagation()} onWheel={e=>e.stopPropagation()}><button className="bv-dialog-close" onClick={()=>setJournalOpen(false)} aria-label="Fechar diário">×</button><QuestJournal view={rpgView} onChange={setRpgView}/></section>}
-            {settingsOpen&&<section className="bv-local-dialog bv-rpg bv-settings-dialog" onPointerDown={e=>e.stopPropagation()}><button className="bv-dialog-close" onClick={()=>setSettingsOpen(false)} aria-label="Fechar configurações">×</button><h3>Configurações</h3><p>Atalhos: B — mochila; J — diário; ESC — fechar.</p><p>Mais opções em desenvolvimento.</p></section>}
+            {settingsOpen&&<section className="bv-local-dialog bv-rpg bv-settings-dialog" onPointerDown={e=>e.stopPropagation()}><button className="bv-dialog-close" onClick={()=>setSettingsOpen(false)} aria-label="Fechar configurações">×</button><h3>Configurações</h3><p>Atalhos: B — mochila; J — diário; ESC — fechar.</p><label>Sombras dos personagens <select value={shadowQuality} onChange={e=>changeShadowQuality(e.target.value as ShadowQuality)}><option value="off">Desativadas</option><option value="low">Baixa — silhueta leve</option><option value="medium">Média — silhueta moderada</option><option value="high">Alta — silhueta projetada</option></select></label><p>Sombras ambientais e iluminação dinâmica em desenvolvimento.</p></section>}
             <QuestTracker view={rpgView} />
             <ActiveEffects view={rpgView} />
-            {import.meta.env.DEV && adminMode && <div className="velt-admin-launch">
+            {import.meta.env.DEV && adminMode && <div className="velt-admin-launch" style={{display:"flex",alignItems:"center",gap:8}}>
               <button type="button" title="VeltStudio · modo administrativo ativo" aria-label="Abrir VeltStudio" aria-expanded={creatorOpen} onClick={() => { setStudioStarted(true); setCreatorOpen(open => !open) }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/><path d="m8 9 4 7 4-7"/></svg>
                 <span>VeltStudio</span><span className="velt-admin-dot" />
+              </button>
+              <button type="button" title="Sair do modo administrador" aria-label="Sair do modo administrador" onClick={exitAdminMode}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h7v18h-7"/></svg>
+                <span>Sair</span>
               </button>
             </div>}
             {import.meta.env.DEV && adminMode && studioStarted && <div ref={studioHostRef} className="velt-studio-host bv-studio-right" hidden={!creatorOpen}>

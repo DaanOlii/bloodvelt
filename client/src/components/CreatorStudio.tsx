@@ -168,7 +168,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
         {activeTab==='animations' && <UniversalAnimationLibrary visible={visible}/>}
         {activeTab==='world' && <section><h3>Mundo e mapas</h3><p>Posição atual: X {coords.x} · Y {coords.y}</p><button className="creator-action" type="button" onClick={()=>setActiveTab('dev')}>Abrir controles de câmera e teleporte</button><h3>Terrenos · pincel visual</h3>
           <p>Selecione uma textura e pinte com o botão esquerdo. Esc ou botão direito encerra a pintura.</p>
-          <div className="creator-categories">{(['grass','dirt'] as const).map(material=><button key={material} type="button" aria-pressed={terrainMaterial===material} onClick={()=>setTerrainMaterial(material)}><img alt="" src={`/game/tilesets/bloodvelt-terrain-${material}-continuous-v3.png`} style={{width:48,height:36,objectFit:'cover',display:'block',margin:'0 auto 4px'}}/>{material==='grass'?'Grama':'Terra'}</button>)}</div>
+          <div className="creator-categories">{(['grass','dirt'] as const).map(material=><button key={material} type="button" aria-pressed={terrainMaterial===material} onClick={()=>setTerrainMaterial(material)}><img alt="" src={`/game/tilesets/bloodvelt-terrain-${material}-continuous-${material==='grass'?'v6':'v3'}.png`} style={{width:48,height:36,objectFit:'cover',display:'block',margin:'0 auto 4px'}}/>{material==='grass'?'Grama':'Terra'}</button>)}</div>
           <label>Raio do pincel: {terrainRadius} px <input type="range" min={12} max={160} step={4} value={terrainRadius} onChange={e=>setTerrainRadius(Number(e.target.value))}/></label>
           <button className="creator-action" type="button" onClick={startTerrain}>{terrainActive?'Aplicar ajustes e voltar ao mapa':'Ativar pincel'}</button>
           {terrainActive&&<button className="creator-action" type="button" onClick={stopTerrain}>Desativar pincel</button>}
@@ -316,7 +316,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
         )}
       </div>
       </div>
-      <footer className="creator-footer">Bloodvelt · Modo administrativo · tecla ' para desativar</footer>
+      <footer className="creator-footer">Bloodvelt · Modo administrativo · tecla ' para abrir/fechar · Sair para desativar</footer>
     </aside>
   )
 }

@@ -123,3 +123,9 @@ Refinamentos a retomar: política de loops por função, vinculação de ações
 Próximas ideias ambientais: variações de solo menos repetitivas, transições, pintura de terreno, sombras graduadas, iluminação e oclusão, biomas e construção de Veltúria. Não misturar com equipamentos, montarias ou combate agora.
 
 Consulte SESSION_2026-12-06.md.
+
+## Encerramento de 06/12/2026 — etapa 52.7B.13 (23h49, Fortaleza)
+
+Este adendo prevalece sobre registros anteriores quanto ao estado atual, sem apagar o histórico. Versão v0.54.0 proposta, não criada; fechamento Git ainda pendente.
+
+- Próxima sessão: primeiro checar fechamento efetivo (não repetir auditoria integral se sem mudanças); integrar classificação auxiliar pendente; depois motor de sombras ambientais projetadas. Planejar sombra de silhueta por objeto com direção global compatível com personagens, âncora base, escala, cache/chunks/culling, níveis de qualidade e off, conservar sombra de contato existente; testar árvores, rochas, plantas, editor, zoom, sobreposição, FPS/mobile. Só depois iluminação dinâmica, ciclo dia/noite e clima. Não implementar tudo junto. Patrulheiro/humanoides preservados; água, HUD, mobile e demais decisões do GDD/ROADMAP continuam válidas.

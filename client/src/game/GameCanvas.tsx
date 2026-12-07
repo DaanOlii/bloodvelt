@@ -54,7 +54,7 @@ export default function GameCanvas() {
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target
       gameplayFocused = !isEditable(target) &&
-        (target instanceof Node && container.contains(target) || isStudio(target))
+        (target instanceof Node && container.contains(target) || isStudio(target) || (target instanceof Element && !!target.closest('.target-hud-close')))
       syncKeyboard()
     }
     const onFocusIn = (event: FocusEvent) => {
@@ -74,6 +74,10 @@ export default function GameCanvas() {
       gameplayFocused = !isEditable(document.activeElement)
       syncKeyboard()
     }
+    const resumeGameplayInput = () => {
+      gameplayFocused = true
+      syncKeyboard()
+    }
     const onBlur = () => {
       if (game.scene.isActive('WorldScene')) {
         const scene = game.scene.getScene('WorldScene') as WorldScene
@@ -84,6 +88,7 @@ export default function GameCanvas() {
     document.addEventListener('focusin', onFocusIn)
     window.addEventListener('bloodvelt:placement-state', onPlacementState)
     window.addEventListener('blur', onBlur)
+    window.addEventListener('bloodvelt:resume-gameplay-input', resumeGameplayInput)
 
     const addNpc = () => {
       if (!game.scene.isActive('WorldScene')) return
@@ -156,6 +161,7 @@ window.addEventListener('bloodvelt:select-npc', selectNpc)
       document.removeEventListener('focusin', onFocusIn)
       window.removeEventListener('bloodvelt:placement-state', onPlacementState)
       window.removeEventListener('blur', onBlur)
+      window.removeEventListener('bloodvelt:resume-gameplay-input', resumeGameplayInput)
       game.destroy(true)
     }
   }, [])

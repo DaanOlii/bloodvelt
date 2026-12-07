@@ -6614,7 +6614,7 @@
           "bytes": 515573
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -6639,18 +6639,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 213,
-        "top": 75,
-        "right": 538,
-        "bottom": 676
+        "left": 221,
+        "top": 84,
+        "right": 532,
+        "bottom": 675
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "c4799f68d039a436f04d3c2a53d86effb06d35ac2f25e8b54ac87db03fe259bf",
-      "reviewRequired": true
+      "pngSha256": "f15f30bc3d3a7a5d822ca2b6bd18cccbee6d9f217671a97eefc63958e9118b7d",
+      "reviewRequired": true,
+      "previousPngSha256": "c4799f68d039a436f04d3c2a53d86effb06d35ac2f25e8b54ac87db03fe259bf",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-fba8965087265a25581b",
@@ -6692,7 +6695,7 @@
           "bytes": 764539
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -6717,9 +6720,9 @@
       ],
       "scaleFactor": 0.9246450335944499,
       "alphaBounds": {
-        "left": 285,
-        "top": 62,
-        "right": 657,
+        "left": 292,
+        "top": 75,
+        "right": 645,
         "bottom": 853
       },
       "missingTextures": [],
@@ -6727,8 +6730,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "ddf526ef4026b38f38f18d17d9eb3316ad7c4ce31dd76ee43afbd095ec525032",
-      "reviewRequired": true
+      "pngSha256": "bab9a37044055ce2b5d00aa043017be09bbe80a1d1f9d5dcd1fc7c9cba19de3c",
+      "reviewRequired": true,
+      "previousPngSha256": "ddf526ef4026b38f38f18d17d9eb3316ad7c4ce31dd76ee43afbd095ec525032",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-6869f14c1e4814b0fe09",
@@ -6770,7 +6776,7 @@
           "bytes": 916886
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -6795,9 +6801,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 193,
-        "top": 81,
-        "right": 606,
+        "left": 201,
+        "top": 95,
+        "right": 598,
         "bottom": 709
       },
       "missingTextures": [],
@@ -6805,8 +6811,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "f49099c72459a01de851a2649eaeaed17b5a1b3775fc2ecc5bd5ebcf958955e8",
-      "reviewRequired": true
+      "pngSha256": "3fa768a8564186a4cb275e475d1e5a289153667b82b6a8362d9891d8c59630a0",
+      "reviewRequired": true,
+      "previousPngSha256": "f49099c72459a01de851a2649eaeaed17b5a1b3775fc2ecc5bd5ebcf958955e8",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-32021b7ee78ebb2e4e51",
@@ -6848,7 +6857,7 @@
           "bytes": 370995
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -6873,9 +6882,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 137,
-        "top": 53,
-        "right": 470,
+        "left": 149,
+        "top": 65,
+        "right": 458,
         "bottom": 537
       },
       "missingTextures": [],
@@ -6883,8 +6892,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "3a091c2334bce1a6996389361867f20220eb4e344e5c849702e1592ba5d38d85",
-      "reviewRequired": true
+      "pngSha256": "33383c48f36b78531a337f5a23f353debcfcb61a83869ab5220f6e70118e28b0",
+      "reviewRequired": true,
+      "previousPngSha256": "3a091c2334bce1a6996389361867f20220eb4e344e5c849702e1592ba5d38d85",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-1e44d39af27777efac0b",
@@ -6926,7 +6938,7 @@
           "bytes": 481282
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -6951,9 +6963,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 200,
-        "top": 100,
-        "right": 630,
+        "left": 212,
+        "top": 117,
+        "right": 621,
         "bottom": 724
       },
       "missingTextures": [],
@@ -6961,8 +6973,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "4c4285fd937c9743d8e5c2f69186cebe4b687f44bff85d48f0a2b8b1e42c9088",
-      "reviewRequired": true
+      "pngSha256": "97b09fc3ba386217700cf01f7c597060adb40011841583f269f885c018abd2bb",
+      "reviewRequired": true,
+      "previousPngSha256": "4c4285fd937c9743d8e5c2f69186cebe4b687f44bff85d48f0a2b8b1e42c9088",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-6cac4b8052578db8495a",
@@ -7004,7 +7019,7 @@
           "bytes": 70641
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -7029,18 +7044,21 @@
       ],
       "scaleFactor": 0.9521773909123561,
       "alphaBounds": {
-        "left": 74,
-        "top": 73,
-        "right": 199,
-        "bottom": 184
+        "left": 80,
+        "top": 81,
+        "right": 194,
+        "bottom": 177
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "6eb73c7ad0b8e020bd52210a89717e67045e06e36bc3c51f55761a261bfaf12d",
-      "reviewRequired": true
+      "pngSha256": "4263e946df03209a42f0cd8d87407b041c48b88b70b9a5f63d178913d9a262ec",
+      "reviewRequired": true,
+      "previousPngSha256": "6eb73c7ad0b8e020bd52210a89717e67045e06e36bc3c51f55761a261bfaf12d",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-59b71ec03376cb8b06be",
@@ -7082,7 +7100,7 @@
           "bytes": 80593
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -7107,18 +7125,21 @@
       ],
       "scaleFactor": 0.9434433862529072,
       "alphaBounds": {
-        "left": 74,
-        "top": 74,
-        "right": 198,
-        "bottom": 184
+        "left": 77,
+        "top": 75,
+        "right": 193,
+        "bottom": 177
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "e9db6c6ab91c3b03bf65c53425ab8d4dade05aae878e31d5934a1db9bf8425d7",
-      "reviewRequired": true
+      "pngSha256": "d8754da6e6bca2025091f0d23311a3ab84b597daef7688807ee16e6d5543335b",
+      "reviewRequired": true,
+      "previousPngSha256": "e9db6c6ab91c3b03bf65c53425ab8d4dade05aae878e31d5934a1db9bf8425d7",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-327c2d63e7df4105f3b5",
@@ -7160,7 +7181,7 @@
           "bytes": 46789
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -7185,18 +7206,21 @@
       ],
       "scaleFactor": 0.5736898688295878,
       "alphaBounds": {
-        "left": 55,
-        "top": 77,
-        "right": 186,
-        "bottom": 160
+        "left": 57,
+        "top": 81,
+        "right": 183,
+        "bottom": 154
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "d84644ad2a9df20b9ddfaac669efb31cc10a3b0482ad66221c3de836fd77e076",
-      "reviewRequired": true
+      "pngSha256": "9de0b5e7738d9669c680555887767a613187f917e17cb510754b9a2ef5bcd09c",
+      "reviewRequired": true,
+      "previousPngSha256": "d84644ad2a9df20b9ddfaac669efb31cc10a3b0482ad66221c3de836fd77e076",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v6"
     },
     {
       "id": "bva-02-d367f8eefeee564ae1af",
@@ -7238,7 +7262,7 @@
           "bytes": 62656
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -7264,17 +7288,20 @@
       "scaleFactor": 0.5607415048318861,
       "alphaBounds": {
         "left": 54,
-        "top": 79,
-        "right": 185,
-        "bottom": 164
+        "top": 80,
+        "right": 184,
+        "bottom": 159
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "dffd8f3111b2de5df713580206c36ad1b0b9f6e82549dd43e48c933586ccdab7",
-      "reviewRequired": true
+      "pngSha256": "b479654466311d7d3b1ffe22da7f529048a12a2397c2e29eb05656581e5f6406",
+      "reviewRequired": true,
+      "previousPngSha256": "dffd8f3111b2de5df713580206c36ad1b0b9f6e82549dd43e48c933586ccdab7",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-98c4f2f64bf5de8ba543",
@@ -7316,7 +7343,7 @@
           "bytes": 33551
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -7341,18 +7368,21 @@
       ],
       "scaleFactor": 0.6947918408223687,
       "alphaBounds": {
-        "left": 49,
-        "top": 92,
-        "right": 209,
-        "bottom": 160
+        "left": 52,
+        "top": 97,
+        "right": 205,
+        "bottom": 153
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "c06a98e5549725f297b1d74bd6a8719da817daa9d3de1bc1306cb0d5be518b07",
-      "reviewRequired": true
+      "pngSha256": "abe0fd7737c131aeff598069ab8e9418d14e8a1b9e8a2d06b6b81ba2cb321698",
+      "reviewRequired": true,
+      "previousPngSha256": "c06a98e5549725f297b1d74bd6a8719da817daa9d3de1bc1306cb0d5be518b07",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-76dc606aa8617e3960f3",
@@ -7394,7 +7424,7 @@
           "bytes": 44069
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -7419,18 +7449,21 @@
       ],
       "scaleFactor": 0.6766122705957941,
       "alphaBounds": {
-        "left": 50,
-        "top": 92,
-        "right": 207,
-        "bottom": 161
+        "left": 51,
+        "top": 93,
+        "right": 204,
+        "bottom": 154
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "52743fe945041b89421edeb2d0c78f5e302db9fe16629f6fdd3cd60240e40220",
-      "reviewRequired": true
+      "pngSha256": "708f31407a2ed29812f374b4927cb90cfd2e97ba1af7e76868c70583b6a3c8bb",
+      "reviewRequired": true,
+      "previousPngSha256": "52743fe945041b89421edeb2d0c78f5e302db9fe16629f6fdd3cd60240e40220",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-d7310b596b374d91dd3d",
@@ -7472,7 +7505,7 @@
           "bytes": 342321
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -7507,8 +7540,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "169e0bcc382354d16799d4c59d715d7e876cf2dfbe8ea9456305479f6c5313b0",
-      "reviewRequired": true
+      "pngSha256": "ba6d5942888a0c7c86ab133ae406117f495a8ab082e8d13536ad45faadbf78e3",
+      "reviewRequired": true,
+      "previousPngSha256": "169e0bcc382354d16799d4c59d715d7e876cf2dfbe8ea9456305479f6c5313b0",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-1c769db384b91be3fa9c",
@@ -7550,7 +7586,7 @@
           "bytes": 224693
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -7585,8 +7621,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "8958b2367c46dddef1966e41f925a73d8e8ff99ed6aac165874478e2be707cb9",
-      "reviewRequired": true
+      "pngSha256": "88890ef07e3c944269c05b349a31c28789c6d1b69ad988dd02413621492e469e",
+      "reviewRequired": true,
+      "previousPngSha256": "8958b2367c46dddef1966e41f925a73d8e8ff99ed6aac165874478e2be707cb9",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-999c9e4e50f5958ebc1f",
@@ -7628,7 +7667,7 @@
           "bytes": 383537
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -7663,8 +7702,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "68870937eba39a1af97c8bbc425f81cb215dc454ea12644c2ef7c44ba7aab394",
-      "reviewRequired": true
+      "pngSha256": "0812154604637a802df76b4a5ae6594bb04be515a31719760c48b73be3154ca1",
+      "reviewRequired": true,
+      "previousPngSha256": "68870937eba39a1af97c8bbc425f81cb215dc454ea12644c2ef7c44ba7aab394",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-ef778215f0b7772ba100",
@@ -7706,7 +7748,7 @@
           "bytes": 352590
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -7732,8 +7774,8 @@
       "scaleFactor": 1.0,
       "alphaBounds": {
         "left": 90,
-        "top": 77,
-        "right": 597,
+        "top": 78,
+        "right": 596,
         "bottom": 622
       },
       "missingTextures": [],
@@ -7741,8 +7783,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "3a49697dca9071ea696028dece29cf7344eb4c8f00565768c79c8263a61cbab4",
-      "reviewRequired": true
+      "pngSha256": "ec3635a0e49e2eabd4b18c3444360b11665a1f47ad630a7bb4235f4edd8fd61e",
+      "reviewRequired": true,
+      "previousPngSha256": "3a49697dca9071ea696028dece29cf7344eb4c8f00565768c79c8263a61cbab4",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-1e172df59167e8f9dfd8",
@@ -7784,7 +7829,7 @@
           "bytes": 248876
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -7810,7 +7855,7 @@
       "scaleFactor": 1.0,
       "alphaBounds": {
         "left": 29,
-        "top": 71,
+        "top": 72,
         "right": 610,
         "bottom": 584
       },
@@ -7819,8 +7864,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "94f3439c14cac4917e05f921adc05eedd4d7d84c8ca9c60497063e1abbddef36",
-      "reviewRequired": true
+      "pngSha256": "6931fc6477aa23040fc447f2146ea038d18c99a6d3194a87d9c449fdeb0a2358",
+      "reviewRequired": true,
+      "previousPngSha256": "94f3439c14cac4917e05f921adc05eedd4d7d84c8ca9c60497063e1abbddef36",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-d4aafe3a50e1fdde7dc2",
@@ -7862,7 +7910,7 @@
           "bytes": 91295
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -7890,15 +7938,18 @@
         "left": 121,
         "top": 59,
         "right": 294,
-        "bottom": 357
+        "bottom": 356
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "a92bdae7fa0b48bdd18c03b61a37d6c32021b049dbccb80ec2dc45a853806322",
-      "reviewRequired": true
+      "pngSha256": "0f4a5437d50b48d6a180ee2a284b616e51a24c91ac4c1f56ad192f6afcac8703",
+      "reviewRequired": true,
+      "previousPngSha256": "a92bdae7fa0b48bdd18c03b61a37d6c32021b049dbccb80ec2dc45a853806322",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-86d6147e8a5420e092bf",
@@ -7940,7 +7991,7 @@
           "bytes": 208498
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -7975,8 +8026,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "d2f60bab7b8acfb197ef330ce8971b70b025366e8c41ee2e03ba75f4e78a51e1",
-      "reviewRequired": true
+      "pngSha256": "a23cbf3a7f371b242121fe8674a5b711d68a0c051688d4409056e56a30b2ecf5",
+      "reviewRequired": true,
+      "previousPngSha256": "d2f60bab7b8acfb197ef330ce8971b70b025366e8c41ee2e03ba75f4e78a51e1",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-78df51795060fe432d8a",
@@ -8018,7 +8072,7 @@
           "bytes": 247686
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -8053,8 +8107,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "48e9ff9276b8597c44da605c662d60b49856fb3e1aed7b1dc0be13d9b73245cd",
-      "reviewRequired": true
+      "pngSha256": "c775d03da6d297565d3a00897754ed4c60d60bcc6fdb8b2ed0911d9cf000ba10",
+      "reviewRequired": true,
+      "previousPngSha256": "48e9ff9276b8597c44da605c662d60b49856fb3e1aed7b1dc0be13d9b73245cd",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-61ba55e9918f1219710a",
@@ -8096,7 +8153,7 @@
           "bytes": 353771
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -8121,9 +8178,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 29,
+        "left": 30,
         "top": 75,
-        "right": 1010,
+        "right": 1009,
         "bottom": 900
       },
       "missingTextures": [],
@@ -8131,8 +8188,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "da3a4e39f14c043e45b9eb5620d7935d801b3a21f8030a96156ab85dabf0d54e",
-      "reviewRequired": true
+      "pngSha256": "b43b30ada80239d9c5f988fc8ee30c73d880614d8186b85467753a630e1bc50a",
+      "reviewRequired": true,
+      "previousPngSha256": "da3a4e39f14c043e45b9eb5620d7935d801b3a21f8030a96156ab85dabf0d54e",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-5595c02f485817f03f9f",
@@ -8174,7 +8234,7 @@
           "bytes": 54984
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -8209,8 +8269,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "87d85e9201a01bd8a6a135ac02d3e4687c642c2f35db19d01c57ef8904993a33",
-      "reviewRequired": true
+      "pngSha256": "41304bdca38d3f8559c554a292c25bdc78cba501809e9ff58e3f3024915b18b8",
+      "reviewRequired": true,
+      "previousPngSha256": "87d85e9201a01bd8a6a135ac02d3e4687c642c2f35db19d01c57ef8904993a33",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-02a328e1ede50c44298b",
@@ -8252,7 +8315,7 @@
           "bytes": 16513
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8277,18 +8340,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 39,
-        "top": 28,
-        "right": 71,
-        "bottom": 82
+        "left": 43,
+        "top": 29,
+        "right": 70,
+        "bottom": 81
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "2a9d883ebf0cb6fb28cdec2f2bd89fde6789911045e24da10a1d28febbf72670",
-      "reviewRequired": true
+      "pngSha256": "5be55ab252446801b5ad6e1dd169d3cc0d6f4276fb8a50bf18a2f2d1f198e5e5",
+      "reviewRequired": true,
+      "previousPngSha256": "2a9d883ebf0cb6fb28cdec2f2bd89fde6789911045e24da10a1d28febbf72670",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v6"
     },
     {
       "id": "bva-02-2692ef2f453f257febd2",
@@ -8330,7 +8396,7 @@
           "bytes": 65417
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8355,9 +8421,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 43,
+        "left": 46,
         "top": 34,
-        "right": 100,
+        "right": 99,
         "bottom": 109
       },
       "missingTextures": [],
@@ -8365,8 +8431,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "de7c3d890867fee46c1c85b6eb595ed34eb19766eb8acc8e095d31bc6ea627da",
-      "reviewRequired": true
+      "pngSha256": "33953e0fbdd46920a110b82db8e3382248a6e27b0ca57226abcae702a597852b",
+      "reviewRequired": true,
+      "previousPngSha256": "de7c3d890867fee46c1c85b6eb595ed34eb19766eb8acc8e095d31bc6ea627da",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-3aa4d54313957a82ca69",
@@ -8408,7 +8477,7 @@
           "bytes": 2500
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8433,18 +8502,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 41,
-        "top": 32,
-        "right": 70,
-        "bottom": 74
+        "left": 42,
+        "top": 34,
+        "right": 67,
+        "bottom": 73
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "2bddf0895718b8dc7368a44390afe80f9fd6aecad157032bf297c59aaf7ded38",
-      "reviewRequired": true
+      "pngSha256": "61a7796925985129a370e747fed4addfe8a4d07e89d7b916a61cd5fa95b8027f",
+      "reviewRequired": true,
+      "previousPngSha256": "2bddf0895718b8dc7368a44390afe80f9fd6aecad157032bf297c59aaf7ded38",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-7d600b2e16324e51c9ce",
@@ -8486,7 +8558,7 @@
           "bytes": 9914
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8511,9 +8583,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 37,
-        "top": 37,
-        "right": 89,
+        "left": 40,
+        "top": 39,
+        "right": 86,
         "bottom": 89
       },
       "missingTextures": [],
@@ -8521,8 +8593,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "4dc6df82b49debabbfb6e291c9a7bf99655e124e44c52e26028d5081a9615b6d",
-      "reviewRequired": true
+      "pngSha256": "f74ec7b2299c9695681cc5eda370bc5ca0add376adb2682e9c54b614da612e2f",
+      "reviewRequired": true,
+      "previousPngSha256": "4dc6df82b49debabbfb6e291c9a7bf99655e124e44c52e26028d5081a9615b6d",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-04406ad78f557c8f1a27",
@@ -8564,7 +8639,7 @@
           "bytes": 9914
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8589,9 +8664,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 37,
-        "top": 37,
-        "right": 89,
+        "left": 40,
+        "top": 39,
+        "right": 87,
         "bottom": 89
       },
       "missingTextures": [],
@@ -8599,8 +8674,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "cb09a62fc6c8519acb6bae819d11779d80464d94d700769c3a1ffcee7a26562b",
-      "reviewRequired": true
+      "pngSha256": "29e6dcb1aa1a4c20bced45518bcaa519f620ad82bc4dfa3f13868e0993cafeed",
+      "reviewRequired": true,
+      "previousPngSha256": "cb09a62fc6c8519acb6bae819d11779d80464d94d700769c3a1ffcee7a26562b",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-6cdfbcec419fb9a82531",
@@ -8642,7 +8720,7 @@
           "bytes": 9918
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8667,9 +8745,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 37,
-        "top": 37,
-        "right": 89,
+        "left": 39,
+        "top": 40,
+        "right": 87,
         "bottom": 89
       },
       "missingTextures": [],
@@ -8677,8 +8755,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "cb09a62fc6c8519acb6bae819d11779d80464d94d700769c3a1ffcee7a26562b",
-      "reviewRequired": true
+      "pngSha256": "9ec34f80b51ab81bc601eefcb27cc11950ab898025526f5924964eda81fd0535",
+      "reviewRequired": true,
+      "previousPngSha256": "cb09a62fc6c8519acb6bae819d11779d80464d94d700769c3a1ffcee7a26562b",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v6"
     },
     {
       "id": "bva-02-96d9f412ea49c3dd06d9",
@@ -8720,7 +8801,7 @@
           "bytes": 9914
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8745,9 +8826,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 37,
-        "top": 37,
-        "right": 89,
+        "left": 39,
+        "top": 40,
+        "right": 86,
         "bottom": 89
       },
       "missingTextures": [],
@@ -8755,8 +8836,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "082b3353b8d9f213aceb6b82c9080575a870313d7590f8cd7034c1aa490be193",
-      "reviewRequired": true
+      "pngSha256": "61b0a5b2a2edaadf26a6ff068ee0dcc3fbf7864466016cc147bdf6a7b7cb00c9",
+      "reviewRequired": true,
+      "previousPngSha256": "082b3353b8d9f213aceb6b82c9080575a870313d7590f8cd7034c1aa490be193",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-b9205a2f7c9da1b7acb1",
@@ -8798,7 +8882,7 @@
           "bytes": 8268
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8833,8 +8917,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "867e128dff6d4d6e01a69a64e76d2da94156f0d9b12ad1c70420685ae1bfbf83",
-      "reviewRequired": true
+      "pngSha256": "208a0f65a20ab8291f200a659670740e5837350255f3cca3eaebdf93fa7e6850",
+      "reviewRequired": true,
+      "previousPngSha256": "867e128dff6d4d6e01a69a64e76d2da94156f0d9b12ad1c70420685ae1bfbf83",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-4324a3e43673f8eaa6bb",
@@ -8876,7 +8963,7 @@
           "bytes": 37656
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8901,9 +8988,9 @@
       ],
       "scaleFactor": 0.9825751958741392,
       "alphaBounds": {
-        "left": 27,
+        "left": 28,
         "top": 41,
-        "right": 116,
+        "right": 115,
         "bottom": 110
       },
       "missingTextures": [],
@@ -8911,8 +8998,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "a69abfc932325b9700e343382a9ad84f57b7b34c38026b4f12bbdd18fb6b5824",
-      "reviewRequired": true
+      "pngSha256": "092ed3abf059ef6c8ca76e911bc62cbf6bab8581e0e43ad2486c6291f5b6f3cc",
+      "reviewRequired": true,
+      "previousPngSha256": "a69abfc932325b9700e343382a9ad84f57b7b34c38026b4f12bbdd18fb6b5824",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-8f8eadaf1516d6e330ed",
@@ -8954,7 +9044,7 @@
           "bytes": 6577
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -8989,8 +9079,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "a4c9b808fb2f6d316461667fc75731b84343e605df316477b98f00f58b094bc4",
-      "reviewRequired": true
+      "pngSha256": "3d1d0b8a368915698ea89b26f855992e3afb6157478157bbcf722251b7b5ee18",
+      "reviewRequired": true,
+      "previousPngSha256": "a4c9b808fb2f6d316461667fc75731b84343e605df316477b98f00f58b094bc4",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-ee13abd85cf0d7fa892b",
@@ -9032,7 +9125,7 @@
           "bytes": 366036
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9057,9 +9150,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 137,
-        "top": 122,
-        "right": 886,
+        "left": 149,
+        "top": 131,
+        "right": 877,
         "bottom": 888
       },
       "missingTextures": [],
@@ -9067,8 +9160,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "f614c9c0cf31f2acf008b8f0fb92391957135e09eaaa41923692e0e985a8df35",
-      "reviewRequired": true
+      "pngSha256": "117140d1b9ff0c6a5c347bed69a3ae1d7875ea2f83262f8edeff041cb2f7f011",
+      "reviewRequired": true,
+      "previousPngSha256": "f614c9c0cf31f2acf008b8f0fb92391957135e09eaaa41923692e0e985a8df35",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-5b515b73aa5ad6f78376",
@@ -9110,7 +9206,7 @@
           "bytes": 485695
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9135,9 +9231,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 149,
-        "top": 180,
-        "right": 954,
+        "left": 155,
+        "top": 192,
+        "right": 942,
         "bottom": 951
       },
       "missingTextures": [],
@@ -9145,8 +9241,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "4ff31b052b862aaee78db1c7acfc834f0224c93bbcdfaf9828c22ee2322203f7",
-      "reviewRequired": true
+      "pngSha256": "0599372a92cf5a9afe705d4c0035ca540933c95087d8252bcfccb4ab0945bd05",
+      "reviewRequired": true,
+      "previousPngSha256": "4ff31b052b862aaee78db1c7acfc834f0224c93bbcdfaf9828c22ee2322203f7",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-f8cefa53e62463b3cc40",
@@ -9188,7 +9287,7 @@
           "bytes": 672203
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9213,18 +9312,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 36,
-        "top": 99,
-        "right": 1115,
-        "bottom": 1003
+        "left": 48,
+        "top": 108,
+        "right": 1105,
+        "bottom": 1002
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "3b16b0c3fcd8caaf1488eed37291ed7cef48e2d23e74d20f2802d2b64b284203",
-      "reviewRequired": true
+      "pngSha256": "852d1f01ec36981ff8d234a592ca73f25c18a9b8541fbcf86f82161ec47dafc9",
+      "reviewRequired": true,
+      "previousPngSha256": "3b16b0c3fcd8caaf1488eed37291ed7cef48e2d23e74d20f2802d2b64b284203",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-b9a79871df54e8d7afc8",
@@ -9266,7 +9368,7 @@
           "bytes": 132807
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9291,9 +9393,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 121,
-        "top": 82,
-        "right": 454,
+        "left": 129,
+        "top": 90,
+        "right": 444,
         "bottom": 495
       },
       "missingTextures": [],
@@ -9301,8 +9403,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "a689e04c13fed5acc0c81426afe7f57b573909511be53ef6bad97bc8fb11dd11",
-      "reviewRequired": true
+      "pngSha256": "33cf5e6c1a37dc221aadfa9277725661257ee0836fac4b8aac443b89fba92ce2",
+      "reviewRequired": true,
+      "previousPngSha256": "a689e04c13fed5acc0c81426afe7f57b573909511be53ef6bad97bc8fb11dd11",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-cb30bf9da31d8b0c411b",
@@ -9344,7 +9449,7 @@
           "bytes": 462329
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9369,18 +9474,21 @@
       ],
       "scaleFactor": 0.9615445429637581,
       "alphaBounds": {
-        "left": 131,
-        "top": 96,
-        "right": 940,
-        "bottom": 926
+        "left": 138,
+        "top": 105,
+        "right": 931,
+        "bottom": 925
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "01a4217c572fe4562f6f8676019eb5d6b24f4ddcc915ee2a648ef5a2809beab2",
-      "reviewRequired": true
+      "pngSha256": "f88abe4f666ca3afed53d55b0c4e199404b30e66b754cc6f5ab46e5c3c10b74e",
+      "reviewRequired": true,
+      "previousPngSha256": "01a4217c572fe4562f6f8676019eb5d6b24f4ddcc915ee2a648ef5a2809beab2",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-e0d3595cc627d17690b5",
@@ -9417,7 +9525,7 @@
           "bytes": 1026264
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9442,9 +9550,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 228,
-        "top": 85,
-        "right": 715,
+        "left": 239,
+        "top": 99,
+        "right": 703,
         "bottom": 861
       },
       "missingTextures": [],
@@ -9452,8 +9560,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "de5f70af45dc48ca2e291fde83ccdc87ed2e40eff7b0716e7fab007bd82e460b",
-      "reviewRequired": true
+      "pngSha256": "f9aee61fdd58fff149baf6bebe2f2c31eca79638990f14e69edf7a72b3bd84aa",
+      "reviewRequired": true,
+      "previousPngSha256": "de5f70af45dc48ca2e291fde83ccdc87ed2e40eff7b0716e7fab007bd82e460b",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-f5d1d604b24293b5e219",
@@ -9490,7 +9601,7 @@
           "bytes": 857465
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9515,9 +9626,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 182,
-        "top": 76,
-        "right": 729,
+        "left": 200,
+        "top": 90,
+        "right": 717,
         "bottom": 815
       },
       "missingTextures": [],
@@ -9525,8 +9636,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "6bcaf067e82f580a5ce78520d63115174ead69844759b71d002dfacd522ea8e7",
-      "reviewRequired": true
+      "pngSha256": "480ae5a29db01201918ba4112f8325643a09126c774cebe84c2e3f0f3a961381",
+      "reviewRequired": true,
+      "previousPngSha256": "6bcaf067e82f580a5ce78520d63115174ead69844759b71d002dfacd522ea8e7",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-d13ab74fad2b910677ae",
@@ -9563,7 +9677,7 @@
           "bytes": 720589
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9588,9 +9702,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 89,
-        "top": 103,
-        "right": 694,
+        "left": 101,
+        "top": 117,
+        "right": 682,
         "bottom": 681
       },
       "missingTextures": [],
@@ -9598,8 +9712,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "743fd656189a03f8bcdbdc2165212441e9b20c2f4fdc68a3c3e60514b81de045",
-      "reviewRequired": true
+      "pngSha256": "b30b9bc1bf1fd18537dae1bbfad7c9ca7c5ed0761988ed48d680fa7d7cf1fb9d",
+      "reviewRequired": true,
+      "previousPngSha256": "743fd656189a03f8bcdbdc2165212441e9b20c2f4fdc68a3c3e60514b81de045",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-8ac159bebbd51967f10b",
@@ -9636,7 +9753,7 @@
           "bytes": 734121
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9661,9 +9778,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 27,
-        "top": 81,
-        "right": 708,
+        "left": 39,
+        "top": 92,
+        "right": 699,
         "bottom": 658
       },
       "missingTextures": [],
@@ -9671,8 +9788,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "39dfad3cd11697f06697a5f408a87fa1924aca42b905360544cb055e36637b60",
-      "reviewRequired": true
+      "pngSha256": "0a3fec29e0685160d075ea7753d7f794d3abbeeb174767cb0a6fb7f3d8c7ad04",
+      "reviewRequired": true,
+      "previousPngSha256": "39dfad3cd11697f06697a5f408a87fa1924aca42b905360544cb055e36637b60",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-14c284094a2adf2fb804",
@@ -9709,7 +9829,7 @@
           "bytes": 240123
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9734,18 +9854,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 70,
-        "top": 63,
-        "right": 441,
-        "bottom": 423
+        "left": 80,
+        "top": 74,
+        "right": 430,
+        "bottom": 422
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "f8c08452b3f3a99d215f2dc809408907cfb9a71655dd526c8137353e01e12061",
-      "reviewRequired": true
+      "pngSha256": "ca8a59817ef35f52a9812f7b0325ed6cbbd2bdc13fff14e0f6d0d9581a5b6c4d",
+      "reviewRequired": true,
+      "previousPngSha256": "f8c08452b3f3a99d215f2dc809408907cfb9a71655dd526c8137353e01e12061",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-18faab3da7c3f91c008a",
@@ -9782,7 +9905,7 @@
           "bytes": 37942
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9807,9 +9930,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 126,
-        "top": 107,
-        "right": 737,
+        "left": 146,
+        "top": 116,
+        "right": 727,
         "bottom": 730
       },
       "missingTextures": [],
@@ -9817,8 +9940,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "1c4a9cb021dca9094edd1c695f5fa7772ebc606240f493d4ec77dcd45fad2ea7",
-      "reviewRequired": true
+      "pngSha256": "604edfac3144205c8fe5c411080a9df1162c3d46a6b97db78406cf365d79d5da",
+      "reviewRequired": true,
+      "previousPngSha256": "1c4a9cb021dca9094edd1c695f5fa7772ebc606240f493d4ec77dcd45fad2ea7",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-7f4ae508b219a0dc7bb5",
@@ -9855,7 +9981,7 @@
           "bytes": 29133
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9880,9 +10006,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 105,
-        "top": 104,
-        "right": 775,
+        "left": 163,
+        "top": 142,
+        "right": 761,
         "bottom": 759
       },
       "missingTextures": [],
@@ -9890,8 +10016,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "e0b59459a8cfb57abd458c3f87aebec6b951d1469cf63792a35cf1e3db8ffcaf",
-      "reviewRequired": true
+      "pngSha256": "6e7b4f024cc87afc65f8e914a12ac37ac0e2986deee7c16f5cda73ab5fbc6282",
+      "reviewRequired": true,
+      "previousPngSha256": "e0b59459a8cfb57abd458c3f87aebec6b951d1469cf63792a35cf1e3db8ffcaf",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-6f194335335a51f66502",
@@ -9928,7 +10057,7 @@
           "bytes": 27113
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -9953,18 +10082,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 123,
-        "top": 56,
-        "right": 660,
-        "bottom": 648
+        "left": 199,
+        "top": 80,
+        "right": 596,
+        "bottom": 647
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "a359cf2dca0a09a8211fbe4a32687657c4dc0a2a17918520feb07db669cc18a5",
-      "reviewRequired": true
+      "pngSha256": "79988b41b7623161f68d64fa3cacb703571c21a543521b0dc1553cff324512cf",
+      "reviewRequired": true,
+      "previousPngSha256": "a359cf2dca0a09a8211fbe4a32687657c4dc0a2a17918520feb07db669cc18a5",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-f6de829c666a44ecf378",
@@ -10001,7 +10133,7 @@
           "bytes": 37722
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -10026,18 +10158,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 67,
-        "top": 58,
-        "right": 637,
-        "bottom": 563
+        "left": 82,
+        "top": 60,
+        "right": 619,
+        "bottom": 562
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "1667a1985bc10c8d174b496839dfc230da70c278369777bc378cd27e0a1490fe",
-      "reviewRequired": true
+      "pngSha256": "7549fce99b92468ac6ee0a0cff84cb93d08514957a1495225f62053361899113",
+      "reviewRequired": true,
+      "previousPngSha256": "1667a1985bc10c8d174b496839dfc230da70c278369777bc378cd27e0a1490fe",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-4eb0e15e635f65b03f94",
@@ -10074,7 +10209,7 @@
           "bytes": 22126
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -10099,18 +10234,21 @@
       ],
       "scaleFactor": 1.1138254249006387,
       "alphaBounds": {
-        "left": 30,
-        "top": 109,
-        "right": 497,
-        "bottom": 399
+        "left": 93,
+        "top": 110,
+        "right": 482,
+        "bottom": 364
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "0c2b402e2c37e8e2b1f9cdad1b1be57d4482611a5c000f77a1a07cb9458eb4c1",
-      "reviewRequired": true
+      "pngSha256": "a3ebb4ed3b01aa278dd0f5ec4c3c24ac47c32605027514d663ad2156fbcdfc3b",
+      "reviewRequired": true,
+      "previousPngSha256": "0c2b402e2c37e8e2b1f9cdad1b1be57d4482611a5c000f77a1a07cb9458eb4c1",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-972d6858f30df78afaf6",
@@ -10147,7 +10285,7 @@
           "bytes": 10578
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "nao_classificado",
@@ -10172,18 +10310,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 58,
-        "top": 55,
-        "right": 135,
-        "bottom": 135
+        "left": 59,
+        "top": 57,
+        "right": 132,
+        "bottom": 133
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "db45d20be44c25c5d216074e211fd7eca937d204ffc7f1140e77d862f2fb5b14",
-      "reviewRequired": true
+      "pngSha256": "76a49189b461460a024c825719c2ac3f1c8ee13e65d4713a46a11c8e0536fa9d",
+      "reviewRequired": true,
+      "previousPngSha256": "db45d20be44c25c5d216074e211fd7eca937d204ffc7f1140e77d862f2fb5b14",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-8202703ff7170299f124",
@@ -10220,7 +10361,7 @@
           "bytes": 1460
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "nao_classificado",
@@ -10245,9 +10386,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 39,
-        "top": 58,
-        "right": 119,
+        "left": 49,
+        "top": 62,
+        "right": 112,
         "bottom": 99
       },
       "missingTextures": [],
@@ -10255,8 +10396,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "c6de60627f9721197d27e920344129ac46f39e2a9ab1346c352d9109bbd357cc",
-      "reviewRequired": true
+      "pngSha256": "8fb346ebcdc47c607e75ebb078b3319df098afdba9cb2ee1868726a6d6467d60",
+      "reviewRequired": true,
+      "previousPngSha256": "c6de60627f9721197d27e920344129ac46f39e2a9ab1346c352d9109bbd357cc",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-2d3a10c525b0c3c49955",
@@ -10293,7 +10437,7 @@
           "bytes": 780
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "nao_classificado",
@@ -10318,18 +10462,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 35,
-        "top": 45,
-        "right": 92,
-        "bottom": 82
+        "left": 43,
+        "top": 47,
+        "right": 90,
+        "bottom": 81
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "c0ebe0f8a72eae1062b529fad9a6a3b63c3baad4db5b097d5c869337f7392bac",
-      "reviewRequired": true
+      "pngSha256": "50fea74d6277173b3f80df5278a6d5f78ca83efddd435be9fea9a608f7a5e5be",
+      "reviewRequired": true,
+      "previousPngSha256": "c0ebe0f8a72eae1062b529fad9a6a3b63c3baad4db5b097d5c869337f7392bac",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-f35c73ce11085c94a993",
@@ -10366,7 +10513,7 @@
           "bytes": 781
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "nao_classificado",
@@ -10391,18 +10538,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 30,
-        "top": 36,
-        "right": 81,
-        "bottom": 67
+        "left": 39,
+        "top": 38,
+        "right": 78,
+        "bottom": 66
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "ee8be78bc6b57ac8fb68f7cb55d9378ca427f2965284fd3a9e64a29d519e8cfd",
-      "reviewRequired": true
+      "pngSha256": "081c44ec7327e2943207a1db6ae88767ac2dbb19afe99ab47a18489fd1ad8a8c",
+      "reviewRequired": true,
+      "previousPngSha256": "ee8be78bc6b57ac8fb68f7cb55d9378ca427f2965284fd3a9e64a29d519e8cfd",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-23a5531133d07a86fa72",
@@ -10439,7 +10589,7 @@
           "bytes": 161124
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -10464,9 +10614,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 173,
+        "left": 177,
         "top": 108,
-        "right": 530,
+        "right": 526,
         "bottom": 604
       },
       "missingTextures": [],
@@ -10474,8 +10624,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "231ee7d607e1430ce49ead20e39fbb7e02d84a83c2697fb8c28049297ad494cd",
-      "reviewRequired": true
+      "pngSha256": "060c234ccda139a6d0e1ec3892b05dc1f0ee0734e9d3167c95b033557d0cee42",
+      "reviewRequired": true,
+      "previousPngSha256": "231ee7d607e1430ce49ead20e39fbb7e02d84a83c2697fb8c28049297ad494cd",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-9ac985f18fe7fec1d2e2",
@@ -10512,7 +10665,7 @@
           "bytes": 213505
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -10537,9 +10690,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 283,
+        "left": 288,
         "top": 100,
-        "right": 676,
+        "right": 670,
         "bottom": 858
       },
       "missingTextures": [],
@@ -10547,8 +10700,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "5432f241dffa9abc24c785c2beaf3a88cdeebaeab23df0d9d926274cbd34a244",
-      "reviewRequired": true
+      "pngSha256": "f05f36b30b4c6625f52ba3c447b7340c6848631ec5f313e0e96ab363636969d4",
+      "reviewRequired": true,
+      "previousPngSha256": "5432f241dffa9abc24c785c2beaf3a88cdeebaeab23df0d9d926274cbd34a244",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-4ff38f03ac8631ec64fb",
@@ -10585,7 +10741,7 @@
           "bytes": 148555
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -10610,9 +10766,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 93,
+        "left": 96,
         "top": 70,
-        "right": 305,
+        "right": 302,
         "bottom": 329
       },
       "missingTextures": [],
@@ -10620,8 +10776,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "6ee8c778ffebf378be7918831f9c3ff5d1dbaf9751d493679624990d99bde25b",
-      "reviewRequired": true
+      "pngSha256": "b34bbb8aaa716d14c0e82d6ce5ebaf442d7950bfae23b48e5631e35455d24ed6",
+      "reviewRequired": true,
+      "previousPngSha256": "6ee8c778ffebf378be7918831f9c3ff5d1dbaf9751d493679624990d99bde25b",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-1fcfaaa03a3795f34745",
@@ -10658,7 +10817,7 @@
           "bytes": 209447
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -10683,9 +10842,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 61,
-        "top": 74,
-        "right": 642,
+        "left": 67,
+        "top": 78,
+        "right": 641,
         "bottom": 599
       },
       "missingTextures": [],
@@ -10693,8 +10852,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "f57e1f91b58c7f77b41ac174771533cda9f7721cdbbecf3341c8811c4ed08975",
-      "reviewRequired": true
+      "pngSha256": "278f7efae121f343423f7aaff873ecd2e2de5ab5eb2692a62dc376aa2903bd8c",
+      "reviewRequired": true,
+      "previousPngSha256": "f57e1f91b58c7f77b41ac174771533cda9f7721cdbbecf3341c8811c4ed08975",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-6723a57628b6af9a3d64",
@@ -10731,7 +10893,7 @@
           "bytes": 73133
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -10756,18 +10918,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 145,
+        "left": 150,
         "top": 113,
-        "right": 542,
-        "bottom": 587
+        "right": 537,
+        "bottom": 586
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "a9fc518cfa4cbdafbb70c0b7b9c50753181b93921153dc791b2ec8298b99ea76",
-      "reviewRequired": true
+      "pngSha256": "e198700ebf145bc76727d0cc40724b4d5ed6f511759c66ea1e8a26c9a526ba07",
+      "reviewRequired": true,
+      "previousPngSha256": "a9fc518cfa4cbdafbb70c0b7b9c50753181b93921153dc791b2ec8298b99ea76",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-3c2f44985ebc2e68dbe7",
@@ -10804,7 +10969,7 @@
           "bytes": 38489
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -10829,18 +10994,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 43,
-        "top": 65,
-        "right": 193,
-        "bottom": 187
+        "left": 49,
+        "top": 68,
+        "right": 189,
+        "bottom": 180
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "7b7c83c4fe69f5b824925c0a9b80455f1794e2423bc200b1bd0de11e0e24d67b",
-      "reviewRequired": true
+      "pngSha256": "400edec6bf23a5f01648796ca1fa78be12e06fe0bd9f25331ab8d3f6391d0d29",
+      "reviewRequired": true,
+      "previousPngSha256": "7b7c83c4fe69f5b824925c0a9b80455f1794e2423bc200b1bd0de11e0e24d67b",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-d7270aab746ff6375cb6",
@@ -10877,7 +11045,7 @@
           "bytes": 14350
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -10902,18 +11070,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 27,
-        "top": 54,
-        "right": 195,
-        "bottom": 158
+        "left": 32,
+        "top": 55,
+        "right": 192,
+        "bottom": 151
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "b721e09603a719d899fedca8b9059284fd68f0d913e04991a0957f2f9c7fb73a",
-      "reviewRequired": true
+      "pngSha256": "a2cfeae434f8c673372a0f9ea637fdd434e99222ae3faeeed0e2b9d27bd61cca",
+      "reviewRequired": true,
+      "previousPngSha256": "b721e09603a719d899fedca8b9059284fd68f0d913e04991a0957f2f9c7fb73a",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-deaf05ca231caa915b98",
@@ -10950,7 +11121,7 @@
           "bytes": 27785
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -10975,18 +11146,21 @@
       ],
       "scaleFactor": 0.940337450280995,
       "alphaBounds": {
-        "left": 51,
-        "top": 70,
-        "right": 219,
-        "bottom": 218
+        "left": 56,
+        "top": 76,
+        "right": 216,
+        "bottom": 211
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "1d1cef5aed1c8498ec15523462df52561ecd2fe19be05834ee6ab079bf0febfd",
-      "reviewRequired": true
+      "pngSha256": "9f44f57d41d71c2852f0f85b18d156acb7e2f316e08fd2c0ec86965a4f694ebc",
+      "reviewRequired": true,
+      "previousPngSha256": "1d1cef5aed1c8498ec15523462df52561ecd2fe19be05834ee6ab079bf0febfd",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-dda346b2a5238c182dfb",
@@ -11023,7 +11197,7 @@
           "bytes": 16279
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "rochas",
@@ -11048,18 +11222,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 68,
+        "left": 69,
         "top": 42,
-        "right": 155,
-        "bottom": 184
+        "right": 154,
+        "bottom": 183
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "45d8b5ee5aefaa03acb345660beec263fdc06ccf94df0c40f60b3129d8eb0b9c",
-      "reviewRequired": true
+      "pngSha256": "2887c038434a88b00de2daf8adb628f7c85b348b9f8561d10a361166b6af567d",
+      "reviewRequired": true,
+      "previousPngSha256": "45d8b5ee5aefaa03acb345660beec263fdc06ccf94df0c40f60b3129d8eb0b9c",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-68c8718d27d2055f5e7d",
@@ -11096,7 +11273,7 @@
           "bytes": 15108
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "rochas",
@@ -11131,8 +11308,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "2be7ca16872e4754d7f8f86f815ed08e5a9e39e6a3735e579cb79876ce7af502",
-      "reviewRequired": true
+      "pngSha256": "e78b8fcaa553f3834c3a3e40b7facf2efa467c1e4b1d37ba9862540b5fcec286",
+      "reviewRequired": true,
+      "previousPngSha256": "2be7ca16872e4754d7f8f86f815ed08e5a9e39e6a3735e579cb79876ce7af502",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-7477d57fd6d8819f6ca1",
@@ -11169,7 +11349,7 @@
           "bytes": 52178
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "rochas",
@@ -11194,7 +11374,7 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 68,
+        "left": 69,
         "top": 45,
         "right": 170,
         "bottom": 197
@@ -11204,8 +11384,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "0a133c65bbe0faee68afae8cb973338c85a94bf5e183e72723c5bfe3145776c1",
-      "reviewRequired": true
+      "pngSha256": "ad9cee86a94bb47c1a5efff2d835d4d7342d43a35f155f8415ac6b83f7b5f337",
+      "reviewRequired": true,
+      "previousPngSha256": "0a133c65bbe0faee68afae8cb973338c85a94bf5e183e72723c5bfe3145776c1",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-f5b6797128437d15661f",
@@ -11242,7 +11425,7 @@
           "bytes": 33798
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "rochas",
@@ -11267,7 +11450,7 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 115,
+        "left": 116,
         "top": 58,
         "right": 219,
         "bottom": 292
@@ -11277,8 +11460,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "8d33883b4719d67e441692710ce17ba47742913fe396ef3f25ac79d92e642e50",
-      "reviewRequired": true
+      "pngSha256": "d07f05acb781d2e9f6d8b4ca0a786e573f4944a8bbdb9c19327c09d0f7f69de3",
+      "reviewRequired": true,
+      "previousPngSha256": "8d33883b4719d67e441692710ce17ba47742913fe396ef3f25ac79d92e642e50",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-02-a3e53fed08a0707622f9",
@@ -11315,7 +11501,7 @@
           "bytes": 48472
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "rochas",
@@ -11350,8 +11536,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "40ee5da669f99289b780e24c79302fbeea4116d725ecd7a3592c0b0e34998f35",
-      "reviewRequired": true
+      "pngSha256": "3255cec3aaf3235f4dd44cfdee2db5b2dd644ea921ad35ff92ef0fc5ec80177f",
+      "reviewRequired": true,
+      "previousPngSha256": "40ee5da669f99289b780e24c79302fbeea4116d725ecd7a3592c0b0e34998f35",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack02_material_v5"
     },
     {
       "id": "bva-03-a32382e017676971f7a8",
@@ -88056,7 +88245,7 @@
           "bytes": 52267
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -88081,18 +88270,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 52,
-        "top": 34,
-        "right": 187,
-        "bottom": 199
+        "left": 64,
+        "top": 45,
+        "right": 175,
+        "bottom": 187
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "92abfe3fe78c3e252ba4ce4678240d388e914f38fd4db0c37675da6053aa222a",
-      "reviewRequired": true
+      "pngSha256": "d4a89409eec0321f38a92309bb0666f805cb833a74161241af8c8c36f031bb0c",
+      "reviewRequired": true,
+      "previousPngSha256": "92abfe3fe78c3e252ba4ce4678240d388e914f38fd4db0c37675da6053aa222a",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-3e62487558aa1c8f3ca8",
@@ -88129,7 +88321,7 @@
           "bytes": 66834
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -88154,18 +88346,21 @@
       ],
       "scaleFactor": 0.8590728198561995,
       "alphaBounds": {
-        "left": 66,
-        "top": 37,
-        "right": 189,
-        "bottom": 221
+        "left": 77,
+        "top": 43,
+        "right": 178,
+        "bottom": 212
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "b3f331dc65d54c97706202e07314b51cabb845ea5290818c641fdc3e7c58bf9d",
-      "reviewRequired": true
+      "pngSha256": "6cc61565a6bb2890b7f95b500932a18177299c844c76dfd01a43f4182ed6548d",
+      "reviewRequired": true,
+      "previousPngSha256": "b3f331dc65d54c97706202e07314b51cabb845ea5290818c641fdc3e7c58bf9d",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-d52402f7780c95d05b8b",
@@ -88202,7 +88397,7 @@
           "bytes": 94271
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -88227,18 +88422,21 @@
       ],
       "scaleFactor": 0.8590728198561995,
       "alphaBounds": {
-        "left": 34,
-        "top": 37,
-        "right": 221,
-        "bottom": 221
+        "left": 45,
+        "top": 43,
+        "right": 210,
+        "bottom": 212
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "f5776488c8f03d1e1692b37ad982e83ea6378b4bc05d646e7fa5aa21818d8a2d",
-      "reviewRequired": true
+      "pngSha256": "3629c78b44f2cc60c5b8cbfb3cb204f9d14844be23df3bb065f225ee2b6f9ebb",
+      "reviewRequired": true,
+      "previousPngSha256": "f5776488c8f03d1e1692b37ad982e83ea6378b4bc05d646e7fa5aa21818d8a2d",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-3db70347a336f73e0c2e",
@@ -88275,7 +88473,7 @@
           "bytes": 27635
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -88300,18 +88498,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 27,
-        "top": 70,
-        "right": 276,
-        "bottom": 253
+        "left": 30,
+        "top": 71,
+        "right": 258,
+        "bottom": 244
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "1449f5e630554ac15ae57933b364dad4172c0245bf65be65c879c41a03df9182",
-      "reviewRequired": true
+      "pngSha256": "1607fe31d6f98e667ec81f85a2ffdd63016f21483576cda137063ca39a1accd5",
+      "reviewRequired": true,
+      "previousPngSha256": "1449f5e630554ac15ae57933b364dad4172c0245bf65be65c879c41a03df9182",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-35391f3a91451936a708",
@@ -88348,7 +88549,7 @@
           "bytes": 23862
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_baixa",
@@ -88373,18 +88574,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 29,
-        "top": 55,
-        "right": 179,
-        "bottom": 165
+        "left": 30,
+        "top": 56,
+        "right": 174,
+        "bottom": 159
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "367d007e1d6c914b803f87893a19196adcd8fdde93d1e7b7f5245ede0e9058b8",
-      "reviewRequired": true
+      "pngSha256": "b40f9ea52beb9ea1eb62015ced9e94cd0d72650edb870225547d2c4842a29b2d",
+      "reviewRequired": true,
+      "previousPngSha256": "367d007e1d6c914b803f87893a19196adcd8fdde93d1e7b7f5245ede0e9058b8",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-b1a17470878496499f67",
@@ -89297,7 +89501,7 @@
           "bytes": 32394
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -89323,7 +89527,7 @@
       "scaleFactor": 1.0,
       "alphaBounds": {
         "left": 110,
-        "top": 24,
+        "top": 25,
         "right": 257,
         "bottom": 321
       },
@@ -89332,8 +89536,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "e4daa2b495d91d2e38ccb1ff036d2ad29333a1a6808a87ff37c634f08e08b561",
-      "reviewRequired": true
+      "pngSha256": "da46a39a165f22169bd264509627c10ce5acd9c66bf9ef833bceb31b56f65d42",
+      "reviewRequired": true,
+      "previousPngSha256": "e4daa2b495d91d2e38ccb1ff036d2ad29333a1a6808a87ff37c634f08e08b561",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-818d37c7c319e3766126",
@@ -89370,7 +89577,7 @@
           "bytes": 36627
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -89405,8 +89612,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "cebe57323a835500b22159704a378a1af4730c310ba2c517bf7e229365606016",
-      "reviewRequired": true
+      "pngSha256": "cfc97fededb8134f3704b45b288f3c7f8c68c0aac3adf798616ec31a1647b33b",
+      "reviewRequired": true,
+      "previousPngSha256": "cebe57323a835500b22159704a378a1af4730c310ba2c517bf7e229365606016",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-f8131806da32d02ac846",
@@ -89443,7 +89653,7 @@
           "bytes": 97377
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -89478,8 +89688,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "1d56b572d0ca3675ca70e6699dfd268e2d34c50d717c2e2363a06ba1976336ed",
-      "reviewRequired": true
+      "pngSha256": "aa645c3dc2fe2809457749a1db2add2fbc9d0ed34729ba4162e1a3c5623e24e7",
+      "reviewRequired": true,
+      "previousPngSha256": "1d56b572d0ca3675ca70e6699dfd268e2d34c50d717c2e2363a06ba1976336ed",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-ec04ed3da9876f2a1911",
@@ -92144,7 +92357,7 @@
           "bytes": 60793
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -92169,18 +92382,21 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 107,
-        "top": 64,
-        "right": 356,
-        "bottom": 388
+        "left": 110,
+        "top": 65,
+        "right": 339,
+        "bottom": 387
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "9613eea7f6c29c6140269bc159b753ba4e320e70d9653b577f46f173b043712b",
-      "reviewRequired": true
+      "pngSha256": "d651dfe76fd1a28f5cece8aac495fe3b530b71148de146e2f5ef58cec8f7927a",
+      "reviewRequired": true,
+      "previousPngSha256": "9613eea7f6c29c6140269bc159b753ba4e320e70d9653b577f46f173b043712b",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-5751995740301c5e400b",
@@ -92217,7 +92433,7 @@
           "bytes": 132636
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -92242,9 +92458,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 76,
+        "left": 80,
         "top": 64,
-        "right": 403,
+        "right": 395,
         "bottom": 403
       },
       "missingTextures": [],
@@ -92252,8 +92468,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "0e4b469583a6b9d9e24691321f2fa99acc35d981c7cbeabeded9f6853fd07379",
-      "reviewRequired": true
+      "pngSha256": "d0ac7f1e0a990be3411b2644516419339f002349bb9c4d45ee3021fb3b7f5d9e",
+      "reviewRequired": true,
+      "previousPngSha256": "0e4b469583a6b9d9e24691321f2fa99acc35d981c7cbeabeded9f6853fd07379",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-f2d0a5c10678f01e666e",
@@ -92290,7 +92509,7 @@
           "bytes": 100946
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "vegetacao_arvores",
@@ -92315,9 +92534,9 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 81,
+        "left": 92,
         "top": 76,
-        "right": 414,
+        "right": 408,
         "bottom": 411
       },
       "missingTextures": [],
@@ -92325,8 +92544,11 @@
       "sourceUsed": "fbx",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "2feba0edc38b74f3b97ec52515cf71a82e17fcb2c6df4f384b5c24560b7c26c3",
-      "reviewRequired": true
+      "pngSha256": "1b94a9529c8137efe3d20f7c2d164beab0880b39c0292ff3720ac230dfe9cad3",
+      "reviewRequired": true,
+      "previousPngSha256": "2feba0edc38b74f3b97ec52515cf71a82e17fcb2c6df4f384b5c24560b7c26c3",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "pack10_material_v2"
     },
     {
       "id": "bva-10-46afa3ef9b279f96233e",
@@ -94553,18 +94775,18 @@
           "bytes": 47661
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "nao_classificado",
       "targetHeight": 0.7547044157981873,
       "scaleStatus": "provisional_category",
       "png": "nao_classificados/bva-11-2b33fb8b19a119fe18e0.png",
-      "width": 208,
-      "height": 208,
+      "width": 832,
+      "height": 832,
       "anchor": {
-        "x": 104.0,
-        "y": 145.04
+        "x": 416.0,
+        "y": 580.16
       },
       "originalDimensions": [
         1.205895185470581,
@@ -94578,18 +94800,24 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 31,
-        "top": 40,
-        "right": 176,
-        "bottom": 167
+        "left": 126,
+        "top": 163,
+        "right": 705,
+        "bottom": 669
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "Bibliotecas complementares\\11 — Modular Dungeons Pack\\Blends\\Cobweb.blend",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "038623c42fefdc414a7662560c395ba2dce67adef63852bcaeb60969b5ce191f",
-      "reviewRequired": true
+      "pngSha256": "8e9dcd2846a97fe147559c76d0af06796216515af0ec3bf18e57528f9ca3ff2d",
+      "reviewRequired": true,
+      "logicalWidth": 208,
+      "logicalHeight": 208,
+      "pixelDensity": 4,
+      "previousPngSha256": "038623c42fefdc414a7662560c395ba2dce67adef63852bcaeb60969b5ce191f",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "opacity_4x"
     },
     {
       "id": "bva-11-ddcdd9a99b9d360cad38",
@@ -99590,18 +99818,18 @@
           "bytes": 3687
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "agricultura",
       "targetHeight": 0.10992199182510376,
       "scaleStatus": "provisional_category",
       "png": "agricultura/bva-12-313799c60f4172b14a1a.png",
-      "width": 64,
-      "height": 64,
+      "width": 256,
+      "height": 256,
       "anchor": {
-        "x": 32.0,
-        "y": 37.977
+        "x": 128.0,
+        "y": 151.908
       },
       "originalDimensions": [
         0.1267053335905075,
@@ -99615,18 +99843,24 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 24,
-        "top": 25,
-        "right": 39,
-        "bottom": 38
+        "left": 97,
+        "top": 104,
+        "right": 158,
+        "bottom": 151
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "Bibliotecas complementares\\12 — Ultimate Crops Pack\\Blends\\Flower_1.blend",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "61ef1da1013e94193b91564a0bf6c27843dcbb47d08a7fef322b4891fce22211",
-      "reviewRequired": true
+      "pngSha256": "9b27aeeb6f801181ce41ace5c6ab00000f873b3240e2497944d140d4615540cd",
+      "reviewRequired": true,
+      "logicalWidth": 64,
+      "logicalHeight": 64,
+      "pixelDensity": 4,
+      "previousPngSha256": "61ef1da1013e94193b91564a0bf6c27843dcbb47d08a7fef322b4891fce22211",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "opacity_4x"
     },
     {
       "id": "bva-12-a23fbc17f63f0d6302c6",
@@ -102218,18 +102452,18 @@
           "bytes": 4017
         }
       ],
-      "visualStatus": "pending",
+      "visualStatus": "pending_game_review",
       "renderStatus": "pending",
       "veltStudioStatus": "pending",
       "originalCategory": "agricultura",
       "targetHeight": 0.3678670823574066,
       "scaleStatus": "provisional_category",
       "png": "agricultura/bva-12-c22b3464432ea4442b70.png",
-      "width": 96,
-      "height": 96,
+      "width": 384,
+      "height": 384,
       "anchor": {
-        "x": 48.0,
-        "y": 68.004
+        "x": 192.0,
+        "y": 272.016
       },
       "originalDimensions": [
         0.15841075778007507,
@@ -102243,18 +102477,24 @@
       ],
       "scaleFactor": 1.0,
       "alphaBounds": {
-        "left": 38,
-        "top": 28,
-        "right": 57,
-        "bottom": 68
+        "left": 153,
+        "top": 112,
+        "right": 230,
+        "bottom": 272
       },
       "missingTextures": [],
       "repairedTextures": [],
       "sourceUsed": "Bibliotecas complementares\\12 — Ultimate Crops Pack\\Blends\\Rice_1.blend",
       "touchesEdge": false,
       "collisionStatus": "pending",
-      "pngSha256": "32cc9d8eaea5ebeb9b2b3790a855f60794d6f54d17e6cfa3d4c755aa3854e53c",
-      "reviewRequired": true
+      "pngSha256": "177436d1f06bbd800c937451691b4a99b132913939562d0a7ac802cdf4b291b6",
+      "reviewRequired": true,
+      "logicalWidth": 96,
+      "logicalHeight": 96,
+      "pixelDensity": 4,
+      "previousPngSha256": "32cc9d8eaea5ebeb9b2b3790a855f60794d6f54d17e6cfa3d4c755aa3854e53c",
+      "alphaBoundsStatus": "recalculated",
+      "renderRevision": "opacity_4x"
     },
     {
       "id": "bva-12-ffa9a04cebf65bb66985",

@@ -1,0 +1,698 @@
+{
+  "mode": "diagnostico_sem_publicacao",
+  "assets": [
+    {
+      "id": "bva-01-6dd986124bfc21248319",
+      "name": "CommonTree_1",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_NormalTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_NormalTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7515192031860352,
+            "opaque": 0.1655111312866211,
+            "partial": 0.08296966552734375
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-62a25563d140206a2a9e",
+      "name": "Pine_1",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_Pine",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaf_Pine_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png",
+          "alpha_stats": {
+            "transparent": 0.7060439586639404,
+            "opaque": 0.2911107540130615,
+            "partial": 0.002845287322998047
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-83c27d56558fbf3f54ad",
+      "name": "CommonTree_2",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_NormalTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_NormalTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7515192031860352,
+            "opaque": 0.1655111312866211,
+            "partial": 0.08296966552734375
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-46f131e3d909f73e318b",
+      "name": "CommonTree_3",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_NormalTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_NormalTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7515192031860352,
+            "opaque": 0.1655111312866211,
+            "partial": 0.08296966552734375
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-22556dd2da3446fecdd0",
+      "name": "CommonTree_4",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_NormalTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_NormalTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7515192031860352,
+            "opaque": 0.1655111312866211,
+            "partial": 0.08296966552734375
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-efa496f8340fe14e380b",
+      "name": "CommonTree_5",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_NormalTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_NormalTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7515192031860352,
+            "opaque": 0.1655111312866211,
+            "partial": 0.08296966552734375
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_NormalTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_NormalTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-4e8329e6726ad18a34f1",
+      "name": "Pine_2",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_Pine",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaf_Pine_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png",
+          "alpha_stats": {
+            "transparent": 0.7060439586639404,
+            "opaque": 0.2911107540130615,
+            "partial": 0.002845287322998047
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-c5855c461ca97b8aa023",
+      "name": "Pine_3",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_Pine",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaf_Pine_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png",
+          "alpha_stats": {
+            "transparent": 0.7060439586639404,
+            "opaque": 0.2911107540130615,
+            "partial": 0.002845287322998047
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-b9c6b25078b59fd92634",
+      "name": "Pine_4",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_Pine",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaf_Pine_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png",
+          "alpha_stats": {
+            "transparent": 0.7060439586639404,
+            "opaque": 0.2911107540130615,
+            "partial": 0.002845287322998047
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-4618c15956ed9331acd6",
+      "name": "Pine_5",
+      "materials": [
+        {
+          "material": "Bark_NormalTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_Pine",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaf_Pine_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png",
+          "alpha_stats": {
+            "transparent": 0.7060439586639404,
+            "opaque": 0.2911107540130615,
+            "partial": 0.002845287322998047
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_NormalTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_NormalTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaf_Pine_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaf_Pine_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-4bb7f0d795efc5f1399c",
+      "name": "TwistedTree_1",
+      "materials": [
+        {
+          "material": "Bark_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_TwistedTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7017536163330078,
+            "opaque": 0.28029537200927734,
+            "partial": 0.017951011657714844
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-9885ed9d1efd05ed903a",
+      "name": "TwistedTree_2",
+      "materials": [
+        {
+          "material": "Bark_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_TwistedTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7017536163330078,
+            "opaque": 0.28029537200927734,
+            "partial": 0.017951011657714844
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-e16b0087689c5cdda70c",
+      "name": "TwistedTree_3",
+      "materials": [
+        {
+          "material": "Bark_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_TwistedTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7017536163330078,
+            "opaque": 0.28029537200927734,
+            "partial": 0.017951011657714844
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-40248cd892a34859e985",
+      "name": "TwistedTree_4",
+      "materials": [
+        {
+          "material": "Bark_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_TwistedTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7017536163330078,
+            "opaque": 0.28029537200927734,
+            "partial": 0.017951011657714844
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    },
+    {
+      "id": "bva-01-bf3b28056da432815730",
+      "name": "TwistedTree_5",
+      "materials": [
+        {
+          "material": "Bark_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "no_direct_alpha_link"
+        },
+        {
+          "material": "Leaves_TwistedTree",
+          "node": "Principled BSDF",
+          "status": "candidate_review",
+          "socket": "Color",
+          "source_type": "TEX_IMAGE",
+          "image": "Leaves_TwistedTree_C.png.001",
+          "path": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png",
+          "alpha_stats": {
+            "transparent": 0.7017536163330078,
+            "opaque": 0.28029537200927734,
+            "partial": 0.017951011657714844
+          },
+          "same_base_image": true
+        }
+      ],
+      "repairs": [
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Bark_TwistedTree_Normal.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Bark_TwistedTree_Normal.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        },
+        {
+          "old": "E:\\PROJETO\\002 BloodVelt\\experimentos\\Bloodvelt-Laboratorio-3D\\Biblioteca-Ambiental\\Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Leaves_TwistedTree_C.png",
+          "new": "Bibliotecas principais\\01 — Stylized Nature MegaKit\\Textures\\Leaves_TwistedTree_C.png"
+        }
+      ],
+      "missing": [],
+      "status": "candidate_review"
+    }
+  ],
+  "summary": {
+    "candidate_review": 15
+  }
+}
