@@ -1,3 +1,4 @@
+import { isAmbientAuxiliary } from '../game/ambientClassification'
 import type { ChunkSnapshot } from '../game/worldChunks'
 import type { TerrainBrush, TerrainMaterial } from '../game/continuousTerrain'
 import { ambientCatalog } from '../game/ambientPilot'
@@ -71,7 +72,17 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
   const [ambientFilter, setAmbientFilter] = useState('Todas')
   const [packFilter, setPackFilter] = useState('Todos')
   const [page, setPage] = useState(0)
-  const visibleModels = entityModels.filter(model => modelGroup(model.category) === category && (category !== 'Ambiente' || ambientFilter === 'Todas' || (ambientFilter === 'Originais' ? !model.id.startsWith('bva-') : model.id.startsWith('bva-') && model.category === ambientFilter)) && (category !== 'Ambiente' || packFilter === 'Todos' || ('pack' in model && model.pack === packFilter)) && normalizeSearch(`${model.name} ${model.category} ${model.id}`).includes(normalizeSearch(search)))
+    const visibleModels = entityModels.filter(model =>
+    !isAmbientAuxiliary(model.id) &&
+    modelGroup(model.category) === category &&
+    (category !== 'Ambiente' || ambientFilter === 'Todas' ||
+      (ambientFilter === 'Originais' ? !model.id.startsWith('bva-') :
+        model.id.startsWith('bva-') && model.category === ambientFilter)) &&
+    (category !== 'Ambiente' || packFilter === 'Todos' ||
+      ('pack' in model && model.pack === packFilter)) &&
+    normalizeSearch(`${model.name} ${model.category} ${model.id}`).includes(normalizeSearch(search))
+  )
+
   const pageCount = Math.max(1, Math.ceil(visibleModels.length / 48))
   const currentPage = Math.min(page, pageCount - 1)
   const [object, setObject] = useState<{ id: number; model: string; moving: boolean; variation: number } | null>(null)

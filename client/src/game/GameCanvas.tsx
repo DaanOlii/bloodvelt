@@ -46,13 +46,24 @@ export default function GameCanvas() {
       if (!keyboard) return
       if (!gameplayFocused) keyboard.resetKeys()
       keyboard.enabled = gameplayFocused
+      // Keep native form input free from Phaser's global key captures.
+      if (gameplayFocused) keyboard.enableGlobalCapture()
+      else keyboard.disableGlobalCapture()
     }
     const isEditable = (target: EventTarget | null) =>
       target instanceof Element && !!target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')
     const isStudio = (target: EventTarget | null) =>
-      target instanceof Element && !!target.closest('.creator-studio, .bv-studio-portal-mount')
+      target instanceof Element && !!target.closest('.creator-studio, .bv-studio-portal-mount, .velt-studio-host, .velt-admin-launch, .bv-studio-floating-host')
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target
+      const active = document.activeElement
+      // A click on a non-editable Studio surface explicitly ends text editing,
+      // including draggable headers whose pointer handler prevents default.
+      const onGame = target instanceof Node && container.contains(target)
+      if (event.button === 0 && (isStudio(target) || onGame) && !isEditable(target) &&
+          active instanceof HTMLElement && isEditable(active)) {
+        active.blur()
+      }
       gameplayFocused = !isEditable(target) &&
         (target instanceof Node && container.contains(target) || isStudio(target) || (target instanceof Element && !!target.closest('.target-hud-close')))
       syncKeyboard()
@@ -65,6 +76,23 @@ export default function GameCanvas() {
         gameplayFocused = true
         syncKeyboard()
       }
+    }
+    const onStudioMovement = (event: KeyboardEvent) => {
+      const active = document.activeElement
+      if (isEditable(event.target) || isEditable(active)) {
+        if (gameplayFocused) {
+          gameplayFocused = false
+          syncKeyboard()
+        }
+        return
+      }
+      if (event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+          !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyC'].includes(event.code)) return
+      if (!isStudio(event.target) && !isStudio(active) && !gameplayFocused) return
+      gameplayFocused = true
+      syncKeyboard()
+      // Phaser must receive the original event before any default cancellation.
+      // Its own keyboard capture prevents browser scrolling.
     }
     const onPlacementState = (event: Event) => {
       if (!(event as CustomEvent<string | null>).detail) return
@@ -86,6 +114,7 @@ export default function GameCanvas() {
     }
     document.addEventListener('pointerdown', onPointerDown, true)
     document.addEventListener('focusin', onFocusIn)
+    window.addEventListener('keydown', onStudioMovement, true)
     window.addEventListener('bloodvelt:placement-state', onPlacementState)
     window.addEventListener('blur', onBlur)
     window.addEventListener('bloodvelt:resume-gameplay-input', resumeGameplayInput)
@@ -96,7 +125,7 @@ export default function GameCanvas() {
       const scene = game.scene.getScene('WorldScene') as WorldScene
       const camera = scene.cameras.main
 
-      const point = camera.getWorldPoint(
+      const point = scene.screenToWorld(
         camera.width / 2 + 70,
         camera.height / 2
       )
@@ -159,6 +188,7 @@ window.addEventListener('bloodvelt:select-npc', selectNpc)
       window.removeEventListener('bloodvelt:select-npc', selectNpc)
       document.removeEventListener('pointerdown', onPointerDown, true)
       document.removeEventListener('focusin', onFocusIn)
+      window.removeEventListener('keydown', onStudioMovement, true)
       window.removeEventListener('bloodvelt:placement-state', onPlacementState)
       window.removeEventListener('blur', onBlur)
       window.removeEventListener('bloodvelt:resume-gameplay-input', resumeGameplayInput)

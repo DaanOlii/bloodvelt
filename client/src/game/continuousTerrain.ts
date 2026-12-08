@@ -22,6 +22,8 @@ export class ContinuousTerrain {
   private dirt: HTMLImageElement
   private serial = 0
   private readonly side = SIZE + PAD * 2
+  private readonly scratch: HTMLCanvasElement[] = []
+  private scratchIndex = 0
  private scene: Phaser.Scene
 private tw: number
 private th: number
@@ -60,7 +62,14 @@ constructor(
       }
     } catch (error) { console.warn('Bloodvelt: pintura de terreno não restaurada.', error) }
   }
-  private canvas() { const c = document.createElement('canvas'); c.width = c.height = this.side; return c }
+  private canvas() {
+    const index=this.scratchIndex++
+    let c=this.scratch[index]
+    if (!c) { c=document.createElement('canvas'); c.width=c.height=this.side; this.scratch[index]=c }
+    const ctx=c.getContext('2d')!
+    ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; ctx.filter='none'; ctx.clearRect(0,0,c.width,c.height)
+    return c
+  }
   private mask(chunk: Chunk, road: boolean) {
     const c = this.canvas(), ctx = c.getContext('2d')!
     ctx.translate(PAD - chunk.x, PAD - chunk.y)
@@ -87,6 +96,7 @@ constructor(
     ctx.restore()
   }
   private render(chunk: Chunk) {
+    this.scratchIndex=0
     const ground = this.mask(chunk, false), road = this.mask(chunk, true)
     const surface = this.canvas(), ctx = surface.getContext('2d')!
     ctx.imageSmoothingEnabled = true
@@ -145,14 +155,34 @@ constructor(
     texture.refresh()
     chunk.dirty = false
   }
-  update(view: Phaser.Geom.Rectangle) {
-    const pages = new Set<string>()
-    for (const sector of this.sectorPages.values()) for (const key of sector) pages.add(key)
-    for (const key of pages) {
-      const chunk = this.chunks.get(key)!
-      const visible = chunk.x + SIZE >= view.x - SIZE && chunk.x <= view.right + SIZE && chunk.y + SIZE >= view.y - SIZE && chunk.y <= view.bottom + SIZE
-      if (visible) { if (chunk.dirty || !chunk.image) this.render(chunk) }
-      else if (chunk.image) { this.release(chunk) }
+  update(view: Phaser.Geom.Rectangle, maxBuilds = 2) {
+    const pending: Chunk[] = [], cached: Chunk[] = []
+    const cx=view.x+view.width/2, cy=view.y+view.height/2
+    const distance=(c: Chunk)=>Math.abs(c.x+SIZE/2-cx)+Math.abs(c.y+SIZE/2-cy)
+    for (const chunk of this.chunks.values()) {
+      const needed=chunk.x+SIZE>=view.x-SIZE&&chunk.x<=view.right+SIZE&&chunk.y+SIZE>=view.y-SIZE&&chunk.y<=view.bottom+SIZE
+      if (needed) {
+        if (chunk.image&&!chunk.image.visible) chunk.image.setVisible(true)
+        if (chunk.dirty||!chunk.image) pending.push(chunk)
+      } else if (chunk.image) {
+        if (chunk.image.visible) chunk.image.setVisible(false)
+        cached.push(chunk)
+      }
+    }
+    // Closest missing/dirty pages first. Never rebuild an entire viewport in a wheel event.
+    if (pending.length) {
+      pending.sort((a,b)=>distance(a)-distance(b))
+      const start=performance.now()
+      for (let i=0;i<pending.length&&i<maxBuilds;i++) {
+        if (i>0&&Number.isFinite(maxBuilds)&&performance.now()-start>5) break
+        this.render(pending[i])
+      }
+    }
+    // Hysteresis: keep nearby inactive pages to avoid texture churn when turning/zooming back.
+    // Bound the inactive cache, and release gradually instead of blocking one frame.
+    if (cached.length>32) {
+      cached.sort((a,b)=>distance(a)-distance(b))
+      for (let i=cached.length-1;i>=Math.max(32,cached.length-4);i--) this.release(cached[i])
     }
   }
   private release(chunk: Chunk) {
@@ -175,5 +205,5 @@ constructor(
     try { localStorage.setItem(STORAGE, JSON.stringify({ version: 1, stamps: this.stamps })); this.changed = false }
     catch (error) { console.warn('Bloodvelt: não foi possível salvar a pintura.', error); window.dispatchEvent(new CustomEvent('bloodvelt:terrain-message', { detail: 'Falha ao salvar a pintura no navegador.' })) }
   }
-  destroy() { this.save(); for (const chunk of this.chunks.values()) this.release(chunk); this.chunks.clear(); this.sectorPages.clear() }
+  destroy() { this.save(); for (const chunk of this.chunks.values()) this.release(chunk); this.chunks.clear(); this.sectorPages.clear(); for (const c of this.scratch) { c.width=0; c.height=0 }; this.scratch.length=0 }
 }
