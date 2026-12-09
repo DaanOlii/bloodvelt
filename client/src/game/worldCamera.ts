@@ -13,6 +13,7 @@ type Options = {
   geometry: () => IsoGeometry
   pivot: () => IsoPoint
   canRotate: () => boolean
+  prepareOrbit: (angle: number) => boolean
   canWalk: () => boolean
   onWalkStart: () => void
   onRotateStart: () => void
@@ -41,7 +42,7 @@ export class WorldCamera {
   private walking = false
   private facing?: IsoPoint
   private visualOctant?: number
-  private readonly storageKey = 'bloodvelt:camera:velturia:v1'
+  private readonly storageKey = 'bloodvelt:camera:base-map:v1'
   private readonly sensitivity = 0.45
   private readonly holdMs = 180
   private readonly manager: CameraManagerBridge
@@ -88,6 +89,7 @@ export class WorldCamera {
   }
   private get main() { return this.camera }
   get viewAngle() { return normalized(this.angle) }
+  get isOrbitDragging() { return this.dragX !== null }
   get active() { return Math.abs(deltaAngle(this.angle)) > 0.0001 }
 
   private restore() {
@@ -125,8 +127,17 @@ export class WorldCamera {
       if (next === this.targetZoom) { this.zoomSettling = false; this.save() }
     }
     const difference = this.targetAngle-this.angle
-    this.angle += Math.abs(difference)<0.005 ? difference : difference*(1-Math.exp(-dt/45))
-    if (this.dragX === null && Math.abs(this.targetAngle-this.angle)<0.005) this.angle=this.targetAngle=normalized(this.targetAngle)
+    // Continuous camera motion: texture readiness must never stop the ground projection.
+    // Time-based angular limit; cap long-frame catch-up to avoid a large visual jump.
+    const motionDt = Math.min(dt, 1000 / 30)
+    const maxAdvance = 300 * motionDt / 1000
+    const advance = this.isOrbitDragging || Math.abs(difference)<0.005 ? difference : clamp(difference*(1-Math.exp(-motionDt/65)), -maxAdvance, maxAdvance)
+    const next = this.angle + advance
+    if (advance !== 0) {
+      this.options.prepareOrbit(normalized(next)) // asynchronous demand, never a gate
+      this.angle = next
+    }
+    if (this.dragX === null && Math.abs(this.targetAngle-this.angle)<0.005) this.angle=this.targetAngle=normalized(this.angle)
     this.updateMatrix()
   }
   private updateMatrix() {
@@ -138,6 +149,17 @@ export class WorldCamera {
     this.center = this.options.pivot()
     const {x,y}=this.center
     this.groundMatrix.setTransform(this.cos,this.b,this.c,this.cos,x-this.cos*x-this.c*y,y-this.b*x-this.cos*y)
+  }
+  // Test the proposed camera pose without changing any world coordinates or physics.
+  orbitIntersects(point: IsoPoint, radius: number, angle: number): boolean {
+    const p = this.options.pivot(), g = this.options.geometry()
+    const radians = angle * Math.PI / 180
+    const c = Math.cos(radians), sin = Math.sin(radians)
+    const x = point.x-p.x, y = point.y-p.y
+    const px = p.x+c*x-sin*g.halfWidth/g.halfHeight*y
+    const py = p.y+sin*g.halfHeight/g.halfWidth*x+c*y
+    const view = this.main.worldView
+    return px+radius>=view.x && px-radius<=view.right && py+radius>=view.y && py-radius<=view.bottom
   }
   project(point: IsoPoint): IsoPoint {
     if (!this.active) return {x:point.x,y:point.y}
@@ -167,7 +189,7 @@ export class WorldCamera {
   }
   private octant(vector: IsoPoint, previous?: number) {
     const degrees=Math.atan2(this.b*vector.x+this.cos*vector.y,this.cos*vector.x+this.c*vector.y)*180/Math.PI
-    if (previous!==undefined && Math.abs(deltaAngle(degrees-previous*45))<=26.5) return previous
+    if (previous!==undefined && Math.abs(deltaAngle(degrees-previous*45))<=(this.isOrbitDragging ? 22.5 : 26.5)) return previous
     return ((Math.round(degrees/45)%8)+8)%8
   }
   directionIndex(index: number): number {
@@ -181,7 +203,7 @@ export class WorldCamera {
     if (index<0) return base
     const radians=index*Math.PI/4
     const vector=useRemembered&&this.facing?this.facing:{x:Math.cos(radians),y:Math.sin(radians)}
-    this.visualOctant=this.octant(vector,this.visualOctant)
+    this.visualOctant=this.octant(vector,this.isOrbitDragging ? undefined : this.visualOctant)
     return directions[this.visualOctant]
   }
   get sweepBounds(): Phaser.Geom.Rectangle | undefined {

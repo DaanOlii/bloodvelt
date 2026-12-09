@@ -1,11 +1,13 @@
 import { tileCenterWorld, worldToTile, type IsoGeometry } from '../isoProjection'
 import { WorldCamera } from '../worldCamera'
-import { planVelturiaForest, velturiaForestKeys, type ForestCell } from '../forestLayout'
+import { baseMapObjects, baseMapKeys } from '../testBaseMap'
 import { CharacterShadows } from '../characterShadows'
 import { readShadowQuality, shadowQualityEvent, type ShadowQuality } from '../shadowSettings'
+import { angularLOD, type AngularLOD } from '../veltLOD'
 import { buildChunks, locateChunk, classifyChunks, type ChunkSnapshot, type ChunkSector } from '../worldChunks'
 import { ContinuousTerrain, type TerrainBrush } from '../continuousTerrain'
 import { ambientPilot, ambientCatalog, ambientVisual, ambientVisualUrl } from '../ambientPilot'
+import { ambientAdjacentViews, ambientMultidirectionalFor, ambientMultidirectionalTextureEntries, ambientResidentRing, resolveAmbientMultidirectionalView } from '../ambientMultidirectionalPilot'
 import { setPlayerAppearance } from '../playerAppearance'
 import { rangerClips, rangerKey, rangerUrl, allRangerClips, rangerV3Name } from '../rangerCatalog'
 import { publishWorldLocation, resetWorldLocation } from '../rpg/worldLocation'
@@ -84,7 +86,22 @@ const originalEnvironmentAssets = [
 const environmentAssets = [...originalEnvironmentAssets, ...ambientCatalog]
 type EnvironmentAsset = typeof environmentAssets[number]
 type EnvironmentCollider = { x: number; y: number; rx: number; ry: number; jumpable: boolean }
-type EnvironmentObject = { id: number; asset: EnvironmentAsset; x: number; y: number; variation: number; flip: boolean; sprites: Phaser.GameObjects.Image[]; grounding: Phaser.GameObjects.Image[]; collider?: EnvironmentCollider }
+type EnvironmentObject = {
+  id: number
+  asset: EnvironmentAsset
+  x: number
+  y: number
+  variation: number
+  flip: boolean
+  sprites: Phaser.GameObjects.Image[]
+  grounding: Phaser.GameObjects.Image[]
+  collider?: EnvironmentCollider
+  angularLOD?: AngularLOD
+  chunkState?: 'active' | 'prepare' | 'distant'
+  renderAngle?: number
+  renderFoot?: number
+  renderTextureKey?: string
+}
 
 export class WorldScene extends Phaser.Scene {
   private player!: Phaser.GameObjects.Image
@@ -92,7 +109,7 @@ export class WorldScene extends Phaser.Scene {
   private readonly npcRenderedDirections = new Map<number, number>()
   private npcs = new Map<number, Phaser.GameObjects.Image>()
   private nextNpcId = 1
-  private readonly npcStorageKey = 'bloodvelt:world:velturia:npcs:v1'
+  private readonly npcStorageKey = 'bloodvelt:world:base-map:npcs:v1'
   private npcStorageDirty = false
   private placementModel: string | null = null
   private placementDirection = 0
@@ -110,6 +127,32 @@ private movingNpc?: { id: number; direction: number; ghost: Phaser.GameObjects.I
 private npcModels = new Map<number, string>()
 private playerModel = 'ranger'
   private v3PreviewGeneration = 0
+  private lastEnvironmentViewAngle = Number.NaN
+  private readonly ambientPending = new Set<string>()
+  private readonly ambientRequests = new Map<string, { image: HTMLImageElement; started: number }>()
+  private readonly ambientResident = new Set<string>()
+  private readonly ambientWanted = new Set<string>()
+  private ambientOrbitVelocity = 0
+  private readonly ambientUploadQueue = new Map<string, HTMLImageElement>()
+  private readonly ambientLastUsed = new Map<string, number>()
+  private ambientGeneration = 0
+  private ambientLastUploadAt = -Infinity
+  private forceAngularDetail = true
+  private blendAngularViews = false
+  private angularPanel?: HTMLDivElement
+  private angularStats?: HTMLPreElement
+  private angularFrameTimes: number[] = []
+  private angularLastFrame = 0
+  private angularLastReport = 0
+  private readonly ambientFailed = new Set<string>()
+  private ambientRefreshNeeded = true
+  private ambientPrefetchCursor = 0
+  private readonly orbitRequired = new Set<string>()
+  private orbitWaiting = false
+  private lastOrbitRefreshX = Number.NaN
+  private lastOrbitRefreshY = Number.NaN
+  private lastOrbitRefreshZoom = Number.NaN
+  private lastAmbientRefreshAt = -Infinity
   private v3Preview?: { actor: Phaser.GameObjects.Image; clip: (typeof allRangerClips)[number]; started: number; speed: number; loop: boolean }
   private rangerRequested = new Set<string>()
 private rangerPrepared = new Set<string>()
@@ -164,16 +207,12 @@ private npcWheelTime = -Infinity
   private environmentShadowQuality: ShadowQuality = 'high'
   private nextEnvironmentId = 1
   // 52.4A: snapshot independente; o cenário anterior permanece intacto.
-  private readonly legacyEnvironmentStorageKey = 'bloodvelt:world:velturia:environment:v1'
-  private readonly previousEnvironmentStorageKey = 'bloodvelt:world:velturia:environment:forest-v1'
-  private readonly environmentStorageKey = 'bloodvelt:world:velturia:environment:forest-v2'
-  private previousForestRestored = false
-  private forestSnapshotRestored = false
+  private readonly environmentStorageKey = 'bloodvelt:world:base-map:environment:v1'
 
   private readEnvironmentSnapshot() {
-    return localStorage.getItem(this.environmentStorageKey) ?? localStorage.getItem(this.previousEnvironmentStorageKey) ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
+    return localStorage.getItem(this.environmentStorageKey)
   }
-  private readonly playerStorageKey = 'bloodvelt:world:velturia:player:v1'
+  private readonly playerStorageKey = 'bloodvelt:world:base-map:player:v1'
   private playerSaveAt = 0
   private lastPlayerSave = ''
   private stablePlayer?: { x: number; y: number; direction: string; flip: boolean; stamina: number; exhausted: boolean; mounted: boolean }
@@ -205,6 +244,17 @@ private npcWheelTime = -Infinity
 
   preload() {
     for (const [direction,file] of Object.entries(rangerClips[0].directions)) this.load.image(rangerKey('Idle_Loop',direction),rangerUrl(file))
+    // Only the three gameplay bindings, not the universal animation catalog.
+    // Eight complete directional sheets per clip avoid angular streaming on orbit.
+    for (const name of ['Idle_Loop', 'Walk_Loop', 'Sprint_Loop']) {
+      const clip = allRangerClips.find(c => c.name === (import.meta.env.DEV ? rangerV3Name(name) : name))
+      if (!clip) continue
+      for (const [direction, file] of Object.entries(clip.directions)) {
+        const key = rangerKey(clip.name, direction)
+        if (clip.name === 'Idle_Loop') continue
+        if (!this.textures.exists(key)) this.load.image(key, rangerUrl(file))
+      }
+    }
     for (const clip of rangerClips.filter(c => c.name.startsWith('Ground_Sit_'))) {
       for (const [direction, file] of Object.entries(clip.directions)) this.load.image(rangerKey(clip.name, direction), rangerUrl(file))
     }
@@ -271,22 +321,27 @@ private npcWheelTime = -Infinity
     this.load.image('ground-plants', environmentPath + 'ground-plants.png')
     for (const asset of ambientPilot) this.load.image(asset.key, asset.url)
     // Pré-carrega apenas a paleta da floresta e os modelos do cenário salvo.
-    for (const asset of ambientCatalog) if (velturiaForestKeys.has(asset.key) && !ambientPilot.some(p => p.key === asset.key)) this.load.image(asset.key, asset.url)
+    for (const asset of ambientCatalog) if (baseMapKeys.has(asset.key) && !ambientPilot.some(p => p.key === asset.key)) this.load.image(asset.key, asset.url)
     try {
       const saved = JSON.parse(this.readEnvironmentSnapshot() ?? 'null')
       const keys = new Set<string>(Array.isArray(saved?.objects) ? saved.objects.map((o: {model: string}) => o.model) : [])
-      for (const asset of ambientCatalog) if (keys.has(asset.key) && !velturiaForestKeys.has(asset.key) && !ambientPilot.some(p=>p.key===asset.key)) this.load.image(asset.key, asset.url)
+      for (const asset of ambientCatalog) if (keys.has(asset.key) && !baseMapKeys.has(asset.key) && !ambientPilot.some(p=>p.key===asset.key)) this.load.image(asset.key, asset.url)
     } catch { /* restoreEnvironment handles invalid data */ }
+    // Only the 19 models in the experimental map get a complete 32-view ring.
+    // Do not preload the full catalog or duplicate the old 32-view textures.
+    this.ambientResident.clear()
+    const entries = new Map(ambientMultidirectionalTextureEntries().map(entry => [entry.key, entry.url]))
+    for (const key of baseMapKeys) for (const view of ambientResidentRing(key)) {
+      this.ambientResident.add(view.key)
+      entries.set(view.key, view.url)
+    }
+    for (const [key, url] of entries) if (!this.textures.exists(key)) this.load.image(key, url)
 
     this.load.tilemapTiledJSON(
       'velturia',
-      '/game/maps/velturia-iso.json'
+      '/game/maps/base-map-01.json'
     )
 
-    this.load.tilemapTiledJSON(
-      'forest-transition-01',
-      '/game/maps/forest-transition-01.json'
-    )
 
     this.load.image('continuous-grass', '/game/tilesets/bloodvelt-terrain-grass-continuous-v6.png')
     this.load.image('continuous-dirt', '/game/tilesets/bloodvelt-terrain-dirt-continuous-v3.png')
@@ -328,6 +383,23 @@ private npcWheelTime = -Infinity
     this.facingLeft = false
     this.facingDirection = 'east'
     this.directionFlip = false
+    this.lastEnvironmentViewAngle = Number.NaN
+    this.ambientRefreshNeeded = true
+    this.ambientPrefetchCursor = 0
+    this.orbitRequired.clear()
+    this.orbitWaiting = false
+    this.lastOrbitRefreshX = Number.NaN
+    this.lastOrbitRefreshY = Number.NaN
+    this.lastOrbitRefreshZoom = Number.NaN
+    this.lastAmbientRefreshAt = -Infinity
+    this.ambientGeneration++
+    this.cancelAmbientRequests()
+    this.ambientWanted.clear()
+    this.ambientOrbitVelocity = 0
+    this.ambientUploadQueue.clear()
+    this.ambientLastUsed.clear()
+    this.ambientFailed.clear()
+    this.ambientLastUploadAt = -Infinity
     this.pendingCardinal = 0
     this.pendingCardinalMs = 0
     this.seatDirection = 'east'
@@ -361,16 +433,7 @@ private npcWheelTime = -Infinity
     this.originY = 0
     this.sectors = []
 
-    // Coordenadas globais em tiles. Os dois setores são carregados
-    // juntos neste primeiro teste; o streaming virá depois.
-    const forest = this.make.tilemap({ key: 'forest-transition-01' })
-    if (forest.tileWidth !== this.map.tileWidth ||
-        forest.tileHeight !== this.map.tileHeight ||
-        forest.width !== this.map.width ||
-        forest.height !== this.map.height) {
-      throw new Error('Dimensões incompatíveis entre os setores.')
-    }
-    const totalWidth = this.map.width + forest.width
+    const totalWidth = this.map.width
     const worldWidth = (totalWidth + this.map.height) * halfWidth
     const worldHeight = (totalWidth + this.map.height) * halfHeight
 
@@ -420,15 +483,11 @@ private npcWheelTime = -Infinity
 
     // Camadas dos setores, na mesma cena e sistema de coordenadas.
     this.sectors.push(this.createSector(this.map, 0, 0))
-    this.sectors.push(this.createSector(forest, this.map.width, 0))
 
     // Personagem
     // Ponto inicial oficial: cruzamento de Veltúria (52.4H).
     // A posição de jogadores existentes continua sendo restaurada normalmente.
-    const requestedSpawn = new Phaser.Math.Vector2(2812, 1336)
-    const spawnGrid = this.worldToGrid(requestedSpawn.x, requestedSpawn.y)
-    const spawn = this.sectorAt(spawnGrid.x, spawnGrid.y) === this.sectors[0] && this.isWalkable(requestedSpawn.x, requestedSpawn.y)
-      ? requestedSpawn : this.tileCenter(24, 19)
+    const spawn = this.tileCenter(16, 16)
 
     this.playerShadow = this.add.ellipse(spawn.x, spawn.y, 22, 9, 0x15160e, 0.32)
     this.playerShadow.setDepth(3.4)
@@ -568,9 +627,19 @@ private npcWheelTime = -Infinity
         for (const object of this.environmentObjects.values()) this.updateEnvironmentGrounding(object)
       }
     }
-    const refreshCharacterShadows = () => characterShadows.update(this.v3Preview?.actor ?? this.player, this.playerShadow, this.npcs.values(), shadowQuality)
+    const refreshCharacterShadows = () => {
+      const order = ['east','southeast','south','southwest','west','northwest','north','northeast']
+      const seated = this.isSeated || !!this.seatTransition
+      const facing = seated ? this.seatDirection : this.facingDirection
+      const flip = seated ? this.seatFlip : this.directionFlip
+      const canonical = flip ? ({east:'west',northeast:'northwest',southeast:'southwest'} as Record<string,string>)[facing] ?? facing : facing
+      const headings = new Map<Phaser.GameObjects.Image, string>()
+      if (!this.v3Preview) headings.set(this.player, canonical)
+      for (const [id, npc] of this.npcs) headings.set(npc, order[this.npcDirections.get(id) ?? 0] ?? 'east')
+      characterShadows.update(this.v3Preview?.actor ?? this.player, this.playerShadow, this.npcs.values(), shadowQuality, headings,
+        actor => this.worldCamera?.orbitIntersects(actor, 260, this.worldCamera.viewAngle) ?? true)
+    }
     window.addEventListener(shadowQualityEvent, changeShadowQuality)
-    this.events.on('postupdate', refreshCharacterShadows)
     this.events.once('shutdown', () => {
       window.removeEventListener(shadowQualityEvent, changeShadowQuality)
       this.events.off('postupdate', refreshCharacterShadows)
@@ -605,7 +674,7 @@ private npcWheelTime = -Infinity
     }
     this.events.on('postupdate', refreshTerrain)
     // Chunks lógicos independentes das páginas gráficas de 512 px.
-    const chunkSectors: ChunkSector[] = this.sectors.map((sector, i) => ({id: i===0?'velturia':i===1?'forest-transition-01':`sector-${i}`,x:sector.gridX,y:sector.gridY,width:sector.map.width,height:sector.map.height}))
+    const chunkSectors: ChunkSector[] = this.sectors.map((sector, i) => ({id: `base-map-${i}`,x:sector.gridX,y:sector.gridY,width:sector.map.width,height:sector.map.height}))
     const logicalChunks = buildChunks(chunkSectors)
     let activeRadius = 1, prepareRadius = 2, showChunks = false, lastReport = -Infinity
     const chunkOverlay = this.add.graphics().setDepth(99).setVisible(false)
@@ -628,9 +697,11 @@ private npcWheelTime = -Infinity
       let visibleObjects=0
       for(const object of this.environmentObjects.values()) {
         const g=this.worldToGrid(object.x,object.y), c=locateChunk(logicalChunks,g.x,g.y)
+        const chunkState = c?.state ?? 'active'
+        if (object.chunkState !== chunkState) { object.chunkState = chunkState; this.ambientRefreshNeeded = true }
         let visible=this.npcEditorEnabled || !c || c.state!=='distant'
         if(!visible) visible=object.sprites.some(sprite=>{const b=sprite.getBounds();return b.right>=view.x-256 && b.x<=view.right+256 && b.bottom>=view.y-256 && b.y<=view.bottom+256})
-        for(const sprite of object.sprites) if(sprite.visible!==visible) sprite.setVisible(visible)
+        for(const sprite of object.sprites) if(sprite.visible!==visible) { sprite.setVisible(visible); if (visible) this.ambientRefreshNeeded = true }
         for (const shadow of object.grounding) shadow.setVisible(visible && this.environmentShadowQuality !== 'off')
         if(visible) visibleObjects++
       }
@@ -886,6 +957,8 @@ private npcWheelTime = -Infinity
           object.x = point.x
           object.y = point.y
           object.flip = this.objectFlip
+          object.renderAngle = undefined
+          this.ambientRefreshNeeded = true
           this.positionEnvironmentObject(object)
           this.attachEnvironmentCollider(object)
           this.saveEnvironment()
@@ -1095,12 +1168,6 @@ if (
     this.createEnvironment()
     this.restoreNpcs()
     this.restorePlayer(spawn.x, spawn.y)
-    // NPCs e jogador já estão restaurados: a nova vegetação não ocupa seus pés.
-    if (!this.forestSnapshotRestored) {
-      if (!this.previousForestRestored) this.populateInitialForest()
-      this.populateVelturiaForest()
-      this.saveEnvironment()
-    }
     this.persistenceReady = true
     this.capturePlayer()
     main.centerOn(this.player.x, this.player.y)
@@ -1118,6 +1185,7 @@ if (
       geometry: () => this.isoGeometry(),
       pivot: () => ({ x: this.player.x, y: this.player.y }),
       canRotate: () => !this.terrainPainting,
+      prepareOrbit: angle => this.prepareEnvironmentOrbit(angle),
       canWalk: () => !this.placementModel && !this.terrainBrush && !this.movingObject && !this.movingNpc && !this.teleportEnabled && !this.v3Preview,
       onWalkStart: () => { this.closeContextMenu(); this.clearDestination(); this.standFromSeat() },
       onRotateStart: () => this.closeContextMenu(),
@@ -1137,7 +1205,16 @@ if (
       onMinimapWheel: amount => this.changeMinimapZoom(amount),
       zoomLimits: () => this.npcEditorEnabled ? [0.25, 3] : [0.91, 1.53],
     })
-    this.events.once('shutdown', () => { this.worldCamera = undefined; this.npcRenderedDirections.clear() })
+    this.installAngularDiagnostics()
+    this.events.once('shutdown', () => {
+      this.worldCamera = undefined
+      this.npcRenderedDirections.clear()
+      this.ambientGeneration++
+      this.cancelAmbientRequests()
+      this.ambientWanted.clear()
+      this.ambientUploadQueue.clear()
+      this.ambientLastUsed.clear()
+    })
     const choosePlacement = (event: Event) => {
       const model = (event as CustomEvent<string | null>).detail
       this.setPlacementModel(model)
@@ -1214,7 +1291,7 @@ if (
       if (!this.canPlaceObject(object.asset, object.x, object.y, variation, id)) return
       this.detachEnvironmentCollider(object)
       object.variation = variation
-      for (const sprite of object.sprites) sprite.setScale(this.environmentVisual(object.asset).height / sprite.height * variation)
+      for (const sprite of object.sprites) sprite.setScale(this.environmentScale(object.asset, sprite, variation))
       this.updateEnvironmentGrounding(object)
       this.attachEnvironmentCollider(object)
       this.saveEnvironment()
@@ -1244,6 +1321,8 @@ if (
       'postupdate',
       updateMarker
     )
+    // NPC directions and player animation are finalized before shadows.
+    this.events.on('postupdate', refreshCharacterShadows)
 
     // Limpeza dos eventos
     const escapeMenu = (event: KeyboardEvent) => {
@@ -1370,6 +1449,9 @@ this.npcEditorEnabled = false
 
   update(_time: number, delta: number) {
     if (!this.player) return
+    this.updateAngularDiagnostics()
+    this.flushAmbientUpload()
+    this.refreshEnvironmentMultidirectional()
     this.updateV3Preview()
     const x = this.player.x
     const y = this.player.y
@@ -1655,7 +1737,7 @@ this.npcEditorEnabled = false
       const base = mode.startsWith('sit') ? this.seatDirection : this.facingDirection
       const flip = mode.startsWith('sit') ? this.seatFlip : this.directionFlip
       const canonicalDirection = flip ? ({east:'west',northeast:'northwest',southeast:'southwest'} as Record<string,string>)[base] ?? base : base
-      const direction = this.worldCamera?.playerDirection(canonicalDirection, !mode.startsWith('sit')) ?? canonicalDirection
+      const direction = this.cameraRelativePlayerDirection(canonicalDirection, mode)
       const names: Record<string,string> = {idle:'Idle_Loop',walk:'Walk_Loop',run:'Sprint_Loop','crouch-idle':'Crouch_Idle_Loop','crouch-walk':'Crouch_Fwd_Loop','crouch-run':'Crouch_Fwd_Loop',jump:'Jump_Start',sit:'Ground_Sit_Loop','sit-transition':this.seatTransition === 'up' ? 'Ground_Sit_Exit' : 'Ground_Sit_Enter'}
       const legacyName = names[mode] ?? 'Idle_Loop'
       const name = import.meta.env.DEV ? rangerV3Name(legacyName) : legacyName
@@ -1701,7 +1783,7 @@ this.player.setScale(
     : scale
 )
     this.player.setOrigin(0.5, (240 + lift / scale) / 256)
-    this.player.setFlipX(this.worldCamera?.active ? visual.flip : mode === 'sit' || mode === 'sit-transition' ? this.seatFlip : selectedMode !== mode || mode === 'jump' || mode === 'idle' || mode === 'walk' || mode === 'run' ? this.directionFlip : this.facingLeft)
+    this.player.setFlipX(visual.flip)
   }
 
   private updateStamina(distance: number, delta: number) {
@@ -1731,13 +1813,18 @@ this.player.setScale(
     publishPlayerStatus({ stamina: Math.floor(this.stamina), maxStamina: 100, exhausted: this.exhausted, posture })
   }
 
+  private cameraRelativePlayerDirection(canonical: string, mode: string) {
+    const seated = mode.startsWith('sit')
+    // A stationary actor retains its world heading, not a screen-facing sprite.
+    return this.worldCamera?.playerDirection(canonical, !seated) ?? canonical
+  }
+
   private playerVisualDirection(mode: string): { facing: 'east'|'north'|'northeast'|'south'|'southeast'; flip: boolean } {
     const seated = mode.startsWith('sit')
     const facing = seated ? this.seatDirection : this.facingDirection
     const flip = seated ? this.seatFlip : this.directionFlip
-    if (!this.worldCamera?.active) return { facing, flip }
     const canonical = flip ? ({east:'west',northeast:'northwest',southeast:'southwest'} as Record<string,string>)[facing] ?? facing : facing
-    const visual = this.worldCamera.playerDirection(canonical, !seated)
+    const visual = this.cameraRelativePlayerDirection(canonical, mode)
     const index = ['east','southeast','south','southwest','west','northwest','north','northeast'].indexOf(visual)
     const art = ['east','southeast','south','southeast','east','northeast','north','northeast'] as const
     return index < 0 ? {facing,flip} : {facing:art[index],flip:index===3||index===4||index===5}
@@ -2234,7 +2321,8 @@ private setPlacementModel(model: string | null) {
     const makeGhost = () => {
       if (this.placementModel !== modelKey || !this.npcEditorEnabled || !this.sys.isActive() || this.placementGhost) return
       const asset = environmentAssets.find(a => a.key === modelKey)
-      const ghost = asset ? this.add.image(0, 0, this.environmentVisual(asset).key) : this.add.image(0, 0, 'human-idle', 'frame-0')
+      const renderState = asset ? this.environmentRenderState(asset, undefined, this.objectFlip) : undefined
+      const ghost = asset ? this.add.image(0, 0, renderState?.textureKey ?? this.environmentVisual(asset).key) : this.add.image(0, 0, 'human-idle', 'frame-0')
       ghost.setAlpha(0.55).setVisible(false)
       this.minimap.ignore(ghost)
       this.hudCamera.ignore(ghost)
@@ -2276,8 +2364,9 @@ private updatePlacementGhost(pointer: { x: number; y: number }) {
   const asset = this.movingObject?.asset ?? environmentAssets.find(item => item.key === this.placementModel)
   if (asset) {
     const variation = this.movingObject?.variation ?? 1
-    const visual = this.environmentVisual(asset)
-    ghost.setOrigin(0.5, visual.foot).setScale(visual.height / ghost.height * variation).setFlipX(this.objectFlip)
+    const state = this.environmentRenderState(asset, this.movingObject?.renderAngle, this.objectFlip)
+    if (ghost.texture.key !== state.textureKey) ghost.setTexture(state.textureKey)
+    ghost.setOrigin(0.5, state.foot).setScale(this.environmentScale(asset, ghost, variation)).setFlipX(this.objectFlip)
       .setPosition(point.x, point.y).setDepth(this.actorDepth(point.y) + 0.000001)
       .setTint(this.canPlaceObject(asset, point.x, point.y, variation, this.movingObject?.id) ? 0x92ef9a : 0xff6666).setVisible(true)
     return
@@ -2500,7 +2589,16 @@ private restoreNpcs() {
   if (!import.meta.env.DEV) return
   try {
     const raw = localStorage.getItem(this.npcStorageKey)
-    if (raw === null) return
+    if (raw === null) {
+      for (const [gx, gy] of [[14, 13], [19, 15], [17, 22]]) {
+        const point = this.tileCenter(gx, gy)
+        if (this.canMoveOnTerrain(point.x, point.y, false)) this.spawnNpc(this.nextNpcId++, point.x, point.y, 0)
+      }
+      this.npcStorageDirty = true
+      this.saveNpcs()
+      this.publishNpcState()
+      return
+    }
     const data = JSON.parse(raw)
     if (!data || data.version !== 1 || !Array.isArray(data.npcs)) {
       console.warn('Bloodvelt: formato de NPCs salvos inválido.')
@@ -2793,155 +2891,23 @@ public removeNpc(id: number): boolean {
     this.objectColliders.clear()
     this.environmentObjects.clear()
     this.nextEnvironmentId = 1
-    const random = new Phaser.Math.RandomDataGenerator([
-      'bloodvelt-environment-v2'
-    ])
-
-    const assets = originalEnvironmentAssets
-
-    const margin = 24
-    const occupied: { x: number; y: number; radius: number }[] = []
-    const roadCells = new Map<string, number>()
-    const extendedRoads: { x: number; y: number }[] = []
-
-    // Registra estradas reais para manter a vegetação afastada.
-    for (const sector of this.sectors) {
-      const roadLayer = sector.map.getLayer('Road')
-      const extendRoad = (tileX: number, tileY: number, dx: number, dy: number) => {
-        const tile = roadLayer?.data[tileY]?.[tileX]
-        if (!tile || tile.index < 0) return
-        for (let step = 1; step <= margin; step++) {
-          const x = sector.gridX + tileX + dx * step
-          const y = sector.gridY + tileY + dy * step
-          // Nunca sobrepor uma estrada decorativa a um setor real.
-          if (this.sectorAt(x, y)) break
-          roadCells.set(`${x},${y}`, tile.index)
-        }
-      }
-      for (let y = 0; y < sector.map.height; y++) {
-        for (let x = 0; x < sector.map.width; x++) {
-          const tile = roadLayer?.data[y]?.[x]
-          if (tile && tile.index >= 0) {
-            extendedRoads.push(this.tileCenter(sector.gridX + x, sector.gridY + y))
-          }
-        }
-        extendRoad(0, y, -1, 0)
-        extendRoad(sector.map.width - 1, y, 1, 0)
-      }
-      for (let x = 0; x < sector.map.width; x++) {
-        extendRoad(x, 0, 0, -1)
-        extendRoad(x, sector.map.height - 1, 0, 1)
-      }
-    }
-
-    // Cria as extensões visuais das estradas
-    for (const [cell, index] of roadCells) {
-      const [tileX, tileY] =
-        cell.split(',').map(Number)
-
-      const position = this.tileCenter(tileX, tileY)
-
-      const roadSprite = this.add.image(
-        position.x, position.y, 'terrain-hd', `tile-${this.forestTerrainFrame('Road', index, tileX, tileY)}`
-      ).setDisplaySize(this.map.tileWidth, this.map.tileHeight)
-
-      roadSprite.setDepth(-1.5)
-
-      this.hudCamera.ignore(roadSprite)
-
-      extendedRoads.push({
-        x: position.x,
-        y: position.y
-      })
-    }
-
-    this.forestSnapshotRestored = false
-    this.previousForestRestored = false
     if (this.restoreEnvironment()) return
-
-    // Distribuição dos elementos naturais
-    for (
-      let tileY = -margin;
-      tileY < this.map.height + margin;
-      tileY++
-    ) {
-      for (
-        let tileX = -margin;
-        tileX < Math.max(...this.sectors.map(s => s.gridX + s.map.width)) + margin;
-        tileX++
-      ) {
-        const insideMap =
-          tileX >= 0 &&
-          tileY >= 0 &&
-          tileX < this.map.width &&
-          tileY < this.map.height
-
-        if (insideMap) continue
-
-        const sector = this.sectorAt(tileX, tileY)
-        if (sector) {
-          const x = tileX - sector.gridX
-          const y = tileY - sector.gridY
-          const ground = sector.ground.getTileAt(x, y)
-          const water = sector.water.getTileAt(x, y)
-          const blocked = sector.collision?.getTileAt(x, y)
-          if (!ground || ground.index < 0 ||
-              (water && water.index >= 0) ||
-              (blocked && blocked.index >= 0)) continue
-        }
-
-        if (roadCells.has(`${tileX},${tileY}`)) {
-          continue
-        }
-
-        if (random.frac() > 0.48) continue
-
-        const position = this.tileCenter(tileX, tileY)
-
-        const asset = random.pick(assets)
-
-        const x =
-          position.x + random.between(-18, 18)
-
-        const y =
-          position.y + random.between(-8, 8)
-
-        const variation =
-          random.realInRange(0.85, 1.15)
-
-        const radius = asset.radius * variation
-
-        // Mantém as árvores afastadas das estradas
-        const nearRoad = extendedRoads.some(road =>
-          Math.hypot(
-            (x - road.x) / 2,
-            y - road.y
-          ) < radius + 30
-        )
-
-        if (nearRoad) continue
-
-        // Evita sobreposição excessiva dos objetos
-        const overlapping = occupied.some(object =>
-          Math.hypot(
-            (x - object.x) / 2,
-            y - object.y
-          ) < radius + object.radius
-        )
-
-        if (overlapping) continue
-
-        const flip = random.frac() > 0.5
-        this.spawnEnvironmentObject(asset, x, y, variation, flip)
-
-        occupied.push({
-          x,
-          y,
-          radius
-        })
-
+    const catalog = new Map(environmentAssets.map(asset => [asset.key, asset]))
+    let added = 0
+    for (const entry of baseMapObjects) {
+      const asset = catalog.get(entry.key)
+      const directional = ambientMultidirectionalFor(entry.key)
+      const position = this.tileCenter(entry.gx, entry.gy)
+      if (!asset || !this.textures.exists(asset.key) || (!directional || directional.views.length < 32) ||
+          !this.canPlaceObject(asset, position.x, position.y, entry.variation)) {
+        console.warn('Bloodvelt: objeto base nao posicionado', entry.key, entry.gx, entry.gy)
+        continue
       }
+      this.spawnEnvironmentObject(asset, position.x, position.y, entry.variation, false)
+      added++
     }
+    console.info(`Bloodvelt: mapa-base ${added}/${baseMapObjects.length} objetos posicionados.`)
+    this.saveEnvironment()
   }
 
   // Variação visual determinística, sem alterar índices do mapa lógico.
@@ -2951,107 +2917,6 @@ public removeNpc(id: number): boolean {
     if (layer === 'Ground' && index <= 4) return 1 + variant % 4
     if (layer === 'Road' && index >= 5 && index <= 12) return 5 + variant % 4
     return index
-  }
-
-  // Floresta inicial: clareiras e bosques contínuos nas coordenadas globais.
-  // Somente objetos piloto já carregados; os recursos de produção ficam sob demanda.
-  private populateInitialForest() {
-    const random = new Phaser.Math.RandomDataGenerator(['bloodvelt-forest-52.4a'])
-    const asset = (name: string) => ambientPilot.find(a => a.name === name)
-    const trees = ['Árvore comum V3', 'Árvore comum V3', 'Pinheiro V3', 'Árvore morta V3']
-    const plants = ['Arbusto V3', 'Samambaia V3', 'Grama V3', 'Grama V3']
-    const accents = ['Rocha média V3 A', 'Rocha média V3 B', 'Seixo V3', 'Tronco V3']
-    const tileAt = (layer: string, x: number, y: number) => {
-      const sector = this.sectorAt(x, y)
-      return sector?.map.getLayer(layer)?.data[y - sector.gridY]?.[x - sector.gridX]?.index ?? -1
-    }
-    const isRoad = (x: number, y: number) => tileAt('Road', x, y) > 0
-    const isWater = (x: number, y: number) => tileAt('Water', x, y) > 0
-    const isGrass = (x: number, y: number) => {
-      const ground = tileAt('Ground', x, y)
-      return ground >= 1 && ground <= 4 && !isRoad(x, y) && !isWater(x, y) && tileAt('Collision', x, y) < 0
-    }
-    const neighbors = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]
-    // Alternância suave de densidade, sem uma grade regular de árvores.
-    const density = (x: number, y: number) => 0.5 + 0.22 * Math.sin(x * 0.21 + y * 0.13) + 0.18 * Math.cos(y * 0.29 - x * 0.17)
-    // Mantém o gerador anterior apenas para setores fora de Veltúria.
-    for (const sector of this.sectors.slice(1)) {
-      const candidates: { x: number; y: number }[] = []
-      for (let y = sector.gridY; y < sector.gridY + sector.map.height; y++) {
-        for (let x = sector.gridX; x < sector.gridX + sector.map.width; x++) {
-          if (isGrass(x, y)) candidates.push({ x, y })
-        }
-      }
-      // Embaralhamento local determinístico: evita preencher só um lado se atingir o limite.
-      for (let i = candidates.length - 1; i > 0; i--) {
-        const j = random.between(0, i)
-        ;[candidates[i], candidates[j]] = [candidates[j], candidates[i]]
-      }
-      let added = 0
-      const limit = Math.min(650, Math.ceil(candidates.length * 0.60))
-      for (const { x, y } of candidates) {
-        if (added >= limit) break
-        const nearRoad = neighbors.some(([dx, dy]) => isRoad(x + dx, y + dy))
-        const nearWater = neighbors.some(([dx, dy]) => isWater(x + dx, y + dy))
-        const d = density(x, y)
-        const roll = random.frac()
-        const treeChance = !nearRoad && !nearWater && d > 0.34 ? d * 0.48 : 0
-        const plantChance = nearWater ? 0.63 : nearRoad ? 0.28 : 0.20 + d * 0.18
-        let name: string
-        if (roll < treeChance) name = random.pick(trees)
-        else if (roll < treeChance + plantChance) name = random.pick(plants)
-        else if (!nearRoad && !nearWater && roll < treeChance + plantChance + 0.07) name = random.pick(accents)
-        else continue
-        const model = asset(name)
-        if (!model || !this.textures.exists(model.key)) continue
-        const center = this.tileCenter(x, y)
-        const px = center.x + random.realInRange(-0.15, 0.15) * this.map.tileWidth
-        const py = center.y + random.realInRange(-0.15, 0.15) * this.map.tileHeight
-        const variation = random.realInRange(0.75, 1.15)
-        if (Math.hypot((px - this.player.x) / 2, py - this.player.y) < 38) continue
-        if (!this.canPlaceObject(model, px, py, variation)) continue
-        // Margem extra para circulação e separação visual entre copas.
-        if (model.rx > 0 && [...this.environmentObjects.values()].some(o => o.asset.rx > 0 &&
-          Math.hypot((px - o.x) / 2, py - o.y) < Math.max(25, model.radius * variation + o.asset.radius * o.variation) + 12)) continue
-        this.spawnEnvironmentObject(model, px, py, variation, random.frac() > 0.5)
-        added++
-      }
-    }
-  }
-
-  // Recompõe somente o primeiro setor; estradas, lagos, lotes e mapa Tiled permanecem intactos.
-  private populateVelturiaForest() {
-    const sector = this.sectors[0]
-    if (!sector) return
-    const cell = (x: number, y: number): ForestCell => {
-      const mapSector = this.sectorAt(x + sector.gridX, y + sector.gridY)
-      const at = (name: string) => mapSector?.map.getLayer(name)?.data[y + sector.gridY - mapSector.gridY]?.[x + sector.gridX - mapSector.gridX]?.index ?? -1
-      const ground = at('Ground'), road = at('Road') > 0, water = at('Water') > 0
-      return {grass: ground >= 1 && ground <= 4 && at('Collision') < 0, road, water}
-    }
-    const planned = planVelturiaForest(sector.map.width, sector.map.height, cell)
-    const catalog = new Map(environmentAssets.map(a => [a.key, a]))
-    let added = 0
-    for (const p of planned) {
-      const asset = catalog.get(p.key)
-      if (!asset || !this.textures.exists(asset.key)) continue
-      const center = this.tileCenter(sector.gridX + p.x, sector.gridY + p.y)
-      const x = center.x + p.offsetX * this.map.tileWidth
-      const y = center.y + p.offsetY * this.map.tileHeight
-      const grid = this.worldToGrid(x, y)
-      const here = cell(grid.x - sector.gridX, grid.y - sector.gridY)
-      if (!here.grass || here.road || here.water || !this.isWalkable(x,y)) continue
-      if (p.kind === 'tree' || p.kind === 'rock') {
-        // Não bloquear o jogador, os NPCs ou a entrada dos lotes.
-        if (Math.hypot((x - this.player.x) / 2, y - this.player.y) < 50) continue
-        if (!this.canPlaceObject(asset, x, y, p.variation)) continue
-      } else if (this.hitsObject(x,y)) continue
-      // Gramíneas e vegetação sem colisão podem cobrir visualmente os pés;
-      // a posição Y determina a ordem em relação ao jogador, como nas árvores.
-      this.spawnEnvironmentObject(asset,x,y,p.variation,p.flip)
-      added++
-    }
-    if (import.meta.env.DEV) console.info(`Bloodvelt: floresta Veltúria V2 — ${added}/${planned.length} elementos posicionados.`)
   }
 
   // Snapshot independente: inclui objetos originais, novos e exclusões.
@@ -3065,9 +2930,7 @@ public removeNpc(id: number): boolean {
 
   private restoreEnvironment(): boolean {
     try {
-      const current = localStorage.getItem(this.environmentStorageKey)
-      const previous = localStorage.getItem(this.previousEnvironmentStorageKey)
-      const raw = current ?? previous ?? localStorage.getItem(this.legacyEnvironmentStorageKey)
+      const raw = this.readEnvironmentSnapshot()
       if (raw === null) return false
       const data = JSON.parse(raw)
       if (data?.version !== 1 || !Array.isArray(data.objects) || data.objects.length > 50000) throw new Error('Formato inválido')
@@ -3081,23 +2944,16 @@ public removeNpc(id: number): boolean {
         ids.add(entry.id)
         records.push({ ...entry, asset })
       }
-      // Migração não destrutiva: mantém os IDs e posições fora do primeiro setor.
-      // O snapshot forest-v1 (ou legado) não é modificado nem apagado.
       for (const o of records) {
-        const g = this.worldToGrid(o.x, o.y)
-        if (current === null && this.sectorAt(g.x, g.y) === this.sectors[0]) continue
         this.spawnEnvironmentObject(o.asset, o.x, o.y, o.variation, o.flip, o.id)
       }
-      this.previousForestRestored = current === null
       this.nextEnvironmentId = records.reduce((next, o) => Math.max(next, o.id + 1), 1)
       if (Number.isSafeInteger(data.nextId) && data.nextId >= this.nextEnvironmentId && data.nextId < Number.MAX_SAFE_INTEGER - 1) this.nextEnvironmentId = data.nextId
-      this.forestSnapshotRestored = current !== null
       return true
     } catch (error) {
       console.warn('Bloodvelt: cenário salvo indisponível; usando cenário original.', error)
       for (const o of this.environmentObjects.values()) for (const sprite of [...o.sprites, ...o.grounding]) sprite.destroy()
       this.environmentObjects.clear(); this.objectColliders.clear(); this.nextEnvironmentId = 1
-      this.previousForestRestored = false
       return false
     }
   }
@@ -3171,18 +3027,431 @@ public removeNpc(id: number): boolean {
     return this.textures.exists(visual.key) ? visual : asset
   }
 
-  private spawnEnvironmentObject(asset: EnvironmentAsset, x: number, y: number, variation: number, flip: boolean, id = this.nextEnvironmentId++) {
+  private installAngularDiagnostics() {
+    if (!import.meta.env.DEV) return
+    const panel = document.createElement('div')
+    panel.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:10000;background:#151918ed;color:#fff;border:1px solid #888;border-radius:6px;padding:10px;font:12px monospace;max-width:360px;display:none'
+    const heading = document.createElement('div')
+    heading.textContent = 'VeltStudio | Diagnostico angular (F8)'
+    panel.appendChild(heading)
+    const addToggle = (label: string, get: () => boolean, toggle: () => void) => {
+      const button = document.createElement('button')
+      const update = () => { button.textContent = label + ': ' + (get() ? 'ON' : 'OFF') }
+      button.style.cssText = 'margin:6px 4px 4px 0;padding:5px;cursor:pointer;color:#fff;background:#343b37;border:1px solid #999'
+      button.onclick = () => { toggle(); update(); this.ambientRefreshNeeded = true }
+      update(); panel.appendChild(button)
+    }
+    addToggle('Forcar 128', () => this.forceAngularDetail, () => { this.forceAngularDetail = !this.forceAngularDetail })
+    addToggle('Mesclar (experimental)', () => this.blendAngularViews, () => { this.blendAngularViews = !this.blendAngularViews })
+    const stats = document.createElement('pre')
+    stats.style.cssText = 'margin:5px 0;white-space:pre-wrap'
+    panel.appendChild(stats)
+    document.body.appendChild(panel)
+    this.angularPanel = panel; this.angularStats = stats
+    this.angularFrameTimes = []; this.angularLastFrame = 0; this.angularLastReport = 0
+    const keydown = (e: KeyboardEvent) => {
+      if (e.code !== 'F8' || e.repeat) return
+      e.preventDefault(); panel.style.display = panel.style.display === 'none' ? 'block' : 'none'
+    }
+    window.addEventListener('keydown', keydown)
+    this.events.once('shutdown', () => {
+      window.removeEventListener('keydown', keydown); panel.remove()
+      this.angularPanel = undefined; this.angularStats = undefined
+    })
+  }
+
+  private updateAngularDiagnostics() {
+    if (!this.angularStats || !this.angularPanel) return
+    const now = performance.now()
+    if (this.angularLastFrame > 0) {
+      this.angularFrameTimes.push(now - this.angularLastFrame)
+      if (this.angularFrameTimes.length > 120) this.angularFrameTimes.shift()
+    }
+    this.angularLastFrame = now
+    if (this.angularPanel.style.display === 'none' || now - this.angularLastReport < 500) return
+    this.angularLastReport = now
+    const frames = [...this.angularFrameTimes].sort((a,b) => a-b)
+    const mean = frames.reduce((a,b) => a+b, 0) / Math.max(1, frames.length)
+    const p95 = frames[Math.max(0, Math.ceil(frames.length * .95) - 1)] ?? 0
+    const keys = this.textures.getTextureKeys().filter(k => /-md(?:32|128)-/.test(k))
+    let bytes = 0
+    for (const k of keys) { const source = this.textures.get(k).getSourceImage(); bytes += source.width * source.height * 4 }
+    const levels = new Map<number, number>()
+    let fallback = 0, visible = 0, blended = 0, available128 = 0
+    let maxError = 0
+    for (const object of this.environmentObjects.values()) {
+      if (!object.sprites[0]?.visible || !this.worldCamera?.orbitIntersects(object, this.environmentVisual(object.asset).height * object.variation * 1.5 + 96, this.worldCamera.viewAngle)) continue
+      const asset = ambientMultidirectionalFor(this.environmentVisual(object.asset).key)
+      if (!asset) continue
+      visible++
+      if (asset.views.length === 128) available128++
+      const level = Math.min(asset.views.length, this.forceAngularDetail ? 128 : object.angularLOD ?? 128)
+      levels.set(level, (levels.get(level) ?? 0) + 1)
+      const angle = this.environmentPerspectiveAngle(object.flip)
+      const desired = resolveAmbientMultidirectionalView(asset.key, angle, undefined, level)
+      if (desired && !this.textures.exists(desired.key)) fallback++
+      if ((object.sprites[1]?.alpha ?? 0) > 0) blended++
+      if (object.renderAngle !== undefined) maxError = Math.max(maxError, Math.abs(((object.renderAngle-angle+540)%360)-180))
+    }
+    this.angularStats.textContent = [
+      `FPS medio: ${mean > 0 ? (1000/mean).toFixed(1) : '--'} | p95: ${p95.toFixed(1)} ms`,
+      `Angulo: ${(this.worldCamera?.viewAngle ?? 0).toFixed(2)} deg`,
+      `Objetos direcionais: ${visible} | com 128: ${available128}`,
+      `LOD escolhido: ${[...levels].map(([k,v]) => k+':'+v).join(' / ')}`,
+      `Sem vista desejada em cache: ${fallback} | mesclados: ${blended}`,
+      `Erro angular base max: ${maxError.toFixed(2)} deg`,
+      `Texturas direcionais: ${keys.length} | ${(bytes/1048576).toFixed(1)} MiB RGBA`,
+      `Base residente: ${[...this.ambientResident].filter(k => this.textures.exists(k)).length}/${this.ambientResident.size}`,
+      `Pendentes: ${this.ambientPending.size} | fila GPU: ${this.ambientUploadQueue.size} | falhas: ${this.ambientFailed.size}`,
+    ].join('\n')
+  }
+
+  private cancelAmbientRequests() {
+    for (const { image } of this.ambientRequests.values()) {
+      image.onload = null; image.onerror = null; image.removeAttribute('src')
+    }
+    this.ambientRequests.clear()
+    this.ambientPending.clear()
+  }
+
+  private pruneAmbientRequests() {
+    if (Math.abs(this.ambientOrbitVelocity) < 10) return
+    for (const [key, request] of this.ambientRequests) {
+      if (this.ambientWanted.has(key) || this.ambientResident.has(key) || this.time.now - request.started < 120) continue
+      request.image.onload = null; request.image.onerror = null; request.image.removeAttribute('src')
+      this.ambientRequests.delete(key)
+      this.ambientPending.delete(key)
+      this.ambientUploadQueue.delete(key)
+    }
+  }
+
+  private requestAmbientView(key: string, url: string) {
+    if (this.textures.exists(key) || this.ambientPending.has(key) || this.ambientFailed.has(key) || this.ambientPending.size >= 24) return
+    this.ambientPending.add(key)
+    const generation = this.ambientGeneration
+    const image = new Image()
+    image.decoding = 'async'
+    this.ambientRequests.set(key, { image, started: this.time.now })
+    image.onload = () => {
+      if (generation !== this.ambientGeneration || !this.sys.isActive()) return
+      this.ambientUploadQueue.set(key, image)
+    }
+    image.onerror = () => {
+      if (generation !== this.ambientGeneration || !this.sys.isActive()) return
+      this.ambientPending.delete(key)
+      this.ambientRequests.delete(key)
+      this.ambientFailed.add(key)
+      this.ambientRefreshNeeded = true
+      console.warn('Bloodvelt: perspectiva indisponível', key)
+    }
+    image.src = url
+  }
+
+  // Bounded GPU upload: at most three per update, with a soft CPU-time budget.
+  private flushAmbientUpload() {
+    if (!this.ambientUploadQueue.size || this.time.now - this.ambientLastUploadAt < 8) return
+    const started = performance.now()
+    for (let uploaded = 0; uploaded < 3 && this.ambientUploadQueue.size; uploaded++) {
+      if (uploaded > 0 && performance.now() - started >= 2) break
+      const first = this.ambientUploadQueue.keys().next().value
+      const key = Array.from(this.ambientUploadQueue.keys()).find(k => this.orbitRequired.has(k)) ?? Array.from(this.ambientUploadQueue.keys()).find(k => this.ambientWanted.has(k)) ?? first
+      if (key === undefined) break
+      const image = this.ambientUploadQueue.get(key)
+      this.ambientUploadQueue.delete(key)
+      this.ambientPending.delete(key)
+      this.ambientRequests.delete(key)
+      if (!image) continue
+      if (!this.textures.exists(key)) this.textures.addImage(key, image)
+      this.ambientLastUsed.set(key, this.time.now)
+      this.ambientLastUploadAt = this.time.now
+      this.ambientRefreshNeeded = true
+    }
+  }
+
+  private environmentScale(asset: EnvironmentAsset, sprite: Phaser.GameObjects.Image, variation: number) {
     const visual = this.environmentVisual(asset)
+    const directional = ambientMultidirectionalFor(visual.key)
+    const isView = directional?.views.some(view => view.key === sprite.texture.key)
+    return visual.height / (isView && directional ? directional.originalHeight : sprite.height) * variation
+  }
+
+  // Blender azimuth +A moves the camera from -Y toward +X. Its screen-right
+  // vector is (cos A, sin A), matching the ground projection in WorldCamera.
+  // Mirrored objects need the opposite azimuth before the existing flipX.
+  private environmentPerspectiveAngle(flip: boolean, angle = this.worldCamera?.viewAngle ?? 0) {
+    return angle * (flip ? -1 : 1)
+  }
+
+  private objectAngularLOD(object: EnvironmentObject) {
+    if (this.forceAngularDetail) return 128 as const
+    const pixels = this.environmentVisual(object.asset).height * object.variation * this.cameras.main.zoom
+    const next = angularLOD(pixels, object.chunkState ?? 'active', object.angularLOD)
+    object.angularLOD = next
+    return next
+  }
+
+  private prepareEnvironmentOrbit(angle: number) {
+    this.orbitRequired.clear()
+    let ready = true
+    const demand = (asset: EnvironmentAsset, flip: boolean, previous?: number, maxViews = 128) => {
+      const key = this.environmentVisual(asset).key
+      const view = resolveAmbientMultidirectionalView(key, this.environmentPerspectiveAngle(flip, angle), this.worldCamera?.isOrbitDragging ? undefined : previous, maxViews)
+      if (!view || this.ambientFailed.has(view.key)) return
+      this.orbitRequired.add(view.key)
+      if (!this.textures.exists(view.key)) {
+        ready = false
+        this.requestAmbientView(view.key, view.url)
+      }
+    }
+    for (const object of this.environmentObjects.values()) {
+      const radius = this.environmentVisual(object.asset).height * object.variation * 1.5 + 96
+      if (!this.worldCamera?.orbitIntersects(object, radius, angle)) continue
+      demand(object.asset, object.flip, object.renderAngle, this.objectAngularLOD(object))
+    }
+    const ghostAsset = this.movingObject?.asset ?? environmentAssets.find(item => item.key === this.placementModel)
+    if (this.placementGhost && ghostAsset) demand(ghostAsset, this.objectFlip, this.movingObject?.renderAngle)
+    this.orbitWaiting = !ready
+    return ready
+  }
+
+  private environmentRenderState(asset: EnvironmentAsset, previousAngle?: number, flip = false, maxViews = 128) {
+    const visual = this.environmentVisual(asset)
+    const directional = ambientMultidirectionalFor(visual.key)
+    if (!directional) {
+      return {
+        visual,
+        textureKey: visual.key,
+        foot: visual.foot,
+        angle: undefined as number | undefined,
+      }
+    }
+
+    const view = resolveAmbientMultidirectionalView(
+      visual.key,
+      this.environmentPerspectiveAngle(flip),
+      this.worldCamera?.isOrbitDragging ? undefined : previousAngle,
+      maxViews,
+    )
+
+    if (view && !this.textures.exists(view.key)) this.requestAmbientView(view.key, view.url)
+    // If the exact frame is still loading, use the closest resident view,
+    // not a frame from an arbitrarily old camera orientation.
+    const angle = this.environmentPerspectiveAngle(flip)
+    const distance = (a: number) => Math.abs(((a - angle + 540) % 360) - 180)
+    let ready = view && this.textures.exists(view.key) ? view : undefined
+    if (!ready) {
+      for (const candidate of directional.views) {
+        if (!this.textures.exists(candidate.key)) continue
+        if (!ready || distance(candidate.angle) < distance(ready.angle)) ready = candidate
+      }
+    }
+    if (ready) this.ambientLastUsed.set(ready.key, this.time.now)
+    return {
+      visual,
+      textureKey: ready?.key ?? visual.key,
+      foot: ready?.foot ?? visual.foot,
+      angle: ready?.angle,
+    }
+  }
+
+  private refreshEnvironmentObjectVisual(object: EnvironmentObject) {
+    if (!ambientMultidirectionalFor(this.environmentVisual(object.asset).key)) return
+
+    const sprite = object.sprites[0]
+    if (!sprite) return
+    const overlay = object.sprites[1]
+    if (overlay) overlay.setAlpha(0)
+    sprite.setAlpha(this.movingObject === object ? 0.25 : 1)
+    const key = this.environmentVisual(object.asset).key
+    let pair = this.blendAngularViews && this.movingObject !== object
+      ? ambientAdjacentViews(key, this.environmentPerspectiveAngle(object.flip), this.objectAngularLOD(object)) : undefined
+    if (pair) {
+      for (const view of [pair.a, pair.b]) if (!this.textures.exists(view.key)) this.requestAmbientView(view.key, view.url)
+      // Fine detail is optional: blend the resident ring while fine views stream.
+      if (!this.textures.exists(pair.a.key) || !this.textures.exists(pair.b.key)) {
+        const coarse = ambientAdjacentViews(key, this.environmentPerspectiveAngle(object.flip), Math.min(32, this.objectAngularLOD(object)))
+        if (coarse && this.textures.exists(coarse.a.key) && this.textures.exists(coarse.b.key)) pair = coarse
+      }
+      if (this.textures.exists(pair.a.key) && this.textures.exists(pair.b.key)) {
+        const secondary = overlay ?? this.add.image(object.x, object.y, pair.b.key)
+        if (!overlay) {
+          this.hudCamera.ignore(secondary)
+          this.minimap.ignore(secondary)
+          object.sprites.push(secondary)
+        }
+        const apply = (target: Phaser.GameObjects.Image, view: NonNullable<typeof pair>["a"], alpha: number) => {
+          if (target.texture.key !== view.key) target.setTexture(view.key)
+          target.setOrigin(0.5, view.foot).setScale(this.environmentScale(object.asset, target, object.variation))
+          target.setAlpha(alpha).setFlipX(object.flip).setPosition(object.x, object.y)
+          target.setDepth(object.asset.key === 'ground-plants' ? 3.1 : this.actorDepth(object.y))
+          target.setTint(key.startsWith('bva-') ? 0xffffff : 0xe0e5d7)
+          this.ambientLastUsed.set(view.key, this.time.now)
+        }
+        const primary = pair.weight < 0.5 ? pair.a : pair.b
+        const other = pair.weight < 0.5 ? pair.b : pair.a
+        apply(sprite, primary, 1)
+        apply(secondary, other, Math.min(pair.weight, 1 - pair.weight))
+        object.renderTextureKey = primary.key
+        object.renderFoot = primary.foot
+        object.renderAngle = primary.angle
+        return
+      }
+    }
+
+    const state = this.environmentRenderState(object.asset, object.renderAngle, object.flip, this.objectAngularLOD(object))
+    if (state.angle === undefined && object.renderAngle === undefined) return
+    const textureChanged = object.renderTextureKey !== state.textureKey
+    const footChanged =
+      object.renderFoot === undefined ||
+      Math.abs(object.renderFoot - state.foot) > 0.000001
+    const angleChanged = object.renderAngle !== state.angle
+
+    if (!textureChanged && !footChanged && !angleChanged) return
+
+    if (textureChanged) sprite.setTexture(state.textureKey)
+    sprite.setOrigin(0.5, state.foot)
+    sprite.setScale(this.environmentScale(object.asset, sprite, object.variation))
+
+    object.renderTextureKey = state.textureKey
+    object.renderFoot = state.foot
+    object.renderAngle = state.angle
+
+    this.positionEnvironmentObject(object)
+  }
+
+  private refreshEnvironmentMultidirectional() {
+    const viewAngle = this.worldCamera?.viewAngle ?? 0
+
+    const moved = !Number.isFinite(this.lastOrbitRefreshX) || Math.hypot(this.player.x-this.lastOrbitRefreshX, this.player.y-this.lastOrbitRefreshY) >= 24
+    const zoom = this.cameras.main.zoom
+    const zoomChanged = !Number.isFinite(this.lastOrbitRefreshZoom) || Math.abs(zoom-this.lastOrbitRefreshZoom) >= 0.01
+    if (!moved && !zoomChanged && !this.ambientRefreshNeeded && Number.isFinite(this.lastEnvironmentViewAngle)) {
+      const delta = Math.abs(
+        (((viewAngle - this.lastEnvironmentViewAngle) % 360) + 540) % 360 - 180,
+      )
+      // Continue filling nearby perspectives while stationary, at a bounded cadence.
+      if (delta < 0.00001 && this.time.now - this.lastAmbientRefreshAt < 120) return
+    }
+
+    const elapsed = Math.max(1, this.time.now - this.lastAmbientRefreshAt)
+    const angularDelta = Number.isFinite(this.lastEnvironmentViewAngle) ? ((viewAngle - this.lastEnvironmentViewAngle + 540) % 360) - 180 : 0
+    this.ambientOrbitVelocity = Math.max(-720, Math.min(720, angularDelta * 1000 / elapsed))
+    this.lastAmbientRefreshAt = this.time.now
+    this.lastEnvironmentViewAngle = viewAngle
+    this.lastOrbitRefreshX = this.player.x
+    this.lastOrbitRefreshY = this.player.y
+    this.lastOrbitRefreshZoom = zoom
+    this.ambientRefreshNeeded = false
+
+    // Build demand before dropping obsolete requests; both directions remain
+    // useful at low speed, with a short prediction window at high speed.
+    this.ambientWanted.clear()
+    for (const object of this.environmentObjects.values()) {
+      if (!object.sprites.some(sprite => sprite.visible)) continue
+      if (!this.worldCamera?.orbitIntersects(object, this.environmentVisual(object.asset).height * object.variation * 1.5 + 96, viewAngle)) continue
+      const key = this.environmentVisual(object.asset).key
+      const angle = this.environmentPerspectiveAngle(object.flip)
+      const level = this.objectAngularLOD(object)
+      const prediction = this.ambientOrbitVelocity * (object.flip ? -1 : 1) * 0.10
+      for (const offset of [0, -8, 8, prediction, prediction - 8, prediction + 8]) {
+        const pair = ambientAdjacentViews(key, angle + offset, level)
+        if (pair) { this.ambientWanted.add(pair.a.key); this.ambientWanted.add(pair.b.key) }
+      }
+    }
+    this.pruneAmbientRequests()
+
+    for (const object of this.environmentObjects.values()) {
+      const radius = this.environmentVisual(object.asset).height * object.variation * 1.5 + 96
+      if (object.sprites.some(sprite => sprite.visible) && this.worldCamera?.orbitIntersects(object, radius, viewAngle)) this.refreshEnvironmentObjectVisual(object)
+    }
+
+    if (this.placementGhost && (this.placementModel || this.movingObject)) {
+      this.updatePlacementGhost(this.input.activePointer)
+    }
+    const cached = this.textures.getTextureKeys().filter(key => /-md(?:32|128)-/.test(key))
+    const bytes = (key: string) => {
+      const source = this.textures.get(key).getSourceImage()
+      return source.width * source.height * 4
+    }
+    let residentBytes = cached.reduce((total, key) => total + bytes(key), 0)
+    const residentFloor = cached.reduce((total, key) => total + (this.ambientResident.has(key) ? bytes(key) : 0), 0)
+    const softLimit = residentFloor + 128 * 1024 * 1024
+    const hardLimit = residentFloor + 192 * 1024 * 1024
+    // Demand for the current angle has priority. Warm adjacent views only
+    // with spare slots and cache space; do not load the whole library.
+    if ((!this.orbitWaiting || this.ambientPending.size === 0) && this.ambientPending.size < 20 && residentBytes < softLimit) {
+      const nearby = new Map<string, { key: string; url: string }>()
+      for (const object of this.environmentObjects.values()) {
+        if (!object.sprites.some(sprite => sprite.visible)) continue
+        if (!this.worldCamera?.orbitIntersects(object, this.environmentVisual(object.asset).height * object.variation * 1.5 + 96, viewAngle)) continue
+        const directional = ambientMultidirectionalFor(this.environmentVisual(object.asset).key)
+        if (!directional) continue
+        const angle = this.environmentPerspectiveAngle(object.flip)
+        const maxViews = this.objectAngularLOD(object)
+        const step = 360 / Math.min(maxViews, directional.views.length)
+        const predicted = Math.max(-45, Math.min(45, this.ambientOrbitVelocity * (object.flip ? -1 : 1) * 0.10))
+        for (const offset of [predicted, predicted + step, predicted - step, -step, step, -2 * step, 2 * step]) {
+          const next = resolveAmbientMultidirectionalView(directional.key, angle + offset, undefined, maxViews)
+          if (next && !this.textures.exists(next.key) && !this.ambientFailed.has(next.key) && !this.ambientPending.has(next.key)) nearby.set(next.key, next)
+        }
+      }
+      const entries = Array.from(nearby.values())
+      if (entries.length) {
+        const start = this.ambientPrefetchCursor % entries.length
+        for (let i = 0; i < entries.length && this.ambientPending.size < 20 && residentBytes < softLimit; i++) {
+          const entry = entries[(start + i) % entries.length]
+          this.requestAmbientView(entry.key, entry.url)
+          this.ambientPrefetchCursor++
+        }
+      }
+    }
+    if (residentBytes > hardLimit) {
+      const inUse = new Set<string>([...this.orbitRequired, ...this.ambientResident])
+      for (const object of this.environmentObjects.values()) for (const sprite of object.sprites) inUse.add(sprite.texture.key)
+      if (this.placementGhost) inUse.add(this.placementGhost.texture.key)
+      let evicted = 0
+      const evictable = cached.filter(key => !inUse.has(key)).sort((a,b) => (this.ambientLastUsed.get(a) ?? -Infinity) - (this.ambientLastUsed.get(b) ?? -Infinity))
+      for (const key of evictable) {
+        if (evicted >= 4 || residentBytes <= hardLimit) break
+        residentBytes -= bytes(key)
+        this.textures.remove(key)
+        this.ambientLastUsed.delete(key)
+        evicted++
+      }
+    }
+  }
+
+  private spawnEnvironmentObject(asset: EnvironmentAsset, x: number, y: number, variation: number, flip: boolean, id = this.nextEnvironmentId++) {
+    const state = this.environmentRenderState(asset, undefined, flip)
+    const visual = state.visual
     const tree = ['oak-adult', 'oak-young', 'pine'].includes(asset.key) || ambientCatalog.some(a => a.key === visual.key && a.category === 'Árvores')
-    const parts = [tree ? this.prepareNaturalTree(visual.key) : visual.key]
-    const object: EnvironmentObject = { id, asset, x, y, variation, flip, sprites: [], grounding: [] }
+    const baseKey = state.angle === undefined && tree ? this.prepareNaturalTree(state.textureKey) : state.textureKey
+    const parts = [baseKey]
+    const object: EnvironmentObject = {
+      id,
+      asset,
+      x,
+      y,
+      variation,
+      flip,
+      sprites: [],
+      grounding: [],
+      renderAngle: state.angle,
+      renderFoot: state.foot,
+      renderTextureKey: baseKey,
+    }
+
     for (const part of parts) {
-      const sprite = this.add.image(x, y, part).setOrigin(0.5, visual.foot).setTint(visual.key.startsWith('bva-') ? 0xffffff : 0xe0e5d7)
-      sprite.setScale(visual.height / sprite.height * variation)
+      const sprite = this.add.image(x, y, part)
+        .setOrigin(0.5, state.foot)
+        .setTint(visual.key.startsWith('bva-') ? 0xffffff : 0xe0e5d7)
+
+      sprite.setScale(this.environmentScale(asset, sprite, variation))
       this.hudCamera.ignore(sprite)
       this.minimap.ignore(sprite)
       object.sprites.push(sprite)
     }
+
     this.createEnvironmentGrounding(object, tree)
     this.positionEnvironmentObject(object)
     this.attachEnvironmentCollider(object)
@@ -3328,10 +3597,11 @@ public removeNpc(id: number): boolean {
     this.setPlacementModel(null)
     this.movingObject = object
     this.objectFlip = object.flip
-    this.placementGhost = this.add.image(object.x, object.y, this.environmentVisual(object.asset).key).setAlpha(0.65)
+      this.placementGhost = this.add.image(object.x, object.y, this.environmentRenderState(object.asset, object.renderAngle, object.flip).textureKey).setAlpha(0.65)
     this.minimap.ignore(this.placementGhost)
     this.hudCamera.ignore(this.placementGhost)
-    for (const sprite of object.sprites) sprite.setAlpha(0.25)
+    object.sprites[0]?.setAlpha(0.25)
+    object.sprites[1]?.setAlpha(0)
     this.updateEnvironmentGrounding(object)
     this.selectEnvironmentObject(object.id)
   }
@@ -3340,7 +3610,9 @@ public removeNpc(id: number): boolean {
     const object = this.movingObject
     if (!object) return
     this.movingObject = undefined
-    for (const sprite of object.sprites) sprite.setAlpha(1)
+    object.sprites[0]?.setAlpha(1)
+    object.sprites[1]?.setAlpha(0)
+    this.ambientRefreshNeeded = true
     this.updateEnvironmentGrounding(object)
     this.placementGhost?.destroy()
     this.placementGhost = undefined

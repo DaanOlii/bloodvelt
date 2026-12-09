@@ -1,0 +1,158 @@
+﻿[
+    {
+        "id":  "bva-01-6dd986124bfc21248319",
+        "name":  "CommonTree_1",
+        "category":  "arvores",
+        "pack":  "01 — Stylized Nature MegaKit",
+        "png":  "arvores/bva-01-6dd986124bfc21248319.png",
+        "source":  "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\CommonTree_1.fbx",
+        "sourceUsed":  "fbx",
+        "width":  752,
+        "height":  752,
+        "anchor":  {
+                       "x":  376.0,
+                       "y":  647.892
+                   },
+        "scaleFactor":  0.6882514959770234,
+        "worldDimensions":  [
+                                2.967343330383301,
+                                3.1506192684173584,
+                                4.999999523162842
+                            ],
+        "angles":  [
+                       0,
+                       90,
+                       180,
+                       270
+                   ],
+        "renderMode":  "multidirectional_pilot"
+    },
+    {
+        "id":  "bva-01-99e0fd4aa2530ab6e208",
+        "name":  "DeadTree_1",
+        "category":  "arvores",
+        "pack":  "01 — Stylized Nature MegaKit",
+        "png":  "arvores/bva-01-99e0fd4aa2530ab6e208.png",
+        "source":  "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\DeadTree_1.fbx",
+        "sourceUsed":  "fbx",
+        "width":  608,
+        "height":  608,
+        "anchor":  {
+                       "x":  304.0,
+                       "y":  521.514
+                   },
+        "scaleFactor":  0.42125316243385125,
+        "worldDimensions":  [
+                                2.5902585983276367,
+                                2.421645402908325,
+                                4.0
+                            ],
+        "angles":  [
+                       0,
+                       45,
+                       90,
+                       135,
+                       180,
+                       225,
+                       270,
+                       315
+                   ],
+        "renderMode":  "multidirectional_pilot"
+    },
+    {
+        "id":  "bva-01-10e011c555b2a4e9e8f8",
+        "name":  "Rock_Medium_1",
+        "category":  "rochas",
+        "pack":  "01 — Stylized Nature MegaKit",
+        "png":  "rochas/bva-01-10e011c555b2a4e9e8f8.png",
+        "source":  "Bibliotecas principais\\01 — Stylized Nature MegaKit\\FBX\\Rock_Medium_1.fbx",
+        "sourceUsed":  "fbx",
+        "width":  208,
+        "height":  208,
+        "anchor":  {
+                       "x":  104.0,
+                       "y":  152.941
+                   },
+        "scaleFactor":  0.398265802951317,
+        "worldDimensions":  [
+                                1.2844663858413696,
+                                1.1904711723327637,
+                                0.9000000357627869
+                            ],
+        "angles":  [
+                       0,
+                       45,
+                       90,
+                       135,
+                       180,
+                       225,
+                       270,
+                       315
+                   ],
+        "renderMode":  "multidirectional_pilot"
+    },
+    {
+        "id":  "bva-03-ba0ba156bdc6af192f99",
+        "name":  "WoodLog",
+        "category":  "madeiras",
+        "pack":  "03 — Ultimate Nature Pack",
+        "png":  "madeiras/bva-03-ba0ba156bdc6af192f99.png",
+        "source":  "Bibliotecas principais\\03 — Ultimate Nature Pack\\FBX\\WoodLog.fbx",
+        "sourceUsed":  "blend_alternative",
+        "width":  208,
+        "height":  208,
+        "anchor":  {
+                       "x":  104.0,
+                       "y":  133.908
+                   },
+        "scaleFactor":  0.7349502585735395,
+        "worldDimensions":  [
+                                0.4651174545288086,
+                                1.9625341892242432,
+                                0.550000011920929
+                            ],
+        "angles":  [
+                       0,
+                       45,
+                       90,
+                       135,
+                       180,
+                       225,
+                       270,
+                       315
+                   ],
+        "renderMode":  "multidirectional_pilot"
+    },
+    {
+        "id":  "bva-08-ca350275f35772ff9614",
+        "name":  "Prop_Wagon",
+        "category":  "nao_classificados",
+        "pack":  "08 — Medieval Village MegaKit",
+        "png":  "nao_classificados/bva-08-ca350275f35772ff9614.png",
+        "source":  "Bibliotecas complementares\\08 — Medieval Village MegaKit\\FBX\\Prop_Wagon.fbx",
+        "sourceUsed":  "fbx",
+        "width":  432,
+        "height":  432,
+        "anchor":  {
+                       "x":  216.0,
+                       "y":  299.156
+                   },
+        "scaleFactor":  1.0,
+        "worldDimensions":  [
+                                1.9514083862304688,
+                                4.024016380310059,
+                                1.5291976928710938
+                            ],
+        "angles":  [
+                       0,
+                       45,
+                       90,
+                       135,
+                       180,
+                       225,
+                       270,
+                       315
+                   ],
+        "renderMode":  "multidirectional_pilot"
+    }
+]

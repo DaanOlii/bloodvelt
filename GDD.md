@@ -24,8 +24,8 @@ Rodinha mantida + arraste: rotação livre 360°, sem tecla auxiliar, sentido ac
 
 ---
 
-**Versão documental:** 0.2 (consolidação inicial do desenvolvimento)  
-**Data:** 30/11/2026  
+**Versão documental:** 0.2 (consolidação inicial do desenvolvimento)
+**Data:** 30/11/2026
 **Estado:** planejamento conceitual consolidado; ambiente local preparado; implementação ainda não iniciada.
 
 Este documento consolida as decisões de design disponíveis na minuta anterior e nas decisões posteriores até 30/11/2026. Não representa código implementado, versão jogável ou especificação matemática definitiva. Em caso de divergência, prevalece a última decisão aprovada. Exemplos numéricos não explicitamente aprovados são parâmetros provisórios. As lacunas estão no final.
@@ -369,3 +369,8 @@ Este adendo prevalece sobre registros anteriores quanto ao estado atual, sem apa
 - Git: seis modificados: manifest.json ativo, App.tsx, CreatorStudio.tsx, TargetHud.tsx, GameCanvas.tsx, WorldScene.ts. Novos: characterShadows.ts, forestLayout.ts, shadowSettings.ts, grama V6, scripts e JSONs ambiental_v2. Revisar diff/staging, licenças e dependências antes de publicar. PNGs ativos são não rastreados (não necessariamente ignorados); manter fora do Git enquanto procedência pendente e documentar restauração via backup, não afirmar clone autossuficiente. ZIPs/LEIA-ME antigos e renders experimentais não devem entrar por acidente. Não apagar originais, backups ou localStorage. Não mudar .gitignore sem revisão.
 - Encerramento ainda pendente: confirmar lint final, instalar docs, revisar staging, commit autorizado, tag v0.54.0 se aprovada, push se autorizado e verificação remota; registrar hash/tag/resultados reais. Cópia externa recomendada. Não iniciar novas funcionalidades hoje.
 - Próxima sessão: primeiro checar fechamento efetivo (não repetir auditoria integral se sem mudanças); integrar classificação auxiliar pendente; depois motor de sombras ambientais projetadas. Planejar sombra de silhueta por objeto com direção global compatível com personagens, âncora base, escala, cache/chunks/culling, níveis de qualidade e off, conservar sombra de contato existente; testar árvores, rochas, plantas, editor, zoom, sobreposição, FPS/mobile. Só depois iluminação dinâmica, ciclo dia/noite e clima. Não implementar tudo junto. Patrulheiro/humanoides preservados; água, HUD, mobile e demais decisões do GDD/ROADMAP continuam válidas.
+
+## Adendo de encerramento 08/12/2026 — 55.2F.16 [BV-20261208-F16]
+
+Mapa atual apenas experimental. Raças e famílias de criaturas citadas são possibilidades, não lore aprovado.
+Todo recurso visual novo do mundo preparado para câmera 360 graus: fontes 3D preservadas; meta 128 vistas estáticas e 32 direções animadas (sujeitas a testes), âncoras/escala/iluminação consistentes, LOD/cache/chunks, armas/armaduras/acessórios alinhados. Não exigir a mesma quantidade para elementos simétricos sem necessidade. Biblioteca Universal de Criaturas por família anatômica: humanoide, canino, felino, equino, javali, urso, aracnídeo, dracônico, serpentino etc.; rig/animações reutilizáveis após teste de compatibilidade; extensões asas/caudas/garras; vampiros, infernais, lobisomens e demais raças como possibilidades, não decisões de lore. Modelos gratuitos/licenças verificadas primeiro; não comprar nem gastar créditos sem aprovação. Editor de criaturas VeltStudio (conceito futuro), atributos/IA/loot/respawn/montaria. Não implementar agora. Prioridade base gráfica estável antes de mundo definitivo e mecânicas.

@@ -26,9 +26,15 @@ export class CharacterShadows {
     this.entries.delete(actor)
   }
 
-  private draw(actor: Actor, quality: Exclude<ShadowQuality, 'off'>, opacity: number): boolean {
+  private draw(actor: Actor, quality: Exclude<ShadowQuality, 'off'>, opacity: number, heading?: string): boolean {
     const frame = actor.frame
-    const source = actor.texture.getSourceImage(frame.sourceIndex)
+    // A projected ground shadow uses world-facing art, not the camera-facing sheet.
+    // All directional ranger sheets for a clip have identical frame layout.
+    const current = actor.texture.key
+    const canonicalKey = heading && current.startsWith('ranger-')
+      ? current.slice(0, current.lastIndexOf('-') + 1) + heading : current
+    const textureKey = this.scene.textures.exists(canonicalKey) ? canonicalKey : current
+    const source = this.scene.textures.get(textureKey).getSourceImage(frame.sourceIndex)
     const w = frame.cutWidth * Math.abs(actor.scaleX), h = frame.cutHeight * Math.abs(actor.scaleY)
     if (!(source instanceof HTMLImageElement && source.complete && source.naturalWidth > 0 || source instanceof HTMLCanvasElement) || w <= 0 || h <= 0) return false
     const fx = actor.flipX ? -1 : 1, fy = actor.flipY ? -1 : 1
@@ -40,7 +46,7 @@ export class CharacterShadows {
     // Round the allocation up to reduce reallocations as animation origins vary.
     const width = Math.ceil((ax+Math.max(0,...corners.map(c=>c.x))+pad)/64)*64
     const height = Math.ceil((ay+Math.max(0,...corners.map(c=>c.y))+pad)/64)*64
-    const signature = [actor.texture.key, frame.name, fx, fy, w, h, actor.originX, actor.originY].join('|')
+    const signature = [textureKey, frame.name, fx, fy, w, h, actor.originX, actor.originY].join('|')
     let entry = this.entries.get(actor)
     try {
       if (!entry || entry.width < width || entry.height < height) {
@@ -72,15 +78,15 @@ export class CharacterShadows {
     } catch { this.release(actor); return false }
   }
 
-  update(player: Actor, ellipse: Phaser.GameObjects.Ellipse, npcs: Iterable<Actor>, quality: ShadowQuality) {
+  update(player: Actor, ellipse: Phaser.GameObjects.Ellipse, npcs: Iterable<Actor>, quality: ShadowQuality, headings: ReadonlyMap<Actor, string> = new Map(), intersects?: (actor: Actor) => boolean) {
     const active = new Set<Actor>()
     // Legacy ellipse remains only as an animation opacity reference, never rendered.
     ellipse.setVisible(false)
     if (quality !== 'off') {
-      if (player.visible && this.draw(player,quality,ellipse.alpha)) active.add(player)
+      if (player.visible && this.draw(player,quality,ellipse.alpha,headings.get(player))) active.add(player)
       const view = this.scene.cameras.main.worldView
       for (const npc of npcs) {
-        if (npc.active && npc.visible && npc.x >= view.x-260 && npc.x <= view.right+260 && npc.y >= view.y-260 && npc.y <= view.bottom+260 && this.draw(npc,quality,1)) active.add(npc)
+        if (npc.active && npc.visible && (intersects ? intersects(npc) : npc.x >= view.x-260 && npc.x <= view.right+260 && npc.y >= view.y-260 && npc.y <= view.bottom+260) && this.draw(npc,quality,1,headings.get(npc))) active.add(npc)
       }
     }
     for (const actor of this.entries.keys()) if (!active.has(actor)) this.release(actor)

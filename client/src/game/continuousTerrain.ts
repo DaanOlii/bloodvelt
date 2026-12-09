@@ -9,7 +9,7 @@ const SIZE = 512
 const PAD = 64
 const BLEED = 2
 const DRAW_SIZE = SIZE + BLEED * 2
-const STORAGE = 'bloodvelt:world:velturia:terrain-paint:v1'
+const STORAGE = 'bloodvelt:world:base-map:terrain-paint:v1'
 const LIMIT = 16000
 
 // Camada exclusivamente visual. O mapa Tiled continua sendo a fonte de colisões.
