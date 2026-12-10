@@ -210,3 +210,8 @@ Este adendo prevalece sobre registros anteriores quanto ao estado atual, sem apa
 ## Adendo de encerramento 08/12/2026 — 55.2F.16 [BV-20261208-F16]
 
 Checkpoint local 55.2F.16; versão oficial e commit final a confirmar. Consulte SESSION_2026-12-08.md e PROMPT_RETOMADA_2026-12-09.md. Execução em client via npm.cmd run dev; F8 diagnóstico. Não carregar toda biblioteca ambiental.
+
+
+## Atualização vigente — 09/12/2026 [BV-20261209-F285]
+
+Acesso de desenvolvimento canônico: http://localhost:5173/ (npm.cmd run dev em client). F8 deve indicar 3D ativo F28.5 após instalação. Não é necessário escolher modo por parâmetro. Consulte SESSION_2026-12-09.md e PROMPT_RETOMADA_2026-12-10.md para estado e recuperação.

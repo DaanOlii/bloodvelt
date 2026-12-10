@@ -2,6 +2,28 @@ import Phaser from 'phaser'
 
 export type TerrainMaterial = 'grass' | 'dirt'
 export type TerrainBrush = { material: TerrainMaterial; radius: number }
+// Mild edge-preserving contrast from the actual texture; no generated details.
+// One-time CPU work, preserves dimensions and alpha. Never runs per frame.
+export function detailSource(image: HTMLImageElement,tileW=0,tileH=0): CanvasImageSource {
+  if (new URLSearchParams(location.search).get('f28quality')==='low') return image
+  const w=image.naturalWidth,h=image.naturalHeight
+  if(!w||!h||w*h>4194304) return image
+  try {
+    const out=document.createElement('canvas');out.width=w;out.height=h
+    const ctx=out.getContext('2d');if(!ctx)return image
+    ctx.drawImage(image,0,0);const data=ctx.getImageData(0,0,w,h),src=new Uint8ClampedArray(data.data)
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const i=4*(y*w+x)
+      if(src[i+3]<250)continue
+      const lx=tileW&&x%tileW===0?x:(x+w-1)%w,rx=tileW&&x%tileW===tileW-1?x:(x+1)%w
+      const uy=tileH&&y%tileH===0?y:(y+h-1)%h,dy=tileH&&y%tileH===tileH-1?y:(y+1)%h
+      const l=4*(y*w+lx),r=4*(y*w+rx),u=4*(uy*w+x),d=4*(dy*w+x)
+      const a=src[l+3]>=250?l:i,b=src[r+3]>=250?r:i,c0=src[u+3]>=250?u:i,d0=src[d+3]>=250?d:i
+      for(let c=0;c<3;c++)data.data[i+c]=src[i+c]+0.22*(src[i+c]-(src[a+c]+src[b+c]+src[c0+c]+src[d0+c])/4)
+    }
+    ctx.putImageData(data,0,0);return out
+  }catch{return image}
+}
 type Cell = { x: number; y: number; road: boolean; sector: number }
 type Stamp = TerrainBrush & { x: number; y: number }
 type Chunk = { x: number; y: number; cells: Cell[]; stamps: Stamp[]; image?: Phaser.GameObjects.Image; textureKey?: string; dirty: boolean }
@@ -18,8 +40,8 @@ export class ContinuousTerrain {
   private sectorPages = new Map<number, Set<string>>()
   private stamps: Stamp[] = []
   private changed = false
-  private grass: HTMLImageElement
-  private dirt: HTMLImageElement
+  private grass: CanvasImageSource
+  private dirt: CanvasImageSource
   private serial = 0
   private readonly side = SIZE + PAD * 2
   private readonly scratch: HTMLCanvasElement[] = []
@@ -40,8 +62,8 @@ constructor(
   this.tw = tw
   this.th = th
   this.ignore = ignore
-    this.grass = scene.textures.get('continuous-grass').getSourceImage() as HTMLImageElement
-    this.dirt = scene.textures.get('continuous-dirt').getSourceImage() as HTMLImageElement
+    this.grass = detailSource(scene.textures.get('continuous-grass').getSourceImage() as HTMLImageElement)
+    this.dirt = detailSource(scene.textures.get('continuous-dirt').getSourceImage() as HTMLImageElement)
     for (const cell of cells) {
       for (let cy = Math.floor((cell.y - th / 2 - PAD) / SIZE); cy <= Math.floor((cell.y + th / 2 + PAD) / SIZE); cy++) {
         for (let cx = Math.floor((cell.x - tw / 2 - PAD) / SIZE); cx <= Math.floor((cell.x + tw / 2 + PAD) / SIZE); cx++) {
@@ -100,6 +122,7 @@ constructor(
     const ground = this.mask(chunk, false), road = this.mask(chunk, true)
     const surface = this.canvas(), ctx = surface.getContext('2d')!
     ctx.imageSmoothingEnabled = true
+    ctx.imageSmoothingQuality = 'high'
     this.material(ctx, chunk, 'grass')
 
     // Estrada: mistura orgânica e contínua, com bordas macias.
@@ -150,6 +173,7 @@ constructor(
     const texture = this.scene.textures.get(chunk.textureKey) as Phaser.Textures.CanvasTexture
     const dest = texture.getContext()
     dest.imageSmoothingEnabled = true
+    dest.imageSmoothingQuality = 'high'
     dest.clearRect(0, 0, DRAW_SIZE, DRAW_SIZE)
     dest.drawImage(surface, PAD - BLEED, PAD - BLEED, DRAW_SIZE, DRAW_SIZE, 0, 0, DRAW_SIZE, DRAW_SIZE)
     texture.refresh()

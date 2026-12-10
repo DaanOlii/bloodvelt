@@ -1,5 +1,4 @@
 // Camera projection foundation. World coordinates remain canonical.
-export type CameraOrientation = 0 | 90 | 180 | 270
 export type IsoPoint = { x: number; y: number }
 export type IsoGeometry = { originX: number; originY: number; halfWidth: number; halfHeight: number }
 
@@ -29,16 +28,17 @@ export function worldToTile(x: number, y: number, g: IsoGeometry): IsoPoint {
   return { x: Math.floor(point.x), y: Math.floor(point.y) }
 }
 
-// Rotate in logical grid space, not in projected pixel space.
-export function rotateWorldPoint(point: IsoPoint, pivot: IsoPoint, orientation: CameraOrientation, g: IsoGeometry): IsoPoint {
-  if (orientation === 0) return { ...point }
-  const u = (point.x - pivot.x) / g.halfWidth
-  const v = (point.y - pivot.y) / g.halfHeight
-  const [a, b] = orientation === 90 ? [-v, u] : orientation === 180 ? [-u, -v] : [v, -u]
-  return { x: pivot.x + a * g.halfWidth, y: pivot.y + b * g.halfHeight }
-}
-
-export function unrotateWorldPoint(point: IsoPoint, pivot: IsoPoint, orientation: CameraOrientation, g: IsoGeometry): IsoPoint {
-  const inverse: CameraOrientation = orientation === 90 ? 270 : orientation === 270 ? 90 : orientation
-  return rotateWorldPoint(point, pivot, inverse, g)
+// F.19: retain the canonical 128x64 map, but project the ground at the
+// same orthographic elevation as the Blender environmental sprites.
+export const WORLD_ELEVATION_DEG = 25
+export const WORLD_GROUND_RATIO = Math.sin(WORLD_ELEVATION_DEG * Math.PI / 180)
+export function orbitProjection(angle: number, g: IsoGeometry) {
+  const r = angle * Math.PI / 180
+  const canonicalRatio = g.halfHeight / g.halfWidth
+  const a = Math.cos(r), sine = Math.sin(r)
+  const b = sine * WORLD_GROUND_RATIO
+  const c = -sine / canonicalRatio
+  const d = a * WORLD_GROUND_RATIO / canonicalRatio
+  const determinant = a * d - b * c
+  return { a, b, c, d, inverse: { a: d / determinant, b: -b / determinant, c: -c / determinant, d: a / determinant } }
 }

@@ -374,3 +374,8 @@ Este adendo prevalece sobre registros anteriores quanto ao estado atual, sem apa
 
 Mapa atual apenas experimental. Raças e famílias de criaturas citadas são possibilidades, não lore aprovado.
 Todo recurso visual novo do mundo preparado para câmera 360 graus: fontes 3D preservadas; meta 128 vistas estáticas e 32 direções animadas (sujeitas a testes), âncoras/escala/iluminação consistentes, LOD/cache/chunks, armas/armaduras/acessórios alinhados. Não exigir a mesma quantidade para elementos simétricos sem necessidade. Biblioteca Universal de Criaturas por família anatômica: humanoide, canino, felino, equino, javali, urso, aracnídeo, dracônico, serpentino etc.; rig/animações reutilizáveis após teste de compatibilidade; extensões asas/caudas/garras; vampiros, infernais, lobisomens e demais raças como possibilidades, não decisões de lore. Modelos gratuitos/licenças verificadas primeiro; não comprar nem gastar créditos sem aprovação. Editor de criaturas VeltStudio (conceito futuro), atributos/IA/loot/respawn/montaria. Não implementar agora. Prioridade base gráfica estável antes de mundo definitivo e mecânicas.
+
+
+## Atualização vigente — 09/12/2026 [BV-20261209-F285]
+
+Arquitetura gráfica atual: mundo híbrido 3D com câmera ortográfica contínua; terreno Phaser e compositor Three.js. Patrulheiro idle/walk/run esquelético quando GLB disponível; demais poses e modelos usam fallback. Estética e fluidez acima de detalhe extremo. Mecânicas existentes preservadas; VeltLogic F.27 ainda não instalada.

@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
-import type { IsoGeometry, IsoPoint } from './isoProjection'
+import { orbitProjection, WORLD_GROUND_RATIO, type IsoGeometry, type IsoPoint } from './isoProjection'
+import { canonicalGroundYaw, groundYawFor } from './environmentGeometry'
 
 type Camera = Phaser.Cameras.Scene2D.Camera
 type Matrix = Phaser.GameObjects.Components.TransformMatrix
@@ -13,7 +14,8 @@ type Options = {
   geometry: () => IsoGeometry
   pivot: () => IsoPoint
   canRotate: () => boolean
-  prepareOrbit: (angle: number) => boolean
+  prepareOrbit: (angle: number, previous: number) => number
+  composite?: (children: Child[], camera: Camera) => { hidden: Set<Child>; layer?: Child }
   canWalk: () => boolean
   onWalkStart: () => void
   onRotateStart: () => void
@@ -30,6 +32,7 @@ const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(l
 /** Native projection of the existing WorldScene. Canonical object positions, physics and storage are never transformed. */
 export class WorldCamera {
   private angle = 0
+  private presentationAngle = 0
   private targetAngle = 0
   private targetZoom = 1.53
   private zoomSettling = false
@@ -51,10 +54,13 @@ export class WorldCamera {
   private readonly canvas: HTMLCanvasElement
   private readonly groundMatrix = new Phaser.GameObjects.Components.TransformMatrix()
   private readonly spriteMatrix = new Phaser.GameObjects.Components.TransformMatrix()
+  private readonly localGroundMatrix = new Phaser.GameObjects.Components.TransformMatrix()
   private readonly hooks = new WeakMap<Child, {web?: RenderMethod; canvas?: RenderMethod}>()
   private cos = 1
   private b = 0
   private c = 0
+  private d = 1
+  private inverse = {a:1,b:0,c:0,d:1}
   private center: IsoPoint = {x:0,y:0}
   private readonly options: Options
 
@@ -68,6 +74,7 @@ export class WorldCamera {
     this.manager.getVisibleChildren = this.visibleChildren
     this.targetZoom = this.lastZoom = scene.cameras.main.zoom
     this.restore()
+    this.presentationAngle = this.angle
     this.updateMatrix()
     this.lastFrame = performance.now()
     // Capture only gestures belonging to the game canvas; all other UI keeps native input.
@@ -88,9 +95,10 @@ export class WorldCamera {
     scene.events.once('shutdown',this.destroy)
   }
   private get main() { return this.camera }
-  get viewAngle() { return normalized(this.angle) }
+  get viewAngle() { return normalized(this.presentationAngle) }
+  get requestedAngle() { return normalized(this.angle) }
   get isOrbitDragging() { return this.dragX !== null }
-  get active() { return Math.abs(deltaAngle(this.angle)) > 0.0001 }
+  get active() { return Math.abs(deltaAngle(this.presentationAngle)) > 0.0001 }
 
   private restore() {
     try {
@@ -127,93 +135,86 @@ export class WorldCamera {
       if (next === this.targetZoom) { this.zoomSettling = false; this.save() }
     }
     const difference = this.targetAngle-this.angle
-    // Continuous camera motion: texture readiness must never stop the ground projection.
-    // Time-based angular limit; cap long-frame catch-up to avoid a large visual jump.
+    // Keep continuous input, but publish one shared pose to every visual system.
+    // Time-based angular limit; cap long-frame catch-up to avoid a large jump.
     const motionDt = Math.min(dt, 1000 / 30)
     const maxAdvance = 300 * motionDt / 1000
-    const advance = this.isOrbitDragging || Math.abs(difference)<0.005 ? difference : clamp(difference*(1-Math.exp(-motionDt/65)), -maxAdvance, maxAdvance)
+    // Bound input jumps even during dragging (e.g. after a late frame). A
+    // normal mouse delta still passes directly; excess catches up over frames.
+    const advance = Math.abs(difference)<0.005 ? difference : this.isOrbitDragging
+      ? clamp(difference, -maxAdvance, maxAdvance)
+      : clamp(difference*(1-Math.exp(-motionDt/65)), -maxAdvance, maxAdvance)
     const next = this.angle + advance
-    if (advance !== 0) {
-      this.options.prepareOrbit(normalized(next)) // asynchronous demand, never a gate
-      this.angle = next
-    }
+    this.angle = next
     if (this.dragX === null && Math.abs(this.targetAngle-this.angle)<0.005) this.angle=this.targetAngle=normalized(this.angle)
+    this.presentationAngle = this.options.prepareOrbit(normalized(this.angle), this.viewAngle)
     this.updateMatrix()
   }
   private updateMatrix() {
-    const g = this.options.geometry(), radians = this.viewAngle*Math.PI/180
-    this.cos = Math.cos(radians)
-    const sin = Math.sin(radians)
-    this.b = sin*g.halfHeight/g.halfWidth
-    this.c = -sin*g.halfWidth/g.halfHeight
+    const m = orbitProjection(this.viewAngle, this.options.geometry())
+    this.cos = m.a; this.b = m.b; this.c = m.c; this.d = m.d
+    this.inverse = m.inverse
     this.center = this.options.pivot()
     const {x,y}=this.center
-    this.groundMatrix.setTransform(this.cos,this.b,this.c,this.cos,x-this.cos*x-this.c*y,y-this.b*x-this.cos*y)
+    this.groundMatrix.setTransform(this.cos,this.b,this.c,this.d,x-this.cos*x-this.c*y,y-this.b*x-this.d*y)
   }
   // Test the proposed camera pose without changing any world coordinates or physics.
   orbitIntersects(point: IsoPoint, radius: number, angle: number): boolean {
-    const p = this.options.pivot(), g = this.options.geometry()
-    const radians = angle * Math.PI / 180
-    const c = Math.cos(radians), sin = Math.sin(radians)
+    const p = this.options.pivot(), m = orbitProjection(angle, this.options.geometry())
     const x = point.x-p.x, y = point.y-p.y
-    const px = p.x+c*x-sin*g.halfWidth/g.halfHeight*y
-    const py = p.y+sin*g.halfHeight/g.halfWidth*x+c*y
+    const px = p.x+m.a*x+m.c*y
+    const py = p.y+m.b*x+m.d*y
     const view = this.main.worldView
     return px+radius>=view.x && px-radius<=view.right && py+radius>=view.y && py-radius<=view.bottom
   }
   project(point: IsoPoint): IsoPoint {
-    if (!this.active) return {x:point.x,y:point.y}
     const p = this.options.pivot(), x=point.x-p.x, y=point.y-p.y
-    return {x:p.x+this.cos*x+this.c*y,y:p.y+this.b*x+this.cos*y}
+    return {x:p.x+this.cos*x+this.c*y,y:p.y+this.b*x+this.d*y}
   }
   inverseVector(x: number,y: number): IsoPoint {
-    if (!this.active) return {x,y}
-    return {x:this.cos*x-this.c*y,y:-this.b*x+this.cos*y}
+    return {x:this.inverse.a*x+this.inverse.c*y,y:this.inverse.b*x+this.inverse.d*y}
   }
   screenToWorld(x: number,y: number): Phaser.Math.Vector2 {
     const point=this.main.getWorldPoint(x,y)
-    if (!this.active) return point
     const p=this.options.pivot(), v=this.inverseVector(point.x-p.x,point.y-p.y)
     return new Phaser.Math.Vector2(p.x+v.x,p.y+v.y)
   }
   // The upright sprite keeps its shape, while its ground anchor is projected.
   // Undo that translation, rather than the ground affine matrix, for sprite hit tests.
   spriteHitPoint(sprite: Phaser.GameObjects.Image, x: number,y: number): IsoPoint {
-    if (!this.active) return {x,y}
     const point=this.project({x,y}), anchor=this.project(sprite)
     return {x:point.x-anchor.x+sprite.x,y:point.y-anchor.y+sprite.y}
   }
+  resetFacing() { this.facing=undefined; this.visualOctant=undefined }
   rememberFacing(x: number,y: number) {
     const length=Math.hypot(x,y)
     if (length>0.0001) this.facing={x:x/length,y:y/length}
   }
   private octant(vector: IsoPoint, previous?: number) {
-    const degrees=Math.atan2(this.b*vector.x+this.cos*vector.y,this.cos*vector.x+this.c*vector.y)*180/Math.PI
-    if (previous!==undefined && Math.abs(deltaAngle(degrees-previous*45))<=(this.isOrbitDragging ? 22.5 : 26.5)) return previous
+    // Sprite directions represent ground-plane azimuth, not the compressed screen angle.
+    const degrees=Math.atan2((this.b*vector.x+this.d*vector.y)/WORLD_GROUND_RATIO,this.cos*vector.x+this.c*vector.y)*180/Math.PI
+    if (previous!==undefined && Math.abs(deltaAngle(degrees-previous*45))<=27.5) return previous
     return ((Math.round(degrees/45)%8)+8)%8
   }
-  directionIndex(index: number): number {
-    if (!this.active) return index
+  directionIndex(index: number, previous?: number): number {
     const angle=index*Math.PI/4
-    return this.octant({x:Math.cos(angle),y:Math.sin(angle)})
+    return this.octant({x:Math.cos(angle),y:Math.sin(angle)}, previous)
   }
   playerDirection(base: string,useRemembered=true) {
-    if (!this.active) { this.visualOctant=undefined; return base }
     const index=directions.indexOf(base)
     if (index<0) return base
     const radians=index*Math.PI/4
     const vector=useRemembered&&this.facing?this.facing:{x:Math.cos(radians),y:Math.sin(radians)}
-    this.visualOctant=this.octant(vector,this.isOrbitDragging ? undefined : this.visualOctant)
+    this.visualOctant=this.octant(vector,this.visualOctant)
     return directions[this.visualOctant]
   }
   get sweepBounds(): Phaser.Geom.Rectangle | undefined {
-    if (!this.active) return undefined
     const p=this.options.pivot(), main=this.main
     const cx=main.worldView.x+main.worldView.width/2,cy=main.worldView.y+main.worldView.height/2
     const v=this.inverseVector(cx-p.x,cy-p.y)
     const hw=main.width/(2*main.zoom),hh=main.height/(2*main.zoom)
-    const rx=Math.abs(this.cos)*hw+Math.abs(this.c)*hh+128
-    const ry=Math.abs(this.b)*hw+Math.abs(this.cos)*hh+128
+    const rx=Math.abs(this.inverse.a)*hw+Math.abs(this.inverse.c)*hh+128
+    const ry=Math.abs(this.inverse.b)*hw+Math.abs(this.inverse.d)*hh+128
     return new Phaser.Geom.Rectangle(p.x+v.x-rx,p.y+v.y-ry,rx*2,ry*2)
   }
   private ground(child: Child, depth: number) {
@@ -222,12 +223,25 @@ export class WorldCamera {
     return !(child instanceof Phaser.GameObjects.Image) || (depth<3.5 && depth!==3.1)
   }
   private matrixFor(child: Child): Matrix | undefined {
-    if (!this.active) return undefined
+    if (child.name === 'bv-f28-composite') return undefined
     const obj=child as unknown as Renderable
     if (!Number.isFinite(obj.x)||!Number.isFinite(obj.y)) return undefined
-    if (this.ground(child,obj.depth)) return this.groundMatrix
+    if (this.ground(child,obj.depth)) {
+      const yaw = groundYawFor.get(child)
+      if (typeof yaw !== 'number' || !Number.isFinite(yaw) || yaw === 0) return this.groundMatrix
+      // Contact footprints and editor rings rotate in the canonical ground
+      // plane, not as flat screen-space rectangles.
+      const g = this.options.geometry()
+      const local = canonicalGroundYaw(yaw, g.halfHeight / g.halfWidth)
+      const a = this.cos*local.a + this.c*local.b, b = this.b*local.a + this.d*local.b
+      const c = this.cos*local.c + this.c*local.d, d = this.b*local.c + this.d*local.d
+      const x = obj.x-this.center.x, y = obj.y-this.center.y
+      const px = this.center.x+this.cos*x+this.c*y, py = this.center.y+this.b*x+this.d*y
+      this.localGroundMatrix.setTransform(a,b,c,d,px-a*obj.x-c*obj.y,py-b*obj.x-d*obj.y)
+      return this.localGroundMatrix
+    }
     const x=obj.x-this.center.x,y=obj.y-this.center.y
-    this.spriteMatrix.setTransform(1,0,0,1,this.cos*x+this.c*y-x,this.b*x+this.cos*y-y)
+    this.spriteMatrix.setTransform(1,0,0,1,this.cos*x+this.c*y-x,this.b*x+this.d*y-y)
     return this.spriteMatrix
   }
   private hook(child: Child) {
@@ -249,9 +263,9 @@ export class WorldCamera {
   visualDepth(child: Child): number {
     const obj=child as unknown as Renderable
     const depth=Number.isFinite(obj.depth)?obj.depth:0
-    if (!this.active || depth<4 || depth>=10 || !Number.isFinite(obj.x) || !Number.isFinite(obj.y)) return depth
+    if (depth<4 || depth>=10 || !Number.isFinite(obj.x) || !Number.isFinite(obj.y)) return depth
     const x=obj.x-this.center.x, y=obj.y-this.center.y
-    return depth+(this.center.y+this.b*x+this.cos*y-obj.y)/1000000
+    return depth+(this.center.y+this.b*x+this.d*y-obj.y)/1000000
   }
   compareVisualDepth(a: Child,b: Child): number {
     const difference=this.visualDepth(a)-this.visualDepth(b)
@@ -263,22 +277,25 @@ export class WorldCamera {
   }
   private visibleChildren = (children: Child[],camera: Camera): Child[] => {
     const visible=this.originalVisible.call(this.manager,children,camera)
-    if (camera!==this.main||!this.active) return visible
+    if (camera!==this.main) return visible
     // The existing renderer owns the frame. Change its list order and matrices only.
     this.updateMatrix()
     const view=camera.worldView, p=this.center
     const ordered: {child:Child;order:number}[]=[]
+    const composite=this.options.composite?.(visible,camera)
     for (const child of visible) {
+      if (child===composite?.layer || composite?.hidden.has(child)) continue
       const obj=child as unknown as Renderable
       const x=obj.x-p.x,y=obj.y-p.y
-      const px=p.x+this.cos*x+this.c*y,py=p.y+this.b*x+this.cos*y
+      const px=p.x+this.cos*x+this.c*y,py=p.y+this.b*x+this.d*y
       if (child instanceof Phaser.GameObjects.Image && Number.isFinite(px)&&Number.isFinite(py)) {
-        const radius=Math.hypot(child.displayWidth*Math.max(Math.abs(child.originX),Math.abs(1-child.originX)),child.displayHeight*Math.max(Math.abs(child.originY),Math.abs(1-child.originY)))*(this.ground(child,obj.depth)?Math.max(1,Math.hypot(this.cos,this.c,this.b,this.cos)):1)+16
+        const radius=Math.hypot(child.displayWidth*Math.max(Math.abs(child.originX),Math.abs(1-child.originX)),child.displayHeight*Math.max(Math.abs(child.originY),Math.abs(1-child.originY)))*(this.ground(child,obj.depth)?Math.max(1,Math.hypot(this.cos,this.c,this.b,this.d)):1)+16
         if (px+radius<view.x||px-radius>view.right||py+radius<view.y||py-radius>view.bottom) continue
       }
       this.hook(child)
       ordered.push({child,order:this.visualDepth(child)})
     }
+    if (composite?.layer && (composite.layer as unknown as {visible:boolean}).visible) ordered.push({child:composite.layer,order:9.9})
     ordered.sort((a,b)=>a.order-b.order || this.compareVisualDepth(a.child,b.child))
     return ordered.map(item=>item.child)
   }
@@ -299,7 +316,7 @@ export class WorldCamera {
   private onKey=(event:KeyboardEvent)=>{
     // Do not intercept Space, C, WASD, arrows, Shift, UI shortcuts or Escape.
     if (event.code!=='KeyR'||event.repeat||event.isComposing||event.ctrlKey||event.altKey||event.metaKey||this.editable(event.target)||this.editable(document.activeElement)) return
-    if (!this.active&&this.dragX===null) return
+    if (!this.active&&Math.abs(deltaAngle(this.angle))<0.0001&&this.dragX===null) return
     if (!this.options.scene.input.keyboard?.enabled) return
     event.preventDefault(); event.stopImmediatePropagation()
     this.dragX=null
@@ -380,7 +397,7 @@ export class WorldCamera {
     if (this.miniHit(screen.x,screen.y)) return {x:0,y:0}
     const point=this.screenToWorld(screen.x,screen.y), p=this.options.pivot()
     const x=point.x-p.x,y=point.y-p.y,length=Math.hypot(x,y)
-    const visibleDistance=Math.hypot(this.cos*x+this.c*y,this.b*x+this.cos*y)*this.main.zoom
+    const visibleDistance=Math.hypot(this.cos*x+this.c*y,this.b*x+this.d*y)*this.main.zoom
     return length<0.001||visibleDistance<16?{x:0,y:0}:{x:x/length,y:y/length}
   }
   private onWheel=(event:WheelEvent)=>{

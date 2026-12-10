@@ -227,3 +227,8 @@ Este adendo prevalece sobre registros anteriores quanto ao estado atual, sem apa
 Todo recurso visual novo do mundo preparado para câmera 360 graus: fontes 3D preservadas; meta 128 vistas estáticas e 32 direções animadas (sujeitas a testes), âncoras/escala/iluminação consistentes, LOD/cache/chunks, armas/armaduras/acessórios alinhados. Não exigir a mesma quantidade para elementos simétricos sem necessidade. Biblioteca Universal de Criaturas por família anatômica: humanoide, canino, felino, equino, javali, urso, aracnídeo, dracônico, serpentino etc.; rig/animações reutilizáveis após teste de compatibilidade; extensões asas/caudas/garras; vampiros, infernais, lobisomens e demais raças como possibilidades, não decisões de lore. Modelos gratuitos/licenças verificadas primeiro; não comprar nem gastar créditos sem aprovação. Editor de criaturas VeltStudio (conceito futuro), atributos/IA/loot/respawn/montaria. Não implementar agora. Prioridade base gráfica estável antes de mundo definitivo e mecânicas.
 
 Backup, validação, limpeza auditada e comandos separados; não declarar execução local inexistente.
+
+
+## Atualização vigente — 09/12/2026 [BV-20261209-F285]
+
+Priorizar simplicidade, fluidez, decisão técnica e entrega integrada. 3D padrão na raiz; metas de 128/32 direções antigas foram substituídas. Solicitar arquivos quando necessários, não declarar testes não executados. Inspiração funcional externa com implementação independente se licença não autorizar reutilização.

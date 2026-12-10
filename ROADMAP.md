@@ -367,3 +367,8 @@ Este adendo prevalece sobre registros anteriores quanto ao estado atual, sem apa
 
 55.2F.17 — NÃO implementado
 Auditoria matemática primeiro: examinar worldCamera.ts, isoProjection.ts, WorldScene.ts, characterShadows.ts, ambientMultidirectionalPilot.ts, ambientMultidirectional128.ts, veltLOD.ts, worldChunks.ts e scripts de render/publicação. Comparar sinal, offset, eixos, projeção e convenção Blender em 0/90/180/270 e ângulos intermediários; orientação física do ator independente da visual; sombra coerente com luz fixa no mundo. Testar personagem parado, objetos assimétricos (carroça/cerca), minimapa, movimento e rotação nos dois sentidos. Opção de inverter mouse é preferência de controle, não correção da projeção. Preservar cache residente, mapa e 128 vistas. Usar F8 e medir FPS/p95, erro angular, cache, transparência. Não gerar 256 vistas nem refazer Blender sem evidência. Personagens ainda 8 direções, meta 32 depois da auditoria. Pendentes: colisões, regressão NPC anterior, sombras ambientais, LOD resolução, streaming físico chunks, mobile, compressão/atlas (estudos, não implementados), 1195 modelos restantes de 128, combate/interações.
+
+
+## Atualização vigente — 09/12/2026 [BV-20261209-F285]
+
+Concluir checkpoint F.28.5. Conferir relatório local de conversão e falhas. Adaptar F.27/VeltLogic à base atual, depois avançar sistemas funcionais. Manter fallback de recursos pendentes; auditar antes de apagar. Não retomar produção global de 128 perspectivas.

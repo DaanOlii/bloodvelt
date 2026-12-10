@@ -267,7 +267,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
             </div>
             {placement && <div className="creator-placement" role="status">
               <strong>Modo de posicionamento</strong>
-              <span>Clique no mapa para adicionar. Scroll para girar NPC ou espelhar objeto. ESC para cancelar.</span>
+              <span>Clique no mapa para adicionar. Scroll para girar (modelos 3D giram em passos de 5°; recursos 2D mantêm o modo anterior). ESC para cancelar.</span>
               <button type="button" onClick={() => chooseModel(null)}>Cancelar</button>
             </div>}
             {movingNpc !== null && <div className="creator-placement" role="status">
@@ -278,7 +278,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
             <div className="creator-divider" />
             {object && <div className="creator-placement" role="status">
               <strong>{object.moving ? 'Movendo' : 'Selecionado'} — {entityModels.find(model => model.id === object.model)?.name ?? object.model}</strong>
-              <span>{object.moving ? 'Clique para posicionar. Scroll para espelhar. ESC para cancelar.' : 'Clique no objeto para mover.'}</span>
+              <span>{object.moving ? 'Clique para posicionar. Scroll para girar (ou espelhar sem vistas direcionais). ESC para cancelar.' : 'Clique no objeto para mover.'}</span>
               <span>Escala: {Math.round(object.variation * 100)}% (ajuste sujeito à área livre)</span>
               <div className="creator-presets">{[0.5, 0.75, 1, 1.25, 1.5, 2].map(value => <button key={value} type="button" aria-pressed={object.variation === value} onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:resize-object', { detail: { id: object.id, variation: value } }))}>{value}×</button>)}</div>
               <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('bloodvelt:remove-object', { detail: object.id }))}>Excluir objeto</button>

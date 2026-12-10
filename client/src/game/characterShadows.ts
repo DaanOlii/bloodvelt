@@ -92,5 +92,7 @@ export class CharacterShadows {
     for (const actor of this.entries.keys()) if (!active.has(actor)) this.release(actor)
   }
 
+  imageFor(actor: Actor) { return this.entries.get(actor)?.image }
+
   destroy() { for (const actor of this.entries.keys()) this.release(actor) }
 }
