@@ -52,6 +52,7 @@ export default function GameCanvas() {
     }
     const isEditable = (target: EventTarget | null) =>
       target instanceof Element && !!target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')
+    const isChat = (target: EventTarget | null) => target instanceof Element && !!target.closest('.bv-map-chat')
     const isStudio = (target: EventTarget | null) =>
       target instanceof Element && !!target.closest('.creator-studio, .bv-studio-portal-mount, .velt-studio-host, .velt-admin-launch, .bv-studio-floating-host')
     const onPointerDown = (event: PointerEvent) => {
@@ -61,15 +62,15 @@ export default function GameCanvas() {
       // including draggable headers whose pointer handler prevents default.
       const onGame = target instanceof Node && container.contains(target)
       if (event.button === 0 && (isStudio(target) || onGame) && !isEditable(target) &&
-          active instanceof HTMLElement && isEditable(active)) {
+          active instanceof HTMLElement && (isEditable(active) || isChat(active))) {
         active.blur()
       }
-      gameplayFocused = !isEditable(target) &&
+      gameplayFocused = !isEditable(target) && !isChat(target) &&
         (target instanceof Node && container.contains(target) || isStudio(target) || (target instanceof Element && !!target.closest('.target-hud-close')))
       syncKeyboard()
     }
     const onFocusIn = (event: FocusEvent) => {
-      if (isEditable(event.target)) {
+      if (isEditable(event.target) || isChat(event.target)) {
         gameplayFocused = false
         syncKeyboard()
       } else if (isStudio(event.target)) {
@@ -79,7 +80,7 @@ export default function GameCanvas() {
     }
     const onStudioMovement = (event: KeyboardEvent) => {
       const active = document.activeElement
-      if (isEditable(event.target) || isEditable(active)) {
+      if (isEditable(event.target) || isEditable(active) || isChat(event.target) || isChat(active)) {
         if (gameplayFocused) {
           gameplayFocused = false
           syncKeyboard()

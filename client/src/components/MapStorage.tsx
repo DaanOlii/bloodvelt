@@ -17,7 +17,7 @@ export default function MapStorage({view,onChange,onAssign}:{view:RpgView;onChan
   useEffect(() => {
     const inventoryKey = (event: KeyboardEvent) => {
       const target = event.target
-      if (event.code !== 'KeyB' || event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.isComposing || (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select, [contenteditable="true"]')))) return
+      if (event.code !== 'KeyB' || event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.isComposing || (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select, [contenteditable="true"], .bv-map-chat')))) return
       event.preventDefault()
       setPanel(previous => previous === 'inventory' ? null : 'inventory')
     }

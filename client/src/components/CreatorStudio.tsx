@@ -1,3 +1,4 @@
+import VeltLogic from './VeltLogic'
 import { isAmbientAuxiliary } from '../game/ambientClassification'
 import type { ChunkSnapshot } from '../game/worldChunks'
 import type { TerrainBrush, TerrainMaterial } from '../game/continuousTerrain'
@@ -24,11 +25,11 @@ const categories = ['Personagens', 'Ambiente', 'Montarias', 'Objetos']
 const modelGroup = (category: string) => category === 'Personagens' ? 'Personagens' : 'Ambiente'
 const normalizeSearch = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
-type StudioTab = 'home'|'character'|'npc'|'dev'|'quests'|'economy'|'animations'|'world'|'environment'|'items'|'combat'|'debug'|'settings'|'chunks'
+type StudioTab = 'home'|'character'|'npc'|'dev'|'quests'|'economy'|'animations'|'world'|'environment'|'items'|'combat'|'debug'|'settings'|'chunks'|'logic'
 const studioGroups: {title:string; items: [StudioTab,string,string][]}[] = [
  {title:'GERAL',items:[['home','◈','Visão geral']]},
  {title:'CRIAÇÃO',items:[['world','▧','Mundo e mapas'],['chunks','▦','Chunks'],['environment','♧','Ambientes'],['npc','♙','Entidades'],['character','♙','Personagens'],['animations','▷','Animações'],['items','◇','Itens e recursos']]},
- {title:'SISTEMAS',items:[['quests','☷','Missões e eventos'],['combat','⚔','Combate'],['economy','◉','Economia']]},
+ {title:'SISTEMAS',items:[['logic','⚙','VeltLogic'],['quests','☷','Missões e eventos'],['combat','⚔','Combate'],['economy','◉','Economia']]},
  {title:'ADMINISTRAÇÃO',items:[['dev','♜','Game Master'],['debug','⌘','Diagnóstico'],['settings','⚙','Configurações']]}
 ]
 const pendingSections: Partial<Record<StudioTab,string>> = {
@@ -37,7 +38,7 @@ const pendingSections: Partial<Record<StudioTab,string>> = {
  settings:'Preferências avançadas ainda não implementadas.'
 }
 type CreatorStudioProps = { onClose: () => void; onPlace: () => void; visible: boolean; adminQuests: AdminQuest[]; onAdminQuests: (next: AdminQuest[]) => void; draggable?: boolean; onHeaderPointerDown?: (event: ReactPointerEvent<HTMLElement>) => void }
-type Npc = { id: number; name: string }
+type Npc = { id: number; name: string; model: string }
 
 export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, onAdminQuests, draggable = false, onHeaderPointerDown }: CreatorStudioProps) {
   const playerStatus = useSyncExternalStore(subscribePlayerStatus, getPlayerStatus)
@@ -101,7 +102,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
         selectedId: number | null
         appearance?: NpcAppearance
       }>).detail
-      setNpcs(ids.map(id => ({ id, name: `${models?.[id] === 'ranger' ? 'Patrulheiro' : 'Aventureiro'} ${id}` })))
+      setNpcs(ids.map(id => ({ id, model: models?.[id] ?? 'human', name: `${models?.[id] === 'ranger' ? 'Patrulheiro' : 'Aventureiro'} ${id}` })))
       setSelectedNpc(selectedId)
       setAppearance(normalizeAppearance(appearance))
     }
@@ -177,6 +178,7 @@ export default function CreatorStudio({ onClose, onPlace, visible, adminQuests, 
         <div className="vs-breadcrumb">VELTSTUDIO / {studioGroups.flatMap(g=>g.items).find(i=>i[0]===activeTab)?.[2]}</div>
         {activeTab==='home' && <section className="vs-overview"><h3>Visão geral</h3><div className="vs-stats"><div><small>Biblioteca V3</small><strong>520</strong> animações</div><div><small>Folhas exportadas</small><strong>4.160</strong> · 8 direções</div><div><small>Pacotes ambientais</small><strong>12</strong> · preparação</div><div><small>NPCs no mapa</small><strong>{npcs.length}</strong> · sessão atual</div></div><h3>Acesso rápido</h3><div className="vs-stats">{([['animations','Biblioteca de animações'],['npc','Gerenciar entidades'],['environment','Posicionar ambiente'],['dev','Game Master']] as const).map(([id,label])=><button key={id} type="button" onClick={()=>{chooseModel(null);if(id==='environment')setCategory('Ambiente');if(id==='npc')setCategory('Personagens');setActiveTab(id)}}>{label} ›</button>)}</div></section>}
         {activeTab==='animations' && <UniversalAnimationLibrary visible={visible}/>}
+        {activeTab==='logic' && <VeltLogic coords={coords} selected={object ? {kind:'object',id:object.id,model:object.model} : selectedNpc!==null ? {kind:'npc',id:selectedNpc,model:npcs.find(n=>n.id===selectedNpc)?.model??'human'} : null}/>}
         {activeTab==='world' && <section><h3>Mundo e mapas</h3><p>Posição atual: X {coords.x} · Y {coords.y}</p><button className="creator-action" type="button" onClick={()=>setActiveTab('dev')}>Abrir controles de câmera e teleporte</button><h3>Terrenos · pincel visual</h3>
           <p>Selecione uma textura e pinte com o botão esquerdo. Esc ou botão direito encerra a pintura.</p>
           <div className="creator-categories">{(['grass','dirt'] as const).map(material=><button key={material} type="button" aria-pressed={terrainMaterial===material} onClick={()=>setTerrainMaterial(material)}><img alt="" src={`/game/tilesets/bloodvelt-terrain-${material}-continuous-${material==='grass'?'v6':'v3'}.png`} style={{width:48,height:36,objectFit:'cover',display:'block',margin:'0 auto 4px'}}/>{material==='grass'?'Grama':'Terra'}</button>)}</div>

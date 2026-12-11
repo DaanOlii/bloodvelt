@@ -15,6 +15,7 @@ import './App.css'
 import './components/HudLayout.css'
 import './components/VeltStudio.css'
 import './components/Layout522.css'
+import './components/WorldHudF292.css'
 
 const menuItems = [
   'Personagem',
@@ -49,7 +50,7 @@ function App() {
   useEffect(() => {
     const choose=(e:KeyboardEvent)=>{
       const target=e.target
-      if(e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||(target instanceof HTMLElement&&(target.isContentEditable||target.closest('input, textarea, select'))))return
+      if(e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||(target instanceof HTMLElement&&(target.isContentEditable||target.closest('input, textarea, select, .bv-map-chat'))))return
       if(!/^[1-9]$/.test(e.key))return
       setActiveSlot(Number(e.key)-1)
     }
@@ -79,7 +80,7 @@ function App() {
     const toggleAdmin = (event: KeyboardEvent) => {
       const target = event.target
       if (event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
-          (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select')))) return
+          (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select, .bv-map-chat')))) return
       if (event.key !== "'" && event.code !== 'Quote' && event.code !== 'Backquote') return
       event.preventDefault()
       event.stopPropagation()
@@ -104,6 +105,7 @@ function App() {
     const close = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       const target = event.target
+      if (target instanceof HTMLElement && target.closest('.bv-map-chat')) return
       if (target instanceof HTMLElement && target.closest('input, textarea, select') && !target.closest('.creator-studio, .bv-studio-portal-mount')) return
       event.preventDefault()
       event.stopPropagation()
@@ -120,7 +122,7 @@ function App() {
     const handle=(e:KeyboardEvent)=>{
       const target=document.activeElement;
       if(e.key==='Escape'){
-        if(target instanceof HTMLElement && target.closest('.bv-map-chat,.bv-rpg-tracker')) {target.blur(); e.preventDefault(); e.stopImmediatePropagation(); return}
+        if(target instanceof HTMLElement && target.closest('.bv-map-chat,.bv-rpg-tracker')) {target.blur(); window.dispatchEvent(new Event('bloodvelt:resume-gameplay-input')); e.preventDefault(); e.stopImmediatePropagation(); return}
         if(journalOpen||settingsOpen){setJournalOpen(false);setSettingsOpen(false);e.preventDefault();e.stopImmediatePropagation()}
         return
       }
@@ -134,7 +136,7 @@ function App() {
       if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
           !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(event.code)) return
       const target = event.target
-      if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input,textarea,select')) && !target.closest('.bv-settings-dialog')) return
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input,textarea,select,.bv-map-chat')) && !target.closest('.bv-settings-dialog')) return
       if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.bv-settings-dialog')) document.activeElement.blur()
       window.dispatchEvent(new Event('bloodvelt:resume-gameplay-input'))
       closeForMovement()
@@ -158,9 +160,19 @@ function App() {
   }
   const [communicationTab, setCommunicationTab] = useState<'chat' | 'combat' | 'group' | 'clan' | 'private'>('chat')
 
+  const [chatCollapsed, setChatCollapsed] = useState(false)
   const [chatDraft, setChatDraft] = useState('')
-  const [chatMessages, setChatMessages] = useState<{channel: string; text: string}[]>([])
+  const [chatMessages, setChatMessages] = useState<{channel: string; text: string; author?: string}[]>([])
   const chatHistory = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const receive = (event: Event) => {
+      const message = (event as CustomEvent<unknown>).detail
+      if (typeof message === 'string' && message.length <= 240) setChatMessages(previous => [...previous.slice(-199), {channel:'chat',text:message,author:'Mundo'}])
+    }
+    window.addEventListener('bloodvelt:logic-message',receive)
+    return () => window.removeEventListener('bloodvelt:logic-message',receive)
+  }, [])
   const startStudioDrag = (e:ReactPointerEvent<HTMLElement>) => {
     if (studioLocked || e.button !== 0) return
     if (e.target instanceof HTMLElement && e.target.closest('button, input, select, textarea, a')) return
@@ -224,7 +236,7 @@ function App() {
 
   useEffect(() => {
     if (chatHistory.current) chatHistory.current.scrollTop = chatHistory.current.scrollHeight
-  }, [chatMessages, communicationTab])
+  }, [chatMessages, communicationTab, chatCollapsed])
   const sendChat = () => {
     const message = chatDraft.trim()
     if (!message) return
@@ -260,6 +272,37 @@ function App() {
                 <div className="skill-slots">{Array.from({length:9},(_,i)=><button type="button" className="skill-slot" key={i} aria-pressed={activeSlot===i} onClick={()=>setActiveSlot(i)} title={rpgView.skills.find(s=>s.id===bindings[i])?.name??`Espaço ${i+1}`}>{i+1}{bindings[i]&&<small>{rpgView.skills.find(s=>s.id===bindings[i])?.name}</small>}</button>)}</div>
               </div>
             </div>
+        <div className={`bv-map-chat${chatCollapsed ? ' is-collapsed' : ''}`} aria-label="Chat do mundo" onKeyDown={e=>e.stopPropagation()} onKeyUp={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()} onWheel={e=>e.stopPropagation()}>
+
+          <div className="bv-chat-title"><span>Comunicação</span><button type="button" aria-expanded={!chatCollapsed} aria-controls="bv-world-chat-content" onClick={() => setChatCollapsed(v => !v)} title={chatCollapsed?'Expandir chat':'Recolher chat'}>{chatCollapsed ? 'Expandir +' : 'Recolher −'}</button></div>
+          <section id="bv-world-chat-content" className="communication-panel" hidden={chatCollapsed}>
+            <div className="communication-tabs" role="group" aria-label="Painel de comunicação">
+              <button type="button" aria-pressed={communicationTab === 'chat'} onClick={() => setCommunicationTab('chat')}>Chat</button>
+              <button type="button" aria-pressed={communicationTab === 'group'} onClick={() => setCommunicationTab('group')}>Grupo</button>
+              <button type="button" aria-pressed={communicationTab === 'clan'} onClick={() => setCommunicationTab('clan')}>Clã</button>
+              <button type="button" aria-pressed={communicationTab === 'private'} onClick={() => setCommunicationTab('private')}>MP</button>
+              <button type="button" aria-pressed={communicationTab === 'combat'} onClick={() => setCommunicationTab('combat')}>Combate</button>
+            </div>
+            <div className="communication-content" ref={chatHistory} role="log" aria-live="polite">
+              {communicationTab !== 'combat' ? (
+                <>{communicationTab === 'chat' && <p className="bv-chat-system">Bem-vindo ao universo de Velt.</p>}{chatMessages.filter(m=>m.channel===communicationTab).map((message, index) => <p key={index} className={message.author === 'Mundo' ? 'bv-chat-world' : undefined}><strong>{message.author ?? 'Você'}:</strong> {message.text}</p>)}</>
+              ) : (
+                <p>Nenhum combate registrado.</p>
+              )}
+            </div>
+            {communicationTab !== 'combat' && <form className="bv-chat-form" onSubmit={event => { event.preventDefault(); sendChat() }}>
+              <small>{communicationTab==='chat'?'Geral':communicationTab==='group'?'Grupo':communicationTab==='clan'?'Clã':'MP'} · teste local, sem envio remoto</small>
+              <div className="bv-chat-compose">
+                <input aria-label="Mensagem do chat" placeholder="Digite uma mensagem..." maxLength={250} value={chatDraft} onChange={event => setChatDraft(event.target.value)} onKeyDown={event => event.stopPropagation()} onKeyUp={event => event.stopPropagation()} />
+                <button type="submit" disabled={!chatDraft.trim()}>Enviar</button>
+              </div>
+            </form>}
+          </section>
+          {(chatCollapsed || communicationTab !== 'chat') && chatMessages.some(m => m.author === 'Mundo') && <button type="button" className="bv-chat-world-preview" onClick={() => {setCommunicationTab('chat');setChatCollapsed(false)}}>Mundo: {chatMessages.slice().reverse().find(m => m.author === 'Mundo')?.text}</button>}
+        </div>
+          <section className="bv-player-sidebar" aria-label="Estado do personagem">
+            <PlayerHud />
+          </section>
             <TargetHud />
             <MapStorage view={rpgView} onChange={setRpgView} onAssign={assignSkill} />
             <MapDetails view={rpgView} onSettings={()=>{setJournalOpen(false);setSettingsOpen(v=>!v)}} />
@@ -288,43 +331,13 @@ function App() {
             </div>}
           </section>
         <main className="central-panel">
-          <section className="action-panel bloodvelt-action-hud">
-        <div className="bv-map-chat" onPointerDown={e=>e.stopPropagation()} onWheel={e=>e.stopPropagation()}>
-
-          <section className="communication-panel">
-            <div className="communication-tabs" role="group" aria-label="Painel de comunicação">
-              <button type="button" aria-pressed={communicationTab === 'chat'} onClick={() => setCommunicationTab('chat')}>Chat</button>
-              <button type="button" aria-pressed={communicationTab === 'group'} onClick={() => setCommunicationTab('group')}>Grupo</button>
-              <button type="button" aria-pressed={communicationTab === 'clan'} onClick={() => setCommunicationTab('clan')}>Clã</button>
-              <button type="button" aria-pressed={communicationTab === 'private'} onClick={() => setCommunicationTab('private')}>MP</button>
-              <button type="button" aria-pressed={communicationTab === 'combat'} onClick={() => setCommunicationTab('combat')}>Combate</button>
-            </div>
-            <div className="communication-content" ref={chatHistory} role="log" aria-live="polite">
-              {communicationTab !== 'combat' ? (
-                <><p className="bv-chat-system">Bem-vindo ao universo de Velt.</p>{chatMessages.filter(m=>m.channel===communicationTab).map((message, index) => <p key={index}><strong>Você:</strong> {message.text}</p>)}</>
-              ) : (
-                <p>Nenhum combate registrado.</p>
-              )}
-            </div>
-            {communicationTab !== 'combat' && <form className="bv-chat-form" onSubmit={event => { event.preventDefault(); sendChat() }}>
-              <small>{communicationTab==='chat'?'Geral':communicationTab==='group'?'Grupo':communicationTab==='clan'?'Clã':'MP'} · teste local, sem envio remoto</small>
-              <div className="bv-chat-compose">
-                <input aria-label="Mensagem do chat" placeholder="Digite uma mensagem..." maxLength={250} value={chatDraft} onChange={event => setChatDraft(event.target.value)} onKeyDown={event => event.stopPropagation()} onKeyUp={event => event.stopPropagation()} />
-                <button type="submit" disabled={!chatDraft.trim()}>Enviar</button>
-              </div>
-            </form>}
-          </section>
-        </div>
-          </section>
           <section className="information-panel">
             {import.meta.env.DEV && <div className="bv-rpg bv-rpg-demo"><button type="button" aria-pressed={demoEnabled} onClick={toggleDemo}>{demoEnabled ? 'Limpar dados de demonstração' : 'Carregar dados de demonstração (DEV)'}</button>{demoEnabled && <small>Dados fictícios · sem efeitos na progressão.</small>}</div>}
             {activeMenu === 'Desenvolvimento' ? <DevelopmentPanel /> : activeMenu === 'Missões' ? <QuestJournal view={rpgView} onChange={setRpgView} /> : activeMenu === 'Coleções' || activeMenu === 'Residências' ? <Collections key={activeMenu} view={rpgView} initialCategory={activeMenu === 'Residências' ? 'Residências' : 'Montarias'} /> : activeMenu === 'Grimório' ? <Spellbook view={rpgView} onAssign={assignSkill} /> : <><h3>{activeMenu}</h3><p>{activeMenu === 'Personagem' ? 'Abra a janela de equipamentos no canto inferior direito do mapa.' : 'Conteúdo em desenvolvimento.'}</p></>}
           </section>
         </main>
         <aside className="left-panel bv-menu-right">
-          <section className="bv-player-sidebar" aria-label="Estado do personagem">
-            <PlayerHud />
-          </section>
+
           <nav className="game-menu">
             {menuItems.map(item => <button key={item} className={activeMenu === item ? 'active' : ''} onClick={() => setActiveMenu(item)}>{item}</button>)}
           </nav>

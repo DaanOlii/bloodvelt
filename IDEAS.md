@@ -1,6 +1,14 @@
 
 # IDEAS — BLOODVELT
 
+## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]
+
+Planejamento aprovado, não implementação: nações em pares humano/celestial, orc/infernal e anão/elfo; nomes e lore pendentes. Todas as classes acessíveis a todas as nações; duas classes de lançamento limitado ainda sem nomes. Três raças futuras reservadas; vampirismo/licantropia adquiridos de humanos. Cosméticos e transmogrificação sem vantagem paga, drops de masmorras difíceis com raridade, shop cosmético; construção residencial modular em instâncias individuais como ideia futura. NPCs aleatórios coerentes (seed/presets, função e equipamentos), personalização controlada de traços para jogadores. Beta fechado inicial de 100 contas autorizadas após testes internos; simultâneos ainda a definir, expansão gradual por métricas/capacidade/moderação.
+Avaliar VeltMount, VeltFX, VeltImport, VeltRig, VeltTexture e automações de catálogo; evitar ampliar escopo antes do Orc validado. Asas, armas e armaduras: avaliar Tripo vs geração local; IA administrativa via API é possibilidade, não implementação nem gasto autorizado.
+
+Consulte [SESSION_2026-12-10.md](SESSION_2026-12-10.md) e [PROMPT_RETOMADA_2026-12-11.md](PROMPT_RETOMADA_2026-12-11.md). O histórico abaixo permanece intacto; em conflitos de estado e prioridade, este registro tem precedência.
+
+
 ## Próxima etapa prioritária — 55.2F.1 (retomada 08/12/2026)
 
 1. Conferir HEAD, status, staging, resultado do commit e cópia recuperável dos recursos não rastreados; confirmar estado real antes de alterações.

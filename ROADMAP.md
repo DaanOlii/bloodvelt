@@ -1,6 +1,15 @@
 
 # ROADMAP — BLOODVELT
 
+## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]
+
+Estado observado na auditoria local de 10/12/2026 às 23h39 (Fortaleza): HEAD e origin/main local 42253f6, checkpoint F.28.5; nenhum arquivo em staging. Cinco arquivos rastreados modificados (124 inserções, 48 remoções), novos arquivos VeltLogic/HUD e documentação não rastreados. F29/F29.2 instaladas segundo sessão; validação integral lint/build, commit e push ainda pendentes. F30 é snapshot, não tag. VeltForge local 1.7; hotfix de testes entregue em pacote cumulativo 1.7.1, instalação desse pacote não confirmada. Vídeo final confirma interface e órbita, não aprovação final nem integração do Orc no jogo. O patrulheiro continua ativo.
+Próxima sessão: verificar hotfix e código atual; trabalhar no Orc antes de gerar outras raças. Corrigir machado/pegada, escudo, encaixes e clipping, materiais faciais, pele/roupa/unhas, pesos, simetria, contato dos pés e animações. Usar Blender para UV/bake, sockets e retarget da Biblioteca Universal autorizada. Testar idle/walk/run, órbita e exportação no ambiente experimental; medir desempenho e só integrar após autorização, sem substituir patrulheiro. Depois humano próprio, demais raças, avaliar Tripo para asas/armas/armaduras; NPCs e personalização após bases consolidadas.
+Planejamento aprovado, não implementação: nações em pares humano/celestial, orc/infernal e anão/elfo; nomes e lore pendentes. Todas as classes acessíveis a todas as nações; duas classes de lançamento limitado ainda sem nomes. Três raças futuras reservadas; vampirismo/licantropia adquiridos de humanos. Cosméticos e transmogrificação sem vantagem paga, drops de masmorras difíceis com raridade, shop cosmético; construção residencial modular em instâncias individuais como ideia futura. NPCs aleatórios coerentes (seed/presets, função e equipamentos), personalização controlada de traços para jogadores. Beta fechado inicial de 100 contas autorizadas após testes internos; simultâneos ainda a definir, expansão gradual por métricas/capacidade/moderação.
+
+Consulte [SESSION_2026-12-10.md](SESSION_2026-12-10.md) e [PROMPT_RETOMADA_2026-12-11.md](PROMPT_RETOMADA_2026-12-11.md). O histórico abaixo permanece intacto; em conflitos de estado e prioridade, este registro tem precedência.
+
+
 ## Atualização prioritária — sessão de 07/12/2026 (Fortaleza), etapa 55.2E
 
 Este registro substitui instruções anteriores conflitantes sobre o estado atual, sem apagar o histórico. Versão oficial conhecida: v0.54.0, `f0e55cb70307f19315bd0a2fad8b9a6318cfb775`. Checkpoint local de código preparado; execução do commit e hash ainda não confirmados. Nenhuma nova tag ou push confirmado.

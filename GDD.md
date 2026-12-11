@@ -1,5 +1,13 @@
 # Bloodvelt — Game Design Document
 
+## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]
+
+Direção vigente: fantasia medieval estilizada detalhada, coerente com o patrulheiro e a quarta referência de 10/12 (humanoides infernais estilizados), sem copiar arte externa, sem fotorrealismo ou simplificação geométrica grosseira. Seis bases anatômicas independentes: Humano, Orc robusto único, Infernal, Celestial, Anão, Elfo. Concluir Orc primeiro, depois humano próprio, demais em ordem a definir. Tripo seletivo para geometria; nenhuma despesa automática. Retarget de animações autorizadas, materiais/texturas e equipamentos modulares ajustados por anatomia. Manter 360°, desempenho e LOD; se navegador comprometer significativamente qualidade, fluidez ou mobile, apresentar evidências e alternativas antes de decidir migração.
+Planejamento aprovado, não implementação: nações em pares humano/celestial, orc/infernal e anão/elfo; nomes e lore pendentes. Todas as classes acessíveis a todas as nações; duas classes de lançamento limitado ainda sem nomes. Três raças futuras reservadas; vampirismo/licantropia adquiridos de humanos. Cosméticos e transmogrificação sem vantagem paga, drops de masmorras difíceis com raridade, shop cosmético; construção residencial modular em instâncias individuais como ideia futura. NPCs aleatórios coerentes (seed/presets, função e equipamentos), personalização controlada de traços para jogadores. Beta fechado inicial de 100 contas autorizadas após testes internos; simultâneos ainda a definir, expansão gradual por métricas/capacidade/moderação.
+
+Consulte [SESSION_2026-12-10.md](SESSION_2026-12-10.md) e [PROMPT_RETOMADA_2026-12-11.md](PROMPT_RETOMADA_2026-12-11.md). O histórico abaixo permanece intacto; em conflitos de estado e prioridade, este registro tem precedência.
+
+
 ## Atualização prioritária — sessão de 07/12/2026 (Fortaleza), etapa 55.2E
 
 Este registro substitui instruções anteriores conflitantes sobre o estado atual, sem apagar o histórico. Versão oficial conhecida: v0.54.0, `f0e55cb70307f19315bd0a2fad8b9a6318cfb775`. Checkpoint local de código preparado; execução do commit e hash ainda não confirmados. Nenhuma nova tag ou push confirmado.

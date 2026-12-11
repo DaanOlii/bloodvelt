@@ -1,3 +1,5 @@
+import { attachLogic, tickLogic, hasInteraction, interactLogic, forgetTarget } from '../rpg/veltLogic/local'
+import type { Target } from '../rpg/veltLogic/engine'
 import { tileCenterWorld, worldToTile, orbitProjection, WORLD_GROUND_RATIO, WORLD_ELEVATION_DEG, type IsoGeometry } from '../isoProjection'
 import { normalizeAngle, relativeAzimuth, rotatedBounds, insideFootprint, footprintCells, groundYawFor } from '../environmentGeometry'
 import { WorldCamera } from '../worldCamera'
@@ -106,6 +108,7 @@ type EnvironmentObject = {
   yaw: number
   sprites: Phaser.GameObjects.Image[]
   grounding: Phaser.GameObjects.Image[]
+  logicOpen?: boolean
   collider?: EnvironmentCollider
   angularLOD?: AngularLOD
   chunkState?: 'active' | 'prepare' | 'distant'
@@ -734,6 +737,7 @@ private npcWheelTime = -Infinity
         if (object.chunkState !== chunkState) { object.chunkState = chunkState; this.ambientRefreshNeeded = true }
         let visible=this.npcEditorEnabled || !c || c.state!=='distant'
         if(!visible) visible=object.sprites.some(sprite=>{const b=sprite.getBounds();return b.right>=view.x-256 && b.x<=view.right+256 && b.bottom>=view.y-256 && b.y<=view.bottom+256})
+        if (object.logicOpen) visible=false
         for(const sprite of object.sprites) if(sprite.visible!==visible) { sprite.setVisible(visible); if (visible) this.ambientRefreshNeeded = true }
         for (const shadow of object.grounding) shadow.setVisible(visible && this.environmentShadowQuality !== 'off')
         if(visible) visibleObjects++
@@ -1397,6 +1401,23 @@ if (
     )
     // NPC directions and player animation are finalized before shadows.
     this.events.on('postupdate', refreshCharacterShadows)
+    if (import.meta.env.DEV) {
+      const detachLogic = attachLogic({
+        targets:()=>[...Array.from(this.environmentObjects.values(),o=>({kind:'object' as const,id:o.id,model:o.asset.key})), ...Array.from(this.npcs.keys(),id=>({kind:'npc' as const,id,model:this.npcModels.get(id)??'human'}))],
+        exists: target => this.logicTargetExists(target),
+        barrier: (target,open) => this.setLogicBarrier(target,open),
+        message: text => window.dispatchEvent(new CustomEvent('bloodvelt:logic-message',{detail:text})),
+      })
+      let lastLogicSample=-Infinity
+      const refreshLogic=()=>{
+        const now=performance.now()
+        if(document.hidden||now-lastLogicSample<100)return
+        lastLogicSample=now
+        tickLogic({x:this.player.x,y:this.player.y,stamina:this.stamina},now)
+      }
+      this.events.on('postupdate',refreshLogic)
+      this.events.once('shutdown',()=>{this.events.off('postupdate',refreshLogic);detachLogic()})
+    }
 
     // Limpeza dos eventos
     const escapeMenu = (event: KeyboardEvent) => {
@@ -2021,6 +2042,33 @@ this.player.setScale(
     this.walkIdleMs = 100
   }
 
+  // Local DEV adapter. Existing map IDs and collision index remain authoritative.
+  private logicTargetExists(target: Target) {
+    return target.kind==='npc' ? this.npcs.has(target.id) && (this.npcModels.get(target.id)??'human')===target.model : this.environmentObjects.get(target.id)?.asset.key===target.model
+  }
+
+  private setLogicBarrier(target: Target, open: boolean): string | null {
+    if (!import.meta.env.DEV || target.kind!=='object' || !this.logicTargetExists(target)) return 'Alvo de passagem inválido.'
+    const object=this.environmentObjects.get(target.id)
+    if (!object || object.asset.rx<=0 || object.asset.ry<=0) return 'Selecione um objeto com colisão.'
+    if (this.movingObject===object) return 'Finalize ou cancele a edição do objeto primeiro.'
+    if (!!object.logicOpen===open) return null
+    if (!open) {
+      const ratio=this.isoGeometry().halfHeight/this.isoGeometry().halfWidth
+      const bounds=rotatedBounds(object.asset.rx*object.variation,object.asset.ry*object.variation,object.yaw,ratio)
+      const occupied=(x:number,y:number,rx:number,ry:number)=>Math.abs(x-object.x)<=bounds.rx+rx&&Math.abs(y-object.y)<=bounds.ry+ry
+      if (occupied(this.player.x,this.player.y,15,10)||[...this.npcs.values()].some(n=>occupied(n.x,n.y,6,6))) return 'Passagem ocupada por personagem ou NPC.'
+    }
+    this.detachEnvironmentCollider(object)
+    object.logicOpen=open
+    if (!open) this.attachEnvironmentCollider(object)
+    for (const sprite of object.sprites) sprite.setVisible(!open)
+    this.updateEnvironmentGrounding(object)
+    if(open && this.selectedObjectId===object.id) this.selectEnvironmentObject(null)
+    this.ambientRefreshNeeded=true
+    return null
+  }
+
   private closeContextMenu() {
     this.contextMenu?.remove()
     this.contextMenu = undefined
@@ -2047,6 +2095,16 @@ this.player.setScale(
       Object.assign(button.style, { display: 'block', width: '100%', textAlign: 'left', color: 'inherit', background: '#303026', border: '0', margin: '3px 0', padding: '7px', cursor: enabled ? 'pointer' : 'default', opacity: enabled ? '1' : '.45' })
       button.onclick = () => { this.closeContextMenu(); action() }
       menu.appendChild(button)
+    }
+    if (import.meta.env.DEV && !own) {
+      const object=npcId===null?this.findEnvironmentObject(point.x,point.y):undefined
+      const target:Target|undefined=npcId!==null?{kind:'npc',id:npcId,model:this.npcModels.get(npcId)??'human'}:object?{kind:'object',id:object.id,model:object.asset.key}:undefined
+      if(target&&hasInteraction(target)) {
+        const actor=()=>target.kind==='npc'?this.npcs.get(target.id):this.environmentObjects.get(target.id)
+        const nearby=()=>{const current=actor();return !!current&&Math.hypot(this.player.x-current.x,this.player.y-current.y)<=100}
+        title.textContent=target.kind==='object'?`Objeto ${target.id}`:title.textContent
+        add(nearby()?'Interagir (VeltLogic)':'Interagir — aproxime-se',()=>{if(nearby())interactLogic(target)},nearby())
+      }
     }
     if (npcId !== null) {
       add('Selecionar alvo', () => this.setTargetNpc(npcId))
@@ -2701,6 +2759,7 @@ public removeNpc(id: number): boolean {
   this.npcs.delete(id)
   this.npcDirections.delete(id)
   this.npcRenderedDirections.delete(id)
+  if(import.meta.env.DEV) forgetTarget({kind:'npc',id,model:this.npcModels.get(id)??'human'})
   this.npcModels.delete(id)
   this.npcAppearances.delete(id)
   this.npcStorageDirty = true
@@ -3683,7 +3742,7 @@ public removeNpc(id: number): boolean {
 
   private attachEnvironmentCollider(object: EnvironmentObject) {
     const { asset, x, y, variation } = object
-    if (asset.rx <= 0) return
+    if (object.logicOpen || asset.rx <= 0) return
     const ratio = this.isoGeometry().halfHeight / this.isoGeometry().halfWidth
     const rx = asset.rx * variation, ry = asset.ry * variation
     if (ry <= 0) return
@@ -3734,7 +3793,7 @@ public removeNpc(id: number): boolean {
     if (world?.active && this.worldCamera) {
       const p=this.worldCamera.project({x,y})
       const id=world.pick((p.x-camera.worldView.x)*camera.zoom,(p.y-camera.worldView.y)*camera.zoom,camera.width,camera.height)
-      if (id!==undefined && this.environmentObjects.has(id)) return this.environmentObjects.get(id)
+      if (id!==undefined && this.environmentObjects.has(id) && !this.environmentObjects.get(id)?.logicOpen) return this.environmentObjects.get(id)
     }
     const hits: { object: EnvironmentObject; sprite: Phaser.GameObjects.Image }[] = []
     for (const object of this.environmentObjects.values()) for (const sprite of object.sprites) {
@@ -3810,6 +3869,7 @@ public removeNpc(id: number): boolean {
     this.detachEnvironmentCollider(object)
     for (const sprite of [...object.sprites, ...object.grounding]) sprite.destroy()
     this.environmentObjects.delete(id)
+    if(import.meta.env.DEV) forgetTarget({kind:'object',id,model:object.asset.key})
     this.saveEnvironment()
     this.selectEnvironmentObject(null)
   }

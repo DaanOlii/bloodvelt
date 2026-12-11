@@ -1,6 +1,15 @@
 
 # CHANGELOG — BLOODVELT
 
+## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]
+
+Estado observado na auditoria local de 10/12/2026 às 23h39 (Fortaleza): HEAD e origin/main local 42253f6, checkpoint F.28.5; nenhum arquivo em staging. Cinco arquivos rastreados modificados (124 inserções, 48 remoções), novos arquivos VeltLogic/HUD e documentação não rastreados. F29/F29.2 instaladas segundo sessão; validação integral lint/build, commit e push ainda pendentes. F30 é snapshot, não tag. VeltForge local 1.7; hotfix de testes entregue em pacote cumulativo 1.7.1, instalação desse pacote não confirmada. Vídeo final confirma interface e órbita, não aprovação final nem integração do Orc no jogo. O patrulheiro continua ativo.
+Conversão F28.3: `client/docs/F28.3-Recursos.json` registra 19 modelos base, 1.329 elegíveis e exportados, zero falhas no relatório, patrulheiro true com dois skins e idle/run/walk. Isso não é teste de todos os recursos no mapa. R02/R03/R07: 113.418 entradas inventariadas, 8.533 registros OK, 658 erros (329 DAE sem importador, 329 ASCII FBX não suportados); 62.058 hashes únicos, 1.294 registros com rig, 68 assinaturas de topologia; 196 PNGs R07 catalogados. Export compacto não substitui dados brutos de 7 GB. VeltAudit 2.0 e Base-Conhecimento entregues, instalação/validação não confirmadas. Orc FBX 15.058 quads + 2.993 triângulos; GLB 33.109 triângulos/16.756 vértices, sem UV/rig/texturas originais; vestimenta fundida. 1.7 padrão equipado 34.303 triângulos, 20.338 vértices, 23 juntas, 3 clipes e 4 texturas procedurais. Rig e UV são piloto; retarget e Blender real pendentes. Hotfix de testes diferencia modelo desarmado e equipado; seis testes reportados aprovados no ambiente de entrega, não comprovados na máquina local. Exemplos estáticos antigos são 1.6.
+Mudanças desta sessão: VeltLogic F29, HUD F29.2, VeltAudit/R07 e ferramentas externas VeltForge 1.0–1.7.1. Não há nova versão/tag oficial do jogo confirmada.
+
+Consulte [SESSION_2026-12-10.md](SESSION_2026-12-10.md) e [PROMPT_RETOMADA_2026-12-11.md](PROMPT_RETOMADA_2026-12-11.md). O histórico abaixo permanece intacto; em conflitos de estado e prioridade, este registro tem precedência.
+
+
 Registro oficial das alterações do projeto.
 
 ## [Unreleased]
