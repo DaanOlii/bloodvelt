@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Última auditoria do jogo em 11/12 às 16h19: main, HEAD 217be52d7e02586b952e79894c778133bcec4bf5, sem mudanças rastreadas naquele momento. Estado atual deve ser conferido localmente. F29.2 HUD/VeltLogic preservados. Oficina ativa: E:\PROJETO\Bloodvelt-Ferramentas\VeltForge-2.6 (versão interna 2.8). Musculoso e robusto aprovados visualmente; atlético demonstrado no vídeo final e aceitação geral do avanço, ainda sem checklist integral. VeltFit pendente. Retomar com PROMPT_RETOMADA_2026-12-12.md; não reinstalar nem refazer bases antes de conferir estado local.
+
+---
+
 # Continuidade do Bloodvelt
 
 ## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]

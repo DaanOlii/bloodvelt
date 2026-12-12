@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Sessão de 11/12 até madrugada de 12/12: VeltForge 1.8–2.4: modularização, UV/texturas, biblioteca 41 receitas, Rig65 e protótipos. 2.5: VeltPreview. 2.6: musculoso Tripo, 2.6.1–2.6.3: pesos/nuca/braços, corrida, peitoral e braceletes. 2.7: robusto independente, quatro tons; corrigida expectativa de título desatualizada do teste Rig65. 2.8: atlético independente, VeltAnatomy experimental (seis controles) e VeltWeapons (espada, machado, cajado GLB). 16 testes individuais OK registrados; bateria completa não confirmada. Nenhum patch do jogo principal entregue nesta sessão de oficina. Ver SESSION_2026-12-11.md e TECHNICAL_AUDIT.md.
+
+---
+
 
 # CHANGELOG — BLOODVELT
 

@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Planejamento vigente: seis raças iniciais em três nações (Humanos/Celestiais, Orcs/Infernais, Anões/Elfos). Três corpos masculinos Orc já produzidos para laboratório, futuros femininos e demais raças ainda pendentes. Escolhas de classe por raça e restrições de equipamento por corpo estão em estudo; não transformar sugestões em regras aprovadas. Transmogs cosméticos, sem atributos extras. A adaptação de equipamento entre corpos será testada com VeltFit antes da decisão final. Não há integração desses personagens no jogo principal ainda.
+
+---
+
 # Bloodvelt — Game Design Document
 
 ## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]

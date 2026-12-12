@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Checkpoint de oficina: VeltForge 2.8, pasta externa VeltForge-2.6, porta 8770. Launcher Executar.ps1 -Modo studio-test e -Modo start; usar Python do Blender 5.3. Três corpos Orc, VeltAnatomy e VeltWeapons experimentais. Jogo principal segue checkpoint F29.2 conhecido; nenhum novo código do jogo entregue nesta etapa. Instruções detalhadas em PROMPT_RETOMADA_2026-12-12.md e SESSION_2026-12-11.md.
+
+---
+
 
 # BLOODVELT
 

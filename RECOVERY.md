@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Prioridade de recuperação: confirmar git status/HEAD e backup físico do VeltForge 2.8. Não restaurar patches antigos sobre a instalação nova. Se necessário reconstruir em pasta temporária: 2.6 completa, 2.6.1, 2.6.2, 2.6.3, 2.7, 2.7-Correcao-Testes, 2.8-Atualizacao-Consolidada (nessa ordem, mesclando todas as subpastas). Executar studio-test e verificar visual. Não usar recuperação destrutiva, reset --hard ou clean. Último HEAD auditado 217be52; novo commit/push somente com evidência local.
+
+---
+
 # RETOMADA PRIORITÁRIA — Bloodvelt, etapa 52.3, 06/12/2026
 
 ## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]

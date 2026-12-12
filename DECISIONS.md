@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+D-20261212-01: três corpos masculinos Orc independentes; preservar Orc vestido legado como candidato NPC. D-02: testar VeltFit nos três antes de decidir restrições por físico/classe/raça; nenhuma restrição nova aprovada. D-03: VeltAnatomy deve gerar derivados e manter originais imutáveis; não é substituto comprovado de Tripo. D-04: VeltWeapons gera geometria GLB própria; integração, encaixe e acabamento pendentes. D-05: transmogs exclusivamente cosméticos, inclusive recompensas raras de masmorras difíceis. D-06: manter oficina separada do jogo e não iniciar outras raças antes de validar pipeline Orc. D-07: marcas superficiais do robusto aceitas visualmente.
+
+---
+
 # Decisões do Bloodvelt
 
 ## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]

@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Propostas futuras: variações faciais (presas, nariz, orelhas), cabelos, barbas, cicatrizes e NPCs modulares; expandir VeltWeapons para outras famílias; adaptação anatômica de armaduras por região, peças rígidas vs flexíveis, pesos, máscaras de pele e folgas. VeltFit deve operar na produção, não no runtime. Avaliar custo de validação por tipo corporal antes de restringir classes. Não tratar como implementação pronta.
+
+---
+
 
 # IDEAS — BLOODVELT
 

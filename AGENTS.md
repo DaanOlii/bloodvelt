@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Prioridade: desenvolvimento cotidiano com D, sem Codex salvo necessidade específica. Pedir os arquivos atuais antes de modificar código; entregar ZIPs pequenos e instruções PowerShell. Preservar bases aprovadas, não apagar recursos sem auditoria de referências. Prompt Tripo <= 1000 caracteres, Malha Smart P2.0, Quad, alvo 20.000, 1 geração, A-pose, sem textura/rig automático, GLB e FBX. Não alegar testes ou commits não executados. VeltForge separado do jogo; não confundir laboratório com integração. Próximo: validar variantes/armas e VeltFit nos três físicos Orc.
+
+---
+
 # AGENTS.md — Bloodvelt
 
 ## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]

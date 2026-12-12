@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Orc: musculoso/robusto aprovados visualmente; atlético integrado e demonstrado, checklist restante. Próximo: validar os três físicos e controles/armas, desenvolver piloto VeltFit de uma armadura nos três corpos, medir interseções e verificar poses. Depois: expansão modular de equipamentos, NPCs, catálogo genérico no mundo, feminino e demais raças em ordem a definir. Não migrar motor nem integrar GLBs no jogo sem testes de escala, animações, performance e compatibilidade. Decisão de restrições por físico/raça após VeltFit.
+
+---
+
 
 # ROADMAP — BLOODVELT
 

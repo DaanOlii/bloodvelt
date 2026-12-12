@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Auditoria do jogo: 44.731 arquivos, 138 fontes coletadas, 1.349 GLBs, 43.228 PNGs, zero erros registrados; HEAD 217be52 (11/12 16h19). Renderer ainda acoplado ao patrulheiro; estudar WorldScene.ts, world3D.ts, NpcAppearance.ts, EntityConfiguration.tsx, entityProfile.ts e manifest f283 para futuro catálogo genérico. VeltForge 2.8: 65 ossos, atlas 2K e idle/walk/run por base; três GLBs arma, seis controles anatômicos. Log testes-2.8.log: 16 casos OK antes de interrupção em test_old_poses, não aprovação completa. Atlético: 21.808 vértices fonte, 43.641 triângulos; musculoso 20.932/41.828; robusto 23.082/46.142. Avaliação de distorção por arestas não garante ausência de colisão. VeltFit/IK/integração do jogo não concluídos. Auditoria de licenças: bases próprias Tripo, materiais CC0 selecionados, não incorporar código/dados restritos de terceiros sem validação.
+
+---
+
 # Auditoria técnica do Bloodvelt
 
 ## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]

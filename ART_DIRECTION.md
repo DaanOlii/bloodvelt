@@ -1,3 +1,9 @@
+## Atualização vigente — 12/12/2026 [BV-20261212-VF28]
+
+Fantasia estilizada, simples, bonita e fluida; leitura da silhueta na escala do jogo e câmera 360 graus. Orc masculino musculoso 2,14 m, robusto 2,02 m e atlético 2,08 m, bases Tripo independentes. O robusto pode manter pequenas marcas de pele aceitas pelo proprietário. Orc vestido legado é candidato a NPC, não quarto físico jogável aprovado. Preservar bases originais e criar variantes derivadas. Cosméticos sem bônus de combate; armaduras com identidade reconhecível entre anatomias. Não copiar identidade ou assets externos.
+
+---
+
 # Direção artística do Bloodvelt
 
 ## Atualização vigente — 10/12/2026 [BV-20261210-F29-VF17]
